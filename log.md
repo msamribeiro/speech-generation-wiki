@@ -6,6 +6,15 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 
 ## 2026-11-29
 
+- ingest | cstr-vctk-2019 | CSTR VCTK Corpus: English Multi-speaker Corpus for CSTR Voice Cloning Toolkit (version 0.92) | other 2019 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | keithito-ljspeech-2017 | The LJ Speech Dataset | other 2017 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2303.00332 | CAM++: A Fast and Efficient Network for Speaker Verification Using Context-Aware Masking | Interspeech 2023 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | icassp-2001-pesq | Perceptual evaluation of speech quality (PESQ)-a new method for speech quality assessment of telephone networks and codecs | ICASSP 2001 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2601.21337 | Qwen3-ASR Technical Report | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | icassp-2010-stoi | A short-time objective intelligibility measure for time-frequency weighted noisy speech | ICASSP 2010 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2407.14358 | Stable Audio Open | arXiv 2025 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2408.17175 | Codec Does Matter: Exploring the Semantic Shortcoming of Codec for Audio Language Model | AAAI 2025 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2409.09305 | The T05 System for The VoiceMOS Challenge 2024: Transfer Learning from Deep Image Classifier to Naturalness MOS Prediction of High-Quality Synthetic Speech | arXiv 2024 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - review | Q2 2026 venue check | 28 paper pages | peer-reviewed venue, link and italic note added; 13 re-dated from Q2 to Q3 (5 ACL, 6 ICML, 2 ICPR), 14 stay in Q2 (5 ICASSP, 2 CVPR, ICMR, Speech Prosody, DialRes, 3 TASLP, TBME), 1 venue-only by user decision (2603.24116, IEEE Access 2025); all pages still summarize their arXiv versions
 
 ## 2026-11-28

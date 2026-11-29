@@ -1258,3 +1258,12 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2309.07405]] | [FunCodec: A Fundamental, Reproducible and Integrable Op](papers/2309.07405.md) | Alibaba Group (DAMO Academy) | arXiv | 2024 | codec | GAN | 2026-11-27 |
 | [[2409.15594]] | [Beyond Turn-Based Interfaces: Synchronous LLMs as Full-](papers/2409.15594.md) | Meta AI / University of Washington | EMNLP | 2024 | SCA | autoregressive-LM | 2026-11-27 |
 | [[2405.00233]] | [SemantiCodec: An Ultra Low Bitrate Semantic Audio Codec](papers/2405.00233.md) | University of Surrey / Shanghai Jiao Tong University | arXiv | 2024 | codec | diffusion | 2026-11-27 |
+| [[2409.09305]] | [The T05 System for The VoiceMOS Challenge 2024: Transfe](papers/2409.09305.md) | The University of Tokyo | arXiv | 2024 | evaluation |  | 2026-11-29 |
+| [[2408.17175]] | [Codec Does Matter: Exploring the Semantic Shortcoming o](papers/2408.17175.md) | Hong Kong University of Science and Technology / Microsoft / University of Science and Technology Beijing / Hong Kong Baptist University / Chinese University of Hong Kong | AAAI | 2025 | codec, TTS | GAN, autoregressive-LM | 2026-11-29 |
+| [[2407.14358]] | [Stable Audio Open](papers/2407.14358.md) | Stability AI | arXiv | 2025 |  | diffusion, VAE | 2026-11-29 |
+| [[icassp-2010-stoi]] | [A short-time objective intelligibility measure for time](papers/icassp-2010-stoi.md) | Delft University of Technology / Oticon A/S | ICASSP | 2010 | evaluation |  | 2026-11-29 |
+| [[2601.21337]] | [Qwen3-ASR Technical Report](papers/2601.21337.md) | Qwen Team (Alibaba) | arXiv | 2026 |  |  | 2026-11-29 |
+| [[icassp-2001-pesq]] | [Perceptual evaluation of speech quality (PESQ)-a new me](papers/icassp-2001-pesq.md) | PsyTechnics / Royal PTT Nederland NV | ICASSP | 2001 | evaluation |  | 2026-11-29 |
+| [[2303.00332]] | [CAM++: A Fast and Efficient Network for Speaker Verific](papers/2303.00332.md) | Alibaba Group | Interspeech | 2023 |  |  | 2026-11-29 |
+| [[keithito-ljspeech-2017]] | [The LJ Speech Dataset](papers/keithito-ljspeech-2017.md) | Independent Researcher | other | 2017 | TTS |  | 2026-11-29 |
+| [[cstr-vctk-2019]] | [CSTR VCTK Corpus: English Multi-speaker Corpus for CSTR](papers/cstr-vctk-2019.md) | University of Edinburgh | other | 2019 | TTS |  | 2026-11-29 |
