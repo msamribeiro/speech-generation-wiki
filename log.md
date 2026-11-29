@@ -4,6 +4,10 @@ title: "Changelog"
 
 Append-only chronological log of changes to the wiki. Entry types: `ingest` (new paper page), `review` (quality review of existing paper page), `integrate` (concept YAML updated from paper pages), `reconcile` (cross-concept relationships reviewed), `snapshot` (bounded assessment frozen), `render` (current synthesis regenerated), `report` (snapshot-backed report generated), `query` (research question answered and filed back), `misc` (structural fixes, metadata corrections, and other changes that don't fit the above). Most recent entries are at the top.
 
+## 2026-11-29
+
+- review | Q2 2026 venue check | 28 paper pages | peer-reviewed venue, link and italic note added; 13 re-dated from Q2 to Q3 (5 ACL, 6 ICML, 2 ICPR), 14 stay in Q2 (5 ICASSP, 2 CVPR, ICMR, Speech Prosody, DialRes, 3 TASLP, TBME), 1 venue-only by user decision (2603.24116, IEEE Access 2025); all pages still summarize their arXiv versions
+
 ## 2026-11-28
 
 - reconcile | Q1 release merge | MOSS-Audio-Tokenizer (2602.10934) retains its February 12 preprint date in five integrated concepts | later ICML date, venue, and link retained separately | runtime: codex | provider: openai | model: gpt-6.2-sol
