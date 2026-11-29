@@ -263,7 +263,6 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2411.01156]] | [Fish-Speech: Leveraging Large Language Models for Advan](papers/2411.01156.md) | Fish Audio | arXiv | 2024 | TTS | autoregressive-LM, GAN | 2026-06-14 |
 | [[2505.07916]] | [MiniMax-Speech: Intrinsic Zero-Shot Text-to-Speech with](papers/2505.07916.md) | MiniMax | arXiv | 2025 | TTS | autoregressive-LM, flow-matching, VAE | 2026-06-14 |
 | [[2410.11190]] | [Mini-Omni2: Towards Open-source GPT-4o with Vision, Spe](papers/2410.11190.md) | Inspirai / Tsinghua University | arXiv | 2024 | SCA | autoregressive-LM | 2026-06-14 |
-| [[2410.03751]] | [Recent Advances in Speech Language Models: A Survey](papers/2410.03751.md) | Chinese University of Hong Kong | arXiv | 2024 | SCA, TTS | autoregressive-LM | 2026-06-14 |
 | [[2104.00355]] | [Speech Resynthesis from Discrete Disentangled Self-Supe](papers/2104.00355.md) | Facebook AI Research | arXiv | 2021 | TTS, VC | GAN, VAE | 2026-06-14 |
 | [[2502.06490]] | [Recent Advances in Discrete Speech Tokens: A Review](papers/2502.06490.md) | SJTU / MSRA | arXiv | 2025 | TTS, VC, SCA, codec | autoregressive-LM, transformer-enc-dec, GAN, VAE | 2026-06-14 |
 | [[2105.06337]] | [Grad-TTS: A Diffusion Probabilistic Model for Text-to-S](papers/2105.06337.md) |  | arXiv | 2021 | TTS | diffusion, transformer-enc-dec | 2026-06-14 |
@@ -1267,3 +1266,23 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2303.00332]] | [CAM++: A Fast and Efficient Network for Speaker Verific](papers/2303.00332.md) | Alibaba Group | Interspeech | 2023 |  |  | 2026-11-29 |
 | [[keithito-ljspeech-2017]] | [The LJ Speech Dataset](papers/keithito-ljspeech-2017.md) | Independent Researcher | other | 2017 | TTS |  | 2026-11-29 |
 | [[cstr-vctk-2019]] | [CSTR VCTK Corpus: English Multi-speaker Corpus for CSTR](papers/cstr-vctk-2019.md) | University of Edinburgh | other | 2019 | TTS |  | 2026-11-29 |
+| [[2609.19334]] | [A frontend-backend architecture for tool calls in full-](papers/2609.19334.md) | NVIDIA | arXiv | 2026 | SCA | autoregressive-LM | 2026-11-29 |
+| [[2609.21683]] | [Listen Before You Speak: Response Planning from Listene](papers/2609.21683.md) | Sogang University | arXiv | 2026 | TTS | diffusion | 2026-11-29 |
+| [[2607.05250]] | [Streaming Neural Speech Codecs through Time-Invariant R](papers/2607.05250.md) | Avignon Université / Nantes Université | arXiv | 2026 | codec | GAN | 2026-11-29 |
+| [[2609.23729]] | [TTS-Guard: Black-Box Ownership Verification of Text-to-](papers/2609.23729.md) | Zhejiang University / Binjiang Institute of Zhejiang University / GenTel.io / Hangzhou International Innovation Institute, Beihang University / China University of Petroleum (Beijing) | arXiv | 2026 | TTS |  | 2026-11-29 |
+| [[2609.24163]] | [Listen, Critique, and Refine: RL-Based Self-Refinement ](papers/2609.24163.md) | National Taiwan University / NVIDIA Research | arXiv | 2026 | TTS | autoregressive-LM, flow-matching | 2026-11-29 |
+| [[2609.24267]] | [StreamTN: A Low-Latency Streaming Chinese Text Normaliz](papers/2609.24267.md) | Northwestern Polytechnical University / Shenzhen Pimei Technology | arXiv | 2026 | TTS | autoregressive-LM | 2026-11-29 |
+| [[2609.24275]] | [Structure Before Sampling: Community-Aware Core-Set Sel](papers/2609.24275.md) | Brac University | arXiv | 2026 | TTS | VAE, GAN | 2026-11-29 |
+| [[2609.24310]] | [Morpho-VITS: Variational Inference with Morphological M](papers/2609.24310.md) | University of Massachusetts Amherst | arXiv | 2026 | TTS | VAE, GAN | 2026-11-29 |
+| [[2609.24688]] | [Understanding Hyperspherical Geometry of ECAPA-TDNN Emb](papers/2609.24688.md) | IRCAM / CNRS / Sorbonne Université | arXiv | 2026 | VC | GAN | 2026-11-29 |
+| [[2609.24771]] | [CycleSpeech: Reciprocal Alignment for Instruction-Contr](papers/2609.24771.md) | The Chinese University of Hong Kong, Shenzhen / Tsinghua University / Amphion Technology Co., Ltd. | arXiv | 2026 | TTS | autoregressive-LM | 2026-11-29 |
+| [[2609.24812]] | [MSI-Bench: Evaluating Multi-Speaker Voice Interaction f](papers/2609.24812.md) | Boson AI | arXiv | 2026 | SCA, evaluation |  | 2026-11-29 |
+| [[2609.25379]] | [Narrowband Voice Communication Using Streaming Neural C](papers/2609.25379.md) | University of Maryland, College Park | arXiv | 2026 | codec | GAN | 2026-11-29 |
+| [[2609.04455]] | [Brain2Speech-Net: Fast and Intelligible Brain-to-Speech](papers/2609.04455.md) | Johns Hopkins University / The University of Texas at Dallas / Academia Sinica / University of Edinburgh | arXiv | 2026 | TTS | hybrid | 2026-11-29 |
+| [[2609.25707]] | [Interactive TTS: Dynamic Speaking Style Adaptation for ](papers/2609.25707.md) | Alibaba ATH Token Foundry | arXiv | 2026 | TTS | autoregressive-LM | 2026-11-29 |
+| [[2609.13814]] | [Realtime-Venus: A full-duplex interaction system with a](papers/2609.13814.md) | Ant Group / Tsinghua University | arXiv | 2026 | SCA | autoregressive-LM, flow-matching | 2026-11-29 |
+| [[2609.27372]] | [Neither Silence nor Overlap Is Failure: Intent-Conditio](papers/2609.27372.md) | People Make Things | arXiv | 2026 | SCA, evaluation |  | 2026-11-29 |
+| [[2609.27378]] | [Psychoacoustically Aligned Latent Smoothing for Adversa](papers/2609.27378.md) | People Make Things | arXiv | 2026 | SCA | autoregressive-LM | 2026-11-29 |
+| [[2609.27399]] | [Forget who you Forgot: Speaker Unlearning to Prevent Re](papers/2609.27399.md) | Sungkyunkwan University | arXiv | 2026 | TTS | autoregressive-LM, flow-matching | 2026-11-29 |
+| [[2609.17234]] | [Self-Distilled Pronunciation and Accent Control for Neu](papers/2609.17234.md) | Independent Researcher / KOWRO Co., Ltd. | arXiv | 2026 | TTS | autoregressive-LM, diffusion, transformer-enc-dec | 2026-11-29 |
+| [[2609.25176]] | [Qwen-Audio-3.1-Realtime: Towards Reliable Agentic Voice](papers/2609.25176.md) | Alibaba Token Foundry | arXiv | 2026 | SCA | autoregressive-LM | 2026-11-29 |

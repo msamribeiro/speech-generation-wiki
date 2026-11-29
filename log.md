@@ -6,6 +6,27 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 
 ## 2026-11-29
 
+- misc | 2410.03751 -> 2025.acl-long.682 | Recent Advances in Speech Language Models: A Survey | duplicate pages merged (user, 2026-11-29): the arXiv page `2410.03751` was removed and its record kept as a dedup pointer (`wiki_page_id`, `canonical_id` -> `2025.acl-long.682`, status ingested so the 6 claim YAMLs and the immutable snapshots that cite it stay valid); the ACL page (ingested first, 2026-06-01) is canonical and gained `url_preprint` and a Preprint link; claim-YAML evidence under both IDs is left to integration (BACKLOG)
+- ingest | 2609.25176 | Qwen-Audio-3.1-Realtime: Towards Reliable Agentic Voice Interaction | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2609.17234 | Self-Distilled Pronunciation and Accent Control for Neural Text-to-Speech | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2609.27399 | Forget who you Forgot: Speaker Unlearning to Prevent Re-Identification in Zero-Shot Text-to-Speech | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2609.27378 | Psychoacoustically Aligned Latent Smoothing for Adversarial Robustness of Full-Duplex Speech-to-Speech Dialogue Models | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2609.27372 | Neither Silence nor Overlap Is Failure: Intent-Conditioned Evaluation of Turn-Taking in Full-Duplex Spoken Dialogue Models | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2609.13814 | Realtime-Venus: A full-duplex interaction system with asynchronous delegation | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2609.25707 | Interactive TTS: Dynamic Speaking Style Adaptation for Expressive Speech Synthesis | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2609.04455 | Brain2Speech-Net: Fast and Intelligible Brain-to-Speech Synthesis Without Text Decoding | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2609.25379 | Narrowband Voice Communication Using Streaming Neural Compression | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2609.24812 | MSI-Bench: Evaluating Multi-Speaker Voice Interaction for Collaborative AI Agents | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2609.24771 | CycleSpeech: Reciprocal Alignment for Instruction-Controlled Speech Synthesis and Paralinguistic Understanding | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2609.24688 | Understanding Hyperspherical Geometry of ECAPA-TDNN Embedding and Its Impact on Zero-Shot Voice Conversion | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2609.24310 | Morpho-VITS: Variational Inference with Morphological Modeling for End-to-End Speech Synthesis of a Tonal Bantu Language | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2609.24275 | Structure Before Sampling: Community-Aware Core-Set Selection for Data-Efficient Text-to-Speech | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2609.24267 | StreamTN: A Low-Latency Streaming Chinese Text Normalization Model for Streaming TTS in Dialogue Systems | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2609.24163 | Listen, Critique, and Refine: RL-Based Self-Refinement for Instruction-Following Speech Synthesis | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2609.23729 | TTS-Guard: Black-Box Ownership Verification of Text-to-Speech Models via Adaptive Adversarial Speaker-Pair Fingerprints | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2607.05250 | Streaming Neural Speech Codecs through Time-Invariant Representations | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2609.21683 | Listen Before You Speak: Response Planning from Listener Facial Reactions for Conversational Speech Generation | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2609.19334 | A frontend-backend architecture for tool calls in full-duplex speech models | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | cstr-vctk-2019 | CSTR VCTK Corpus: English Multi-speaker Corpus for CSTR Voice Cloning Toolkit (version 0.92) | other 2019 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | keithito-ljspeech-2017 | The LJ Speech Dataset | other 2017 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2303.00332 | CAM++: A Fast and Efficient Network for Speaker Verification Using Context-Aware Masking | Interspeech 2023 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
