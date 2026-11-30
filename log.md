@@ -4,6 +4,39 @@ title: "Changelog"
 
 Append-only chronological log of changes to the wiki. Entry types: `ingest` (new paper page), `review` (quality review of existing paper page), `integrate` (concept YAML updated from paper pages), `reconcile` (cross-concept relationships reviewed), `snapshot` (bounded assessment frozen), `render` (current synthesis regenerated), `report` (snapshot-backed report generated), `query` (research question answered and filed back), `misc` (structural fixes, metadata corrections, and other changes that don't fit the above). Most recent entries are at the top.
 
+## 2026-11-30
+
+- ingest | 2606.13507 | Leveraging Audio-LLMs to Filter Speech-to-Speech Training Data | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2606.13450 | Endpoint Anticipation for Low-Latency Spoken Dialogue | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2606.13121 | NaturalFlow: Reducing Disruptive Pauses for Natural Speech Flow in Simultaneous Speech-to-Speech Translation | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2606.12902 | PRISM: Prosody-Integrated Multi-Agent Reasoning Framework for Empathetic Spoken Dialogue | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2606.11681 | UR-BERT: Scaling Text Encoders for Massively Multilingual TTS Through Universal Romanization and Speech Token Prediction | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2606.11611 | SARA: A Dual-Stream VAE for High-Fidelity Speech Generation via Integrating Semantic and Acoustic Representations | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2606.10591 | ContextCodec: Content-Focused Context Guidance for Ultra-Low Bitrate Speech Coding | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2606.10317 | SSL-GMMVC: Interpretable Voice Conversion via Locally Linear GMM Transforms in Self-Supervised Representation Space | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2606.09717 | What Makes Synthetic Speech Sound Sarcastic? A Prosody-Controlled Perception Study | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2606.09141 | FlashTTS: Fast Streaming TTS with MTP Acceleration and X-pred Mean Flow Distillation | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2606.09050 | MeanVC 2: Robust Low-Latency Streaming Zero-Shot Voice Conversion | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2606.08843 | From A to B to A: Palindromic Zero-Shot Voice Conversion with Non-Parallel Data | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2606.07015 | Towards Unified Song Generation and Singing Voice Conversion with Accompaniment Co-Generation | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2606.06743 | HybridCodec: Fast Dual-Stream, Semantically Enhanced Neural Audio Codec | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2606.06740 | Multilingual Multi-Speaker Unit Vocoders: A Systematic Analysis of Discrete Speech Representations | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2606.05892 | VoCodec: A Low-bitrate Streamable Neural Speech Codec with Voicing-driven Quantization | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2606.05876 | An Ultra-Low-Bitrate Neural Speech Codec with Plain-to-Pseudo Synergistic Vector Quantization | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2606.05739 | Do speech foundation models perceive speaker similarity as humans do? | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2609.32843 | WhisperVC-AV: Audio-Visual Content Restoration for Noise-Robust Whisper-to-Normal Voice Conversion | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2609.31588 | RePlay: Retrieval-Based Voice Playback for Multi-Turn spoken dialogue | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2609.30983 | Tracing and Relearning Detection Evidence in Text-to-Speech Systems | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2609.30975 | A Comprehensive Study of Content Representations for Speech Synthesis | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2609.30773 | Learning Natural Conversational Behavior in Tandem Speech-to-Speech Models with Randomized Guidance | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2609.22697 | COT-TTS: Audio Context-Aware Text-to-Speech with Chain-of-Thought Reasoning | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2609.04250 | Motion-Omni: End-to-End Joint Speech and Full-Body Motion for Spoken Dialogue | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2609.30416 | All In Good Time: Causality-Aware Framework for LLM-Based Simultaneous Speech-to-Speech Translation | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2609.29123 | Accent Analogy Guidance: More Speaker Similarity at Equal Accent in Cross-Lingual Voice Cloning | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2609.28974 | Same Bit Width, Different Outcomes: Post-Training Quantization of Text-to-Speech Across Architectures | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2609.28906 | ReaFlow-TTS: Realization-Conditioned Flow Matching for High-Quality and Controllable Speech Synthesis | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2609.27230 | One-Step Voice Conversion by Learning kNN Transport in WavLM Space | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+
 ## 2026-11-29
 
 - misc | 2410.03751 -> 2025.acl-long.682 | Recent Advances in Speech Language Models: A Survey | duplicate pages merged (user, 2026-11-29): the arXiv page `2410.03751` was removed and its record kept as a dedup pointer (`wiki_page_id`, `canonical_id` -> `2025.acl-long.682`, status ingested so the 6 claim YAMLs and the immutable snapshots that cite it stay valid); the ACL page (ingested first, 2026-06-01) is canonical and gained `url_preprint` and a Preprint link; claim-YAML evidence under both IDs is left to integration (BACKLOG)
