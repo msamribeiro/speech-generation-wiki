@@ -4,8 +4,36 @@ title: "Changelog"
 
 Append-only chronological log of changes to the wiki. Entry types: `ingest` (new paper page), `review` (quality review of existing paper page), `integrate` (concept YAML updated from paper pages), `reconcile` (cross-concept relationships reviewed), `snapshot` (bounded assessment frozen), `render` (current synthesis regenerated), `report` (snapshot-backed report generated), `query` (research question answered and filed back), `misc` (structural fixes, metadata corrections, and other changes that don't fit the above). Most recent entries are at the top.
 
+## 2026-12-01
+
+- ingest | 2606.23190 | FlowTTS-GRPO: Online Reinforcement Learning with Multi-Objective Reward Optimization for Flow-Matching Based Text-to-Speech | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2606.23176 | Synthesizing the Lombard Effect: Multi-Level Control of Speech Clarity and Vocal Effort in TTS | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2606.23052 | CAAD: Contrastive Audio-Aware Distillation for Efficient Speech Language Models | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2606.22811 | Bagpiper-TTS: Natural Language Guided Universal Speech Synthesis | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2606.22009 | Benchmarking Large Language Models for Grapheme-to-Phoneme Conversion: A Japanese Case Study | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2606.21970 | Integrating Facial Generation into Full-Duplex Spoken Dialogue Systems | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2606.21893 | AugCodec: A Low-Bitrate Disentangled Neural Speech Codec via Data Augmentation | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2606.21888 | ProsoCodec: Prosody-Oriented Speech Codec for Voice Conversion | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2606.21882 | Streaming T5-based Text-to-Speech Synthesis with Limited Lookahead | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2606.21343 | An Evaluation Framework for Text-to-Speech Voice Reconstruction | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2606.21157 | SDP-Codec: A Speaker-Decoupled Speech Codec with Pitch Injection for Low-Bitrate Coding and Zero-Shot Voice Conversion | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2606.21053 | Imitation Learning for Elder-Facing Speech Synthesis | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2606.20650 | EmoInstruct-TTS: Dual-Path Instruction-Guided Emotional Speech Synthesis | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2606.20457 | Repurposing a Speech Classifier for Guided Diffusion-Based Speech Generation | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2606.20266 | Transcript-Free Flow-Matching Text-to-Speech via Speech Feature Conditioning | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2606.20218 | Zero-VC: Zero-Lookahead Streaming Voice Conversion via Speaker Anonymization | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2606.19951 | Investigating Human-Model Discrepancies in Speech Quality Assessment via Acoustic and Prosodic Perturbations | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2606.19792 | Exploring Pre-training Benefits on Phoneme Addition through Fine-tuning in Speech Synthesis | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2606.19209 | FineCombo-TTS: Collaborative and Precise Controllable Speech Synthesis Using Text Descriptions and Reference Speech | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2606.18485 | MagpieTTS-LF: Inference-Time Long-Form Speech Generation Without Training on Long-Form data | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+
 ## 2026-11-30
 
+- ingest | 2606.18072 | One-Step Token-to-Waveform Generation with MeanFlow in Latent Space | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2606.16969 | Probing Low Frame Rate Degradation in Neural Audio Codecs | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2606.16472 | From Awareness to Adherence: Bridging the Context Gap in Spoken Dialogue Systems via Context-Aware Decoding | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2606.15267 | Dynamic Prosody Prediction in LLM-based TTS for Improving Speaker Similarity | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2606.15266 | Evaluating and Preserving Lexical Stress in English-to-Chinese Speech-to-Speech Translation | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2606.13507 | Leveraging Audio-LLMs to Filter Speech-to-Speech Training Data | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2606.13450 | Endpoint Anticipation for Low-Latency Spoken Dialogue | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2606.13121 | NaturalFlow: Reducing Disruptive Pauses for Natural Speech Flow in Simultaneous Speech-to-Speech Translation | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5

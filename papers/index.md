@@ -1316,3 +1316,28 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2606.13121]] | [NaturalFlow: Reducing Disruptive Pauses for Natural Spe](papers/2606.13121.md) | Seoul National University / University of Seoul | Interspeech | 2026 | SCA | autoregressive-LM | 2026-11-30 |
 | [[2606.13450]] | [Endpoint Anticipation for Low-Latency Spoken Dialogue](papers/2606.13450.md) | Brno University of Technology / Carnegie Mellon University | Interspeech | 2026 | SCA | transformer-enc-dec | 2026-11-30 |
 | [[2606.13507]] | [Leveraging Audio-LLMs to Filter Speech-to-Speech Traini](papers/2606.13507.md) | The Chinese University of Hong Kong, Shenzhen | Interspeech | 2026 | SCA | autoregressive-LM | 2026-11-30 |
+| [[2606.15266]] | [Evaluating and Preserving Lexical Stress in English-to-](papers/2606.15266.md) | CUHK-Shenzhen / Shenzhen Loop Area Institute | Interspeech | 2026 | SCA, TTS, evaluation | autoregressive-LM | 2026-11-30 |
+| [[2606.15267]] | [Dynamic Prosody Prediction in LLM-based TTS for Improvi](papers/2606.15267.md) | USTC / iFLYTEK | Interspeech | 2026 | TTS | autoregressive-LM, flow-matching | 2026-11-30 |
+| [[2606.16472]] | [From Awareness to Adherence: Bridging the Context Gap i](papers/2606.16472.md) | Seoul National University / University of Seoul | Interspeech | 2026 | SCA | autoregressive-LM | 2026-11-30 |
+| [[2606.16969]] | [Probing Low Frame Rate Degradation in Neural Audio Code](papers/2606.16969.md) | Carnegie Mellon University Africa | Interspeech | 2026 | codec | GAN | 2026-11-30 |
+| [[2606.18072]] | [One-Step Token-to-Waveform Generation with MeanFlow in ](papers/2606.18072.md) | CUHK / Tencent LIGHTSPEED / HKUST | Interspeech | 2026 | TTS | flow-matching, VAE, GAN | 2026-11-30 |
+| [[2606.18485]] | [MagpieTTS-LF: Inference-Time Long-Form Speech Generatio](papers/2606.18485.md) | NVIDIA | Interspeech | 2026 | TTS | autoregressive-LM | 2026-12-01 |
+| [[2606.19209]] | [FineCombo-TTS: Collaborative and Precise Controllable S](papers/2606.19209.md) | Tsinghua University / Inner Mongolia University / Tencent | Interspeech | 2026 | TTS | autoregressive-LM, flow-matching | 2026-12-01 |
+| [[2606.19792]] | [Exploring Pre-training Benefits on Phoneme Addition thr](papers/2606.19792.md) | CyberAgent / Nagoya University | Interspeech | 2026 | TTS | transformer-enc-dec | 2026-12-01 |
+| [[2606.19951]] | [Investigating Human-Model Discrepancies in Speech Quali](papers/2606.19951.md) | Nagoya Institute of Technology / LY Corporation | Interspeech | 2026 | evaluation |  | 2026-12-01 |
+| [[2606.20218]] | [Zero-VC: Zero-Lookahead Streaming Voice Conversion via ](papers/2606.20218.md) | CUHK-Shenzhen / Shenzhen Loop Area Institute / Transsion / Amphion | Interspeech | 2026 | VC | GAN | 2026-12-01 |
+| [[2606.20266]] | [Transcript-Free Flow-Matching Text-to-Speech via Speech](papers/2606.20266.md) | KAIST / UIUC | Interspeech | 2026 | TTS | flow-matching | 2026-12-01 |
+| [[2606.20457]] | [Repurposing a Speech Classifier for Guided Diffusion-Ba](papers/2606.20457.md) | University of Hamburg | Interspeech | 2026 | TTS | diffusion | 2026-12-01 |
+| [[2606.20650]] | [EmoInstruct-TTS: Dual-Path Instruction-Guided Emotional](papers/2606.20650.md) | USTC / iFLYTEK / Huawei | Interspeech | 2026 | TTS | autoregressive-LM, flow-matching | 2026-12-01 |
+| [[2606.21053]] | [Imitation Learning for Elder-Facing Speech Synthesis](papers/2606.21053.md) | CUHK / Tencent Hunyuan | Interspeech | 2026 | TTS | autoregressive-LM, flow-matching | 2026-12-01 |
+| [[2606.21157]] | [SDP-Codec: A Speaker-Decoupled Speech Codec with Pitch ](papers/2606.21157.md) | KAIST | Interspeech | 2026 | codec, VC | GAN | 2026-12-01 |
+| [[2606.21343]] | [An Evaluation Framework for Text-to-Speech Voice Recons](papers/2606.21343.md) | University of Edinburgh | Interspeech | 2026 | TTS, evaluation |  | 2026-12-01 |
+| [[2606.21882]] | [Streaming T5-based Text-to-Speech Synthesis with Limite](papers/2606.21882.md) | NVIDIA | Interspeech | 2026 | TTS | autoregressive-LM | 2026-12-01 |
+| [[2606.21888]] | [ProsoCodec: Prosody-Oriented Speech Codec for Voice Con](papers/2606.21888.md) | KAIST / Chung-Ang University / CUHK | Interspeech | 2026 | VC, codec | flow-matching | 2026-12-01 |
+| [[2606.21893]] | [AugCodec: A Low-Bitrate Disentangled Neural Speech Code](papers/2606.21893.md) | Amazon | Interspeech | 2026 | codec | GAN | 2026-12-01 |
+| [[2606.21970]] | [Integrating Facial Generation into Full-Duplex Spoken D](papers/2606.21970.md) | Nagoya University | Interspeech | 2026 | SCA | autoregressive-LM | 2026-12-01 |
+| [[2606.22009]] | [Benchmarking Large Language Models for Grapheme-to-Phon](papers/2606.22009.md) | CyberAgent | Interspeech | 2026 | TTS |  | 2026-12-01 |
+| [[2606.22811]] | [Bagpiper-TTS: Natural Language Guided Universal Speech ](papers/2606.22811.md) | Carnegie Mellon University / LY Corporation / NVIDIA | Interspeech | 2026 | TTS, singing | autoregressive-LM | 2026-12-01 |
+| [[2606.23052]] | [CAAD: Contrastive Audio-Aware Distillation for Efficien](papers/2606.23052.md) | National Taiwan University | Interspeech | 2026 | SCA | autoregressive-LM | 2026-12-01 |
+| [[2606.23176]] | [Synthesizing the Lombard Effect: Multi-Level Control of](papers/2606.23176.md) | KIT / CMU / KIT Campus Transfer | Interspeech | 2026 | TTS | flow-matching | 2026-12-01 |
+| [[2606.23190]] | [FlowTTS-GRPO: Online Reinforcement Learning with Multi-](papers/2606.23190.md) | Alibaba Tongyi Lab | Interspeech | 2026 | TTS | flow-matching, autoregressive-LM | 2026-12-01 |
