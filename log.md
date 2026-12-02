@@ -4,6 +4,18 @@ title: "Changelog"
 
 Append-only chronological log of changes to the wiki. Entry types: `ingest` (new paper page), `review` (quality review of existing paper page), `integrate` (concept YAML updated from paper pages), `reconcile` (cross-concept relationships reviewed), `snapshot` (bounded assessment frozen), `render` (current synthesis regenerated), `report` (snapshot-backed report generated), `query` (research question answered and filed back), `misc` (structural fixes, metadata corrections, and other changes that don't fit the above). Most recent entries are at the top.
 
+## 2026-12-02
+
+- ingest | 2607.01965 | Towards a Phonology-Informed Evaluation of Multilingual TTS | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2607.00363 | Enhancing Flow Matching with A Unified Guidance Framework for Efficient and Robust Speech Synthesis | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2606.31729 | Is Natural Always Appropriate? Investigating Naturalness and Appropriateness Across Different Domains for TTS Evaluation | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2606.31365 | Beyond Cross-Reconstruction: Probing-Based Disentanglement Evaluation for Acoustic Teleportation Codecs | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2606.26534 | VoiceTTA: Enhancing Zero-Shot Text-to-Speech via Reinforcement Learning-Based Test-Time Adaptation | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2606.25424 | Adaptive Oscillatory Inductive Bias for Modeling Sharp Prosodic Dynamics in Diffusion-Based TTS | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2606.25403 | CrossAccent-TTS: Cross-Lingual Accent-Intensity Controllable Text-to-Speech via Disentangled Speaker and Accent Representations | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2606.24648 | ParaPairAudioBench: Paralinguistic Pairwise Audio Benchmark for LALM-as-a-Judge | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2606.23285 | On the Effect of Segmentation Width and Cluster Size on Speech Resynthesis and Continuation in Generative Spoken Language Models | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+
 ## 2026-12-01
 
 - ingest | 2606.23190 | FlowTTS-GRPO: Online Reinforcement Learning with Multi-Objective Reward Optimization for Flow-Matching Based Text-to-Speech | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5

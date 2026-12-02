@@ -1341,3 +1341,12 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2606.23052]] | [CAAD: Contrastive Audio-Aware Distillation for Efficien](papers/2606.23052.md) | National Taiwan University | Interspeech | 2026 | SCA | autoregressive-LM | 2026-12-01 |
 | [[2606.23176]] | [Synthesizing the Lombard Effect: Multi-Level Control of](papers/2606.23176.md) | KIT / CMU / KIT Campus Transfer | Interspeech | 2026 | TTS | flow-matching | 2026-12-01 |
 | [[2606.23190]] | [FlowTTS-GRPO: Online Reinforcement Learning with Multi-](papers/2606.23190.md) | Alibaba Tongyi Lab | Interspeech | 2026 | TTS | flow-matching, autoregressive-LM | 2026-12-01 |
+| [[2606.23285]] | [On the Effect of Segmentation Width and Cluster Size on](papers/2606.23285.md) | The University of Tokyo / Keio University | Interspeech | 2026 | SCA | autoregressive-LM, VAE, GAN | 2026-12-02 |
+| [[2606.24648]] | [ParaPairAudioBench: Paralinguistic Pairwise Audio Bench](papers/2606.24648.md) | Hongik University / Seoul National University / NAVER Cloud / KAIST | Interspeech | 2026 | evaluation |  | 2026-12-02 |
+| [[2606.25403]] | [CrossAccent-TTS: Cross-Lingual Accent-Intensity Control](papers/2606.25403.md) | Sony Research India | Interspeech | 2026 | TTS | autoregressive-LM | 2026-12-02 |
+| [[2606.25424]] | [Adaptive Oscillatory Inductive Bias for Modeling Sharp ](papers/2606.25424.md) | Sony Research India | Interspeech | 2026 | TTS | diffusion, GAN | 2026-12-02 |
+| [[2606.26534]] | [VoiceTTA: Enhancing Zero-Shot Text-to-Speech via Reinfo](papers/2606.26534.md) | The Hong Kong University of Science and Technology (Guangzhou) / Tencent | Interspeech | 2026 | TTS | flow-matching | 2026-12-02 |
+| [[2606.31365]] | [Beyond Cross-Reconstruction: Probing-Based Disentanglem](papers/2606.31365.md) | Fraunhofer Institute for Integrated Circuits (IIS) / International Audio Laboratories Erlangen | Interspeech | 2026 | codec, evaluation |  | 2026-12-02 |
+| [[2606.31729]] | [Is Natural Always Appropriate? Investigating Naturalnes](papers/2606.31729.md) | Iconic / Technische Universität München / KTH Royal Institute of Technology / Imperial College London | Interspeech | 2026 | TTS, evaluation |  | 2026-12-02 |
+| [[2607.00363]] | [Enhancing Flow Matching with A Unified Guidance Framewo](papers/2607.00363.md) | Zuoyebang | Interspeech | 2026 | TTS, VC | flow-matching | 2026-12-02 |
+| [[2607.01965]] | [Towards a Phonology-Informed Evaluation of Multilingual](papers/2607.01965.md) | IIT Guwahati | Interspeech | 2026 | TTS, evaluation |  | 2026-12-02 |
