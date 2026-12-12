@@ -4,6 +4,44 @@ title: "Changelog"
 
 Append-only chronological log of changes to the wiki. Entry types: `ingest` (new paper page), `review` (quality review of existing paper page), `integrate` (concept YAML updated from paper pages), `reconcile` (cross-concept relationships reviewed), `snapshot` (bounded assessment frozen), `render` (current synthesis regenerated), `report` (snapshot-backed report generated), `query` (research question answered and filed back), `misc` (structural fixes, metadata corrections, and other changes that don't fit the above). Most recent entries are at the top.
 
+## 2026-12-12
+
+- ingest | interspeech-2026-0887 | Uncovering the Impact of G2P Precision on Korean TTS: A Large-Scale Statistical Validation via a Novel Morphological Engine | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | interspeech-2026-0878 | End-to-End Model Compression for Personalized Neural Speech Codecs | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | interspeech-2026-0843 | SCNet: Enhancing GAN-based Speech Generation with Subband Condition Network and Magnitude-aware Phase Loss | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | interspeech-2026-0803 | Learnable Classifier-Free Guidance Null Embeddings for Enhanced Controllable Speech Synthesis | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | interspeech-2026-0796 | Improving Model Expressivity and Speaker Matching in Low-Latency Voice Conversion | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | interspeech-2026-0747 | Application context in speech synthesis evaluation: A problem and a solution | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | interspeech-2026-0709 | No-Shot Text-to-Speech: Limitations of Zero-Shot TTS and its Evaluation Methods in Representing Queer and Transgender Voices | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | interspeech-2026-0616 | K-DIALECT : Korean Dialect-Aware Face-Based Speech Synthesis | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | interspeech-2026-0449 | TDScore: Learning Synthetic Speech Quality Predictors from TTS Training Dynamics without Human annotation | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | interspeech-2026-0446 | Exploring Active Sampling Strategies for Pairwise Comparisons in Speech Synthesis Evaluation | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | interspeech-2026-0409 | Dual-Space Constrained Face-Based Zero-Shot Text-to-Speech Synthesis | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | interspeech-2026-0390 | The Interspeech 2026 Challenge on Transfer of Pragmatic Intent in Speech-to-Speech Translation | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | interspeech-2026-0378 | Phy-VC: Physics-Informed Voice Conversion for Privacy-Preserving Pathological Speech | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | interspeech-2026-0131 | Towards Chinese Yue Opera Singing Voice Synthesis: A Benchmark with Dataset, Data Augmentation and Baseline Model | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | interspeech-2026-0048 | CFLOW-VC: An unsupervised cycle training strategy based on normalizing flows for Voice Conversion | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- misc | 2506.12311 | Phonikud | Interspeech 2026 version linked (ISCA kolani26_interspeech); date frozen, page still summarizes the arXiv version
+- ingest | 2609.33899 | NSV-Shift: A Contrastive Benchmark for Non-Speech Vocalization Understanding and Response Adaptation in Speech-to-Speech Models | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2609.33810 | Controlling Speaking Rate in Autoregressive TTS via Activation Steering | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2609.33362 | From Script to Drama: An Agentic Framework for Controllable Multi-Speaker Dialogue TTS | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2608.08362 | CtrlSpeech: Coarse-to-Fine Control for Expressive Speech Synthesis | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2608.00998 | Beyond One-Size-Fits-All: Personalized and Culturally Adaptive Emotional TTS via Interactive Optimization of Individual Emotion Perception Spaces | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2608.00011 | DLLM-TTS: Block Discrete Diffusion Language Model for Text-to-Speech Synthesis | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2607.26350 | Dissecting Sensitivity to Training Language in Self-Supervised Speech Learning Using Neural Audio Codec Tokens | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2607.22658 | StanceBench: A Benchmark for Audio LLM-Based Interpersonal Stance Evaluation from Speech | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2607.22304 | Synthetic Speech, Real Signal: Paralinguistic Preservation and Cross-Lingual Augmentation via Voice Cloning | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2607.20951 | Designed Vocalizations Dataset: Sound-Designed Human and Animal Voices for Non-human Voice Conversion | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2607.19033 | Content is What Remains: Invariant Speech Tokenization from Parallel Utterances | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2607.16657 | HARP: Harmonic-Aware Residual Partitioning for Neural Audio Codecs | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+
+## 2026-12-07
+
+- ingest | 2607.14310 | Dialogs: a studio-quality expressive conversational Russian speech corpus for dialog assistants | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2607.06986 | MMGenre: Benchmarking Singing Voice Synthesis across Multiple Musical Genres | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2607.04515 | Towards Digital Preservation of Efik: TTS for a Low-Resource African Language | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2607.04195 | Noisy Environment Adaptation of Neural Speech Codec via Focal Mask and Noise Feature Separation | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+
 ## 2026-12-02
 
 - ingest | 2607.01965 | Towards a Phonology-Informed Evaluation of Multilingual TTS | Interspeech 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
