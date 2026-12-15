@@ -1,6 +1,6 @@
 concept: disentanglement
-last_updated: '2026-11-12'
-paper_count: 130
+last_updated: '2026-11-30'
+paper_count: 141
 
 papers:
   - id: "2010.05646"
@@ -6916,11 +6916,680 @@ papers:
     - All experiments evaluate a single language (Russian) and a single dataset (Balalaika), so it is unclear whether the curriculum-order findings, especially the Stage 3 catastrophic-forgetting result, generalise to other languages or corpora. The controlled curriculum ablations (Tables 1–3) use only the lightweight Grad-TTS backbone; the larger DiTTo-TTS system is trained with only the single best-performing encoder configuration, so the curriculum comparison itself is not repeated at full scale. Neither code nor a public demo is reported as released alongside the paper.
     caveats:
     - For disentanglement, this paper provides high-relevance evidence on representation separation, leakage, causal subspaces, or independent attribute control.
+  - id: '2604.11424'
+    published_date: '2026-04-13'
+    entry_date: '2026-11-30'
+    year: 2026
+    venue: arXiv
+    task:
+    - SCA
+    - TTS
+    architecture:
+    - autoregressive-LM
+    relevance: high
+    evidence_role:
+    - core_evidence
+    - negative_evidence
+    - architecture_variant
+    - control_evidence
+    current_role: frontier_probe
+    method_family:
+      - explicit_multiencoder_factorization
+      - discrete_bottleneck_disentanglement
+    claims:
+    - claim_id: in_thinker_talker_speech_lms_injecting_raw_llm_hidden_states
+      role: supports
+      claim: In thinker-talker speech LMs, injecting raw LLM hidden states into the speech generator degrades intelligibility while yielding little expressive benefit, because those states vary at the token rate rather than the utterance rate.
+      source: §5.1, Table 3; §Appendix B.2, Table 6
+      evidence: Element-wise addition of hidden states to token embeddings raises WER from 3.61% to 8.29% for an overall judge gain of 4.17 to 4.20, and plain AdaLN gives 6.50% WER; a VIB latent with an Ornstein-Uhlenbeck prior gives 4.74% WER and the best overall score (4.31).
+      confidence: high
+      relevance: medium
+    - claim_id: a_temporally_smoothed_information_bottleneck_on_language_model_states_can
+      role: supports
+      claim: A temporally smoothed information bottleneck on language-model states can extract emotion information that is more linearly separable than either token embeddings or the raw hidden states.
+      source: §5.3, Figure 4
+      evidence: Linear-probe emotion accuracy rises from 18.1% (token embeddings) to 41.4% (LLM hidden states) to 64.5% (VIB latent), with matching t-SNE clustering.
+      confidence: high
+      relevance: high
+    - claim_id: expressive_spoken_reply_generation_benefits_from_conditioning_the_speech_decoder
+      role: supports
+      claim: Expressive spoken reply generation benefits from conditioning the speech decoder on acoustic features of the user's speech rather than on semantic features routed through the language model.
+      source: §5.1, Table 3; §Appendix B.2, Table 6
+      evidence: Across all fusion strategies, replacing the acoustic generation encoder with perception-pathway semantic features raises WER to 9.62% to 15.40%, while removing context entirely lowers expressiveness (VIB+AdaLN overall 4.21 versus 4.31).
+      confidence: high
+      relevance: medium
+    - claim_id: self_generated_rubric_rewards_from_a_speech_lm_can_improve
+      role: complicates
+      claim: Self-generated rubric rewards from a speech LM can improve its own expressive delivery without labels, but the gain is small and bounded by the critic's capacity.
+      source: §5.2, Table 4, Figure 3
+      evidence: 3B self-reward UAPO raises the LLM-judge overall score from 4.31 to 4.33 and lowers WER from 4.74% to 4.56%, while a 30B reward model reaches 4.38 and 4.21% and converges faster with lower variance.
+      confidence: high
+      relevance: low
+    - claim_id: expressiveness_gains_in_end_to_end_speech_lms_often_come
+      role: complicates
+      claim: Expressiveness gains in end-to-end speech LMs often come with an intelligibility cost relative to the best general-purpose systems, and label-driven TTS can still produce better text-speech emotion agreement.
+      source: §4.3, Table 2
+      evidence: SA-SLM's WER (4.56%) exceeds Qwen3-Omni-30B (2.76%) and a CosyVoice2 baseline (3.8%), and that CosyVoice2 baseline with oracle emotion labels attains higher EmoAlign (39.07% versus 35.61%).
+      confidence: high
+      relevance: medium
+    limitations:
+    - The Stage 3 reward is produced by the model being trained, and the evaluation judge is a different LLM scoring similar dimensions (emotion, prosody, naturalness), so improvements may partly reflect alignment with LLM-judge preferences rather than human perception.
+    - Under the Stage 1-2 ablation, VIB+AdaLN has lower F0 variance (58.37) than the token-only baseline (60.42) or plain AdaLN (62.24) with acoustic grounding (Table 6), so the large F0-Var lead in Table 2 (63.44) is not explained by the VIB module alone and is not decomposed by stage.
+    - All conversation-level "subjective" scores, including the headline comparison with GPT-4o-Audio, come from a single LLM judge (Gemini-2.5-Flash); there is no human listening test, and the key margins (0.02 to 0.08 on a 1-5 scale) are reported without variance or significance testing.
+    - Evaluation is limited to one empathy-oriented benchmark (EchoMind) for expressiveness; the Stage 2 user questions are synthesized text voiced by CosyVoice2, and the Genshin Dataset is game voice acting, so behaviour on natural conversational speech is untested.
+    caveats:
+    - 'Disentanglement conclusions inherit this limit: The Stage 3 reward is produced by the model being trained, and the evaluation judge is a different LLM scoring similar dimensions (emotion, prosody, naturalness), so improvements may partly reflect alignment with LLM-judge preferences rather than human perception.'
+  - id: iclr-2026-F7GmbfyVg9
+    published_date: '2026-04-27'
+    entry_date: '2026-11-30'
+    year: 2026
+    venue: ICLR
+    task:
+    - TTS
+    architecture:
+    - autoregressive-LM
+    - flow-matching
+    relevance: medium
+    evidence_role:
+    - core_evidence
+    - negative_evidence
+    - architecture_variant
+    - control_evidence
+    - infrastructure
+    current_role: frontier_probe
+    method_family:
+      - data_training_recipe_disentanglement
+    claims:
+    - claim_id: preference_and_reinforcement_based_post_training_can_substantially_improve_instruction
+      role: supports
+      claim: Preference and reinforcement-based post-training can substantially improve instruction adherence in LLM-based TTS beyond what supervised pre-training on instruction-speech data achieves.
+      source: §5.2, Table 2; §5.3, Table 4
+      evidence: Progressive Post-Training raises emotion instruction accuracy on text-only input from 72.4% to 97.4% (EN) and InstructTTSEval average from 66.4 to 79.3 (EN) and 58.4 to 70.8 (ZH) over the same pre-trained model.
+      confidence: high
+      relevance: low
+    - claim_id: training_on_deliberately_conflicting_inputs_with_a_reward_that_penalises
+      role: supports
+      claim: Training on deliberately conflicting inputs, with a reward that penalises style leakage, can separate instruction-specified style from reference timbre and from the emotional content of the target text.
+      source: §3.2.2; §5.4, Table 5; Table 2
+      evidence: Decoupling GRPO with an emotion-recognition reward and speaker-verification reward on NCSSD texts with randomly mismatched emotions raises TO-hard accuracy from 81.4% to 88.0% and TR-hard from 72.2% to 80.2% over DPO alone; the final model leaks the text emotion in only 6.6% (EN) and 0.8% (ZH) of TO-hard outputs.
+      confidence: high
+      relevance: medium
+    - claim_id: continuous_speaker_embedding_similarity_is_a_poor_timbre_reward_for
+      role: complicates
+      claim: Continuous speaker-embedding similarity is a poor timbre reward for expressive or emotional speech generation because the embeddings also encode prosodic and emotional cues.
+      source: §Appendix A.6, Figure 4; §5.2, Table 2
+      evidence: Using WavLM speaker similarity alongside an emotion reward in multi-objective GRPO leaves TR accuracy largely unchanged or reduced, while a binary CAM++ verification reward yields clear gains; speaker verification also drops slightly after post-training (EN TR-easy 99.2 to 91.0) as the model alters pitch and energy to follow the instruction.
+      confidence: high
+      relevance: medium
+    - claim_id: when_multiple_rl_objectives_for_controllable_tts_conflict_staged_optimisation
+      role: refines
+      claim: When multiple RL objectives for controllable TTS conflict, staged optimisation can outperform joint optimisation, and stage order matters.
+      source: §5.4, Table 5
+      evidence: S1 → S2 → S3 reaches 88.7 decoupling average and 79.3 InstructTTSEval average, versus 84.1 / 75.5 for joint S2+S3 training and 84.4 / 74.8 for S3 → S1 → S2.
+      confidence: high
+      relevance: low
+    - claim_id: gains_in_expressive_style_control_from_post_training_can_come
+      role: complicates
+      claim: Gains in expressive style control from post-training can come with a small loss in ASR-measured intelligibility.
+      source: §5.2, Table 3
+      evidence: After post-training, English WER on TO-easy rises from 5.01 to 5.99 and Chinese CER on TO-easy from 5.01 to 7.59 relative to the base model, while human quality MOS stays similar or improves; the authors attribute the gap to ASR weakness on expressive speech.
+      confidence: high
+      relevance: medium
+    limitations:
+    - The disentanglement evaluation covers five emotion categories only and is scored by emotion2vec-Large, the same model family used as the S2 training reward, so decoupling gains may partly reflect reward fitting rather than perceptually verified separation; the human listening tests use only five samples per model per condition.
+    - The S3 reward model agrees with the Gemini benchmark judge only moderately (Macro-F1 about 0.6), and binary yes/no rewards are sparse; how far LLM-judge rewards can push open-ended style control without reward hacking is not examined.
+    - Timbre preservation trails CosyVoice 2 under conflicting references in English, and the paper treats the drop as an inherent trade-off of changing prosody rather than measuring it with human speaker-similarity judgements.
+    - FlexiVoice-Instruct descriptions are written by an LLM from metadata and transcripts without listening to the audio, so labels can mismatch the actual delivery despite the information-value filter.
+    caveats:
+    - Leakage of the reference emotion (ACC-R) is 10.6% / 13.2%, against 14.4% / 15.3% for CosyVoice 2.
+  - id: '2605.00777'
+    published_date: '2026-05-01'
+    entry_date: '2026-11-30'
+    year: 2026
+    venue: arXiv
+    task:
+    - TTS
+    - evaluation
+    architecture: []
+    relevance: high
+    evidence_role:
+    - core_evidence
+    - negative_evidence
+    - control_evidence
+    - infrastructure
+    current_role: frontier_probe
+    method_family:
+      - adversarial_grl_disentanglement
+    claims:
+    - claim_id: speaker_similarity_scores_from_off_the_shelf_speaker_verification_encoders
+      role: complicates
+      claim: Speaker-similarity scores from off-the-shelf speaker-verification encoders conflate language or script with speaker identity, so cross-lingual voice-cloning evaluations that use them can understate identity preservation.
+      source: §VI-A, Table I
+      evidence: On same-voice pairs from eight synthetic voices, WavLM-base-plus-sv's median cosine drops from 0.927 within-script to 0.845 cross-script, and ECAPA-TDNN's drops from 0.499 to 0.394, among English, Hindi, Telugu, and Tamil.
+      confidence: high
+      relevance: medium
+    - claim_id: how_much_a_speaker_encoder_s_similarity_drops_across_languages
+      role: refines
+      claim: How much a speaker encoder's similarity drops across languages depends on the speaker's accent, and the drop is largest when a voice is rendered in a language whose phonetics it does not natively carry.
+      source: §VI-F, Table I
+      evidence: WavLM-base-plus-sv's cross-script gap is 0.083 for Western-accented voices but 0.006 for Indian-accented voices speaking the same Indic scripts, and the synthesis quality gate passes 70% of Western-voice pairs vs 86% of Indian-voice pairs.
+      confidence: high
+      relevance: medium
+    - claim_id: adversarial_removal_of_language_information_from_a_speaker_embedding_can
+      role: supports
+      claim: Adversarial removal of language information from a speaker embedding can reduce cross-lingual identity drift while keeping speakers separable, without large training corpora.
+      source: §VI-A, §VI-E, Table I
+      evidence: A gradient-reversal language classifier plus a supervised contrastive loss on 1118 synthetic pairs brings the Western cross-script gap to 0.013 (CI includes zero) with a 0.662 margin over the across-speaker floor; applying the same objective to an ECAPA-TDNN backbone cuts its gap from 0.107 to 0.027.
+      confidence: high
+      relevance: high
+    - claim_id: a_speaker_embedding_made_language_invariant_does_not_necessarily_beat
+      role: complicates
+      claim: A speaker embedding made language-invariant does not necessarily beat a large-scale speaker-verification encoder on general speaker clustering.
+      source: §VI-C, Table II
+      evidence: In 50 synthetic code-switching conversations, the language-adversarial encoder ties ECAPA-TDNN on cross-script recall (0.788 vs 0.789) but trails it on mean ARI (0.640 vs 0.693) and median ARI (0.672 vs 0.793).
+      confidence: high
+      relevance: medium
+    limitations:
+    - All training and evaluation audio is synthesised by ElevenLabs Multilingual, and the training corpus and the Western held-out set share the same eight voices (only the sentences are unseen). No natural human cross-script speech and no human same-voice listening judgements are used, so the paper shows that LASE closes a gap in this synthetic distribution, not that its scores track perceived speaker identity.
+    - Corpus pairs were kept only if WavLM-base-plus-sv judged them similar (cosine of at least 0.90 to the voice's first English clip). The held-out sets were therefore filtered with one of the evaluated baselines, which may shape its within- and cross-script distributions. The paper treats the 30% rejection rate as an audit of the synthesiser rather than discussing this selection effect.
+    - Medians and bootstrap CIs come from 200 sampled pairs per bucket with a single seed. The LASE vs ECAPA+GRL gap difference falls within these CIs on both corpora, and the diarisation tie is reported without any interval.
+    - The adversarial ablation uses only the ECAPA backbone; a WavLM-plus-head model without the language loss is not reported, so the GRL contribution to LASE itself is inferred, not measured.
+    caveats:
+    - LASE (Language-Adversarial Speaker Encoder) is not a speech generator.
+  - id: '2601.19781'
+    published_date: '2026-05-03'
+    entry_date: '2026-11-30'
+    year: 2026
+    venue: ICASSP
+    task:
+    - codec
+    - TTS
+    architecture:
+    - GAN
+    relevance: high
+    evidence_role:
+    - core_evidence
+    - negative_evidence
+    - architecture_variant
+    - control_evidence
+    - infrastructure
+    current_role: active_evidence
+    method_family:
+      - discrete_bottleneck_disentanglement
+      - asr_text_alignment_disentanglement
+      - ssl_statistical_normalization_disentanglement
+    claims:
+    - claim_id: fine_tuning_phonetic_ssl_derived_discrete_tokens_with_a_joint
+      role: supports
+      claim: Fine-tuning phonetic (SSL-derived) discrete tokens with a joint ASR-and-resynthesis multi-task objective via differentiable k-means produces a single-codebook token representation that retains both linguistic and prosodic information while suppressing speaker identity, occupying an intermediate space between conventional phonetic and acoustic tokens.
+      source: §4.2, Table 2
+      evidence: The multi-objective tokenizer (α=0.1) achieves the best emotion-recognition accuracy of all tested tokens (51.7%) while keeping speaker-identification accuracy low (29.5%, comparable to phonetic-token baselines) and ASR WER only slightly above ASR-only tuning (4.6/8.5 vs. 4.0/7.0).
+      confidence: high
+      relevance: medium
+    - claim_id: optimizing_a_discrete_speech_token_purely_for_waveform_reconstruction_does
+      role: complicates
+      claim: Optimizing a discrete speech token purely for waveform reconstruction does not, by itself, guarantee that speaker identity is well disentangled from prosody, since reconstruction alone conflates all acoustic detail including speaker timbre.
+      source: §4.2, Table 2
+      evidence: The Voc-only variant (α=1, tuned solely for resynthesis with SSL initialization and speaker-embedding conditioning) shows lower speaker-identification accuracy (49.0%) than a conventional multi-codebook acoustic-token baseline (WavTokenizer, 82.7%) but substantially higher than the proposed multi-task tokenizer (29.5%), indicating SSL initialization and speaker conditioning alone provide only partial disentanglement without the joint ASR objective.
+      confidence: high
+      relevance: high
+    - claim_id: a_single_codebook_token_representation_that_jointly_encodes_prosody_and
+      role: supports
+      claim: A single-codebook token representation that jointly encodes prosody and linguistic content while discarding speaker identity transfers this disentanglement to downstream generative tasks, enabling voice conversion where source speaking style is preserved while only speaker timbre changes.
+      source: §4.3, Table 3
+      evidence: On out-of-domain voice conversion from expressive (Expresso) and neutral (TIMIT) source speech into the LJSpeech target voice, the tokenizer achieves the best or near-best F0 correlation and UTMOS among all baselines, preserving expressive speaking style even though neither the tokenizer nor its vocoder was trained on emotional speech.
+      confidence: high
+      relevance: high
+    - claim_id: balancing_a_discrete_token_s_linguistic_prosodic_and_speaker_disentanglement
+      role: complicates
+      claim: Balancing a discrete token's linguistic, prosodic, and speaker-disentanglement properties via a single scalar loss-weighting hyperparameter produces non-monotonic, task-dependent trade-offs, so no single weighting value is uniformly optimal across downstream tasks.
+      source: §4.5, Figure 2
+      evidence: An ablation over the vocoder-loss weight α shows ASR performance degrades monotonically as α increases while speaker-identification accuracy improves, but emotion-recognition accuracy peaks at an intermediate value (α=0.3) rather than at either extreme, and generative-task UTMOS is lowest at both α=0 and α=1.
+      confidence: high
+      relevance: high
+    - claim_id: a_versatile_prosody_aware_speaker_disentangled_speech_tokenizer_can_be
+      role: supports
+      claim: A versatile, prosody-aware, speaker-disentangled speech tokenizer can be obtained by fine-tuning a large pretrained self-supervised model with a modest amount of additional data, rather than requiring the large-scale training corpora used by competing hybrid or acoustic tokenizers.
+      source: §3.2, Table 1; §4.2-4.3
+      evidence: The Phonological Tokenizer is fine-tuned with only 44 hours of additional VCTK data atop a 30-hour phonetic-token initialization, versus 960 hours (LibriSpeech) for SpeechTokenizer and 585 hours (LibriTTS) for WavTokenizer, while matching or exceeding both on ASR, emotion recognition, and most generative-task metrics.
+      confidence: high
+      relevance: high
+    limitations: []
+    caveats:
+    - 'An ablation over the vocoder-loss weight α reveals non-monotonic, task-dependent trade-offs: ASR performance degrades monotonically as α increases while speaker-identification accuracy improves, but emotion-recognition accuracy peaks at an intermediate α=0.3 rather than at either extreme, and generative-task UTMOS is lowest at both α=0 (prosody absent) and α=1 (residual speaker leakage), directly motivating the multi-task balance rather than either single-objective extreme.'
+  - id: '2602.02591'
+    published_date: '2026-05-03'
+    entry_date: '2026-11-30'
+    year: 2026
+    venue: ICASSP
+    task:
+    - TTS
+    architecture:
+    - diffusion
+    relevance: high
+    evidence_role:
+    - core_evidence
+    - negative_evidence
+    - architecture_variant
+    - control_evidence
+    - infrastructure
+    current_role: active_evidence
+    method_family:
+      - explicit_multiencoder_factorization
+    claims:
+    - claim_id: cross_modal_visual_conditioning_can_jointly_control_both_speaker_timbre
+      role: supports
+      claim: Cross-modal visual conditioning can jointly control both speaker timbre and environmental acoustics in speech synthesis when the architecture explicitly decouples these two attributes into separate representation spaces.
+      source: §3.3, Table 1
+      evidence: The D-MSVA module's separate Timbre-Value and Sound-Value memory banks, trained with reconstruction, attention-alignment, and contrastive consistency losses, yield MOS-TI 3.08 and MOS-SC 4.30 versus 1.75 and 2.56 for the entangled VoiceLDM baseline.
+      confidence: high
+      relevance: high
+    - claim_id: programmatically_paired_generation_driving_a_text_to_image_model_and
+      role: supports
+      claim: Programmatically paired generation, driving a text-to-image model and a text-to-audio model from the same textual prompt, can produce large-scale multimodal training data with high cross-modal semantic alignment without recording real audiovisual scenes.
+      source: §2.1
+      evidence: The Vivid-210K pretraining split, built via paired FLUX.1 and Stable Audio Open generation from shared prompts, achieves a 98.6% automatic scene-matching rate and a 95.4% expert-rated audiovisual consistency rate.
+      confidence: high
+      relevance: medium
+    - claim_id: decoupled_memory_bank_alignment_modules_trained_with_contrastive_attribute_consistency
+      role: supports
+      claim: Decoupled memory-bank alignment modules trained with contrastive attribute-consistency losses outperform simple concatenation or standard cross-attention fusion for cross-modal (visual-to-audio) conditioning.
+      source: §3.4, Table 2
+      evidence: Ablating D-MSVA against ConcatFusion and Attn-Fusion under an otherwise identical pipeline shows D-MSVA achieving a 16.0% relative FAD improvement and a 9.5% relative KL improvement over the stronger Attn-Fusion variant.
+      confidence: high
+      relevance: medium
+    - claim_id: explicit_disentanglement_architectures_that_improve_controllability_and_most_fidelity_metrics
+      role: complicates
+      claim: Explicit disentanglement architectures that improve controllability and most fidelity metrics do not necessarily improve every automated cross-modal alignment metric.
+      source: §3.3
+      evidence: Despite leading VoiceLDM on WER, FAD, KL, and all four MOS dimensions, VividVoice scores slightly lower on CLAP cap (0.25 vs. 0.27), attributed to caption interference from non-sounding visual details rather than a genuine fidelity gap.
+      confidence: high
+      relevance: high
+    - claim_id: the_representational_capacity_of_memory_bank_based_alignment_modules_trades
+      role: complicates
+      claim: 'The representational capacity of memory-bank-based alignment modules trades off against generation quality: more slots improve cross-modal alignment accuracy but can degrade downstream audio fidelity through overfitting.'
+      source: §3.4, Figure 3
+      evidence: Sweeping the D-MSVA memory bank slot count N shows CLAP cap improving with larger N, while FAD degrades once N exceeds 128, motivating the paper's choice of N=128 as a capacity/quality trade-off point.
+      confidence: high
+      relevance: medium
+    limitations: []
+    caveats:
+    - An auditory pathway queries the value memory banks with the mixed audio embedding to reconstruct disentangled timbre and sound components, supervised by a reconstruction loss.
+  - id: '2605.12310'
+    published_date: '2026-05-03'
+    entry_date: '2026-11-30'
+    year: 2026
+    venue: ICASSP
+    task:
+    - singing
+    - VC
+    architecture:
+    - flow-matching
+    - GAN
+    relevance: medium
+    evidence_role:
+    - core_evidence
+    - negative_evidence
+    - architecture_variant
+    - control_evidence
+    current_role: frontier_probe
+    method_family:
+      - signal_level_prosody_decomposition
+      - data_training_recipe_disentanglement
+    claims:
+    - claim_id: polyphonic_pitch_representations_such_as_the_cqt_let_singing_voice
+      role: supports
+      claim: Polyphonic pitch representations such as the CQT let singing voice conversion preserve residual harmonies that monophonic F0 conditioning cannot represent.
+      source: §3.3, Table 1, Fig. 3
+      evidence: On polyphonic source clips the CQT-conditioned system reaches MOS 3.75 against 3.35 for an F0-based SeedVC baseline with the same U-DiT decoder, and a spectrogram example shows the baseline keeping only the lead line while the proposed system retains the harmony lines.
+      confidence: high
+      relevance: medium
+    - claim_id: vocal_accompaniment_separation_leaves_residual_harmonies_that_sharply_degrade_f0
+      role: complicates
+      claim: Vocal-accompaniment separation leaves residual harmonies that sharply degrade F0-conditioned singing voice conversion, so results on clean solo vocals overstate real-world quality.
+      source: §3.3, Table 1
+      evidence: so-vits-svc drops from MOS 3.57 on single-melody input to 1.64 on harmony-rich separated vocals, and DDSP-SVC from 3.83 to 2.98, while ground truth falls only from 4.12 to 3.92.
+      confidence: high
+      relevance: medium
+    - claim_id: supervising_a_rich_spectral_pitch_representation_with_a_small_amount
+      role: supports
+      claim: Supervising a rich spectral pitch representation with a small amount of symbolic score data reduces non-pitch leakage into the pitch conditioning of voice conversion.
+      source: §2.2, §3.3, Table 1
+      evidence: An L1 loss aligning the CQT encoder to a MIDI encoder on the M4Singer MIDI subset, combined through the Random Sampler, is removed in an ablation, and all four MOS/SIM-MOS scores fall (harmony MOS 3.75 to 3.62).
+      confidence: high
+      relevance: medium
+    - claim_id: perturbing_the_source_timbre_during_training_reduces_timbre_leakage_through
+      role: supports
+      claim: Perturbing the source timbre during training reduces timbre leakage through content features in prompt-based voice conversion.
+      source: §2, §3.3, Table 1
+      evidence: Removing the OpenVoice-based Timbre Shifter lowers SIM-MOS from 3.78 to 3.66 on single-melody and from 3.42 to 3.32 on harmony input, with smaller MOS changes.
+      confidence: high
+      relevance: high
+    - claim_id: gains_in_naturalness_from_better_pitch_modelling_do_not_necessarily
+      role: complicates
+      claim: Gains in naturalness from better pitch modelling do not necessarily carry over to speaker similarity in singing voice conversion.
+      source: §3.3, Table 1
+      evidence: On harmony input the proposed system improves MOS over SeedVC by 0.40 but SIM-MOS by only 0.02 (3.42 vs 3.40), within the reported intervals.
+      confidence: high
+      relevance: medium
+    limitations:
+    - 'The evaluation is small and subjective only: 20 source clips, two target singers, and 12 raters from a single linguistic background, with no objective metrics (for example pitch accuracy, intelligibility or speaker-embedding similarity) to corroborate the MOS results.'
+    - Single-melody improvements over SeedVC are within the reported confidence intervals, and the ablations show that removing the Timbre Shifter pushes harmony SIM-MOS below SeedVC.
+    - The authors list overlapping lyric content (several voices singing different words) as unsolved; the CQT handles overlapping pitch but the content path remains single-stream (§4).
+    - The target singers come from PopBuTFy, which is also in the training data ("the remaining recordings were used for training"), so the evaluation does not clearly test the zero-shot setting the paper claims.
+    caveats:
+    - A Timbre Shifter based on OpenVoice perturbs the training input's timbre before content extraction, to reduce timbre leakage through the content features and match training to inference conditions.
+  - id: '2602.00594'
+    published_date: '2026-05-05'
+    entry_date: '2026-11-30'
+    year: 2026
+    venue: arXiv
+    task:
+    - codec
+    - VC
+    - TTS
+    - SCA
+    architecture:
+    - VAE
+    - GAN
+    - transformer-enc-dec
+    relevance: high
+    evidence_role:
+    - core_evidence
+    - negative_evidence
+    - architecture_variant
+    - acceleration_evidence
+    - control_evidence
+    - infrastructure
+    current_role: active_evidence
+    method_family:
+      - explicit_multiencoder_factorization
+      - discrete_bottleneck_disentanglement
+      - ssl_statistical_normalization_disentanglement
+    claims:
+    - claim_id: a_narrow_information_bottleneck_on_the_content_stream_combined_with
+      role: supports
+      claim: A narrow information bottleneck on the content stream, combined with a separate pathway for time-invariant acoustic information, can achieve content/speaker disentanglement without adversarial, contrastive, invariance, or supervised auxiliary training objectives.
+      source: §4.4.2, Table 3
+      evidence: Kanade uses only a content-branch bottleneck plus a global branch, with no gradient reversal, contrastive, or invariance loss, and achieves the best speaker-discrimination separation among tested disentangled codecs (0.2-0.3% content-branch SID accuracy vs. up to 76.8% for FACodec) (§4.4.2, Table 3).
+      confidence: high
+      relevance: high
+    - claim_id: reconstructing_ssl_features_and_mel_spectrograms_jointly_during_training_extracts
+      role: supports
+      claim: Reconstructing SSL features and mel spectrograms jointly during training extracts more prosodic information in a content-focused tokenizer than a two-stage or SSL-only reconstruction objective.
+      source: §4.5, Table 7
+      evidence: Removing SSL feature reconstruction loss degrades reconstruction WER (3.5% to 8%) and downstream ASR WER (8.1% to 14.9%); a two-stage variant that decouples SSL and mel losses (similar to RepCodec) achieves slightly lower WER but visibly degrades prosody (F0Corr 0.84 to 0.76) (§4.5, Table 7).
+      confidence: high
+      relevance: medium
+    - claim_id: existing_disentangled_and_hybrid_speech_codecs_frequently_fail_to_achieve
+      role: complicates
+      claim: Existing disentangled and hybrid speech codecs frequently fail to achieve the separation they claim, even when using explicit disentanglement mechanisms.
+      source: §4.4.2, Table 2
+      evidence: In voice-conversion resynthesis, FACodec, BiCodec, and TiCodec show poor timbre transfer (EER under 20%, with subjectively noticeable gender mixing), while DualCodec, PAST, SpeechTokenizer, and Mimi show content degradation (WER above 20%, with Mimi nearly losing source content entirely) (§4.4.2, Table 2).
+      confidence: high
+      relevance: high
+    - claim_id: codebook_free_quantization_methods_can_outperform_standard_vq_vae_style
+      role: refines
+      claim: Codebook-free quantization methods can outperform standard VQ-VAE-style codebooks for single-stream speech tokenization, particularly for preserving linguistic content.
+      source: §4.5, Table 7
+      evidence: Replacing FSQ with an EMA/k-means-initialized VQ codebook (with dead-code restart) causes reconstruction WER to rise from 3.5% to 25.8% and F0Corr to fall from 0.84 to 0.69 (§4.5, Table 7).
+      confidence: high
+      relevance: medium
+    - claim_id: a_single_layer_low_token_rate_speech_tokenizer_can_match
+      role: supports
+      claim: A single-layer, low-token-rate speech tokenizer can match the lexical availability of self-supervised k-means tokens while approaching the reconstruction quality of multi-layer neural codecs.
+      source: §4.4.1, §4.4.3, Tables 1 and 4
+      evidence: Kanade 25Hz achieves 7.1%/18.6% WER on LibriSpeech/SwitchBoard ASR probing (near k-means tokens at 5.8%/15.0%) while reaching 75.0 MUSHRA and 4.16 UTMOS in reconstruction, comparable to multi-layer codecs using 4-20x more tokens per second (§4.4.1, §4.4.3, Tables 1 and 4).
+      confidence: high
+      relevance: medium
+    limitations:
+    - All experiments train on a single dataset family, LibriTTS (with Libri-Light for the pure-SLM probe), which is clean, read, English audiobook speech; the paper's robustness evaluation on noisy, spontaneous, emotional, accented, and unseen-language data is deferred to an appendix and not reflected in the headline results reported here.
+    caveats:
+    - The narrow content bottleneck, combined with the presence of a separate global branch that already gives non-linguistic information somewhere to go, is what drives disentanglement, without any adversarial or invariance-learning objective aimed specifically at removing speaker information from the content stream.
+  - id: '2605.10084'
+    published_date: '2026-05-11'
+    entry_date: '2026-11-30'
+    year: 2026
+    venue: arXiv
+    task:
+    - codec
+    - TTS
+    architecture:
+    - VAE
+    - GAN
+    - flow-matching
+    relevance: high
+    evidence_role:
+    - core_evidence
+    - negative_evidence
+    - architecture_variant
+    current_role: frontier_probe
+    method_family:
+      - explicit_multiencoder_factorization
+    claims:
+    - claim_id: making_a_continuous_audio_latent_easier_to_model_can_improve
+      role: supports
+      claim: Making a continuous audio latent easier to model can improve downstream speech generation even when it reduces the autoencoder's reconstruction fidelity.
+      source: §5.1, Table 1; §5.2, Table 2
+      evidence: The VAE1 PoDAR autoencoder drops from 4.01 to 3.70 ViSQOL at lambda 0.5, yet the F5-TTS generator trained on it improves speaker similarity from 0.592 to 0.647 and UTMOS from 3.75 to 3.97 on LibriSpeech-PC, with unchanged WER.
+      confidence: high
+      relevance: medium
+    - claim_id: explicitly_factoring_a_nuisance_attribute_such_as_signal_power_out
+      role: supports
+      claim: Explicitly factoring a nuisance attribute such as signal power out of a speech latent space speeds up convergence of latent flow-matching TTS generators.
+      source: §5.2, Figure 1
+      evidence: Generators on PoDAR latents reach baseline speaker similarity in roughly half the training steps across LibriSpeech-PC, Seed-TTS test-en, and test-zh for both VAE families.
+      confidence: high
+      relevance: high
+    - claim_id: classifier_free_guidance_in_latent_speech_generation_is_more_robust
+      role: refines
+      claim: Classifier-free guidance in latent speech generation is more robust at high guidance scales when guidance is restricted to content dimensions and excluded from nuisance dimensions such as power.
+      source: §6.1, Figure 2
+      evidence: With partial CFG on PoDAR latents, speaker similarity and UTMOS degrade more slowly from w = 3 to w = 6 than with full-latent CFG, while peak values near w = 2 are similar.
+      confidence: high
+      relevance: medium
+    - claim_id: proxy_measures_of_latent_disentanglement_do_not_fully_predict_how
+      role: complicates
+      claim: Proxy measures of latent disentanglement do not fully predict how much a disentangled representation helps downstream generation, and the size of the gain depends on the autoencoder architecture.
+      source: §6.2, Figure 3; §5.2, Table 2
+      evidence: Lambda 0.5 and 0.75 give nearly equal swap-test gains (+0.99 vs +0.97 dB) but 0.75 yields higher generator speaker similarity and UTMOS. Lambda 0.1 gives almost no downstream gain over the baseline for VAE1, and VAE2 shows smaller speaker similarity gains (+0.013 to +0.036) than VAE1 (+0.047 to +0.055).
+      confidence: high
+      relevance: high
+    limitations:
+    - The comparison is limited to one generator (F5-TTS v1 Base) and two Stable Audio VAE families, with no comparison to representation-alignment approaches (for example, WavLM or w2v-BERT alignment). That makes it unclear whether PoDAR is complementary to them or competitive with them, though the authors describe it as potentially combinable.
+    - Only global power is disentangled, using a single power channel (k = 1). The authors list a systematic ablation over k and extension to other factors (pitch, voicing) or other modalities as future work (§Limitations).
+    - All evaluation is automatic (WER, SIM-o, UTMOS, ViSQOL). There is no subjective listening test, so the UTMOS gains and the ViSQOL losses are both unconfirmed by human raters.
+    - 'Gains are uneven: large for VAE1 on LibriSpeech-PC, but small or within confidence intervals for several VAE2 and Seed-TTS comparisons. There is one training run per configuration.'
+    caveats:
+    - Disentanglement strength (Figure 3).
+  - id: '2605.23373'
+    published_date: '2026-05-22'
+    entry_date: '2026-11-30'
+    year: 2026
+    venue: arXiv
+    task:
+    - codec
+    architecture:
+    - GAN
+    relevance: high
+    evidence_role:
+    - core_evidence
+    - negative_evidence
+    - architecture_variant
+    - control_evidence
+    current_role: frontier_probe
+    method_family:
+      - explicit_multiencoder_factorization
+      - discrete_bottleneck_disentanglement
+    claims:
+    - claim_id: structurally_partitioning_a_residual_quantizer_so_that_attribute_specific_and
+      role: supports
+      claim: Structurally partitioning a residual quantizer so that attribute-specific and acoustic dimensions never mix preserves the protected attribute through compression better than leaving allocation to the reconstruction loss.
+      source: §4.3, Table 3
+      evidence: On IEMOCAP at 1.5 kbps, Macro EDR is 5.27% with block-diagonal RFSQ, 10.23% with the same factorized RFSQ using dense projections, and 14.44% with standard RVQ, with all other components unchanged.
+      confidence: high
+      relevance: medium
+    - claim_id: concatenating_an_auxiliary_attribute_representation_with_the_acoustic_latent_before
+      role: supports
+      claim: Concatenating an auxiliary attribute representation with the acoustic latent before a densely projected quantizer lets reconstruction gradients repurpose the reserved dimensions for acoustic content.
+      source: Appendix C, Table 4
+      evidence: A linear probe recovers log-mel frames from the 24 binary emotion-partition codes with R² of 0.0985 for a dense-projection variant versus 0.0196 for the block-diagonal codec, against a near-zero permutation baseline.
+      confidence: high
+      relevance: medium
+    - claim_id: standard_reconstruction_oriented_neural_codecs_lose_emotion_relevant_information_mostly
+      role: supports
+      claim: Standard reconstruction-oriented neural codecs lose emotion-relevant information mostly at low bitrates, and the loss shrinks as bitrate grows.
+      source: §4.2, Table 1
+      evidence: DAC's Macro EDR on CREMA-D falls from 40.48% at 1.5 kbps to 17.52% at 3.0 kbps and 3.19% at 6.0 kbps, and EnCodec shows the same trend on all three datasets.
+      confidence: high
+      relevance: medium
+    - claim_id: reserving_codec_capacity_for_paralinguistic_attributes_can_cost_intelligibility_relative
+      role: complicates
+      claim: Reserving codec capacity for paralinguistic attributes can cost intelligibility relative to codecs that target semantic content, especially at the lowest bitrates.
+      source: §4.2, Table 2
+      evidence: At 1.5 kbps the emotion-preserving codec has a higher WER than the semantic-concatenation X-Codec on IEMOCAP (15.39 vs. 9.54), CREMA-D (12.62 vs. 5.09) and ESD (6.04 vs. 3.46), even though it leads on ViSQOL and STOI.
+      confidence: high
+      relevance: medium
+    - claim_id: the_advantage_of_attribute_reserving_quantization_narrows_at_higher_bitrates
+      role: complicates
+      claim: The advantage of attribute-reserving quantization narrows at higher bitrates, where a strong reconstruction-only codec retains better acoustic fidelity.
+      source: §4.2, Tables 1 and 2
+      evidence: At 6.0 kbps DAC beats AffectCodec on ViSQOL, STOI and WER on all three datasets (e.g., IEMOCAP ViSQOL 4.37 vs. 4.18), while AffectCodec keeps a smaller emotion-preservation lead.
+      confidence: high
+      relevance: medium
+    limitations:
+    - No downstream generation test. The paper argues that preserved emotion benefits speech LMs, but it never trains or evaluates a speech LM or TTS model on AffectCodec tokens. The authors list this as future work (§Limitations), so the downstream claim is untested.
+    - Evaluation relies on model-based proxies only. EDR and V/A/D MSE come from SER and regression models; there is no human perceptual test of emotion or quality.
+    - Narrow operating range. Only 16 kHz English speech, three emotion corpora, and up to 6.0 kbps are covered. Partition sizes and multi-rate targets are hand-chosen (emotion partition from a rate-distortion search in Appendix D), and the emotion2vec teacher's biases carry into the reserved partition.
+    - Encoder cost. Encoding requires the frozen 164M-parameter emotion2vec plus a 26M-parameter adapter, which roughly doubles the loaded model size relative to the codec itself (Table 10).
+    caveats:
+    - Factorized RFSQ without the block-diagonal constraint gives 10.23%.
+  - id: '2606.04418'
+    published_date: '2026-06-03'
+    entry_date: '2026-11-30'
+    year: 2026
+    venue: arXiv
+    task:
+    - codec
+    architecture:
+    - VAE
+    - GAN
+    relevance: high
+    evidence_role:
+    - core_evidence
+    - negative_evidence
+    - architecture_variant
+    - control_evidence
+    current_role: active_evidence
+    method_family:
+      - explicit_multiencoder_factorization
+      - rvq_semantic_acoustic_distillation
+    claims:
+    - claim_id: training_a_speech_codec_to_reconstruct_clean_speech_from_degraded
+      role: supports
+      claim: Training a speech codec to reconstruct clean speech from degraded input improves intelligibility and speaker similarity at very low token rates, because the bottleneck stops spending capacity on noise and recording artefacts.
+      source: §4.8, Table 6
+      evidence: Removing the degradation pipeline from CleanCodec@12.5 training raises WER from 2.7 to 3.4 and lowers SIM from 0.86 to 0.82, UTMOS from 4.32 to 4.24 and SI-SDR from 21.96 to 20.55, although Mel L1 improves slightly (0.44 to 0.41).
+      confidence: high
+      relevance: medium
+    - claim_id: explicitly_supervising_a_codec_s_utterance_level_embedding_with_a
+      role: supports
+      claim: Explicitly supervising a codec's utterance-level embedding with a pretrained speaker-verification model improves speaker preservation in reconstruction and supports cleaner content/speaker factorization than unsupervised global pooling.
+      source: §3.2.3, §4.5, §4.8, Tables 3, 4, 6
+      evidence: Removing the TitaNet cosine loss drops reconstruction SIM from 0.86 to 0.74, and replacing TitaNet with WavLM-SV gives 0.77. The global embedding alone reaches VoxCeleb1 EER 0.58 vs 3.38 for Kanade, and voice conversion by embedding swap reaches SIM 0.81 vs 0.52.
+      confidence: high
+      relevance: high
+    - claim_id: semantic_distillation_from_a_self_supervised_speech_model_is_what
+      role: supports
+      claim: Semantic distillation from a self-supervised speech model is what keeps low-token-rate codecs intelligible, and the choice of SSL teacher matters little.
+      source: §4.8, Table 6
+      evidence: Dropping the WavLM-large regression branch roughly triples WER (2.7 to 8.1) and CER (1.4 to 4.3) while non-linguistic metrics change little or improve; swapping the teacher to HuBERT gives WER 2.9 and SIM 0.85.
+      confidence: high
+      relevance: medium
+    - claim_id: in_global_local_disentangled_codecs_separation_of_speaker_identity_from
+      role: complicates
+      claim: In global/local disentangled codecs, separation of speaker identity from local tokens weakens as the local token rate increases, so higher-rate variants are worse for voice conversion even when reconstruction improves.
+      source: §4.6, Table 4, §Limitations
+      evidence: VCTK voice-conversion SIM falls from 0.81 (12.5 t/s) to 0.76 (31.25 t/s) and 0.70 (62.5 t/s), and UTMOS falls from 4.09 to 3.93, while LibriTTS reconstruction SIM rises from 0.86 to 0.90. BiCodec shows the same leakage more strongly.
+      confidence: high
+      relevance: high
+    - claim_id: signal_fidelity_and_reference_free_quality_metrics_can_misrepresent_denoising
+      role: complicates
+      claim: Signal-fidelity and reference-free quality metrics can misrepresent denoising codecs, which score above ground truth on predicted quality while trailing on signal-level similarity.
+      source: §4.4, Table 1
+      evidence: CleanCodec@12.5 scores UTMOS 4.32 against ground-truth 4.20 on LibriTTS test-clean, yet ranks third of four low-rate codecs on SI-SDR (21.96 vs FocalCodec 25.19). CleanCodec@31.25 loses only SI-SDR to BiCodec and XCodec2.
+      confidence: high
+      relevance: low
+    limitations:
+    - All quality evidence is automatic (UTMOS, Squim SI-SDR, ReDimNet SIM, ASR-based WER). No human listening test is reported, and because the codec is trained to remove noise, reverberation and channel effects, it intentionally does not reproduce the recording conditions of its input.
+    - The authors acknowledge that disentanglement degrades as the token rate rises, and that how best to decode local and global information at high token rates is left open (§Limitations).
+    - Downstream TTS and ASR use a single 96M model trained for 10K steps on LibriTTS. The authors note that the gaps between codecs may shrink with larger compute budgets (§Limitations, Appendix A).
+    - Training data is English-heavy (LibriTTS-R plus an Emilia-YODAS subset). The multilingual CML-TTS WER of 12.1 is well above that of 50 t/s codecs, so generalisation beyond English is partial (Table 7).
+    caveats:
+    - Disentanglement probes (Table 3).
+  - id: '2606.17126'
+    published_date: '2026-06-19'
+    entry_date: '2026-11-30'
+    year: 2026
+    venue: IEEE TASLP
+    task:
+    - singing
+    - VC
+    architecture:
+    - diffusion
+    - GAN
+    relevance: medium
+    evidence_role:
+    - core_evidence
+    - negative_evidence
+    - architecture_variant
+    - control_evidence
+    current_role: frontier_probe
+    method_family:
+      - signal_level_prosody_decomposition
+      - explicit_multiencoder_factorization
+    claims:
+    - claim_id: in_singing_voice_conversion_vibrato_style_information_persists_in_the
+      role: supports
+      claim: In singing voice conversion, vibrato style information persists in the energy contour as well as in F0, so converting only the pitch contour leaves residual source style in the output.
+      source: §V.A, Table I; §V.C
+      evidence: Adding an energy style converter to the DWT pitch converter raises Vibrato-to-Straight style accuracy from 0.636 (VibE-SVC) to 0.725 and average accuracy from 0.693 to 0.736, with average nMOS 4.000 vs. 3.924; scaling only the energy extent yields a volume vibrato that still raises style accuracy.
+      confidence: high
+      relevance: medium
+    - claim_id: separately_controllable_vibrato_rate_and_extent_can_be_obtained_at
+      role: supports
+      claim: Separately controllable vibrato rate and extent can be obtained at inference time by time-stretching the input to a trained high-frequency F0 predictor, without vibrato-parameter supervision.
+      source: §III.D, §V.C, Figures 7 and 8
+      evidence: Upsampling the low-frequency F0 by β before the style encoder and downsampling its output changes vibrato rate while the extent factor α is varied independently; style accuracy holds up to β = 2.0 and drops sharply beyond it, while SECS stays stable across rate settings.
+      confidence: high
+      relevance: medium
+    - claim_id: explicit_id_based_style_decoupling_in_singing_voice_conversion_improves
+      role: complicates
+      claim: Explicit, ID-based style decoupling in singing voice conversion improves style transfer accuracy but trails reference-conditioned zero-shot systems on naturalness and speaker similarity.
+      source: §V.B, Tables II and III; §V.F
+      evidence: VibE-SVC2-ZSC has the highest zero-shot pitch style accuracy (0.614 vs. 0.427 for the next best) but lower average nMOS, sMOS and SECS than NeuCoSVC2 (3.876/3.271/0.787 vs. 3.971/3.314/0.803), and the lowest nMOS and SECS on unseen glissando despite the highest F0 correlation.
+      confidence: high
+      relevance: medium
+    - claim_id: pushing_explicit_f0_manipulation_to_strengthen_a_singing_style_trades
+      role: complicates
+      claim: Pushing explicit F0 manipulation to strengthen a singing style trades off against preservation of the target singer's identity.
+      source: §V.D, Table V; §V.F, Figure 8
+      evidence: Halving the source F0 to enforce vocal fry raises vocal fry accuracy from 0.778 to 0.976 but lowers SECS from 0.763 to 0.743, and increasing vibrato extent beyond about α = 3.0 reduces both SECS and style accuracy.
+      confidence: high
+      relevance: medium
+    - claim_id: octave_errors_in_f0_extraction_on_subharmonic_phonations_such_as
+      role: refines
+      claim: Octave errors in F0 extraction on subharmonic phonations such as vocal fry degrade timbre style conversion, and correcting the F0 contour before conversion mitigates this.
+      source: §V.D, Table IV; §V.E, Tables VII and VIII
+      evidence: Adding the subharmonic correction to the timbre-conditioned model raises style accuracy for straight (0.675 to 0.715), belt (0.668 to 0.722) and breathy (0.787 to 0.858) targets, and to 0.794 vs. 0.672 in speaker-preserving conversion; mode-based re-anchoring outperforms mean-based (0.771 vs. 0.730 accuracy).
+      confidence: high
+      relevance: medium
+    limitations: []
+    caveats:
+    - The authors argue that, because frame-level pitch variation is fully supplied by the explicit F0 input, the global timbre LUT acts as a bottleneck that captures only average spectral and phonation characteristics.
 claim_clusters:
 - id: codecs_ssl_entangle_content_speaker_by_default
-  claim: Standard neural codec and self-supervised speech representations entangle linguistic content
-    with speaker identity and other paralinguistic detail unless an explicit disentanglement mechanism
-    is applied.
+  claim: Standard neural codec and self-supervised speech representations entangle linguistic content with speaker identity and other paralinguistic detail unless an explicit disentanglement mechanism is applied.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -6932,6 +7601,7 @@ claim_clusters:
   - '2601.14417'
   - '2601.19786'
   - '2604.01247'
+  - '2606.04418'
   contradicting_papers: []
   refining_papers:
   - 2025.findings-naacl.130
@@ -6939,18 +7609,16 @@ claim_clusters:
   - '2511.12074'
   - '2601.09239'
   - '2601.19786'
+  - '2601.19781'
+  - '2602.00594'
   caveats:
-  - Entanglement is documented mostly through downstream proxies (word error rate, speaker-classification
-    accuracy) rather than a direct information-theoretic leakage measurement.
-  - DiViSe's finding that discrete acoustic units discard speaker detail relative to continuous mel-spectrograms
-    is evidence for the same underlying pattern in a video-to-speech setting, not a codec-design contribution.
-  - Q1 direct recombination, accent-token, speaker-rule, and prosody-encoder tests confirm that reconstruction
-    or intrinsic representation quality can hide speaker, phoneme, and prosody leakage.
-  last_reviewed: '2026-11-12'
+  - Entanglement is documented mostly through downstream proxies (word error rate, speaker-classification accuracy) rather than a direct information-theoretic leakage measurement.
+  - DiViSe's finding that discrete acoustic units discard speaker detail relative to continuous mel-spectrograms is evidence for the same underlying pattern in a video-to-speech setting, not a codec-design contribution.
+  - Q1 direct recombination, accent-token, speaker-rule, and prosody-encoder tests confirm that reconstruction or intrinsic representation quality can hide speaker, phoneme, and prosody leakage.
+  - Q2 2026 adds 3 concept-relevant claims across 3 papers; attribute definition, representation, bitrate, domain, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: explicit_disentanglement_enables_independent_multiattribute_control
-  claim: Explicit disentanglement of speaker, style, emotion, and content into separate representations
-    enables independent, simultaneous control over these attributes without one conditioning signal interfering
-    with another.
+  claim: Explicit disentanglement of speaker, style, emotion, and content into separate representations enables independent, simultaneous control over these attributes without one conditioning signal interfering with another.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -6981,6 +7649,7 @@ claim_clusters:
   - '2603.05977'
   - '2603.11683'
   - '2603.22252'
+  - '2605.10084'
   contradicting_papers: []
   refining_papers:
   - '2510.18308'
@@ -6990,18 +7659,13 @@ claim_clusters:
   - '2603.05977'
   - '2603.22252'
   caveats:
-  - Pitch conditioning specifically remains harder to preserve than other attributes under joint multi-attribute
-    control (ControlSpeech).
-  - Most validation in this cluster is via downstream generation quality (naturalness, similarity, expressiveness
-    scores) rather than a direct cross-attribute leakage probe; OpenVoice's decoupling claim in particular
-    rests entirely on qualitative demonstration with no reported metrics.
-  - Q1 broadens independent control across depression cues, accent, semantic-acoustic streams, paralinguistic
-    style, creak, language, emotion, and speaker identity, while no method removes every correlation.
-  last_reviewed: '2026-11-12'
+  - Pitch conditioning specifically remains harder to preserve than other attributes under joint multi-attribute control (ControlSpeech).
+  - Most validation in this cluster is via downstream generation quality (naturalness, similarity, expressiveness scores) rather than a direct cross-attribute leakage probe; OpenVoice's decoupling claim in particular rests entirely on qualitative demonstration with no reported metrics.
+  - Q1 broadens independent control across depression cues, accent, semantic-acoustic streams, paralinguistic style, creak, language, emotion, and speaker identity, while no method removes every correlation.
+  - Q2 2026 adds 1 concept-relevant claims across 1 papers; attribute definition, representation, bitrate, domain, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: grl_disentanglement_leakage_vs_quality_tradeoff
-  claim: Gradient-reversal disentanglement can reduce cross-attribute leakage without an inherent perceptual-quality
-    penalty when the adversarial target and placement match the representation, although poorly matched
-    designs can still trade quality for invariance.
+  claim: Gradient-reversal disentanglement can reduce cross-attribute leakage without an inherent perceptual-quality penalty when the adversarial target and placement match the representation, although poorly matched designs can still trade quality for invariance.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -7019,21 +7683,13 @@ claim_clusters:
   - interspeech-2025-1394
   - '2603.22252'
   caveats:
-  - PeriodCodec reports that its own GRL-based pitch disentanglement module did not improve, and in some
-    conditions worsened, subjective naturalness.
-  - DiEmoTTS argues self-supervised distillation with emotion-specific inductive biases outperforms GRL-
-    and VQ-based disentanglement for speaker-independent emotion embeddings, directly critiquing GRL as
-    introducing a separation-versus-quality tension.
-  - No paper in this batch reports a controlled GRL-on/GRL-off ablation on identical architecture and
-    data isolating the quality effect from other confounds.
-  - Q1 clean ablations show that GRL can reduce leakage without an inherent quality loss when the adversarial
-    target and placement match the representation; poorly matched placement or attributes can still trade
-    quality.
+  - PeriodCodec reports that its own GRL-based pitch disentanglement module did not improve, and in some conditions worsened, subjective naturalness.
+  - DiEmoTTS argues self-supervised distillation with emotion-specific inductive biases outperforms GRL- and VQ-based disentanglement for speaker-independent emotion embeddings, directly critiquing GRL as introducing a separation-versus-quality tension.
+  - No paper in this batch reports a controlled GRL-on/GRL-off ablation on identical architecture and data isolating the quality effect from other confounds.
+  - Q1 clean ablations show that GRL can reduce leakage without an inherent quality loss when the adversarial target and placement match the representation; poorly matched placement or attributes can still trade quality.
   last_reviewed: '2026-11-12'
 - id: disentanglement_reconstruction_fidelity_tradeoff
-  claim: Imposing explicit disentanglement constraints on codec or generative representations generally
-    reduces reconstruction fidelity, speaker similarity, or another specific attribute's quality relative
-    to an unconstrained system at comparable bitrate or model capacity.
+  claim: Imposing explicit disentanglement constraints on codec or generative representations generally reduces reconstruction fidelity, speaker similarity, or another specific attribute's quality relative to an unconstrained system at comparable bitrate or model capacity.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -7061,6 +7717,8 @@ claim_clusters:
   - '2603.11683'
   - '2603.22252'
   - '2604.01247'
+  - '2605.10084'
+  - '2605.23373'
   contradicting_papers: []
   refining_papers:
   - interspeech-2025-1434
@@ -7074,21 +7732,15 @@ claim_clusters:
   - '2603.11683'
   - '2603.22252'
   - '2604.01247'
+  - '2605.23373'
   caveats:
-  - ReWind's speaker-embedding-augmentation approach reports improved disentanglement with no measurable
-    quality cost, suggesting the trade-off may be specific to architectural/bottleneck-based disentanglement
-    rather than a universal property of disentanglement itself.
-  - AnCoGen's post-hoc interpretability analysis finds the specific content-accuracy-versus-synthesis-quality
-    trade-off differs systematically by codec design, complicating any single-number characterization
-    of the trade-off's severity.
-  - Q1 reproduces fidelity, identity, intelligibility, and control-strength trade-offs across tokenizers,
-    data decorrelation, activation steering, causal mediation, adversarial embeddings, and contrastive
-    prosody encoders.
-  last_reviewed: '2026-11-12'
+  - ReWind's speaker-embedding-augmentation approach reports improved disentanglement with no measurable quality cost, suggesting the trade-off may be specific to architectural/bottleneck-based disentanglement rather than a universal property of disentanglement itself.
+  - AnCoGen's post-hoc interpretability analysis finds the specific content-accuracy-versus-synthesis-quality trade-off differs systematically by codec design, complicating any single-number characterization of the trade-off's severity.
+  - Q1 reproduces fidelity, identity, intelligibility, and control-strength trade-offs across tokenizers, data decorrelation, activation steering, causal mediation, adversarial embeddings, and contrastive prosody encoders.
+  - Q2 2026 adds 3 concept-relevant claims across 2 papers; attribute definition, representation, bitrate, domain, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: rvq_semantic_content_concentrates_early_layers
-  claim: In RVQ-based neural speech codecs, linguistic and semantic content concentrates in the first
-    or lowest quantizer layers when semantic supervision or distillation is applied, allowing those layers
-    to be used independently for content-related downstream tasks.
+  claim: In RVQ-based neural speech codecs, linguistic and semantic content concentrates in the first or lowest quantizer layers when semantic supervision or distillation is applied, allowing those layers to be used independently for content-related downstream tasks.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -7102,16 +7754,11 @@ claim_clusters:
   refining_papers:
   - interspeech-2025-0115
   caveats:
-  - AnCoGen finds this concentration weakens and content leaks into higher RVQ scales when the codec's
-    frame rate is very low, indicating the pattern is not unconditionally robust across all operating
-    points.
-  - Q1 explicit dual-stream tokenization strengthens functional specialization evidence, but requires
-    recombination training to make the decoder use separated streams robustly.
+  - AnCoGen finds this concentration weakens and content leaks into higher RVQ scales when the codec's frame rate is very low, indicating the pattern is not unconditionally robust across all operating points.
+  - Q1 explicit dual-stream tokenization strengthens functional specialization evidence, but requires recombination training to make the decoder use separated streams robustly.
   last_reviewed: '2026-11-12'
 - id: disentanglement_oriented_codecs_fail_on_pitch
-  claim: Even codecs and generative systems explicitly designed for content-speaker-prosody disentanglement
-    frequently fail to achieve clean separation of pitch/F0 from other attributes when using generic representation-level
-    mechanisms.
+  claim: Even codecs and generative systems explicitly designed for content-speaker-prosody disentanglement frequently fail to achieve clean separation of pitch/F0 from other attributes when using generic representation-level mechanisms.
   status: contested
   confidence: medium
   supporting_papers:
@@ -7131,20 +7778,13 @@ claim_clusters:
   - '2602.14686'
   - '2603.11683'
   caveats:
-  - AnCoGen's interpretability analysis explicitly reports that disentanglement-trained codecs, including
-    SpeechTokenizer-style and Mimi-style designs, fail to cleanly separate pitch from other attributes
-    in their token embeddings.
-  - The papers reporting successful pitch disentanglement (PACE, VibeSVC, PromptEVC) all use a dedicated
-    signal-level F0 mechanism rather than the generic representation-level disentanglement AnCoGen evaluated,
-    so the two bodies of evidence may target genuinely different mechanisms rather than directly conflicting.
-  - FreeCodec's own t-SNE visualization shows incomplete, partially overlapping prosody/speaker clustering,
-    a self-reported limitation rather than a claim of clean separation.
-  - Q1 pitch–creak decorrelation and causal prosody mediation show that dedicated pitch handling helps,
-    while residual voice-quality cues remain outside generic pitch, duration, and energy representations.
+  - AnCoGen's interpretability analysis explicitly reports that disentanglement-trained codecs, including SpeechTokenizer-style and Mimi-style designs, fail to cleanly separate pitch from other attributes in their token embeddings.
+  - The papers reporting successful pitch disentanglement (PACE, VibeSVC, PromptEVC) all use a dedicated signal-level F0 mechanism rather than the generic representation-level disentanglement AnCoGen evaluated, so the two bodies of evidence may target genuinely different mechanisms rather than directly conflicting.
+  - FreeCodec's own t-SNE visualization shows incomplete, partially overlapping prosody/speaker clustering, a self-reported limitation rather than a claim of clean separation.
+  - Q1 pitch–creak decorrelation and causal prosody mediation show that dedicated pitch handling helps, while residual voice-quality cues remain outside generic pitch, duration, and energy representations.
   last_reviewed: '2026-11-12'
 - id: ssl_content_representations_incomplete_disentanglement
-  claim: Distillation from self-supervised speech models such as HuBERT, WavLM, or w2v-BERT narrows but
-    does not eliminate paralinguistic and speaker leakage into content representations.
+  claim: Distillation from self-supervised speech models such as HuBERT, WavLM, or w2v-BERT narrows but does not eliminate paralinguistic and speaker leakage into content representations.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -7157,21 +7797,20 @@ claim_clusters:
   - '2601.09239'
   - '2601.19786'
   - '2604.01247'
+  - '2602.00594'
+  - '2606.04418'
   contradicting_papers: []
   refining_papers:
   - '2510.25566'
   - '2601.19786'
   - '2604.01247'
   caveats:
-  - Leakage depends on the source representation, language, perturbation strategy, and whether the content
-    path receives direct ASR supervision.
-  - Q1 shows that ASR-supervised tokens can remove accent and that contrastive prosody objectives can
-    forget phoneme structure, confirming that content isolation is task-dependent rather than complete.
-  last_reviewed: '2026-11-12'
+  - Leakage depends on the source representation, language, perturbation strategy, and whether the content path receives direct ASR supervision.
+  - Q1 shows that ASR-supervised tokens can remove accent and that contrastive prosody objectives can forget phoneme structure, confirming that content isolation is task-dependent rather than complete.
+  - Q2 2026 adds 3 concept-relevant claims across 2 papers; attribute definition, representation, bitrate, domain, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: quantization_bottleneck_induces_attribute_separation
-  claim: Constraining a representation through a small discrete-token vocabulary, finite scalar quantization,
-    or a differentiable scalar-quantization bottleneck can induce beneficial attribute separation as an
-    implicit side effect, without a dedicated adversarial or information-theoretic disentanglement objective.
+  claim: Constraining a representation through a small discrete-token vocabulary, finite scalar quantization, or a differentiable scalar-quantization bottleneck can induce beneficial attribute separation as an implicit side effect, without a dedicated adversarial or information-theoretic disentanglement objective.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -7185,23 +7824,23 @@ claim_clusters:
   - '2510.25566'
   - '2601.09239'
   - '2601.19786'
+  - '2601.19781'
+  - '2605.23373'
+  - '2606.04418'
   contradicting_papers: []
   refining_papers:
   - interspeech-2025-1531
   - '2601.19786'
+  - '2601.19781'
+  - '2602.00594'
   caveats:
-  - Discretizing speaker vectors specifically reduces speaker-identity fidelity compared to continuous
-    speaker representations (DisentCodec), so bottleneck-based approaches still face the general reconstruction/fidelity
-    trade-off documented elsewhere in this concept.
-  - Vevo2's information-bottleneck content-style tokenizer follows the same pattern as its Vevo predecessor
-    but is described only briefly and is not directly ablated in that paper.
-  - Q1 direct layer and codebook studies show that vocabulary size alone is insufficient; representation
-    layer and supervision dominate which attributes quantization retains.
-  last_reviewed: '2026-11-12'
+  - Discretizing speaker vectors specifically reduces speaker-identity fidelity compared to continuous speaker representations (DisentCodec), so bottleneck-based approaches still face the general reconstruction/fidelity trade-off documented elsewhere in this concept.
+  - Vevo2's information-bottleneck content-style tokenizer follows the same pattern as its Vevo predecessor but is described only briefly and is not directly ablated in that paper.
+  - Q1 direct layer and codebook studies show that vocabulary size alone is insufficient; representation layer and supervision dominate which attributes quantization retains.
+  - Q2 2026 adds 5 concept-relevant claims across 4 papers; attribute definition, representation, bitrate, domain, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: asr_text_alignment_beats_ssl_distillation_for_content_isolation
-  claim: Aligning content representations to ASR outputs or speaker-independent text embeddings isolates
-    linguistic content and removes speaker/timbre leakage more effectively than generic self-supervised
-    feature distillation.
+  claim: Aligning content representations to ASR outputs or speaker-independent text embeddings isolates linguistic content and removes speaker/timbre leakage more effectively than generic self-supervised feature distillation.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -7215,21 +7854,18 @@ claim_clusters:
   - '2511.21045'
   - '2601.09239'
   - '2601.19786'
+  - '2601.19781'
   contradicting_papers: []
   refining_papers:
   - 2025.acl-long.87
   caveats:
-  - Aggressive text-alignment-based disentanglement introduces its own intelligibility trade-offs when
-    a generic text embedding replaces phoneme-based encodings (SemAlign).
-  - TakinVC's refinement shows quantizing self-supervised features before content encoding, rather than
-    replacing SSL with ASR/text alignment entirely, is itself sufficient to reduce leakage relative to
-    continuous SSL features.
-  - Q1 supports ASR-constrained semantic streams for content isolation, while showing that ASR supervision
-    can undesirably remove accent needed for controllable generation.
-  last_reviewed: '2026-11-12'
+  - Aggressive text-alignment-based disentanglement introduces its own intelligibility trade-offs when a generic text embedding replaces phoneme-based encodings (SemAlign).
+  - TakinVC's refinement shows quantizing self-supervised features before content encoding, rather than replacing SSL with ASR/text alignment entirely, is itself sufficient to reduce leakage relative to continuous SSL features.
+  - Q1 supports ASR-constrained semantic streams for content isolation, while showing that ASR supervision can undesirably remove accent needed for controllable generation.
+  - Q2 2026 adds 1 concept-relevant claims across 1 papers; attribute definition, representation, bitrate, domain, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: aggressive_disentanglement_intelligibility_tradeoff
-  claim: Aggressively removing speaker or style information from content representations to maximize disentanglement
-    can degrade intelligibility, especially when the substituted representation lacks phoneme-level grounding.
+  claim: Aggressively removing speaker or style information from content representations to maximize disentanglement can degrade intelligibility, especially when the substituted representation lacks phoneme-level grounding.
   status: strongly_supported
   confidence: medium
   supporting_papers:
@@ -7254,17 +7890,15 @@ claim_clusters:
   - '2603.05977'
   - '2603.22252'
   - '2604.01247'
+  - iclr-2026-F7GmbfyVg9
+  - '2605.23373'
   caveats:
-  - 'Spirit LM reports an analogous trade-off one level up the stack: adding expressive speech tokens
-    to supplement phonetic content tokens improves expressivity at the cost of moderate degradation in
-    lexical and grammatical speech understanding.'
-  - Q1 activation, causal, adversarial, and contrastive interventions show that stronger separation eventually
-    damages linguistic fidelity or phoneme discrimination.
-  last_reviewed: '2026-11-12'
+  - 'Spirit LM reports an analogous trade-off one level up the stack: adding expressive speech tokens to supplement phonetic content tokens improves expressivity at the cost of moderate degradation in lexical and grammatical speech understanding.'
+  - Q1 activation, causal, adversarial, and contrastive interventions show that stronger separation eventually damages linguistic fidelity or phoneme discrimination.
+  - Q2 2026 adds 2 concept-relevant claims across 2 papers; attribute definition, representation, bitrate, domain, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: emotion_speaker_disentanglement_enables_crossspeaker_transfer
-  claim: Disentangling emotional or expressive representations from speaker identity, via architectural
-    separation, adversarial training, or self-supervised distillation, enables emotion or style transfer
-    across speakers that were not paired during training.
+  claim: Disentangling emotional or expressive representations from speaker identity, via architectural separation, adversarial training, or self-supervised distillation, enables emotion or style transfer across speakers that were not paired during training.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -7284,18 +7918,17 @@ claim_clusters:
   - '2603.11683'
   - '2603.22252'
   contradicting_papers: []
-  refining_papers: []
+  refining_papers:
+  - '2604.11424'
+  - iclr-2026-F7GmbfyVg9
   caveats:
-  - Nearly all validation in this cluster is indirect, via downstream emotion-transfer naturalness/similarity
-    scores, rather than a direct information-leakage probe between speaker and emotion embedding spaces.
-  - DiEmoTTS notes that even the most speaker-independent self-supervised emotion embeddings still depend
-    on labeled auxiliary data to define the emotion space in the first place.
-  - Q1 prototype subspaces, causal mediation, and direct embedding constraints improve transfer, but unseen-speaker,
-    cross-corpus, and omitted voice-quality cues remain limiting.
-  last_reviewed: '2026-11-12'
+  - Nearly all validation in this cluster is indirect, via downstream emotion-transfer naturalness/similarity scores, rather than a direct information-leakage probe between speaker and emotion embedding spaces.
+  - DiEmoTTS notes that even the most speaker-independent self-supervised emotion embeddings still depend on labeled auxiliary data to define the emotion space in the first place.
+  - Q1 prototype subspaces, causal mediation, and direct embedding constraints improve transfer, but unseen-speaker, cross-corpus, and omitted voice-quality cues remain limiting.
+  - Q2 2026 adds 2 concept-relevant claims across 2 papers; attribute definition, representation, bitrate, domain, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: objective_metrics_dont_predict_subjective_disentanglement_quality
-  claim: Objective similarity and intelligibility metrics do not reliably predict subjective perception
-    of successful attribute disentanglement or control.
+  claim: Objective similarity and intelligibility metrics do not reliably predict subjective perception of successful attribute disentanglement or control.
   status: emerging
   confidence: medium
   supporting_papers:
@@ -7313,20 +7946,17 @@ claim_clusters:
   - '2601.14417'
   - '2601.19786'
   - '2604.01247'
+  - '2605.00777'
+  - '2602.02591'
+  - '2605.10084'
   caveats:
-  - AccentBox separately finds that standard zero-shot TTS evaluation protocols (naturalness and speaker
-    similarity) fail to detect accent hallucination altogether, underrepresenting the accent-fidelity
-    gap this cluster's core claim describes.
-  - SNCR shows speaker-similarity metrics in zero-shot VC evaluations can be artificially inflated when
-    test-set speakers overlap with a baseline's training set, a distinct but related measurement-validity
-    concern.
-  - Q1 adds recombination failures hidden by reconstruction, accent-sensitive speaker metrics, and intrinsic
-    prosody retrieval scores that move opposite downstream synthesis quality.
-  last_reviewed: '2026-11-12'
+  - AccentBox separately finds that standard zero-shot TTS evaluation protocols (naturalness and speaker similarity) fail to detect accent hallucination altogether, underrepresenting the accent-fidelity gap this cluster's core claim describes.
+  - SNCR shows speaker-similarity metrics in zero-shot VC evaluations can be artificially inflated when test-set speakers overlap with a baseline's training set, a distinct but related measurement-validity concern.
+  - Q1 adds recombination failures hidden by reconstruction, accent-sensitive speaker metrics, and intrinsic prosody retrieval scores that move opposite downstream synthesis quality.
+  - Q2 2026 adds 4 concept-relevant claims across 3 papers; attribute definition, representation, bitrate, domain, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: prompt_based_conditioning_causes_attribute_leakage
-  claim: Prompt-based conditioning in codec-language and masked generative TTS models causes measurable
-    leakage of prosodic or stylistic attributes from the acoustic prompt into the synthesized output,
-    independent of language or domain.
+  claim: Prompt-based conditioning in codec-language and masked generative TTS models causes measurable leakage of prosodic or stylistic attributes from the acoustic prompt into the synthesized output, independent of language or domain.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -7335,22 +7965,22 @@ claim_clusters:
   - '2509.17516'
   - '2601.14417'
   - 2026.eacl-short.16
+  - iclr-2026-F7GmbfyVg9
+  - '2605.12310'
   contradicting_papers: []
   refining_papers:
   - '2510.01722'
   - 2025.findings-emnlp.1381
   - '2512.09504'
   - '2601.14417'
+  - '2606.17126'
   caveats:
-  - 'Decoupling prompt and target training data reduces leakage but introduces its own trade-offs: a speaker-identity-stability-versus-naturalness
-    trade-off in AudiobookCC, and a speaker-fidelity cost in LibriTTS-VI''s fully speaker-free variant.'
-  - Q1 speaker embeddings partially override phonological accent rules and language identity leaks into
-    style embeddings when explicit language conditioning is removed.
-  last_reviewed: '2026-11-12'
+  - 'Decoupling prompt and target training data reduces leakage but introduces its own trade-offs: a speaker-identity-stability-versus-naturalness trade-off in AudiobookCC, and a speaker-fidelity cost in LibriTTS-VI''s fully speaker-free variant.'
+  - Q1 speaker embeddings partially override phonological accent rules and language identity leaks into style embeddings when explicit language conditioning is removed.
+  - Q2 2026 adds 3 concept-relevant claims across 3 papers; attribute definition, representation, bitrate, domain, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: data_level_disentanglement_without_new_architecture
-  claim: Data-level interventions, such as perturbation augmentation, decoupled training-pair construction,
-    or self-distillation on synthetically perturbed data, can achieve competitive attribute disentanglement
-    without introducing new architectural or adversarial loss mechanisms.
+  claim: Data-level interventions, such as perturbation augmentation, decoupled training-pair construction, or self-distillation on synthetically perturbed data, can achieve competitive attribute disentanglement without introducing new architectural or adversarial loss mechanisms.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -7371,22 +8001,21 @@ claim_clusters:
   - '2602.14686'
   - '2603.05977'
   - '2603.22252'
+  - '2601.19781'
+  - '2602.02591'
   contradicting_papers: []
   refining_papers:
   - '2602.14686'
   - '2603.05977'
   - '2603.22252'
   caveats:
-  - ReWind reports that the effectiveness of augmentation-based speaker disentanglement varies substantially
-    across backbone architectures, complicating claims of general applicability.
-  - Most of these approaches still require some form of paired, perturbed, or decoupled training data
-    to be constructed in advance, rather than being applicable to arbitrary unpaired corpora.
-  - Q1 adds counterfactual generation, recombination objectives, pitch decorrelation, correlated-attribute
-    perturbation, and post-hoc self-augmentation as data-level controls.
-  last_reviewed: '2026-11-12'
+  - ReWind reports that the effectiveness of augmentation-based speaker disentanglement varies substantially across backbone architectures, complicating claims of general applicability.
+  - Most of these approaches still require some form of paired, perturbed, or decoupled training data to be constructed in advance, rather than being applicable to arbitrary unpaired corpora.
+  - Q1 adds counterfactual generation, recombination objectives, pitch decorrelation, correlated-attribute perturbation, and post-hoc self-augmentation as data-level controls.
+  - Q2 2026 adds 2 concept-relevant claims across 2 papers; attribute definition, representation, bitrate, domain, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: accent_speaker_entanglement_limits_generalization
-  claim: Speaker-accent (or speaker-articulation) entanglement in conditioning representations limits
-    generalization of accent, dialect, or articulation control to unseen speaker/attribute combinations.
+  claim: Speaker-accent (or speaker-articulation) entanglement in conditioning representations limits generalization of accent, dialect, or articulation control to unseen speaker/attribute combinations.
   status: emerging
   confidence: medium
   supporting_papers:
@@ -7397,23 +8026,21 @@ claim_clusters:
   - 2026.eacl-short.16
   - '2603.05977'
   - '2601.19786'
+  - '2605.00777'
   contradicting_papers: []
   refining_papers:
   - interspeech-2025-0596
   - '2601.14417'
   - '2601.19786'
+  - '2605.00777'
   caveats:
-  - Both direct supporting papers are evaluated in narrow single-language settings (American/Irish English
-    for AccentBox; English-only for AccentTTS).
-  - The dysarthric-TTS teacher-student encoder (interspeech-2025-0596) addresses a related but distinct
-    entanglement problem, speaker timbre versus articulation distortion, rather than accent specifically.
-  - Q1 multilingual, phonological-rule, language-identity, activation-steering, and token-layer studies
-    independently reproduce accent–speaker coupling.
-  last_reviewed: '2026-11-12'
+  - Both direct supporting papers are evaluated in narrow single-language settings (American/Irish English for AccentBox; English-only for AccentTTS).
+  - The dysarthric-TTS teacher-student encoder (interspeech-2025-0596) addresses a related but distinct entanglement problem, speaker timbre versus articulation distortion, rather than accent specifically.
+  - Q1 multilingual, phonological-rule, language-identity, activation-steering, and token-layer studies independently reproduce accent–speaker coupling.
+  - Q2 2026 adds 2 concept-relevant claims across 1 papers; attribute definition, representation, bitrate, domain, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: signal_level_prosody_decomposition_enables_finegrained_control
-  claim: Explicit signal-level decomposition of prosodic sub-attributes, such as F0 sub-bands, periodic
-    components, or wavelet-domain decomposition, enables more accurate and independently controllable
-    prosody manipulation than implicit, representation-level style embeddings.
+  claim: Explicit signal-level decomposition of prosodic sub-attributes, such as F0 sub-bands, periodic components, or wavelet-domain decomposition, enables more accurate and independently controllable prosody manipulation than implicit, representation-level style embeddings.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -7426,24 +8053,22 @@ claim_clusters:
   - '2601.14417'
   - '2602.14686'
   - '2603.11683'
+  - '2605.12310'
+  - '2606.17126'
   contradicting_papers: []
   refining_papers:
   - '2602.14686'
   - '2603.11683'
+  - '2605.12310'
+  - '2606.17126'
   caveats:
-  - The effective granularity of wavelet-based decomposition is sensitive to the decomposition level chosen,
-    with an optimal level needed to capture the target sub-attribute (e.g. vibrato) without including
-    unrelated high-frequency content (VibeSVC).
-  - Increasing style/prosody transfer accuracy via explicit decomposition still trades off against naturalness
-    in some systems (VibeSVC); ProsodyLM similarly reports that disentangling prosodic from linguistic
-    content trades voice-quality fidelity for prosodic expressiveness and controllability.
-  - Q1 phonological rules, pitch decorrelation, and causal duration–pitch–energy mediators strengthen
-    explicit signal-level control, while residual voice quality remains unmodeled.
-  last_reviewed: '2026-11-12'
+  - The effective granularity of wavelet-based decomposition is sensitive to the decomposition level chosen, with an optimal level needed to capture the target sub-attribute (e.g. vibrato) without including unrelated high-frequency content (VibeSVC).
+  - Increasing style/prosody transfer accuracy via explicit decomposition still trades off against naturalness in some systems (VibeSVC); ProsodyLM similarly reports that disentangling prosodic from linguistic content trades voice-quality fidelity for prosodic expressiveness and controllability.
+  - Q1 phonological rules, pitch decorrelation, and causal duration–pitch–energy mediators strengthen explicit signal-level control, while residual voice quality remains unmodeled.
+  - Q2 2026 adds 8 concept-relevant claims across 2 papers; attribute definition, representation, bitrate, domain, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: orthogonality_constraints_stabilize_multiattribute_disentanglement
-  claim: Explicit orthogonality constraints between attribute embedding spaces, such as speaker, emotion,
-    and content, provide a more stable and directly interpretable disentanglement mechanism than mutual-information-based
-    or purely adversarial losses.
+  claim: Explicit orthogonality constraints between attribute embedding spaces, such as speaker, emotion, and content, provide a more stable and directly interpretable disentanglement mechanism than mutual-information-based or purely adversarial losses.
   status: strongly_supported
   confidence: medium
   supporting_papers:
@@ -7461,18 +8086,12 @@ claim_clusters:
   - '2601.17086'
   - '2603.22252'
   caveats:
-  - LinearVC's orthogonal-subspace finding is a naturally occurring geometric property discovered in a
-    pretrained SSL representation (WavLM) rather than an imposed training objective, suggesting orthogonality
-    may be as much a discovered structural regularity as a designed mechanism.
-  - DiffEmotionVC frames its orthogonality loss explicitly as a stability improvement over mutual-information-based
-    disentanglement losses used in prior emotional voice conversion work, providing a direct methodological
-    comparison point.
-  - Q1 prototype subspaces, null-space edits, and direct embedding-space constraints extend geometric
-    separation from training objectives to post-hoc intervention.
+  - LinearVC's orthogonal-subspace finding is a naturally occurring geometric property discovered in a pretrained SSL representation (WavLM) rather than an imposed training objective, suggesting orthogonality may be as much a discovered structural regularity as a designed mechanism.
+  - DiffEmotionVC frames its orthogonality loss explicitly as a stability improvement over mutual-information-based disentanglement losses used in prior emotional voice conversion work, providing a direct methodological comparison point.
+  - Q1 prototype subspaces, null-space edits, and direct embedding-space constraints extend geometric separation from training objectives to post-hoc intervention.
   last_reviewed: '2026-11-12'
 - id: architectural_stream_separation_can_replace_explicit_leakage_losses
-  claim: Separating semantic, acoustic, speaker, or environment information into dedicated streams can
-    achieve useful disentanglement without adversarial or information-theoretic leakage losses.
+  claim: Separating semantic, acoustic, speaker, or environment information into dedicated streams can achieve useful disentanglement without adversarial or information-theoretic leakage losses.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -7484,19 +8103,23 @@ claim_clusters:
   - '2601.12289'
   - '2603.11683'
   - '2603.22252'
+  - '2604.11424'
+  - '2602.02591'
+  - '2602.00594'
+  - '2605.23373'
   contradicting_papers: []
   refining_papers:
   - '2601.09239'
   - '2603.11683'
+  - '2602.02591'
+  - '2606.04418'
   caveats:
-  - Architectural separation does not eliminate reconstruction, bitrate, speaker-fidelity, or cross-domain
-    trade-offs, and some systems still need attribute-specific supervision.
-  - Q1 dual streams, task-specific subspaces, causal prosody mediation, and separate speaker/emotion encoders
-    strengthen architecture-first separation.
-  last_reviewed: '2026-11-12'
+  - Architectural separation does not eliminate reconstruction, bitrate, speaker-fidelity, or cross-domain trade-offs, and some systems still need attribute-specific supervision.
+  - Q1 dual streams, task-specific subspaces, causal prosody mediation, and separate speaker/emotion encoders strengthen architecture-first separation.
+  - Q2 2026 adds 9 concept-relevant claims across 5 papers; attribute definition, representation, bitrate, domain, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: cross_source_composition_exposes_hidden_attribute_leakage
-  claim: Cross-source composition and per-attribute evaluation expose leakage and control failures that
-    reconstruction scores or aggregate metrics can conceal.
+  claim: Cross-source composition and per-attribute evaluation expose leakage and control failures that reconstruction scores or aggregate metrics can conceal.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -7512,14 +8135,11 @@ claim_clusters:
   - '2601.09239'
   - '2603.22252'
   caveats:
-  - Current demonstrations use different attribute taxonomies, datasets, and listener protocols, limiting
-    direct quantitative comparison.
-  - Q1 recombination, single-attribute substitution, and cross-speaker transfer tests expose failures
-    that reconstruction and aggregate classification conceal.
+  - Current demonstrations use different attribute taxonomies, datasets, and listener protocols, limiting direct quantitative comparison.
+  - Q1 recombination, single-attribute substitution, and cross-speaker transfer tests expose failures that reconstruction and aggregate classification conceal.
   last_reviewed: '2026-11-12'
 - id: causal_subspace_interventions_enable_posthoc_attribute_control
-  claim: Causal, null-space, and activation-subspace interventions can suppress or modify specific speech
-    attributes after pretraining without ordinary model retraining.
+  claim: Causal, null-space, and activation-subspace interventions can suppress or modify specific speech attributes after pretraining without ordinary model retraining.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -7528,27 +8148,18 @@ claim_clusters:
   - '2603.05977'
   - '2603.11683'
   contradicting_papers: []
-  refining_papers: []
+  refining_papers:
+  - '2605.10084'
   caveats:
-  - The interventions target pronunciation, identity, accent, or emotion in different architectures and
-    therefore do not yet establish one transferable subspace geometry.
-  - Layer, timestep, strength, speaker, and reference-corpus choices can change effectiveness and cause
-    linguistic or correlated-attribute damage.
-  last_reviewed: '2026-11-12'
+  - The interventions target pronunciation, identity, accent, or emotion in different architectures and therefore do not yet establish one transferable subspace geometry.
+  - Layer, timestep, strength, speaker, and reference-corpus choices can change effectiveness and cause linguistic or correlated-attribute damage.
+  - Q2 2026 adds 1 concept-relevant claims across 1 papers; attribute definition, representation, bitrate, domain, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 method_families:
 - id: explicit_multiencoder_factorization
   name: Explicit Multi-Encoder Attribute Factorization
-  summary: Dedicated encoders or conditioning streams are trained (or composed) for each target attribute
-    (content, speaker/timbre, prosody, style, emotion, accent), with disentanglement enforced by architectural
-    separation rather than a single shared representation. This is the largest and most heterogeneous
-    family in the corpus, spanning the foundational FACodec/NaturalSpeech 3 factorization and its direct
-    derivatives (ControlSpeech, OZSpeech) alongside independently-developed dedicated-encoder systems
-    for accent, emotion, articulatory, style, and adapter-based speaker/style control. Several members
-    explicitly report incomplete or unvalidated separation (DiffStyleTTS's GST timbre/prosody overlap,
-    ChiresSD and CoNAN's inherited-rather-than-novel mechanisms), so membership reflects a shared architectural
-    pattern rather than uniformly strong evidence of clean separation. Q1 adds task-specific prototype
-    subspaces, dual semantic-acoustic streams, causal prosody mediators, direct speaker–emotion encoders,
-    and dedicated accent or voice-quality conditioning.
+  summary: Dedicated encoders or conditioning streams are trained (or composed) for each target attribute (content, speaker/timbre, prosody, style, emotion, accent), with disentanglement enforced by architectural separation rather than a single shared representation. This is the largest and most heterogeneous family in the corpus, spanning the foundational FACodec/NaturalSpeech 3 factorization and its direct derivatives (ControlSpeech, OZSpeech) alongside independently-developed dedicated-encoder systems for accent, emotion, articulatory, style, and adapter-based speaker/style control. Several members explicitly report incomplete or unvalidated separation (DiffStyleTTS's GST timbre/prosody overlap, ChiresSD and CoNAN's inherited-rather-than-novel mechanisms), so membership reflects a shared architectural pattern rather than uniformly strong evidence of clean separation. Q1 adds task-specific prototype subspaces, dual semantic-acoustic streams, causal prosody mediators, direct speaker–emotion
+    encoders, and dedicated accent or voice-quality conditioning.
   papers:
   - 2025.acl-demo.37
   - 2025.acl-long.1043
@@ -7601,21 +8212,19 @@ method_families:
   - '2603.11683'
   - '2603.22252'
   - '2604.01247'
+  - '2604.11424'
+  - '2602.02591'
+  - '2602.00594'
+  - '2605.10084'
+  - '2605.23373'
+  - '2606.04418'
+  - '2606.17126'
   open_questions:
-  - Does architectural factorization alone (without an adversarial or information-theoretic penalty) reliably
-    prevent cross-stream leakage, or does it require a secondary mechanism (GRL, orthogonality, MI minimization)
-    to hold under distribution shift?
-  - As this family absorbs increasingly attribute-specific dedicated-encoder designs (accent, articulatory,
-    likability, dialect) and increasingly many papers that only inherit an earlier system's factorization
-    without modifying it, is there still a shared underlying architectural principle, or has the family
-    become a catch-all?
+  - Does architectural factorization alone (without an adversarial or information-theoretic penalty) reliably prevent cross-stream leakage, or does it require a secondary mechanism (GRL, orthogonality, MI minimization) to hold under distribution shift?
+  - As this family absorbs increasingly attribute-specific dedicated-encoder designs (accent, articulatory, likability, dialect) and increasingly many papers that only inherit an earlier system's factorization without modifying it, is there still a shared underlying architectural principle, or has the family become a catch-all?
 - id: adversarial_grl_disentanglement
   name: Adversarial / Gradient-Reversal-Based Disentanglement
-  summary: A gradient reversal layer (or equivalent adversarial classifier) actively penalizes a representation
-    for retaining predictable information about an attribute it should not encode, such as speaker identity
-    in an emotion embedding or pitch in a content token. Q1 adds depression-cue, accent, and speaker–emotion
-    ablations showing that correctly placed GRL constraints can reduce leakage without an inherent quality
-    penalty.
+  summary: A gradient reversal layer (or equivalent adversarial classifier) actively penalizes a representation for retaining predictable information about an attribute it should not encode, such as speaker identity in an emotion embedding or pitch in a content token. Q1 adds depression-cue, accent, and speaker–emotion ablations showing that correctly placed GRL constraints can reduce leakage without an inherent quality penalty.
   papers:
   - '2403.03100'
   - '2412.04724'
@@ -7627,30 +8236,22 @@ method_families:
   - '2601.00303'
   - '2601.04233'
   - '2603.22252'
+  - '2605.00777'
   open_questions:
-  - Why does GRL-based disentanglement measurably degrade perceptual quality in some systems (PeriodCodec)
-    but not others (StableVC, MaestroEVC), and is this attributable to the target attribute (pitch vs.
-    timbre/emotion), the training curriculum, or the strength of the adversarial penalty?
+  - Why does GRL-based disentanglement measurably degrade perceptual quality in some systems (PeriodCodec) but not others (StableVC, MaestroEVC), and is this attributable to the target attribute (pitch vs. timbre/emotion), the training curriculum, or the strength of the adversarial penalty?
 - id: mutual_information_minimization
   name: Mutual-Information-Minimization-Based Disentanglement
-  summary: An explicit information-theoretic objective, such as a vCLUB or variational mutual-information
-    upper bound, is minimized between attribute representations during training, directly targeting statistical
-    independence rather than relying on adversarial classification.
+  summary: An explicit information-theoretic objective, such as a vCLUB or variational mutual-information upper bound, is minimized between attribute representations during training, directly targeting statistical independence rather than relying on adversarial classification.
   papers:
   - interspeech-2025-0464
   - interspeech-2025-1101
   - '2510.01722'
   - '2511.12074'
   open_questions:
-  - Only two papers in this concept use MI minimization as their primary disentanglement objective; does
-    this remain a niche technique relative to GRL and orthogonality constraints, or is broader adoption
-    limited primarily by the added implementation and tuning complexity of MI estimators?
+  - Only two papers in this concept use MI minimization as their primary disentanglement objective; does this remain a niche technique relative to GRL and orthogonality constraints, or is broader adoption limited primarily by the added implementation and tuning complexity of MI estimators?
 - id: orthogonality_constraint_disentanglement
   name: Orthogonality-Constraint-Based Disentanglement
-  summary: Attribute embedding spaces are explicitly regularized to be geometrically orthogonal, via a
-    cross-dot-product or similar loss, or are found to occupy naturally orthogonal subspaces within a
-    shared pretrained representation. Q1 extends geometric separation through prototype subspaces, null-space
-    weight editing, and direct embedding-space constraints.
+  summary: Attribute embedding spaces are explicitly regularized to be geometrically orthogonal, via a cross-dot-product or similar loss, or are found to occupy naturally orthogonal subspaces within a shared pretrained representation. Q1 extends geometric separation through prototype subspaces, null-space weight editing, and direct embedding-space constraints.
   papers:
   - '2508.02038'
   - '2509.09201'
@@ -7662,19 +8263,10 @@ method_families:
   - '2601.17086'
   - '2603.22252'
   open_questions:
-  - LinearVC finds orthogonal content-speaker subspaces occur naturally within pretrained SSL representations
-    without any imposed loss; does this mean explicit orthogonality losses in other systems are formalizing
-    a structure the representation would develop anyway, or are they doing genuine additional work?
+  - LinearVC finds orthogonal content-speaker subspaces occur naturally within pretrained SSL representations without any imposed loss; does this mean explicit orthogonality losses in other systems are formalizing a structure the representation would develop anyway, or are they doing genuine additional work?
 - id: rvq_semantic_acoustic_distillation
   name: Hierarchical RVQ / Codec Semantic-Acoustic Distillation
-  summary: A neural codec's residual quantizer layers are functionally specialized, typically by distilling
-    semantic or linguistic supervision from SSL features or ASR into the first codebook while leaving
-    later layers to capture acoustic and speaker detail. This is the largest codec-level family and traces
-    its lineage to AudioLM's semantic/acoustic token split and SpeechTokenizer's per-layer distillation;
-    several later members (VibeVoice, PerformSinger) inherit this pattern from an earlier system rather
-    than modifying it, and WavTokenizer and AnCoGen provide direct complicating evidence that the split
-    is incomplete or degrades under certain conditions. Q1 adds an explicitly supervised dual-stream tokenizer
-    with a recombination objective that tests whether the decoder respects stream separation.
+  summary: A neural codec's residual quantizer layers are functionally specialized, typically by distilling semantic or linguistic supervision from SSL features or ASR into the first codebook while leaving later layers to capture acoustic and speaker detail. This is the largest codec-level family and traces its lineage to AudioLM's semantic/acoustic token split and SpeechTokenizer's per-layer distillation; several later members (VibeVoice, PerformSinger) inherit this pattern from an earlier system rather than modifying it, and WavTokenizer and AnCoGen provide direct complicating evidence that the split is incomplete or degrades under certain conditions. Q1 adds an explicitly supervised dual-stream tokenizer with a recombination objective that tests whether the decoder respects stream separation.
   papers:
   - 2025.findings-naacl.130
   - '2209.03143'
@@ -7698,17 +8290,12 @@ method_families:
   - '2510.00981'
   - '2510.15227'
   - '2601.09239'
+  - '2606.04418'
   open_questions:
-  - Does the semantic-acoustic split degrade at very low frame rates or very low bitrates, as AnCoGen
-    and MBCodec both suggest, and is there a principled floor below which hierarchical RVQ disentanglement
-    breaks down regardless of distillation strength?
+  - Does the semantic-acoustic split degrade at very low frame rates or very low bitrates, as AnCoGen and MBCodec both suggest, and is there a principled floor below which hierarchical RVQ disentanglement breaks down regardless of distillation strength?
 - id: asr_text_alignment_disentanglement
   name: ASR / Text-Alignment-Based Content Isolation
-  summary: Content representations are aligned to ASR outputs, phoneme sequences, or speaker-independent
-    text embeddings via CTC, monotonic alignment search, or ASR-loss backpropagation, rather than distilled
-    from generic self-supervised features, on the premise that linguistic supervision more directly removes
-    non-content information. Q1 adds multilingual phonetic alignment, ASR-constrained semantic streams,
-    and evidence that ASR supervision can remove accent information needed downstream.
+  summary: Content representations are aligned to ASR outputs, phoneme sequences, or speaker-independent text embeddings via CTC, monotonic alignment search, or ASR-loss backpropagation, rather than distilled from generic self-supervised features, on the premise that linguistic supervision more directly removes non-content information. Q1 adds multilingual phonetic alignment, ASR-constrained semantic streams, and evidence that ASR supervision can remove accent information needed downstream.
   papers:
   - 2025.acl-long.87
   - '2506.23325'
@@ -7722,17 +8309,12 @@ method_families:
   - '2601.04233'
   - '2601.09239'
   - '2601.19786'
+  - '2601.19781'
   open_questions:
-  - Does the reported advantage of ASR/text-alignment supervision over SSL distillation hold on public,
-    open codecs, or is it currently confounded by proprietary training-data scale in the papers reporting
-    it (SemAlign, XY-Tokenizer)?
+  - Does the reported advantage of ASR/text-alignment supervision over SSL distillation hold on public, open codecs, or is it currently confounded by proprietary training-data scale in the papers reporting it (SemAlign, XY-Tokenizer)?
 - id: discrete_bottleneck_disentanglement
   name: Discrete / Scalar Quantization Bottleneck as Implicit Disentanglement
-  summary: Constraining a representation through a small VQ vocabulary, finite scalar quantization, or
-    a differentiable scalar-quantization bottleneck is used as an implicit information bottleneck that
-    strips non-essential (typically speaker or acoustic-detail) information, without a dedicated adversarial
-    or distillation loss targeting that attribute. Q1 shows that representation layer and supervision
-    dominate codebook size in determining which accent, speaker, and phonetic attributes survive quantization.
+  summary: Constraining a representation through a small VQ vocabulary, finite scalar quantization, or a differentiable scalar-quantization bottleneck is used as an implicit information bottleneck that strips non-essential (typically speaker or acoustic-detail) information, without a dedicated adversarial or distillation loss targeting that attribute. Q1 shows that representation layer and supervision dominate codebook size in determining which accent, speaker, and phonetic attributes survive quantization.
   papers:
   - '2502.07243'
   - '2503.01710'
@@ -7744,16 +8326,15 @@ method_families:
   - '2510.25566'
   - '2601.09239'
   - '2601.19786'
+  - '2604.11424'
+  - '2601.19781'
+  - '2602.00594'
+  - '2605.23373'
   open_questions:
-  - Is bottleneck size the primary lever for the quality/disentanglement trade-off across this family,
-    or do the specific quantization scheme (VQ vs. FSQ vs. SimVQ) and codebook-collapse mitigations matter
-    as much as vocabulary size itself?
+  - Is bottleneck size the primary lever for the quality/disentanglement trade-off across this family, or do the specific quantization scheme (VQ vs. FSQ vs. SimVQ) and codebook-collapse mitigations matter as much as vocabulary size itself?
 - id: signal_level_prosody_decomposition
   name: Explicit Signal-Level Prosody/Pitch Decomposition
-  summary: Prosodic sub-attributes, most often F0, are decomposed at the signal level, through periodic-component
-    injection, discrete wavelet transform, or mutual-information-guided prosody-timbre separation, rather
-    than relying on a learned representation to separate them implicitly. Q1 adds phonological accent
-    rules, pitch–creak decorrelation, and explicit causal mediation through duration, pitch, and energy.
+  summary: Prosodic sub-attributes, most often F0, are decomposed at the signal level, through periodic-component injection, discrete wavelet transform, or mutual-information-guided prosody-timbre separation, rather than relying on a learned representation to separate them implicitly. Q1 adds phonological accent rules, pitch–creak decorrelation, and explicit causal mediation through duration, pitch, and energy.
   papers:
   - '2507.20091'
   - interspeech-2025-0347
@@ -7766,17 +8347,13 @@ method_families:
   - '2601.14417'
   - '2602.14686'
   - '2603.11683'
+  - '2605.12310'
+  - '2606.17126'
   open_questions:
-  - Signal-level pitch decomposition methods in this family report success where representation-level
-    disentanglement methods elsewhere in the concept (GRL, generic SSL distillation) report failure on
-    pitch specifically; is signal-level decomposition a structurally more reliable route to pitch disentanglement,
-    or do current representation-level methods simply lack an equivalent dedicated mechanism?
+  - Signal-level pitch decomposition methods in this family report success where representation-level disentanglement methods elsewhere in the concept (GRL, generic SSL distillation) report failure on pitch specifically; is signal-level decomposition a structurally more reliable route to pitch disentanglement, or do current representation-level methods simply lack an equivalent dedicated mechanism?
 - id: data_training_recipe_disentanglement
   name: Data-Level / Training-Recipe Disentanglement
-  summary: Disentanglement is achieved primarily through data augmentation, perturbation, decoupled training-pair
-    construction, or self-distillation on synthetically perturbed data, rather than through a new architectural
-    component or loss function. Q1 adds counterfactual augmentation, recombination training, targeted
-    data decorrelation, correlated-attribute perturbation, and post-hoc self-augmentation.
+  summary: Disentanglement is achieved primarily through data augmentation, perturbation, decoupled training-pair construction, or self-distillation on synthetically perturbed data, rather than through a new architectural component or loss function. Q1 adds counterfactual augmentation, recombination training, targeted data decorrelation, correlated-attribute perturbation, and post-hoc self-augmentation.
   papers:
   - '2406.02430'
   - '2411.09943'
@@ -7800,17 +8377,13 @@ method_families:
   - '2602.14686'
   - '2603.05977'
   - '2603.22252'
+  - iclr-2026-F7GmbfyVg9
+  - '2605.12310'
   open_questions:
-  - ReWind reports substantial variance in the effectiveness of augmentation-based speaker disentanglement
-    across backbone architectures; is data-level disentanglement backbone-agnostic in principle, or does
-    it require re-validation for each new generative architecture it is applied to?
+  - ReWind reports substantial variance in the effectiveness of augmentation-based speaker disentanglement across backbone architectures; is data-level disentanglement backbone-agnostic in principle, or does it require re-validation for each new generative architecture it is applied to?
 - id: ssl_statistical_normalization_disentanglement
   name: SSL-Representation Statistical & Normalization-Based Disentanglement
-  summary: Disentanglement is achieved by exploiting or lightly manipulating the existing statistical
-    or geometric structure of pretrained self-supervised representations, for example dimensionality reduction,
-    instance normalization of residual statistics, or subspace projection, rather than training a new
-    disentangling objective from scratch. Q1 adds null-space editing, dynamic speaker-direction projection,
-    activation steering, token-layer selection, and contrastive prosody refinement.
+  summary: Disentanglement is achieved by exploiting or lightly manipulating the existing statistical or geometric structure of pretrained self-supervised representations, for example dimensionality reduction, instance normalization of residual statistics, or subspace projection, rather than training a new disentangling objective from scratch. Q1 adds null-space editing, dynamic speaker-direction projection, activation steering, token-layer selection, and contrastive prosody refinement.
   papers:
   - '2104.00355'
   - interspeech-2025-0438
@@ -7822,110 +8395,63 @@ method_families:
   - '2603.05977'
   - '2601.19786'
   - '2604.01247'
+  - '2601.19781'
+  - '2602.00594'
   open_questions:
-  - Is the proportional timbre/content signal distribution found in SSL embedding dimensions (SVC) a general
-    property of self-supervised speech models, or specific to the particular pretraining objective and
-    model family tested?
+  - Is the proportional timbre/content signal distribution found in SSL embedding dimensions (SVC) a general property of self-supervised speech models, or specific to the particular pretraining objective and model family tested?
 reassessment_queue:
 - id: explicit_multiencoder_factorization
   type: method_family
-  reason: This is by far the largest and most heterogeneous family in the concept (30 papers spanning
-    FACodec-lineage codecs, adapter-based speaker/style splits, and attribute-specific dedicated encoders
-    for accent, articulation, and likability, plus several papers that only inherit an earlier system's
-    factorization without modifying it); it risks becoming a catch-all rather than a coherent architectural
-    pattern.
-  trigger: A future integration pass finds the family's members no longer share a clearly identifiable
-    common mechanism (a dedicated per-attribute representation or encoder), or a natural sub-family (e.g.
-    accent-specific, articulatory, or adapter-based encoders) has grown large enough to warrant its own
-    family.
+  reason: This is by far the largest and most heterogeneous family in the concept (30 papers spanning FACodec-lineage codecs, adapter-based speaker/style splits, and attribute-specific dedicated encoders for accent, articulation, and likability, plus several papers that only inherit an earlier system's factorization without modifying it); it risks becoming a catch-all rather than a coherent architectural pattern.
+  trigger: A future integration pass finds the family's members no longer share a clearly identifiable common mechanism (a dedicated per-attribute representation or encoder), or a natural sub-family (e.g. accent-specific, articulatory, or adapter-based encoders) has grown large enough to warrant its own family.
   due: 2026-10
   current_assessment: influential
   watch_for:
-  - Growth of the accent/articulation/likability-specific subset to 5+ papers, which would justify splitting
-    into a dedicated attribute-specific conditioning family.
-  - A survey or benchmark paper directly comparing explicit multi-encoder factorization against the other
-    9 families on matched systems.
+  - Growth of the accent/articulation/likability-specific subset to 5+ papers, which would justify splitting into a dedicated attribute-specific conditioning family.
+  - A survey or benchmark paper directly comparing explicit multi-encoder factorization against the other 9 families on matched systems.
 - id: disentanglement_oriented_codecs_fail_on_pitch
   type: claim_status
-  reason: AnCoGen's finding that disentanglement-trained codecs including SpeechTokenizer- and Mimi-style
-    designs fail on pitch is a strong, direct claim, but the contradicting evidence (PACE, VibeSVC, PromptEVC)
-    all use dedicated signal-level F0 mechanisms rather than the generic representation-level disentanglement
-    AnCoGen evaluated, so the two bodies of evidence may not be in genuine conflict.
-  trigger: A paper applying signal-level F0 decomposition inside one of the specific codecs AnCoGen evaluated
-    (SpeechTokenizer, Mimi, EnCodec) and re-testing pitch separability, or conversely a generic representation-level
-    method achieving clean pitch separation without dedicated signal-level machinery.
+  reason: AnCoGen's finding that disentanglement-trained codecs including SpeechTokenizer- and Mimi-style designs fail on pitch is a strong, direct claim, but the contradicting evidence (PACE, VibeSVC, PromptEVC) all use dedicated signal-level F0 mechanisms rather than the generic representation-level disentanglement AnCoGen evaluated, so the two bodies of evidence may not be in genuine conflict.
+  trigger: A paper applying signal-level F0 decomposition inside one of the specific codecs AnCoGen evaluated (SpeechTokenizer, Mimi, EnCodec) and re-testing pitch separability, or conversely a generic representation-level method achieving clean pitch separation without dedicated signal-level machinery.
   due: 2027-01
   current_assessment: contested
   watch_for:
-  - Direct pitch-leakage probes (not just downstream VC/EVC quality) applied to both signal-level and
-    representation-level disentanglement methods on the same evaluation protocol.
+  - Direct pitch-leakage probes (not just downstream VC/EVC quality) applied to both signal-level and representation-level disentanglement methods on the same evaluation protocol.
 - id: '2508.16332'
   type: paper_role
-  reason: Vevo2's information-bottleneck content-style tokenizer follows the same pattern as the discrete_bottleneck_disentanglement
-    family (Vevo, VoxCPM, SparkTTS), but the paper's own description states the mechanism is not directly
-    ablated; it was assigned to that family this round on architectural grounds pending clearer evidence.
-  trigger: A follow-up paper or an updated version of Vevo2 that directly ablates the content-style tokenizer's
-    disentanglement quality.
+  reason: Vevo2's information-bottleneck content-style tokenizer follows the same pattern as the discrete_bottleneck_disentanglement family (Vevo, VoxCPM, SparkTTS), but the paper's own description states the mechanism is not directly ablated; it was assigned to that family this round on architectural grounds pending clearer evidence.
+  trigger: A follow-up paper or an updated version of Vevo2 that directly ablates the content-style tokenizer's disentanglement quality.
   due: 2026-10
   current_assessment: minor
   watch_for:
-  - A dedicated ablation isolating the information bottleneck's contribution to timbre exclusion in Vevo2
-    or a successor system.
+  - A dedicated ablation isolating the information bottleneck's contribution to timbre exclusion in Vevo2 or a successor system.
 - id: objective_metrics_dont_predict_subjective_disentanglement_quality
   type: claim_status
-  reason: Only three papers (AccentBox, DiViSe, SNCR) directly support this cluster, each in a different
-    sub-domain (accent conditioning, video-to-speech, zero-shot VC); it is marked emerging rather than
-    strongly_supported pending replication within a single sub-domain.
-  trigger: Two or more additional papers within the same sub-domain (e.g. two more zero-shot VC papers,
-    or two more accent-conditioning papers) independently reporting objective/subjective disagreement.
+  reason: Only three papers (AccentBox, DiViSe, SNCR) directly support this cluster, each in a different sub-domain (accent conditioning, video-to-speech, zero-shot VC); it is marked emerging rather than strongly_supported pending replication within a single sub-domain.
+  trigger: Two or more additional papers within the same sub-domain (e.g. two more zero-shot VC papers, or two more accent-conditioning papers) independently reporting objective/subjective disagreement.
   due: 2027-01
   current_assessment: emerging
   watch_for:
-  - A systematic study directly comparing objective disentanglement metrics (EER, classifier accuracy)
-    against controlled listening tests on the same set of systems.
+  - A systematic study directly comparing objective disentanglement metrics (EER, classifier accuracy) against controlled listening tests on the same set of systems.
 open_questions:
-- Most papers in this concept validate disentanglement indirectly, through downstream voice-conversion
-  similarity, WER, or classifier-proxy metrics, rather than a direct information-theoretic leakage probe
-  between representations; is a standardized direct-measurement protocol feasible, or does the field need
-  to accept indirect validation as the practical ceiling?
-- Pitch/F0 disentanglement appears to be a persistent weak point across nearly every architectural family
-  (GRL, RVQ distillation, MI minimization); does the field need a dedicated pitch-disentanglement benchmark
-  analogous to SLMTokBench or ProsodyBench for content/speaker separation?
-- The concept's ten identified method families are not mutually exclusive (14 of 100 papers combine two
-  mechanisms); is there a natural hierarchy, for example is architectural factorization a prerequisite
-  substrate onto which adversarial, orthogonality, or MI-based objectives are subsequently layered?
-- Speaker similarity is the attribute most frequently sacrificed across the disentanglement-reconstruction
-  fidelity trade-off cluster; is this because speaker identity is inherently harder to disentangle than
-  content or prosody, or because speaker-similarity metrics are simply more standardized and therefore
-  more consistently reported as a regression?
-- Which stream-separation designs preserve reconstruction fidelity while maintaining attribute isolation
-  under matched bitrate and model capacity?
-- Can a shared cross-source compositional benchmark compare leakage across speaker, emotion, prosody,
-  accent, and acoustic-environment controls?
-- Which causal or activation subspaces transfer across models, speakers, and attributes without requiring
-  backbone-specific layer and strength calibration?
-- How should disentanglement distinguish harmful spurious correlation from speaker-specific prosodic or
-  articulatory traits that should remain coupled?
+- Most papers in this concept validate disentanglement indirectly, through downstream voice-conversion similarity, WER, or classifier-proxy metrics, rather than a direct information-theoretic leakage probe between representations; is a standardized direct-measurement protocol feasible, or does the field need to accept indirect validation as the practical ceiling?
+- Pitch/F0 disentanglement appears to be a persistent weak point across nearly every architectural family (GRL, RVQ distillation, MI minimization); does the field need a dedicated pitch-disentanglement benchmark analogous to SLMTokBench or ProsodyBench for content/speaker separation?
+- The concept's ten identified method families are not mutually exclusive (14 of 100 papers combine two mechanisms); is there a natural hierarchy, for example is architectural factorization a prerequisite substrate onto which adversarial, orthogonality, or MI-based objectives are subsequently layered?
+- Speaker similarity is the attribute most frequently sacrificed across the disentanglement-reconstruction fidelity trade-off cluster; is this because speaker identity is inherently harder to disentangle than content or prosody, or because speaker-similarity metrics are simply more standardized and therefore more consistently reported as a regression?
+- Which stream-separation designs preserve reconstruction fidelity while maintaining attribute isolation under matched bitrate and model capacity?
+- Can a shared cross-source compositional benchmark compare leakage across speaker, emotion, prosody, accent, and acoustic-environment controls?
+- Which causal or activation subspaces transfer across models, speakers, and attributes without requiring backbone-specific layer and strength calibration?
+- How should disentanglement distinguish harmful spurious correlation from speaker-specific prosodic or articulatory traits that should remain coupled?
+- Which matched intervention can measure content, speaker, accent, emotion, prosody, and nuisance leakage jointly without optimizing one probe at the expense of downstream quality?
+- How should architectural separation, bottlenecks, adversarial invariance, data perturbation, and signal-level decomposition be compared under the same codec, bitrate, and reconstruction budget?
 trend_notes:
-- The 2025 Interspeech proceedings contributed the single largest concentration of disentanglement-focused
-  papers in the corpus (over 35), with a marked shift toward emotion/style-speaker disentanglement in
-  voice conversion and TTS relative to the 2023-2024 focus on codec-level content-speaker separation.
-- Explicit signal-level prosody/pitch decomposition and prompt-based-leakage diagnosis are the most recent
-  (mid-to-late 2025) additions to the concept, suggesting the field's disentanglement frontier is moving
-  from coarse content/speaker/prosody separation toward finer-grained sub-attribute leakage (pitch sub-components,
-  prompt-derived style leakage).
-- ASR/text-alignment-based content isolation, as opposed to generic SSL-feature distillation, has grown
-  from a minority technique (SpeechTokenizer, 2023) to a recurring 2025 pattern across both TTS and VC
-  systems (SemAlign, XY-Tokenizer, TakinVC, QTTS, CAT-TTS/S3Codec).
-- Q4 2025 strengthens architectural semantic-acoustic stream separation as an alternative to adversarial
-  or mutual-information leakage objectives.
-- Q4 2025 evaluations increasingly test cross-source composition and per-attribute control, revealing
-  failures hidden by reconstruction and aggregate scores.
-- Disentanglement is broadening beyond speaker-content separation toward acoustic environment, multimodal
-  identity, non-human timbre, and independently guided style attributes.
-- Q1 2026 extends disentanglement from training-time objectives toward causal null-space, activation-direction,
-  and counterfactual interventions applied after pretraining.
-- 'Q1 GRL ablations narrow the quality dispute: leakage can fall without an inherent perceptual penalty
-  when the adversarial target and placement are well matched.'
-- Q1 evaluation increasingly relies on cross-source recombination, single-attribute substitution, token-layer
-  probing, and downstream generation rather than reconstruction alone.
+- The 2025 Interspeech proceedings contributed the single largest concentration of disentanglement-focused papers in the corpus (over 35), with a marked shift toward emotion/style-speaker disentanglement in voice conversion and TTS relative to the 2023-2024 focus on codec-level content-speaker separation.
+- Explicit signal-level prosody/pitch decomposition and prompt-based-leakage diagnosis are the most recent (mid-to-late 2025) additions to the concept, suggesting the field's disentanglement frontier is moving from coarse content/speaker/prosody separation toward finer-grained sub-attribute leakage (pitch sub-components, prompt-derived style leakage).
+- ASR/text-alignment-based content isolation, as opposed to generic SSL-feature distillation, has grown from a minority technique (SpeechTokenizer, 2023) to a recurring 2025 pattern across both TTS and VC systems (SemAlign, XY-Tokenizer, TakinVC, QTTS, CAT-TTS/S3Codec).
+- Q4 2025 strengthens architectural semantic-acoustic stream separation as an alternative to adversarial or mutual-information leakage objectives.
+- Q4 2025 evaluations increasingly test cross-source composition and per-attribute control, revealing failures hidden by reconstruction and aggregate scores.
+- Disentanglement is broadening beyond speaker-content separation toward acoustic environment, multimodal identity, non-human timbre, and independently guided style attributes.
+- Q1 2026 extends disentanglement from training-time objectives toward causal null-space, activation-direction, and counterfactual interventions applied after pretraining.
+- 'Q1 GRL ablations narrow the quality dispute: leakage can fall without an inherent perceptual penalty when the adversarial target and placement are well matched.'
+- Q1 evaluation increasingly relies on cross-source recombination, single-attribute substitution, token-layer probing, and downstream generation rather than reconstruction alone.
+- Q2 2026 disentanglement expands temporally smoothed bottlenecks, conflict-aware data recipes, language-invariant speaker embeddings, attribute-reserving quantization, supervised global/local codecs, and signal-level singing controls. Results continue to show that cleaner separation on one probe can reduce intelligibility, reconstruction, identity, or downstream generation quality.

@@ -1,6 +1,6 @@
 concept: diffusion-tts
-last_updated: '2026-11-13'
-paper_count: 62
+last_updated: '2026-11-30'
+paper_count: 74
 papers:
 - id: '2105.06337'
   published_date: "2021-05-13"
@@ -4300,10 +4300,717 @@ papers:
   caveats:
   - For diffusion-tts, this paper contributes medium-relevance evidence bounded to the ingested version and reported
     evaluation setting.
+- id: '2603.24116'
+  published_date: '2026-04-01'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  - evaluation
+  architecture:
+  - transformer-enc-dec
+  - VAE
+  - GAN
+  - diffusion
+  - flow-matching
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  - infrastructure
+  current_role: frontier_probe
+  method_family: []
+  claims:
+  - claim_id: objective_automatic_naturalness_predictors_e_g_utmos_style_mos_estimators
+    role: supports
+    claim: Objective automatic naturalness predictors (e.g. UTMOS-style MOS estimators) can rank systems differently than human listeners in direct listening tests.
+    source: §4.3, §5
+    evidence: Matcha-TTS scored highest on automatic UTMOS naturalness but was ranked only third by the 31-listener subjective panel for both naturalness and speaker similarity.
+    confidence: high
+    relevance: medium
+  - claim_id: word_error_rate_computed_via_automatic_speech_recognition_transcription_can
+    role: complicates
+    claim: Word Error Rate computed via automatic speech recognition transcription can misrepresent the intelligibility of TTS systems whose output contains recognizer-unfriendly artifacts.
+    source: §4.2.1, §5
+    evidence: VITS and Grad-TTS produced Whisper-transcription WERs frequently above 10%, yet none of the 31 listeners spontaneously reported intelligibility problems with these systems' audio.
+    confidence: high
+    relevance: medium
+  - claim_id: under_extreme_low_resource_speaker_adaptation_tens_of_seconds_of
+    role: refines
+    claim: Under extreme low-resource speaker adaptation (tens of seconds of target-speaker audio), architecture choice matters more than further increasing adaptation data or training iterations.
+    source: §4.2.6
+    evidence: With only 10 adaptation samples and 120 finetuning steps, FastPitch (WER 0.03, SPK-SIM 0.72, UTMOS 2.94) and Matcha-TTS (WER 0.05, SPK-SIM 0.87, UTMOS 2.98) already matched or exceeded their own higher-data baselines, while VITS and Grad-TTS required substantially more data and iterations to reach comparable quality.
+    confidence: high
+    relevance: medium
+  - claim_id: reported_ease_of_use_and_community_support_for_open_source
+    role: complicates
+    claim: Reported ease-of-use and community support for open-source TTS toolkits do not necessarily track their measured synthesis quality.
+    source: §4.1, Table 2, §4.3
+    evidence: Grad-TTS required manual patching of an incomplete monotonic-alignment module and unmerged multi-speaker fixes before it could be trained for a new language, and it ranked last in both objective and subjective quality among the four systems.
+    confidence: high
+    relevance: low
+  limitations: []
+  caveats:
+  - 'The authors select four widely-referenced open-source TTS architectures spanning different generative paradigms: FastPitch (non-autoregressive Transformer encoder-decoder with explicit phoneme-level F0 conditioning and a duration predictor), VITS (conditional VAE with normalizing flows and adversarial training, end-to-end waveform generation via monotonic alignment search), Grad-TTS (score-based diffusion decoder over Mel-spectrograms with monotonic alignment search), and Matcha-TTS (conditional'
+- id: '2604.03279'
+  published_date: '2026-04-07'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - diffusion
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - acceleration_evidence
+  - control_evidence
+  current_role: active_evidence
+  method_family:
+  - score_based_diffusion_synthesis
+  claims:
+  - claim_id: reduced_precision_execution_low_bit_mantissa_and_block_floating_point
+    role: supports
+    claim: Reduced-precision execution (low-bit mantissa and block-floating-point formats) can be applied to a diffusion-based TTS acoustic model and vocoder without perceptible loss in audio quality, provided precision reduction is selected per layer from empirical sensitivity analysis rather than applied uniformly.
+    source: §3.5, §3.6, §4.2, Table 2
+    evidence: Over 95% of layers ran under LoFi and more than 80% under BlockFloat8, yielding ~2x model size reduction while DNSMOS moved only from 3.872 (NVIDIA baseline) to 3.801 (Tenstorrent) and normalized WER stayed at 0.009.
+    confidence: high
+    relevance: high
+  - claim_id: standard_tensor_level_similarity_metrics_such_as_pearson_correlation_are
+    role: complicates
+    claim: Standard tensor-level similarity metrics such as Pearson correlation are not reliable indicators of perceptual audio quality when validating reduced-precision execution of continuous-signal generative speech models.
+    source: §3.4
+    evidence: Cross-device PCC of ~0.72 (GPU vs. CPU, identical weights) corresponded to perceptually indistinguishable audio, while a separate layer with PCC rounding to 1.0 produced audible degradation once run at reduced fidelity, taking over a month to isolate.
+    confidence: high
+    relevance: medium
+  - claim_id: diffusion_based_acoustic_models_accumulate_rounding_error_differently_from_autoregressive
+    role: supports
+    claim: Diffusion-based acoustic models accumulate rounding error differently from autoregressive, token-based language models, because their persistent latent state across denoising steps allows small per-step numerical perturbations to compound rather than reset at natural token boundaries.
+    source: §3.2
+    evidence: Layers with near-perfect intermediate correlation to higher-precision baselines still produced audible degradation once cumulative error across the multi-step denoising trajectory was accounted for.
+    confidence: high
+    relevance: high
+  - claim_id: coordinating_low_precision_arithmetic_with_explicit_hardware_level_data_movement
+    role: supports
+    claim: Coordinating low-precision arithmetic with explicit hardware-level data movement optimizations (on-chip weight multicast, SRAM-resident tiling, avoided DRAM round-trips) can substantially lower the accelerator cost of serving real-time TTS at a given throughput, beyond what precision reduction alone would deliver.
+    source: §4.3, §5.4, Table 3, Figure 2
+    evidence: At a fleet workload sized to sustain 550 concurrent 5-second TTS requests, estimated accelerator cost was ~$100K on NVIDIA L40S versus ~$27K-$37K on Tenstorrent P100/P150, a 3-4x reduction attributed jointly to BFP8/LoFi execution and NoC/SRAM co-design.
+    confidence: high
+    relevance: medium
+  limitations: []
+  caveats:
+  - The paper studies Lightning V2, an existing production diffusion-based TTS system (acoustic model plus neural vocoder) built by Smallest AI, co-optimized for Tenstorrent's Tensix core accelerators (P100/P150).
+- id: iclr-2026-0oXyMbPMtP
+  published_date: '2026-04-27'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: ICLR
+  task:
+  - TTS
+  architecture:
+  - diffusion
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  current_role: frontier_probe
+  method_family:
+  - score_based_diffusion_synthesis
+  claims:
+  - claim_id: state_space_sequence_models_can_replace_attention_throughout_the_inference
+    role: supports
+    claim: State-space sequence models can replace attention throughout the inference-time conditioning path of non-autoregressive TTS without loss of naturalness or intelligibility.
+    source: §5.1, Table 1, Table 4; §A.1, Table 9
+    evidence: Under an identical StyleTTS2 diffusion decoder and vocoder, the SSM-only conditioner matches StyleTTS2 on LJSpeech WER (6.52% vs. 6.50%) and F0 RMSE and slightly exceeds it on MOS-N for unseen LibriTTS speakers (4.22 vs. 4.15), with a 21M-parameter encoder against 42M.
+    confidence: high
+    relevance: medium
+  - claim_id: efficiency_gains_in_the_text_and_prosody_conditioning_encoders_yield
+    role: complicates
+    claim: Efficiency gains in the text and prosody conditioning encoders yield only small end-to-end speed improvements when an iterative diffusion decoder remains in the pipeline.
+    source: §5, §D.4, Table 15, Table 4
+    evidence: The diffusion decoder accounts for 54.2% of per-utterance runtime against 31.4% for the Mamba encoder stack, so a 1.6× encoder throughput gain translates to an LJSpeech RTF change of only 0.0174 → 0.0169.
+    confidence: high
+    relevance: high
+  - claim_id: simply_swapping_attention_for_a_bidirectional_ssm_is_not_enough
+    role: refines
+    claim: Simply swapping attention for a bidirectional SSM is not enough to sustain long-form prosody; how the two scan directions are fused and how style modulates the encoder matter more than removing attention.
+    source: §5.4, Table 8; §B.6, Table 12
+    evidence: On long-form LJSpeech, concat-only fusion reaches MOS-long 3.64 against 4.16 for gated fusion plus AdaLN, with pitch RMSE 2.89 vs. 1.92 Hz. Removing inference-time attention alone (Hybrid-Mamba → concat-only Bi-Mamba) gives much smaller changes.
+    confidence: high
+    relevance: low
+  - claim_id: linear_time_state_carrying_encoders_allow_chunked_streaming_synthesis_whose
+    role: supports
+    claim: Linear-time, state-carrying encoders allow chunked streaming synthesis whose quality approaches non-streaming quality once a short look-ahead is available.
+    source: §5.3, Table 5
+    evidence: With a causal Uni-Mamba carrying state across chunks on 2-6 minute passages, WER falls from 11.2% at 0.25 s look-ahead to 7.3% at 2.0 s, and MOS rises from 3.74 to 3.91. Boundary artifacts mostly disappear at L ≥ 0.5 s.
+    confidence: high
+    relevance: low
+  - claim_id: long_form_naturalness_separates_tts_conditioning_architectures_more_clearly_than
+    role: supports
+    claim: Long-form naturalness separates TTS conditioning architectures more clearly than short-utterance evaluation does.
+    source: §5.2, Table 3
+    evidence: The MOS gap between the SSM-only system and StyleTTS2 is 0.07 on segments of 10 s or less but 0.25 on segments over 60 s (4.16 vs. 3.91).
+    confidence: high
+    relevance: medium
+  limitations:
+  - The diffusion decoder is the main latency source and is left unchanged. Whether SSM-only conditioning helps with flow-matching or single-step decoders is not tested.
+  - All baselines are re-trained inside the authors' own codebase and most subjective gains over StyleTTS2 fall within roughly 0.1 MOS. Zero-shot (VCTK) and cross-lingual (CSS10) tables compare only against VITS and StyleTTS2, not the protocol-matched Mamba controls. The improvements therefore rest on small margins under one implementation.
+  - The training data is small and English-only (LJSpeech plus LibriTTS, about 270 hours). Cross-lingual CSS10 results come from an English-trained model with language-tagged phonemization, not from multilingual training, and stress errors on long German compounds remain.
+  - AdaLN supplies a global style vector only. The paper states that MVC does not target fine-grained emotion or prosody control.
+  caveats:
+  - The diffusion decoder still takes 54.2% of per-utterance runtime against 31.4% for the encoder stack, so end-to-end RTF gains are small.
+- id: iclr-2026-FihSkzyxdv
+  published_date: '2026-04-27'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: ICLR
+  task:
+  - TTS
+  architecture:
+  - hybrid
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  current_role: frontier_probe
+  method_family:
+  - latent_diffusion_synthesis
+  - autoregressive_diffusion_hybrids
+  claims:
+  - claim_id: continuous_latent_tokenizers_at_very_low_frame_rates_can_match
+    role: supports
+    claim: Continuous latent tokenizers at very low frame rates can match or exceed far higher-rate discrete codecs on perceptual reconstruction quality.
+    source: §4.3, Table 3; Appendix D, Table 7
+    evidence: The 7.5 Hz sigma-VAE acoustic tokenizer reaches PESQ 3.068 and UTMOS 4.181 on LibriTTS test-clean, above EnCodec and DAC at 400 to 600 tokens/s and WavTokenizer at 75 tokens/s, though its STOI (0.828) trails most baselines, which the authors attribute to unenhanced podcast training data.
+    confidence: high
+    relevance: medium
+  - claim_id: in_autoregressive_generation_over_acoustic_latents_feeding_back_content_aligned
+    role: supports
+    claim: In autoregressive generation over acoustic latents, feeding back content-aligned semantic features keeps intelligibility stable as the number of speakers in a long dialogue grows, whereas a single shared latent for content and acoustics sacrifices speaker similarity.
+    source: §4.2, Table 2; Appendix B, Table 5
+    evidence: Acoustic-only input reaches WER 1.06 for one speaker but 13.74 for three speakers (6.22 overall); the hybrid input gives 1.84 overall at SIM-O 0.64; a coupled single-encoder tokenizer reaches WER 3.55 but SIM-O 0.45.
+    confidence: high
+    relevance: medium
+  - claim_id: embedding_based_speaker_similarity_diverges_from_human_similarity_judgements_in
+    role: complicates
+    claim: Embedding-based speaker similarity diverges from human similarity judgements in long-form conversational speech, partly because it rewards reproducing the prompt's recording conditions.
+    source: Appendix I, Table 11; §4.2, Figure 3; Appendix J, Figure 6
+    evidence: Concatenated CosyVoice 2 scores higher SIM-O than VibeVoice-1.5B (0.68 vs. 0.55) while human raters score VibeVoice higher on similarity (3.66 vs. 3.15); SIM-O also falls with more denoising steps as the output loses the prompt's background noise and reverberation.
+    confidence: high
+    relevance: medium
+  - claim_id: scaling_the_llm_backbone_in_an_llm_plus_diffusion_head
+    role: supports
+    claim: Scaling the LLM backbone in an LLM-plus-diffusion-head speech generator improves both perceived quality and speaker similarity.
+    source: §4.2, Tables 1 and 2
+    evidence: Moving from 1.5B to 7B raises the average subjective score from 3.54 to 3.76 and, on VibeVoice-Eval Short, lowers overall WER from 2.11 to 0.66 and raises SIM-O from 0.59 to 0.75 at the same 32K context.
+    confidence: high
+    relevance: high
+  - claim_id: training_on_longer_contexts_does_not_uniformly_improve_robustness_on
+    role: complicates
+    claim: Training on longer contexts does not uniformly improve robustness on longer generations.
+    source: §4.1, Table 2
+    evidence: Extending the 1.5B model from 32K to 64K training context lowers overall WER on the 0 to 12 minute subset (2.11 to 1.22) but raises it on the 12 to 30 minute subset (1.33 to 1.55).
+    confidence: high
+    relevance: low
+  limitations: []
+  caveats:
+  - VibeVoice is a next-token diffusion system in the style of LatentLM.
+- id: iclr-2026-eLsEjjFODE
+  published_date: '2026-04-27'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: ICLR
+  task:
+  - TTS
+  architecture:
+  - diffusion
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  current_role: frontier_probe
+  method_family:
+  - score_based_diffusion_synthesis
+  claims:
+  - claim_id: initializing_speech_to_speech_generative_models_from_a_pre_trained
+    role: supports
+    claim: Initializing speech-to-speech generative models from a pre-trained TTS model accelerates convergence and improves output quality, with the largest gains on tasks that require separating overlapping content.
+    source: §4, Figure 2
+    evidence: TTS initialization reaches random-init validation loss 4x faster for enhancement and 8x faster for target-speaker separation; separation WER drops from 17.8% to 8.5% and MCD from 22.95 to 4.46, while enhancement gains are marginal (PESQ 2.07 to 2.10, unchanged WER).
+    confidence: high
+    relevance: medium
+  - claim_id: multi_task_fine_tuning_of_a_tts_model_on_speech
+    role: supports
+    claim: Multi-task fine-tuning of a TTS model on speech-to-speech processing tasks can improve zero-shot TTS naturalness and speaker similarity rather than diluting it, at a small intelligibility cost.
+    source: §8, Table 1, Table 2
+    evidence: Relative to its own 419M TTS initialization, the multi-task model gains +0.22 MOS-Q, +0.13 MOS-N, +0.36 MOS-VS, +0.32 MOS-SS, and +0.05 speaker similarity on LibriSpeech test-clean, while WER rises from 3.32% to 3.57%; speech-editing MOS stays at parity with the baseline.
+    confidence: high
+    relevance: medium
+  - claim_id: when_composing_a_text_to_speech_diffusion_model_with_another
+    role: refines
+    claim: When composing a text-to-speech diffusion model with another conditional diffusion model, using the TTS model's classifier-free guidance difference as a content guide preserves the other model's acoustic fidelity better than averaging the two scores.
+    source: §6, §8, Table 6, Figure 4
+    evidence: With gold transcripts on enhancement, score averaging lowers WER to 3.4% but worsens PESQ (2.00 to 1.88) and MCD (4.83 to 5.24), while TC-CFG reaches WER 2.1% with PESQ 2.06 and unchanged MCD; a 1D Gaussian mixture simulation shows averaging smears samples toward the TTS prior.
+    confidence: high
+    relevance: high
+  - claim_id: generative_speech_restoration_models_trained_on_limited_paired_data_can
+    role: complicates
+    claim: Generative speech restoration models trained on limited paired data can lose linguistic content relative to their own degraded input, so perceptual quality gains do not imply content preservation.
+    source: §8, Table 3
+    evidence: Without transcript guidance, SpeechOp's enhancement output has 8.1% WER against 3.3% for the unprocessed noisy input, despite a MOS of 3.93 versus 1.78; ASR-transcript guidance (ITC) is needed to bring WER to 2.9%.
+    confidence: high
+    relevance: medium
+  - claim_id: signal_level_metrics_can_strongly_disagree_with_human_ratings_for
+    role: complicates
+    claim: Signal-level metrics can strongly disagree with human ratings for generative speech separation, ranking generative systems far below mask-based separators that listeners rate lower.
+    source: §8, Table 4, Table 5
+    evidence: SpeechOp beats SepFormer variants on pooled MOS (3.57 vs at most 3.28) but scores SI-SDRi 0.23 dB versus 11.86 dB and WER 11.1% versus 4.4% on WSJ0-2Mix.
+    confidence: high
+    relevance: medium
+  limitations:
+  - Without transcripts, separation WER (11.1%) is far worse than SepFormer (4.4%), and objective separation fidelity is very low, so content and mixture consistency rely heavily on transcript guidance.
+  - ITC inherits ASR errors; the paper argues TC-CFG tolerates them but does not report results stratified by ASR error rate, and guidance only activates above a logSNR threshold chosen empirically.
+  - TTS comparisons are not data-controlled, and the strongest baseline (DiTTo-TTS) still outperforms SpeechOp on WER, speaker similarity, and every MOS dimension.
+  - The system is English-only; cross-lingual extension and voice conversion via TC-CFG are proposed but untested. Code availability is not stated.
+  caveats:
+  - Sampling uses SDE-DPM-Solver++(2M) with 256 steps.
+- id: '2602.02591'
+  published_date: '2026-05-03'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: ICASSP
+  task:
+  - TTS
+  architecture:
+  - diffusion
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - architecture_variant
+  - control_evidence
+  - infrastructure
+  current_role: minor
+  method_family:
+  - latent_diffusion_synthesis
+  claims:
+  - claim_id: cross_modal_visual_conditioning_can_jointly_control_both_speaker_timbre
+    role: supports
+    claim: Cross-modal visual conditioning can jointly control both speaker timbre and environmental acoustics in speech synthesis when the architecture explicitly decouples these two attributes into separate representation spaces.
+    source: §3.3, Table 1
+    evidence: The D-MSVA module's separate Timbre-Value and Sound-Value memory banks, trained with reconstruction, attention-alignment, and contrastive consistency losses, yield MOS-TI 3.08 and MOS-SC 4.30 versus 1.75 and 2.56 for the entangled VoiceLDM baseline.
+    confidence: high
+    relevance: medium
+  - claim_id: programmatically_paired_generation_driving_a_text_to_image_model_and
+    role: supports
+    claim: Programmatically paired generation, driving a text-to-image model and a text-to-audio model from the same textual prompt, can produce large-scale multimodal training data with high cross-modal semantic alignment without recording real audiovisual scenes.
+    source: §2.1
+    evidence: The Vivid-210K pretraining split, built via paired FLUX.1 and Stable Audio Open generation from shared prompts, achieves a 98.6% automatic scene-matching rate and a 95.4% expert-rated audiovisual consistency rate.
+    confidence: high
+    relevance: medium
+  - claim_id: decoupled_memory_bank_alignment_modules_trained_with_contrastive_attribute_consistency
+    role: supports
+    claim: Decoupled memory-bank alignment modules trained with contrastive attribute-consistency losses outperform simple concatenation or standard cross-attention fusion for cross-modal (visual-to-audio) conditioning.
+    source: §3.4, Table 2
+    evidence: Ablating D-MSVA against ConcatFusion and Attn-Fusion under an otherwise identical pipeline shows D-MSVA achieving a 16.0% relative FAD improvement and a 9.5% relative KL improvement over the stronger Attn-Fusion variant.
+    confidence: high
+    relevance: medium
+  - claim_id: explicit_disentanglement_architectures_that_improve_controllability_and_most_fidelity_metrics
+    role: complicates
+    claim: Explicit disentanglement architectures that improve controllability and most fidelity metrics do not necessarily improve every automated cross-modal alignment metric.
+    source: §3.3
+    evidence: Despite leading VoiceLDM on WER, FAD, KL, and all four MOS dimensions, VividVoice scores slightly lower on CLAP cap (0.25 vs. 0.27), attributed to caption interference from non-sounding visual details rather than a genuine fidelity gap.
+    confidence: high
+    relevance: medium
+  - claim_id: the_representational_capacity_of_memory_bank_based_alignment_modules_trades
+    role: complicates
+    claim: 'The representational capacity of memory-bank-based alignment modules trades off against generation quality: more slots improve cross-modal alignment accuracy but can degrade downstream audio fidelity through overfitting.'
+    source: §3.4, Figure 3
+    evidence: Sweeping the D-MSVA memory bank slot count N shows CLAP cap improving with larger N, while FAD degrades once N exceeds 128, motivating the paper's choice of N=128 as a capacity/quality trade-off point.
+    confidence: high
+    relevance: medium
+  limitations: []
+  caveats:
+  - No total parameter count is reported and no discrete neural audio codec is used; the model operates on continuous VAE latents.
+- id: '2602.05770'
+  published_date: '2026-05-03'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: ICASSP
+  task:
+  - TTS
+  architecture:
+  - flow-matching
+  - diffusion
+  - GAN
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  - infrastructure
+  current_role: frontier_probe
+  method_family:
+  - score_based_diffusion_synthesis
+  - flow_and_consistency_alternatives
+  claims:
+  - claim_id: reference_audio_prompt_length_affects_zero_shot_speaker_similarity_with
+    role: supports
+    claim: Reference-audio-prompt length affects zero-shot speaker similarity, with shorter prompts producing measurably lower speaker-similarity scores even when the duration difference is small.
+    source: §3, Table 1
+    evidence: Shortening the reference prompt by roughly two seconds on average dropped SECS from 0.35 to 0.24 for F5-TTS and 0.19 to 0.14 for StyleTTS2 on the TITW-KSKT set.
+    confidence: high
+    relevance: medium
+  - claim_id: denoising_or_enhancing_the_reference_audio_prompt_at_inference_time
+    role: supports
+    claim: Denoising or enhancing the reference audio prompt at inference time improves perceptual audio-quality and intelligibility metrics for zero-shot TTS, even when the target voice itself originates from noisy, in-the-wild recordings.
+    source: §3, Table 2
+    evidence: UTMOS and DNSMOS Pro improved for both F5-TTS and StyleTTS2 on both TITW-KSKT and TITW-KSUT after Sidon enhancement of the prompt, and WER improved for both models, more markedly for StyleTTS2.
+    confidence: high
+    relevance: medium
+  - claim_id: enhancing_the_reference_audio_prompt_can_degrade_speaker_similarity_scores
+    role: complicates
+    claim: Enhancing the reference audio prompt can degrade speaker-similarity scores even as it improves audio quality and intelligibility, indicating a trade-off rather than a uniform benefit.
+    source: §3, Table 2
+    evidence: On TITW-KSKT, SECS decreased from 0.35 to 0.28 for F5-TTS and from 0.19 to 0.18 for StyleTTS2 after prompt enhancement, despite gains in UTMOS, DNSMOS, and WER.
+    confidence: high
+    relevance: medium
+  - claim_id: whether_enhancing_a_reference_speech_prompt_degrades_intelligibility_depends_on
+    role: refines
+    claim: Whether enhancing a reference speech prompt degrades intelligibility depends on the specific enhancement model's content-preservation properties, not enhancement as a general operation.
+    source: §3
+    evidence: The paper contrasts its Sidon-based enhancement, which did not degrade intelligibility, with a prior report of intelligibility degradation from MP-SENet-based prompt denoising, attributing the difference to MP-SENet's known content-preservation issues.
+    confidence: high
+    relevance: medium
+  - claim_id: fine_tuning_a_large_pretrained_zero_shot_tts_model_on
+    role: supports
+    claim: Fine-tuning a large pretrained zero-shot TTS model on a modest amount of in-the-wild data yields substantially better output quality and speaker similarity than training a smaller model of the same architecture from scratch on that same data.
+    source: §2, §3, Table 2
+    evidence: A 12-layer/16-head F5-TTS variant trained from scratch for 1M steps on TITW reached only 3.27 UTMOS and 0.10 SECS, versus 3.51 UTMOS and 0.35 SECS for the fine-tuned pretrained F5-TTS checkpoint on the same evaluation condition.
+    confidence: high
+    relevance: medium
+  limitations: []
+  caveats:
+  - 'Two backbone architectures are evaluated: F5-TTS, a flow-matching text-to-speech model, and StyleTTS2, a style-diffusion and adversarially trained model.'
+- id: '2605.17085'
+  published_date: '2026-05-03'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: ICASSP
+  task:
+  - TTS
+  - codec
+  architecture:
+  - VAE
+  - GAN
+  - diffusion
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  - infrastructure
+  current_role: frontier_probe
+  method_family:
+  - latent_diffusion_synthesis
+  claims:
+  - claim_id: continuous_latent_bottlenecks_scale_reconstruction_quality_with_bitrate_more_effectively
+    role: supports
+    claim: Continuous latent bottlenecks scale reconstruction quality with bitrate more effectively than residual vector quantization in otherwise matched audio autoencoders.
+    source: §4, Figure 1
+    evidence: On AudioSet, the Gaussian-bottleneck DAC-VAE lies below discrete DAC and EnCodec on the mel-loss vs bitrate curve at every rate tested. The authors note that discrete DAC uses quantizer dropout for multiple rates while each VAE is trained separately.
+    confidence: high
+    relevance: medium
+  - claim_id: better_autoencoder_reconstruction_does_not_translate_into_better_latent_diffusion
+    role: refines
+    claim: Better autoencoder reconstruction does not translate into better latent diffusion generation; downstream quality peaks at an intermediate latent bitrate.
+    source: §4, Table 2, Figure 1
+    evidence: For text-to-sound, the 11.56 kbps VAE is best on text-audio similarity (70.67) and KAD (1.70), while both the 7.65 kbps and 74.10 kbps VAEs score worse, even though reconstruction error falls steadily with bitrate.
+    confidence: high
+    relevance: high
+  - claim_id: the_latent_bitrate_that_suits_zero_shot_tts_can_differ
+    role: complicates
+    claim: The latent bitrate that suits zero-shot TTS can differ from the one that suits general audio generation, because less-regularized prompt latents let the generator copy information from the prompt.
+    source: §4, Table 3
+    evidence: On Seed-TTS test-en, the lowest-bitrate VAE (7.65 kbps) ties for the best WER (1.61) and, with the 11.56 kbps VAE, for the best speaker similarity (0.68). A high-bitrate VAE (74.10 kbps) matches that WER but sounded less natural and more monotonous on informal inspection, which the authors link to prompt-latent copying.
+    confidence: high
+    relevance: medium
+  - claim_id: wer_and_speaker_similarity_alone_can_miss_naturalness_and_prosody
+    role: complicates
+    claim: WER and speaker similarity alone can miss naturalness and prosody differences between TTS systems built on different latent spaces.
+    source: §4
+    evidence: The authors report that a high-bitrate VAE with low WER produced monotonous speech that the automatic metrics did not capture, and call for metrics that better reflect prosody and naturalness.
+    confidence: high
+    relevance: medium
+  - claim_id: regressing_the_vae_kl_term_to_a_target_value_makes
+    role: supports
+    claim: Regressing the VAE KL term to a target value makes the latent bitrate a controllable training hyperparameter, replacing manual tuning of the KL weight.
+    source: §2, §3.1, Table 2
+    evidence: With targets of 80 to 1280 (normalized), measured KL lands near the target (e.g. 132.63, 200.39, 341.26, 642.35, 1284.21), with the spread depending on the target-KL loss weight λ ∈ {1, 2, 10}.
+    confidence: high
+    relevance: medium
+  limitations:
+  - Reconstruction is evaluated only with mel loss on the AudioSet evaluation subset, which mixes speech, music and sound effects. There is no speech-only reconstruction test, and no PESQ, STOI, ViSQOL or listening test, so speech-specific codec quality is not directly measured.
+  - TTS evidence consists of one model size and one English test set, with no human ratings. The between-bitrate differences in WER (1.61 to 1.98) and speaker similarity (0.66 to 0.68) are small, and no variance is reported. The naturalness concern rests on informal inspection.
+  - The VAE and text-to-sound training data are proprietary, and no code or checkpoints are released, which limits reproducibility.
+  - The paper leaves open how model size, latent frame rate and latent dimension interact with a fixed bitrate budget, and how target-KL combines with semantic-alignment regularizers. The authors list these as future work.
+  caveats:
+  - It operates on 48 kHz audio with a 40 Hz latent.
+- id: '2605.25506'
+  published_date: '2026-05-03'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: ICASSP
+  task:
+  - TTS
+  architecture:
+  - GAN
+  - diffusion
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - acceleration_evidence
+  - control_evidence
+  current_role: active_evidence
+  method_family:
+  - adversarial_and_distilled_diffusion
+  claims:
+  - claim_id: iterative_refinement_with_a_lightweight_convolutional_generator_can_recover_multi
+    role: supports
+    claim: Iterative refinement with a lightweight convolutional generator can recover multi-speaker vocoding quality that a single-pass generator of the same family loses, while keeping CPU inference well under real time.
+    source: §4.2, Table 1, Figure 4
+    evidence: Single-pass WaveNeXt scores UTMOS 3.20 on LibriTTS-R, while the 4-iteration GAN-WaveNeXt 2 reaches UTMOS 4.04 and MOS 4.24 (ground truth 4.25) at CPU RTF 0.20, against 4.28 for WaveFit with the same iteration count.
+    confidence: high
+    relevance: medium
+  - claim_id: training_a_separate_denoiser_for_each_noise_level_range_is
+    role: supports
+    claim: Training a separate denoiser for each noise-level range is critical for few-step diffusion vocoders; a single shared denoiser at four steps loses much of the attainable quality.
+    source: §4.1 "Ablation study", Table 1
+    evidence: Without sub-modeling, the diffusion WaveNeXt variant reaches UTMOS 3.55 and MCD 7.34; with four independent sub-models it reaches UTMOS 3.87 and MCD 4.16, and FastDiff shows the same direction (UTMOS 3.50 to 3.78).
+    confidence: high
+    relevance: high
+  - claim_id: per_step_sub_models_trade_parameter_count_for_inference_speed
+    role: complicates
+    claim: Per-step sub-models trade parameter count for inference speed and quality, so fast iterative vocoders can be several times larger than single-pass GAN vocoders.
+    source: §4.2, Table 1
+    evidence: GAN-WaveNeXt 2 grows from 29.97M parameters at 2 iterations to 74.93M at 5, and Diff-WaveNeXt 2 has 57.68M, against 13.9M for HiFi-GAN V1 and 15.51M for WaveFit; the authors list this growth as a limitation.
+    confidence: high
+    relevance: medium
+  - claim_id: diffusion_vocoders_train_far_faster_than_gan_vocoders_but_at
+    role: refines
+    claim: Diffusion vocoders train far faster than GAN vocoders but, at very few steps, still trail them in perceived naturalness even when sharing a generator backbone.
+    source: §4.2, Table 2, Figure 4
+    evidence: Diff-WaveNeXt 2 trains in 32 GPU-hours vs 410 for GAN-WaveNeXt 2, but scores MOS 3.81 vs 4.24 (HiFi-GAN 4.04), although the two variants also differ in hop size (256 vs 300).
+    confidence: high
+    relevance: high
+  - claim_id: objective_vocoder_metrics_can_rank_systems_inconsistently_so_spectral_distortion
+    role: complicates
+    claim: Objective vocoder metrics can rank systems inconsistently, so spectral distortion and pitch error do not track each other or perceived quality.
+    source: §4.2, Table 1, Figure 4
+    evidence: HiFi-GAN V1 has far higher MCD than GAN-WaveNeXt 2 (2.34 vs 0.95) yet lower log F0 RMSE (0.16 vs 0.30), and the highest UTMOS (4.05) while trailing GAN-WaveNeXt 2 in MOS (4.04 vs 4.24).
+    confidence: high
+    relevance: medium
+  limitations:
+  - Evaluation is limited to one English read-speech corpus (LibriTTS-R) with copy-synthesis from ground-truth mel-spectrograms; there is no TTS pipeline test, no out-of-domain or unseen-recording-condition evaluation, and no other languages.
+  - The diffusion comparison is against FastDiff at four steps only; stronger recent diffusion or flow-matching vocoders, and other ConvNeXt vocoders such as Vocos, are not compared directly on this data.
+  - The MOS test uses 20 utterances and 20 listeners with no reported significance testing, so the small MOS differences between GAN-WaveNeXt 2, WaveFit and ground truth are not resolved.
+  - GAN-WaveNeXt 2 offers no training-cost advantage over WaveFit (410 hours each) and costs more than HiFi-GAN (270 hours).
+  caveats:
+  - '- Diffusion family.'
+- id: '2605.16964'
+  published_date: '2026-05-16'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  - codec
+  architecture:
+  - autoregressive-LM
+  - diffusion
+  - VAE
+  - GAN
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  current_role: frontier_probe
+  method_family:
+  - latent_diffusion_synthesis
+  - autoregressive_diffusion_hybrids
+  claims:
+  - claim_id: aligning_a_reconstruction_trained_continuous_speech_latent_space_with_self
+    role: supports
+    claim: Aligning a reconstruction-trained continuous speech latent space with self-supervised speech representations improves the intelligibility of autoregressive generation from that space without measurably changing reconstruction quality.
+    source: §5.3, Table 3; §5.4, Table 4
+    evidence: At 15 Hz, WavLM-guided alignment of the σ-VAE lowers Seed-TTS English WER from 3.40% to 2.97% and raises SIM from 0.625 to 0.635, while LibriTTS PESQ (3.175 vs 3.179) and STOI (0.950 vs 0.949) are essentially unchanged.
+    confidence: high
+    relevance: medium
+  - claim_id: the_benefit_of_semantic_structure_in_a_continuous_latent_space
+    role: refines
+    claim: The benefit of semantic structure in a continuous latent space grows with the sequence length the autoregressive model must handle, so high-frame-rate latents depend on it most.
+    source: §5.4, Table 4
+    evidence: Under a fixed information rate, the WER gap between unaligned and aligned latents widens from 0.43 points at 15 Hz (3.40 vs 2.97) to 1.96 at 30 Hz (5.20 vs 3.24) and 13.35 at 60 Hz (28.06 vs 14.71), even though reconstruction metrics stay comparable across all three settings.
+    confidence: high
+    relevance: medium
+  - claim_id: reconstruction_quality_of_a_continuous_speech_latent_is_a_poor
+    role: complicates
+    claim: Reconstruction quality of a continuous speech latent is a poor predictor of its suitability for autoregressive generation.
+    source: §5.4, Table 4
+    evidence: The 15 Hz, 30 Hz and 60 Hz VAEs have similar PESQ (2.88 to 3.18), STOI (0.944 to 0.953) and UTMOS (3.97 to 4.07), yet aligned generation WER ranges from 2.97% to 14.71%.
+    confidence: high
+    relevance: medium
+  - claim_id: in_patch_wise_continuous_autoregressive_tts_with_a_diffusion_head
+    role: supports
+    claim: In patch-wise continuous autoregressive TTS with a diffusion head, conditioning the head on the previously generated patch is critical for stable generation.
+    source: §5.3, Table 3
+    evidence: Removing previous-patch conditioning from LocDiT raises Seed-TTS English WER from 2.97% to 8.46% and lowers SIM from 0.635 to 0.587, a much larger drop than removing SFM alignment.
+    confidence: high
+    relevance: high
+  - claim_id: gains_in_intelligibility_from_continuous_autoregressive_tts_do_not_automatically
+    role: complicates
+    claim: Gains in intelligibility from continuous autoregressive TTS do not automatically carry over to speaker similarity or to hard, complex sentences.
+    source: §5.1, Table 1
+    evidence: SemaVoice has the lowest English WER on Seed-TTS (1.71%) but trails VoxCPM, MaskGCT and IndexTTS 2 on English SIM, and trails CosyVoice 2, IndexTTS 2 and Qwen2.5-Omni on Hard-subset CER (8.09% vs 6.83%, 7.12%, 7.97%).
+    confidence: high
+    relevance: medium
+  limitations:
+  - Reproducibility. No code, checkpoints or demo page are mentioned in the paper, and the VAE and LocDiT parameter counts are not reported.
+  - 'Thin evidence for the headline mechanism. The full-scale gain from SFM alignment is never isolated: the alignment ablation exists only at the Emilia-EN scale, where the 15 Hz improvement is modest (0.43 WER points, 0.010 SIM). The large effects appear only at 30 and 60 Hz, which are not the operating point of the final system.'
+  - Baseline fairness. Baseline numbers are drawn from official reports or implementations "under comparable evaluation settings", and the full system uses 50K hours of internal data, so the Table 1 comparisons are not strictly controlled.
+  - Small subjective test. The MOS study uses 12 raters on 20 utterances and two baselines; most differences overlap within the reported confidence intervals.
+  caveats:
+  - The downstream TTS architecture and training are unchanged by this step; only the latent space differs.
+- id: '2604.15923'
+  published_date: '2026-06-03'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: CVPR
+  task:
+  - TTS
+  architecture:
+  - diffusion
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - architecture_variant
+  current_role: minor
+  method_family:
+  - diffusion_transformer_acoustic_models
+  - latent_diffusion_synthesis
+  claims:
+  - claim_id: matching_conditioning_signals_to_the_speech_token_hierarchy_they_best
+    role: supports
+    claim: Matching conditioning signals to the speech-token hierarchy they best explain (content and timbre to coarse levels, prosody to fine levels) improves discrete-token speech generation from non-acoustic inputs.
+    source: §5.4, Table 5
+    evidence: Collapsing the low-level/high-level split and injecting all conditions across all tokens worsens WER (30.65 vs 29.41), DNSMOS, MCD, and EmoAcc on LRS3, with the same pattern on LRS2.
+    confidence: high
+    relevance: high
+  - claim_id: the_coarse_to_fine_levels_of_an_rvq_codec_carry
+    role: supports
+    claim: The coarse-to-fine levels of an RVQ codec carry separable speech attributes, with semantics and timbre concentrated in early levels and prosody gains in later levels.
+    source: §1, Figure 2
+    evidence: Cumulative decoding across token levels shows semantic fidelity and timbre similarity improving in lower layers while prosody quality improves in higher layers (single analysis on one codec, no per-level numbers in the text).
+    confidence: high
+    relevance: medium
+  - claim_id: discrete_token_generation_from_silent_video_is_more_robust_than
+    role: complicates
+    claim: Discrete token generation from silent video is more robust than mel-based generation on intelligibility and sync, but does not uniformly beat continuous baselines on perceptual quality and speaker similarity.
+    source: §5.2, Table 1, Table 2
+    evidence: HiCoDiT trails FTV on UTMOS (3.84 vs 3.99) and SpkSim (0.5678 vs 0.5981) on LRS3 and on WER and UTMOS on LRS2 (39.99 vs 38.09; 3.68 vs 3.88), although it leads DNSMOS, LSE-C, and MCD on LRS3.
+    confidence: high
+    relevance: medium
+  - claim_id: aligning_a_face_derived_identity_embedding_to_a_speaker_verification
+    role: supports
+    claim: Aligning a face-derived identity embedding to a speaker-verification embedding during training is necessary for preserving speaker identity in face-conditioned speech generation.
+    source: §5.4, Table 7
+    evidence: Removing the GE2E L1 alignment loss drops SpkSim from 56.78 to 34.10 on LRS3 with WER unchanged.
+    confidence: high
+    relevance: medium
+  - claim_id: facial_emotion_class_labels_are_a_coarse_proxy_for_speech
+    role: complicates
+    claim: Facial emotion class labels are a coarse proxy for speech prosody, and visual-to-acoustic conditioning quality depends on using privileged acoustic conditions during training.
+    source: §4.2, §4.4
+    evidence: Identity and emotion conditions are replaced by ground-truth acoustic features during training while only visual features are used at inference, and the emotion signal is a smoothed per-class sequence.
+    confidence: high
+    relevance: medium
+  limitations: []
+  caveats:
+  - Inference uses Euler sampling with 64 steps and multi-condition classifier-free guidance.
+- id: '2606.17126'
+  published_date: '2026-06-19'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: IEEE TASLP
+  task:
+  - singing
+  - VC
+  architecture:
+  - diffusion
+  - GAN
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  current_role: frontier_probe
+  method_family:
+  - score_based_diffusion_synthesis
+  - adversarial_and_distilled_diffusion
+  claims:
+  - claim_id: in_singing_voice_conversion_vibrato_style_information_persists_in_the
+    role: supports
+    claim: In singing voice conversion, vibrato style information persists in the energy contour as well as in F0, so converting only the pitch contour leaves residual source style in the output.
+    source: §V.A, Table I; §V.C
+    evidence: Adding an energy style converter to the DWT pitch converter raises Vibrato-to-Straight style accuracy from 0.636 (VibE-SVC) to 0.725 and average accuracy from 0.693 to 0.736, with average nMOS 4.000 vs. 3.924; scaling only the energy extent yields a volume vibrato that still raises style accuracy.
+    confidence: high
+    relevance: medium
+  - claim_id: separately_controllable_vibrato_rate_and_extent_can_be_obtained_at
+    role: supports
+    claim: Separately controllable vibrato rate and extent can be obtained at inference time by time-stretching the input to a trained high-frequency F0 predictor, without vibrato-parameter supervision.
+    source: §III.D, §V.C, Figures 7 and 8
+    evidence: Upsampling the low-frequency F0 by β before the style encoder and downsampling its output changes vibrato rate while the extent factor α is varied independently; style accuracy holds up to β = 2.0 and drops sharply beyond it, while SECS stays stable across rate settings.
+    confidence: high
+    relevance: medium
+  - claim_id: explicit_id_based_style_decoupling_in_singing_voice_conversion_improves
+    role: complicates
+    claim: Explicit, ID-based style decoupling in singing voice conversion improves style transfer accuracy but trails reference-conditioned zero-shot systems on naturalness and speaker similarity.
+    source: §V.B, Tables II and III; §V.F
+    evidence: VibE-SVC2-ZSC has the highest zero-shot pitch style accuracy (0.614 vs. 0.427 for the next best) but lower average nMOS, sMOS and SECS than NeuCoSVC2 (3.876/3.271/0.787 vs. 3.971/3.314/0.803), and the lowest nMOS and SECS on unseen glissando despite the highest F0 correlation.
+    confidence: high
+    relevance: medium
+  - claim_id: pushing_explicit_f0_manipulation_to_strengthen_a_singing_style_trades
+    role: complicates
+    claim: Pushing explicit F0 manipulation to strengthen a singing style trades off against preservation of the target singer's identity.
+    source: §V.D, Table V; §V.F, Figure 8
+    evidence: Halving the source F0 to enforce vocal fry raises vocal fry accuracy from 0.778 to 0.976 but lowers SECS from 0.763 to 0.743, and increasing vibrato extent beyond about α = 3.0 reduces both SECS and style accuracy.
+    confidence: high
+    relevance: medium
+  - claim_id: octave_errors_in_f0_extraction_on_subharmonic_phonations_such_as
+    role: refines
+    claim: Octave errors in F0 extraction on subharmonic phonations such as vocal fry degrade timbre style conversion, and correcting the F0 contour before conversion mitigates this.
+    source: §V.D, Table IV; §V.E, Tables VII and VIII
+    evidence: Adding the subharmonic correction to the timbre-conditioned model raises style accuracy for straight (0.675 to 0.715), belt (0.668 to 0.722) and breathy (0.787 to 0.858) targets, and to 0.794 vs. 0.672 in speaker-preserving conversion; mode-based re-anchoring outperforms mean-based (0.771 vs. 0.730 accuracy).
+    confidence: high
+    relevance: medium
+  limitations: []
+  caveats:
+  - 'The base SVC model is inherited from VibE-SVC: HuBERT-soft content units (extracted at 16 kHz and linearly upsampled to the mel frame rate), speaker and style embeddings from lookup tables (LUTs), and explicit F0 and energy contours condition a diffusion decoder that predicts a 100-bin mel-spectrogram; a pretrained BigVGAN renders the waveform.'
 claim_clusters:
 - id: diffusion_enables_high_fidelity_synthesis
-  claim: Iterative diffusion can produce high-fidelity and natural speech across TTS and adjacent speech-generation
-    tasks.
+  claim: Iterative diffusion can produce high-fidelity and natural speech across TTS and adjacent speech-generation tasks.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -4355,10 +5062,13 @@ claim_clusters:
   - interspeech-2025-1236
   - interspeech-2025-1364
   - '2511.22293'
+  - '2603.24116'
+  - '2605.25506'
+  - '2605.16964'
   caveats:
-  - Comparisons span different datasets, vocoders, and sampling budgets, so quality gains are not attributable to
-    the diffusion objective alone.
-  last_reviewed: '2026-11-13'
+  - Comparisons span different datasets, vocoders, and sampling budgets, so quality gains are not attributable to the diffusion objective alone.
+  - Q2 2026 adds 3 concept-relevant claims across 3 papers; backbone, representation, sampling budget, task, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: iterative_sampling_limits_latency
   claim: Iterative denoising remains a central latency and compute bottleneck for diffusion speech synthesis.
   status: strongly_supported
@@ -4377,6 +5087,8 @@ claim_clusters:
   - interspeech-2025-1066
   - interspeech-2025-1101
   - interspeech-2025-1747
+  - '2604.03279'
+  - '2605.25506'
   contradicting_papers: []
   refining_papers:
   - '2207.12598'
@@ -4395,12 +5107,13 @@ claim_clusters:
   - '2502.03930'
   - '2601.22889'
   - '2603.26364'
+  - iclr-2026-0oXyMbPMtP
   caveats:
   - Reported speed depends on solver, hardware, target length, and whether encoder and vocoder costs are included.
-  last_reviewed: '2026-11-13'
+  - Q2 2026 adds 3 concept-relevant claims across 3 papers; backbone, representation, sampling budget, task, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: distillation_and_caching_accelerate_diffusion
-  claim: Distillation, caching, and progressive calibration can reduce diffusion-TTS inference steps while retaining
-    useful quality.
+  claim: Distillation, caching, and progressive calibration can reduce diffusion-TTS inference steps while retaining useful quality.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -4414,6 +5127,7 @@ claim_clusters:
   - '2511.07116'
   - '2511.22293'
   - '2601.22889'
+  - '2604.03279'
   contradicting_papers: []
   refining_papers:
   - 2025.naacl-long.242
@@ -4424,12 +5138,11 @@ claim_clusters:
   - '2510.05984'
   - '2511.07116'
   caveats:
-  - Hard-case intelligibility, diversity, and speaker similarity can degrade before aggregate naturalness metrics
-    expose the loss.
-  last_reviewed: '2026-11-13'
+  - Hard-case intelligibility, diversity, and speaker similarity can degrade before aggregate naturalness metrics expose the loss.
+  - Q2 2026 adds 2 concept-relevant claims across 1 papers; backbone, representation, sampling budget, task, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: latent_diffusion_reduces_generation_complexity
-  claim: Compressed latent targets reduce diffusion generation complexity without necessarily sacrificing speech
-    quality.
+  claim: Compressed latent targets reduce diffusion generation complexity without necessarily sacrificing speech quality.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -4452,8 +5165,7 @@ claim_clusters:
   - Benefits depend on the latent encoder; reconstruction loss and semantic predictability can become new bottlenecks.
   last_reviewed: '2026-11-13'
 - id: guidance_controls_quality_and_conditioning
-  claim: Guidance strength provides a direct but non-monotonic control over diffusion quality, fidelity, and conditioning
-    adherence.
+  claim: Guidance strength provides a direct but non-monotonic control over diffusion quality, fidelity, and conditioning adherence.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -4473,10 +5185,11 @@ claim_clusters:
   - '2510.10785'
   - '2511.22293'
   - '2502.03930'
+  - iclr-2026-eLsEjjFODE
   caveats:
-  - Guidance optima vary by condition type and evaluation metric, and classifier-free guidance increases per-step
-    compute.
-  last_reviewed: '2026-11-13'
+  - Guidance optima vary by condition type and evaluation metric, and classifier-free guidance increases per-step compute.
+  - Q2 2026 adds 1 concept-relevant claims across 1 papers; backbone, representation, sampling budget, task, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: transformer_backbones_scale_diffusion_tts
   claim: Transformer backbones support scalable diffusion modeling of speech and long-range conditioning.
   status: strongly_supported
@@ -4502,6 +5215,8 @@ claim_clusters:
   - '2601.22889'
   - '2603.26364'
   - '2603.29339'
+  - iclr-2026-0oXyMbPMtP
+  - iclr-2026-FihSkzyxdv
   contradicting_papers: []
   refining_papers:
   - '2509.08696'
@@ -4509,12 +5224,11 @@ claim_clusters:
   - '2509.18470'
   - interspeech-2025-1236
   caveats:
-  - Scaling evidence is confounded by data volume and target representation, while transformer depth increases inference
-    cost.
-  last_reviewed: '2026-11-13'
+  - Scaling evidence is confounded by data volume and target representation, while transformer depth increases inference cost.
+  - Q2 2026 adds 3 concept-relevant claims across 2 papers; backbone, representation, sampling budget, task, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: diffusion_supports_zero_shot_voice_transfer
-  claim: Diffusion generators can transfer unseen-speaker identity from reference speech without speaker-specific
-    fine-tuning.
+  claim: Diffusion generators can transfer unseen-speaker identity from reference speech without speaker-specific fine-tuning.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -4532,6 +5246,8 @@ claim_clusters:
   - 2025.findings-emnlp.524
   - '2603.26364'
   - '2603.29339'
+  - iclr-2026-eLsEjjFODE
+  - '2602.05770'
   contradicting_papers: []
   refining_papers:
   - '2507.15272'
@@ -4541,9 +5257,12 @@ claim_clusters:
   - interspeech-2025-0998
   - interspeech-2025-1236
   - '2603.26364'
+  - '2602.05770'
+  - '2606.17126'
   caveats:
   - Speaker-similarity results depend on prompt quality, language match, and the embedding model used for evaluation.
-  last_reviewed: '2026-11-13'
+  - Q2 2026 adds 6 concept-relevant claims across 3 papers; backbone, representation, sampling budget, task, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: factorized_conditioning_improves_control
   claim: Factorizing content, speaker, and style conditioning improves controllability in diffusion speech generation.
   status: strongly_supported
@@ -4560,14 +5279,19 @@ claim_clusters:
   - '2510.10785'
   - 2025.findings-emnlp.524
   - '2604.01247'
+  - iclr-2026-FihSkzyxdv
+  - '2602.02591'
+  - '2605.16964'
+  - '2604.15923'
   contradicting_papers: []
   refining_papers:
   - interspeech-2025-1101
+  - '2602.02591'
   caveats:
-  - Fine-grained non-verbal type, count, and duration tags add a concrete factorized interface, but their realized
-    timing was not objectively verified.
+  - Fine-grained non-verbal type, count, and duration tags add a concrete factorized interface, but their realized timing was not objectively verified.
   - Representation separation is often inferred from downstream metrics rather than verified causally.
-  last_reviewed: '2026-11-13'
+  - Q2 2026 adds 6 concept-relevant claims across 4 papers; backbone, representation, sampling budget, task, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: diffusion_supports_expressive_style_and_emotion
   claim: Diffusion models can support explicit style, emotion, prosody, and singing control.
   status: strongly_supported
@@ -4586,6 +5310,7 @@ claim_clusters:
   - '2510.09016'
   - '2510.10785'
   - '2604.01247'
+  - '2606.17126'
   contradicting_papers: []
   refining_papers:
   - 2025.coling-main.352
@@ -4594,14 +5319,15 @@ claim_clusters:
   - interspeech-2025-1101
   - interspeech-2025-1210
   - interspeech-2025-1364
+  - '2604.15923'
+  - '2606.17126'
   caveats:
-  - The late Grad-TTS result uses a small female-English corpus mix and cannot separate diffusion effects from data,
-    conditioning, and vocoder choices.
+  - The late Grad-TTS result uses a small female-English corpus mix and cannot separate diffusion effects from data, conditioning, and vocoder choices.
   - Control accuracy, naturalness, and speaker preservation are rarely evaluated jointly under matched conditions.
-  last_reviewed: '2026-11-13'
+  - Q2 2026 adds 5 concept-relevant claims across 2 papers; backbone, representation, sampling budget, task, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: noise_robust_training_improves_generation
-  claim: Robust training and representation design improve diffusion speech generation under noisy or mismatched
-    conditions.
+  claim: Robust training and representation design improve diffusion speech generation under noisy or mismatched conditions.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -4622,9 +5348,12 @@ claim_clusters:
   - '2304.09116'
   - '2411.19770'
   - interspeech-2025-0998
+  - iclr-2026-eLsEjjFODE
+  - '2602.05770'
   caveats:
   - Noise types and recording channels vary substantially, limiting generalization from individual robustness tests.
-  last_reviewed: '2026-09-26'
+  - Q2 2026 adds 2 concept-relevant claims across 2 papers; backbone, representation, sampling budget, task, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: preference_optimization_can_steer_diffusion
   claim: Preference optimization can steer diffusion trajectories toward human-aligned speech attributes.
   status: strongly_supported
@@ -4641,8 +5370,7 @@ claim_clusters:
   - '2509.18928'
   - '2509.25416'
   caveats:
-  - Trajectory-level preference assumptions may fail at noisy intermediate states, and reward models can encode
-    metric bias.
+  - Trajectory-level preference assumptions may fail at noisy intermediate states, and reward models can encode metric bias.
   last_reviewed: '2026-07-26'
 - id: flow_and_consistency_offer_faster_paths
   claim: Flow, consistency, and bridge formulations offer lower-step alternatives to conventional diffusion sampling.
@@ -4680,13 +5408,15 @@ claim_clusters:
   - '2510.09016'
   - 2025.findings-emnlp.524
   - '2604.01247'
+  - iclr-2026-eLsEjjFODE
+  - '2602.02591'
   contradicting_papers: []
   refining_papers:
   - '2604.01247'
   caveats:
-  - Evidence disagrees on where alignment should be imposed; intermediate acoustic targets may help some hybrids
-    while constraining others.
-  last_reviewed: '2026-11-13'
+  - Evidence disagrees on where alignment should be imposed; intermediate acoustic targets may help some hybrids while constraining others.
+  - Q2 2026 adds 2 concept-relevant claims across 2 papers; backbone, representation, sampling budget, task, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: representation_choice_shapes_diffusion_quality
   claim: The target representation materially shapes diffusion-TTS quality, efficiency, and controllability.
   status: strongly_supported
@@ -4704,6 +5434,9 @@ claim_clusters:
   - '2502.03930'
   - '2603.26364'
   - '2603.29339'
+  - iclr-2026-FihSkzyxdv
+  - '2605.17085'
+  - '2605.16964'
   contradicting_papers: []
   refining_papers:
   - '2510.12210'
@@ -4712,9 +5445,12 @@ claim_clusters:
   - '2511.22293'
   - '2502.03930'
   - '2603.29339'
+  - '2605.17085'
+  - '2605.16964'
   caveats:
   - Representation comparisons frequently change the decoder or vocoder simultaneously, weakening causal attribution.
-  last_reviewed: '2026-11-13'
+  - Q2 2026 adds 8 concept-relevant claims across 3 papers; backbone, representation, sampling budget, task, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: automatic_metrics_complicate_comparison
   claim: Automatic metrics are insufficient for fair comparison of diffusion speech generators across quality dimensions.
   status: strongly_supported
@@ -4725,6 +5461,7 @@ claim_clusters:
   - '2301.12503'
   - '2502.18924'
   - '2507.15272'
+  - '2603.24116'
   contradicting_papers: []
   refining_papers:
   - 2025.naacl-long.242
@@ -4737,12 +5474,19 @@ claim_clusters:
   - '2511.07116'
   - '2511.22293'
   - '2604.01247'
+  - '2603.24116'
+  - '2604.03279'
+  - iclr-2026-FihSkzyxdv
+  - iclr-2026-eLsEjjFODE
+  - '2602.02591'
+  - '2605.17085'
+  - '2605.25506'
   caveats:
   - Metric disagreement is not uniform, and many studies omit matched subjective evaluation or uncertainty estimates.
-  last_reviewed: '2026-11-13'
+  - Q2 2026 adds 8 concept-relevant claims across 7 papers; backbone, representation, sampling budget, task, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: masked_diffusion_supports_parallel_discrete_generation_and_length_control
-  claim: Masked diffusion over discrete speech units supports parallel local generation and explicit sequence-length
-    control within hybrid speech systems.
+  claim: Masked diffusion over discrete speech units supports parallel local generation and explicit sequence-length control within hybrid speech systems.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -4750,31 +5494,33 @@ claim_clusters:
   - 2025.findings-emnlp.524
   - '2601.22889'
   - '2603.26364'
+  - '2604.15923'
   contradicting_papers: []
   refining_papers:
   - '2601.22889'
   - '2603.26364'
+  - '2604.15923'
   caveats:
-  - The evidence spans TTS and speech translation, and masked decoding still requires task-specific schedules or
-    confidence heuristics.
-  last_reviewed: '2026-11-13'
+  - The evidence spans TTS and speech translation, and masked decoding still requires task-specific schedules or confidence heuristics.
+  - Q2 2026 adds 3 concept-relevant claims across 1 papers; backbone, representation, sampling budget, task, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: structured_surrogates_accelerate_and_stabilize_diffusion_vocoders
-  claim: Starting diffusion vocoding from a structurally related signal or injecting a fixed spectral correction
-    can shorten sampling and improve robustness relative to Gaussian-noise initialization.
-  status: emerging
-  confidence: medium
+  claim: Starting diffusion vocoding from a structurally related signal or injecting a fixed spectral correction can shorten sampling and improve robustness relative to Gaussian-noise initialization.
+  status: strongly_supported
+  confidence: high
   supporting_papers:
   - '2511.07116'
   - '2511.22293'
+  - '2605.25506'
   contradicting_papers: []
-  refining_papers: []
+  refining_papers:
+  - '2605.25506'
   caveats:
-  - Current evidence is limited to vocoders and objective metrics; perceptual validation and transfer across acoustic
-    representations remain incomplete.
-  last_reviewed: '2026-09-26'
+  - Current evidence is limited to vocoders and objective metrics; perceptual validation and transfer across acoustic representations remain incomplete.
+  - Q2 2026 adds 2 concept-relevant claims across 1 papers; backbone, representation, sampling budget, task, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: bidirectional_masked_diffusion_enables_zero_shot_speech_editing
-  claim: Bidirectional masked diffusion enables zero-shot speech editing by selectively re-masking target regions
-    while conditioning on both left and right acoustic context.
+  claim: Bidirectional masked diffusion enables zero-shot speech editing by selectively re-masking target regions while conditioning on both left and right acoustic context.
   status: emerging
   confidence: medium
   supporting_papers:
@@ -4782,15 +5528,12 @@ claim_clusters:
   contradicting_papers: []
   refining_papers: []
   caveats:
-  - Evidence currently comes from one discrete-token TTS system without independent replication or a matched editing
-    listener study.
+  - Evidence currently comes from one discrete-token TTS system without independent replication or a matched editing listener study.
   last_reviewed: '2026-11-13'
 method_families:
 - id: score_based_diffusion_synthesis
   name: Score-based diffusion synthesis
-  summary: Score-based and denoising diffusion models generate acoustic or speech representations through an iterative
-    reverse process. This family includes direct diffusion TTS, voice conversion, and expressive generation without
-    a more specific dominant hybrid pattern.
+  summary: Score-based and denoising diffusion models generate acoustic or speech representations through an iterative reverse process. This family includes direct diffusion TTS, voice conversion, and expressive generation without a more specific dominant hybrid pattern.
   papers:
   - '2605.25504'
   - '2207.12598'
@@ -4810,12 +5553,16 @@ method_families:
   - '2511.07116'
   - '2511.22293'
   - '2604.01247'
+  - '2604.03279'
+  - iclr-2026-0oXyMbPMtP
+  - iclr-2026-eLsEjjFODE
+  - '2602.05770'
+  - '2606.17126'
   open_questions:
   - How can score-based systems reduce sampling cost without losing the stability that motivates iterative denoising?
 - id: diffusion_transformer_acoustic_models
   name: Diffusion-transformer acoustic models
-  summary: Transformer backbones parameterize diffusion over mel, latent, or related acoustic targets. Their scaling
-    capacity supports long-context and style modeling but raises caching and inference-cost questions.
+  summary: Transformer backbones parameterize diffusion over mel, latent, or related acoustic targets. Their scaling capacity supports long-context and style modeling but raises caching and inference-cost questions.
   papers:
   - '2105.06337'
   - '2411.09943'
@@ -4825,14 +5572,12 @@ method_families:
   - '2502.03930'
   - '2601.22889'
   - '2603.26364'
+  - '2604.15923'
   open_questions:
-  - Which transformer layers and conditioning paths can be cached or pruned without harming alignment and speaker
-    fidelity?
+  - Which transformer layers and conditioning paths can be cached or pruned without harming alignment and speaker fidelity?
 - id: latent_diffusion_synthesis
   name: Latent diffusion synthesis
-  summary: Latent diffusion models denoise compressed VAE, codec, or learned acoustic representations rather than
-    full-resolution waveforms or spectrograms. Compression lowers sequence and sampling cost while making representation
-    quality a central constraint.
+  summary: Latent diffusion models denoise compressed VAE, codec, or learned acoustic representations rather than full-resolution waveforms or spectrograms. Compression lowers sequence and sampling cost while making representation quality a central constraint.
   papers:
   - '2301.12503'
   - '2304.09116'
@@ -4841,13 +5586,16 @@ method_families:
   - '2510.10785'
   - '2510.12995'
   - '2603.29339'
+  - iclr-2026-FihSkzyxdv
+  - '2602.02591'
+  - '2605.17085'
+  - '2605.16964'
+  - '2604.15923'
   open_questions:
   - What latent rate and factorization best balance reconstruction fidelity, semantic predictability, and controllability?
 - id: adversarial_and_distilled_diffusion
   name: Adversarial and distilled diffusion
-  summary: Adversarial objectives, discriminators, and diffusion distillation compress iterative generation into
-    fewer steps or refine output realism. These systems pursue deployment speed but can inherit instability and
-    teacher dependence.
+  summary: Adversarial objectives, discriminators, and diffusion distillation compress iterative generation into fewer steps or refine output realism. These systems pursue deployment speed but can inherit instability and teacher dependence.
   papers:
   - '2508.01796'
   - interspeech-2025-0998
@@ -4855,25 +5603,22 @@ method_families:
   - interspeech-2025-1763
   - interspeech-2025-gourav25_interspeech
   - '2510.05984'
+  - '2605.25506'
+  - '2606.17126'
   open_questions:
-  - Can distilled one-step systems preserve out-of-domain robustness and diversity without an expensive diffusion
-    teacher?
+  - Can distilled one-step systems preserve out-of-domain robustness and diversity without an expensive diffusion teacher?
 - id: diffusion_flow_bridge_models
   name: Diffusion-flow bridge models
-  summary: These models combine diffusion-like stochastic processes with flow matching or discrete-time flow formulations
-    in one generator. They explore a continuum between stochastic denoising and transport-based generation.
+  summary: These models combine diffusion-like stochastic processes with flow matching or discrete-time flow formulations in one generator. They explore a continuum between stochastic denoising and transport-based generation.
   papers:
   - '2509.08379'
   - '2509.18470'
   - 2025.findings-emnlp.524
   open_questions:
-  - Which stochasticity and path parameterizations are genuinely useful once solver budget and target representation
-    are controlled?
+  - Which stochasticity and path parameterizations are genuinely useful once solver budget and target representation are controlled?
 - id: flow_and_consistency_alternatives
   name: Flow, consistency, and bridge alternatives
-  summary: Flow matching, consistency models, and Schrödinger bridges appear in the diffusion-TTS evidence base
-    as faster neighboring formulations or comparison points. They often target low-step synthesis while retaining
-    diffusion-derived conditioning strategies.
+  summary: Flow matching, consistency models, and Schrödinger bridges appear in the diffusion-TTS evidence base as faster neighboring formulations or comparison points. They often target low-step synthesis while retaining diffusion-derived conditioning strategies.
   papers:
   - '2210.02747'
   - iclr-2025-uxDFlPGRLX
@@ -4884,14 +5629,12 @@ method_families:
   - '2509.09748'
   - '2510.05984'
   - '2603.29339'
+  - '2602.05770'
   open_questions:
-  - Under matched backbones and compute, when do flow or consistency objectives outperform distilled diffusion rather
-    than merely use fewer solver steps?
+  - Under matched backbones and compute, when do flow or consistency objectives outperform distilled diffusion rather than merely use fewer solver steps?
 - id: autoregressive_diffusion_hybrids
   name: Autoregressive-diffusion hybrids
-  summary: Autoregressive modules plan tokens, semantics, or continuous frames while a diffusion component models
-    local distributions or reconstructs acoustics. The combination expands expressiveness but introduces cross-stage
-    alignment and latency trade-offs.
+  summary: Autoregressive modules plan tokens, semantics, or continuous frames while a diffusion component models local distributions or reconstructs acoustics. The combination expands expressiveness but introduces cross-stage alignment and latency trade-offs.
   papers:
   - '2106.15561'
   - '2305.07243'
@@ -4901,48 +5644,33 @@ method_families:
   - '2510.12210'
   - '2510.12995'
   - '2502.03930'
+  - iclr-2026-FihSkzyxdv
+  - '2605.16964'
   open_questions:
   - How should autoregressive state and diffusion trajectories be aligned to avoid error accumulation across stages?
 reassessment_queue: []
 open_questions:
-- Which combinations of target representation, solver, and conditioning yield the best quality-latency frontier
-  under matched compute?
-- Can one-step or cached diffusion systems retain diversity, robustness, and speaker identity on difficult out-of-domain
-  prompts?
-- When should diffusion be preferred to flow matching or consistency objectives once architecture and inference
-  budget are controlled?
-- How should human preference supervision be applied to noisy intermediate diffusion states without reward-model
-  bias?
-- Which evaluation suite jointly captures naturalness, intelligibility, identity, expressiveness, diversity, and
-  deployment latency?
-- Can masked discrete diffusion retain exact duration and robustness with fewer decoding steps across TTS, singing,
-  and speech translation?
-- Do structured-start and phase-corrected diffusion vocoders improve listener preference across speakers, languages,
-  and acoustic front ends?
-- Can bidirectional masked-diffusion editing preserve speaker identity and boundary naturalness under matched listener
-  evaluation across languages and edit lengths?
-- Which representation complexity best balances waveform detail, diffusion learnability, and zero-shot identity
-  preservation?
+- Which combinations of target representation, solver, and conditioning yield the best quality-latency frontier under matched compute?
+- Can one-step or cached diffusion systems retain diversity, robustness, and speaker identity on difficult out-of-domain prompts?
+- When should diffusion be preferred to flow matching or consistency objectives once architecture and inference budget are controlled?
+- How should human preference supervision be applied to noisy intermediate diffusion states without reward-model bias?
+- Which evaluation suite jointly captures naturalness, intelligibility, identity, expressiveness, diversity, and deployment latency?
+- Can masked discrete diffusion retain exact duration and robustness with fewer decoding steps across TTS, singing, and speech translation?
+- Do structured-start and phase-corrected diffusion vocoders improve listener preference across speakers, languages, and acoustic front ends?
+- Can bidirectional masked-diffusion editing preserve speaker identity and boundary naturalness under matched listener evaluation across languages and edit lengths?
+- Which representation complexity best balances waveform detail, diffusion learnability, and zero-shot identity preservation?
+- Which matched study can separate gains from latent representation, backbone scale, guidance, and sampling schedule under one data and compute budget?
+- How should few-step diffusion, structured per-step denoisers, GAN vocoders, flow matching, and autoregressive-diffusion hybrids be compared on hardware latency and listener-calibrated quality?
 trend_notes:
-- Diffusion TTS moved from iterative score-based acoustic generation in 2021–2022 toward latent, transformer, and
-  hybrid formulations by 2023–2025.
-- Acceleration became a primary research axis in 2025, with distillation, layer caching, progressive calibration,
-  flow matching, and consistency objectives targeting few-step or one-step generation.
-- Latent and factorized representations increasingly separate semantic, speaker, and style information before denoising,
-  shifting bottlenecks from waveform generation to representation design.
-- Diffusion methods expanded beyond naturalness toward zero-shot cloning, emotional control, singing, voice conversion,
-  restoration, and preference-guided generation.
-- Comparisons with flow matching are increasingly common, but matched objective-level evaluations remain scarce
-  because systems often differ simultaneously in backbone, target, solver, and data.
-- Q4 2025 diffusion systems increasingly pair autoregressive global planning with local diffusion over continuous
-  frames or discrete RVQ patches.
-- Consistency tuning, structured surrogate initialization, and fixed spectral correction continue the shift toward
-  one-step or short-trajectory diffusion synthesis.
-- Diffusion control is moving from whole-representation denoising toward factorized latent editing, exact duration
-  control, and user-adjustable fidelity-versus-prior interpolation.
-- Q1 2026 strengthens masked diffusion as a parallel discrete-speech branch that supports reasoning, synthesis,
-  and editing within transformer backbones.
-- Waveform-latent flow models increasingly treat representation capacity and prompt-region consistency as primary
-  determinants of zero-shot identity fidelity.
-- Prosody-aware diffusion conditioning is moving toward self-supervised and contrastive encoders, but intrinsic
-  representation scores still fail to predict downstream synthesis quality reliably.
+- Diffusion TTS moved from iterative score-based acoustic generation in 2021–2022 toward latent, transformer, and hybrid formulations by 2023–2025.
+- Acceleration became a primary research axis in 2025, with distillation, layer caching, progressive calibration, flow matching, and consistency objectives targeting few-step or one-step generation.
+- Latent and factorized representations increasingly separate semantic, speaker, and style information before denoising, shifting bottlenecks from waveform generation to representation design.
+- Diffusion methods expanded beyond naturalness toward zero-shot cloning, emotional control, singing, voice conversion, restoration, and preference-guided generation.
+- Comparisons with flow matching are increasingly common, but matched objective-level evaluations remain scarce because systems often differ simultaneously in backbone, target, solver, and data.
+- Q4 2025 diffusion systems increasingly pair autoregressive global planning with local diffusion over continuous frames or discrete RVQ patches.
+- Consistency tuning, structured surrogate initialization, and fixed spectral correction continue the shift toward one-step or short-trajectory diffusion synthesis.
+- Diffusion control is moving from whole-representation denoising toward factorized latent editing, exact duration control, and user-adjustable fidelity-versus-prior interpolation.
+- Q1 2026 strengthens masked diffusion as a parallel discrete-speech branch that supports reasoning, synthesis, and editing within transformer backbones.
+- Waveform-latent flow models increasingly treat representation capacity and prompt-region consistency as primary determinants of zero-shot identity fidelity.
+- Prosody-aware diffusion conditioning is moving toward self-supervised and contrastive encoders, but intrinsic representation scores still fail to predict downstream synthesis quality reliably.
+- Q2 2026 diffusion speech generation expands hardware-aware low-precision serving, score composition, multimodal latent diffusion, next-token diffusion heads, and hierarchical masked codec generation. Structured per-step denoisers now have enough independent few-step vocoder evidence for strong support, while representation choice and iterative latency remain central constraints.

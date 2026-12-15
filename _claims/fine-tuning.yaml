@@ -1,9 +1,9 @@
 concept: fine-tuning
-last_updated: '2026-08-02'
-paper_count: 1
+last_updated: '2026-12-01'
+paper_count: 3
 papers:
 - id: '2508.18006'
-  published_date: "2025-08-25"
+  published_date: '2025-08-25'
   entry_date: '2026-08-02'
   year: 2025
   venue: arXiv
@@ -17,83 +17,218 @@ papers:
   - control_evidence
   - evaluation_caution
   current_role: active_evidence
-  method_family: []
+  method_family:
+  - parameter_efficient_tts_adaptation
   claims:
   - claim_id: adapter_based_fine_tuning_prevents_catastrophic_forgetting_in_tts_models
     role: supports
-    claim: Adapter-based fine-tuning prevents catastrophic forgetting in TTS models while achieving better naturalness
-      and speaker similarity than full fine-tuning.
+    claim: Adapter-based fine-tuning prevents catastrophic forgetting in TTS models while achieving better naturalness and speaker similarity than full fine-tuning.
     source: §4.3, Table 1; §4.4, Table 2
-    evidence: Adapter-based fine-tuning prevents catastrophic forgetting in TTS models while achieving better naturalness
-      and speaker similarity than full fine-tuning.
+    evidence: Adapter-based fine-tuning prevents catastrophic forgetting in TTS models while achieving better naturalness and speaker similarity than full fine-tuning.
     confidence: high
     relevance: high
   - claim_id: in_gan_based_tts_language_agnostic_speaker_representations_are_encoded
     role: supports
-    claim: In GAN-based TTS, language-agnostic speaker representations are encoded primarily in the vocoder rather
-      than the acoustic model, as evidenced by the outsized impact of vocoder-only adapters on accent nativeness.
+    claim: In GAN-based TTS, language-agnostic speaker representations are encoded primarily in the vocoder rather than the acoustic model, as evidenced by the outsized impact of vocoder-only adapters on accent nativeness.
     source: §4.4, Table 2
-    evidence: In GAN-based TTS, language-agnostic speaker representations are encoded primarily in the vocoder rather
-      than the acoustic model, as evidenced by the outsized impact of vocoder-only adapters on accent nativeness.
+    evidence: In GAN-based TTS, language-agnostic speaker representations are encoded primarily in the vocoder rather than the acoustic model, as evidenced by the outsized impact of vocoder-only adapters on accent nativeness.
     confidence: high
     relevance: low
   - claim_id: the_number_and_diversity_of_speakers_in_target_language_pre
     role: supports
-    claim: The number and diversity of speakers in target-language pre-training data is a critical prerequisite
-      for high-quality cross-lingual speaker adaptation; single-speaker pre-training leads to severe degradation.
+    claim: The number and diversity of speakers in target-language pre-training data is a critical prerequisite for high-quality cross-lingual speaker adaptation; single-speaker pre-training leads to severe degradation.
     source: §4.4, Table 2
-    evidence: The number and diversity of speakers in target-language pre-training data is a critical prerequisite
-      for high-quality cross-lingual speaker adaptation; single-speaker pre-training leads to severe degradation.
+    evidence: The number and diversity of speakers in target-language pre-training data is a critical prerequisite for high-quality cross-lingual speaker adaptation; single-speaker pre-training leads to severe degradation.
     confidence: high
     relevance: high
   - claim_id: phoneme_substitution_rate_derived_from_a_mispronunciation_detection_model_provides
     role: supports
-    claim: Phoneme substitution rate, derived from a mispronunciation detection model, provides a reliable and reproducible
-      objective proxy for accent nativeness in cross-lingual TTS, correlating well with human MUSHRA accent judgements.
+    claim: Phoneme substitution rate, derived from a mispronunciation detection model, provides a reliable and reproducible objective proxy for accent nativeness in cross-lingual TTS, correlating well with human MUSHRA accent judgements.
     source: §3.3
-    evidence: Phoneme substitution rate, derived from a mispronunciation detection model, provides a reliable and
-      reproducible objective proxy for accent nativeness in cross-lingual TTS, correlating well with human MUSHRA
-      accent judgements.
+    evidence: Phoneme substitution rate, derived from a mispronunciation detection model, provides a reliable and reproducible objective proxy for accent nativeness in cross-lingual TTS, correlating well with human MUSHRA accent judgements.
     confidence: high
     relevance: low
   limitations:
-  - All evaluations are purely objective — no subjective listening test (MOS, MUSHRA) is reported for the proposed
-    systems. The NORESQA-MOS (TorchAudio-SQUIM) values used as "MOS" are automatic predictions, not human ratings;
-    the paper's decision to discard subjective evaluation limits the strength of quality claims.
-  - The study is restricted to two languages (British English and Castilian Spanish) and a single source speaker
-    per adaptation direction. It is unclear whether the findings generalise to phonologically more distant language
-    pairs, accents, or speakers with more unusual voice characteristics. The backbone model is proprietary and not
-    publicly released, limiting reproducibility. Adapter hyperparameters (bottleneck dimension 16, kernel sizes
-    [3, 5, 3]) were chosen via early experiments but no systematic search is reported.
+  - All evaluations are purely objective — no subjective listening test (MOS, MUSHRA) is reported for the proposed systems. The NORESQA-MOS (TorchAudio-SQUIM) values used as "MOS" are automatic predictions, not human ratings; the paper's decision to discard subjective evaluation limits the strength of quality claims.
+  - The study is restricted to two languages (British English and Castilian Spanish) and a single source speaker per adaptation direction. It is unclear whether the findings generalise to phonologically more distant language pairs, accents, or speakers with more unusual voice characteristics. The backbone model is proprietary and not publicly released, limiting reproducibility. Adapter hyperparameters (bottleneck dimension 16, kernel sizes [3, 5, 3]) were chosen via early experiments but no systematic search is reported.
   caveats: []
+- id: '2606.05367'
+  published_date: '2026-06-23'
+  entry_date: '2026-12-01'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - autoregressive-LM
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  current_role: frontier_probe
+  method_family: []
+  claims:
+  - claim_id: weight_space_task_vector_arithmetic_which_yields_controllable_emotion_in
+    role: complicates
+    claim: Weight-space task-vector arithmetic, which yields controllable emotion in modular TTS with explicit prosody modules, does not transfer straightforwardly to codec language-model TTS, where prosody emerges from conditioned autoregressive continuation.
+    source: §4.1, Table 1; §5.1; §5.5
+    evidence: Full fine-tuning and two LoRA configurations of Qwen3-TTS on about 30 minutes of single-speaker ESD data produced only noise, base-like calm speech, or undirected expressivity with off-task laughter across learning-rate and epoch sweeps; the authors limit the conclusion to this low-variability single-speaker regime.
+    confidence: high
+    relevance: high
+  - claim_id: in_codec_language_model_tts_whose_speaker_encoder_is_trained
+    role: supports
+    claim: In codec language-model TTS whose speaker encoder is trained jointly with the synthesis objective, the speaker embedding carries recoverable emotional prosody, not only identity.
+    source: §4.1, Table 1; §5.2
+    evidence: Combining all codec tokens of an angry reference with the neutral x-vector produced calm speech, while the angry x-vector produced angry speech; the PT-BR Base already reaches EECS 0.70 to 0.91 from reference prompts alone.
+    confidence: high
+    relevance: low
+  - claim_id: training_free_arithmetic_on_conditioning_embeddings_can_provide_continuous_inference
+    role: supports
+    claim: Training-free arithmetic on conditioning embeddings can provide continuous, inference-time emotion-intensity control for unseen speakers, including across languages.
+    source: §4.2.1, Table 2; §4.2.2, Table 3
+    evidence: An English-derived x-vector emotion direction raises EECS over the unmanipulated model by a mean of +0.29 on held-out ESD speakers (all six combinations between +0.20 and +0.39) and +0.09 on Brazilian Portuguese emoUERJ speakers, with intensity set by a single scale α.
+    confidence: high
+    relevance: low
+  - claim_id: emotion_transfer_by_embedding_steering_trades_off_against_speaker_identity
+    role: complicates
+    claim: Emotion transfer by embedding steering trades off against speaker identity and naturalness, and directions estimated from a single source speaker leak that speaker's timbre into the target.
+    source: §4.2.1, Table 2, Figure 3; §4.2.2, Figure 5; §5.3
+    evidence: The unmanipulated Base scores higher SECS_W and UTMOSv2 than both steered variants in every English emotion; the single-speaker direction lowers mean SECS_W to 0.810 versus 0.912 for the four-speaker average with equal EECS gain, and drops to 0.70 on one PT-BR combination, with xvec_cos_GT falling below the within-speaker reference at high α.
+    confidence: high
+    relevance: low
+  - claim_id: embedding_based_emotion_similarity_metrics_saturate_when_neutral_references_are
+    role: complicates
+    claim: Embedding-based emotion similarity metrics saturate when neutral references are already expressive or the emotion encoder is weak for the language, compressing measured gains.
+    source: §4.2.2; §5.3; §5.5
+    evidence: emotion2vec EECS saturates around 0.85 to 0.97 in PT-BR, where the Base already starts about 0.20 higher than in English, so the steered output reaches a similar absolute range as English while the measured gain falls from +0.29 to +0.09.
+    confidence: high
+    relevance: low
+  limitations:
+  - All evidence is automatic (emotion2vec, WavLM speaker similarity, UTMOSv2, Whisper WER) on a single backbone, Qwen3-TTS-12Hz-1.7B-Base; there is no human listening test in either language, and Steps 1 to 3 of the elimination study are reported only as qualitative perceptual descriptions without metric values.
+  - The negative weight-space result rests on single-speaker, single-emotion fine-tuning; larger multi-speaker, multi-emotion fine-tuning might open a usable window, which the authors explicitly do not rule out (§5.5).
+  - Generalization to other LM-TTS systems with learnable speaker encoders is argued architecturally but not tested (§5.5).
+  - emotion2vec_plus_large is trained mostly on Chinese and English and UTMOSv2 is not trained on Portuguese, so PT-BR scores are relative within-experiment proxies; the PT-BR sample is small (about 6 to 14 utterances per combination, one speaker evaluated cross-text).
+  caveats:
+  - For Step 4 the TTS model is kept frozen and nothing is trained; intensity is controlled only through α at inference.
+- id: '2606.26618'
+  published_date: '2026-06-25'
+  entry_date: '2026-12-01'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - autoregressive-LM
+  - diffusion
+  - VAE
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  current_role: active_evidence
+  method_family:
+  - parameter_efficient_tts_adaptation
+  claims:
+  - claim_id: parameter_efficient_low_rank_adaptation_of_a_large_pretrained_tts
+    role: supports
+    claim: Parameter-efficient low-rank adaptation of a large pretrained TTS model can significantly improve perceived quality for a language that is poorly covered in pretraining, using only a few hours of target-language data.
+    source: §IV-A, Table IV
+    evidence: A single LoRA adapter on VoxCPM2, trained on about 4 h of Khmer (upsampled) pooled with Korean, raises Khmer overall MOS from 3.85 to 4.23 at rank 64 (p<.001), with prosody showing the largest gain (3.76 to 4.36), while training 1.51% of parameters.
+    confidence: high
+    relevance: high
+  - claim_id: adapting_a_pretrained_tts_model_to_a_language_it_already
+    role: complicates
+    claim: Adapting a pretrained TTS model to a language it already covers well yields little benefit and can degrade quality at higher adapter capacity.
+    source: §IV-A, Table III
+    evidence: The same jointly trained adapter gives no significant Korean overall MOS gain at any rank (best 3.76 vs. 3.65 base, p=.49), and rank 64 is significantly worse (3.48, p=.02), with naturalness falling from 3.67 to 3.23.
+    confidence: high
+    relevance: medium
+  - claim_id: validation_loss_on_the_generative_objective_is_an_unreliable_criterion
+    role: complicates
+    claim: Validation loss on the generative objective is an unreliable criterion for choosing adaptation capacity in TTS, because the loss-optimal setting need not match listener preferences.
+    source: §IV-A, §IV-C, Tables II to IV
+    evidence: Validation flow-matching loss is lowest at rank 128 (0.7094), but Khmer MOS peaks at rank 64 (4.23 vs. 4.08 at rank 128) and Korean MOS is lowest at the higher ranks; loss is also non-monotonic in rank.
+    confidence: high
+    relevance: medium
+  - claim_id: cross_language_comparisons_of_adaptation_gains_are_confounded_when_languages
+    role: complicates
+    claim: Cross-language comparisons of adaptation gains are confounded when languages differ in both pretraining coverage and fine-tuning data source.
+    source: §Limitations
+    evidence: Khmer uses a private in-house corpus while Korean uses KSS and Common Voice/FLEURS, the two MOS panels differ, and inter-rater agreement is low (alpha 0.31 and 0.26), so the authors restrict conclusions to within-language trends.
+    confidence: high
+    relevance: high
+  limitations:
+  - The listening tests are small and noisy (five raters, 20 sentences per system, Krippendorff's alpha 0.31 for Khmer and 0.26 for Korean), use different panels per language, and the Khmer and Korean fine-tuning data come from different kinds of source, so the central "adaptation helps only where the base is weak" contrast is not a controlled cross-language comparison.
+  - No full fine-tuning upper bound and no per-language adapter at matched parameter budget, so the benefit of sharing one adapter across languages is untested (§Limitations).
+  - Whether the rank-quality relationship generalises to other low-resource languages or base models is left open; the authors propose per-language rank selection as future work.
+  - No objective metrics (WER/CER, speaker similarity, UTMOS) are reported; the only automatic measure is the validation flow-matching loss.
+  caveats:
+  - All base weights stay frozen.
 claim_clusters:
 - id: adapter_tuning_preserves_tts_capability_better_than_full_fine_tuning
-  claim: Adapter-based fine-tuning can preserve existing TTS capability while improving target-speaker and target-language
-    adaptation relative to full fine-tuning.
+  claim: Adapter-based fine-tuning can preserve existing TTS capability while improving target-speaker and target-language adaptation relative to full fine-tuning.
   status: emerging
   confidence: medium
   supporting_papers:
   - '2508.18006'
+  - '2606.26618'
   contradicting_papers: []
-  refining_papers: []
+  refining_papers:
+  - '2606.26618'
   caveats:
   - Current support comes from one GAN-based multilingual TTS system, so the result is not yet architecture-independent.
   - The comparison does not establish which adapter placement or capacity transfers best across tasks.
-  last_reviewed: '2026-08-02'
+  - Q2 2026 adds 2 concept-relevant claims across 1 papers; backbone, language coverage, adaptation data, and perceptual evaluation differences limit generalization.
+  last_reviewed: '2026-12-01'
 - id: diverse_target_language_pretraining_supports_cross_lingual_adaptation
-  claim: Cross-lingual speaker adaptation depends strongly on the number and diversity of speakers represented during
-    target-language pre-training.
+  claim: Cross-lingual speaker adaptation depends strongly on the number and diversity of speakers represented during target-language pre-training.
   status: emerging
   confidence: medium
   supporting_papers:
   - '2508.18006'
   contradicting_papers: []
-  refining_papers: []
+  refining_papers:
+  - '2606.26618'
   caveats:
   - The evidence does not yet separate speaker diversity from total target-language data volume.
   - Generalization beyond the evaluated language and speaker distributions remains untested.
-  last_reviewed: '2026-08-02'
-method_families: []
+  - Q2 2026 adds 1 concept-relevant claims across 1 papers; backbone, language coverage, adaptation data, and perceptual evaluation differences limit generalization.
+  last_reviewed: '2026-12-01'
+- id: weight_space_task_vectors_do_not_transfer_uniformly_across_tts_architectures
+  claim: Weight-space task vectors do not transfer uniformly across TTS architectures whose control variables are represented differently.
+  status: emerging
+  confidence: medium
+  supporting_papers: []
+  contradicting_papers: []
+  refining_papers:
+  - '2606.05367'
+  caveats:
+  - Q2 2026 evidence comes from one model family and requires independent replication.
+  - Q2 2026 adds 1 concept-relevant claims across 1 papers; backbone, language coverage, adaptation data, and perceptual evaluation differences limit generalization.
+  last_reviewed: '2026-12-01'
+- id: generative_validation_loss_does_not_select_perceptual_adaptation_capacity
+  claim: Generative validation loss does not reliably select the parameter-efficient adaptation capacity preferred by listeners.
+  status: emerging
+  confidence: medium
+  supporting_papers: []
+  contradicting_papers: []
+  refining_papers:
+  - '2606.26618'
+  caveats:
+  - Q2 2026 evidence comes from one model family and requires independent replication.
+  - Q2 2026 adds 1 concept-relevant claims across 1 papers; backbone, language coverage, adaptation data, and perceptual evaluation differences limit generalization.
+  last_reviewed: '2026-12-01'
+method_families:
+- id: parameter_efficient_tts_adaptation
+  name: Parameter-efficient TTS adaptation
+  summary: Adapters and low-rank updates specialize pretrained TTS models for target speakers or languages while limiting changes to the shared backbone.
+  papers:
+  - '2508.18006'
+  - '2606.26618'
+  open_questions:
+  - When do adapters or LoRA preserve base-model capability better than full fine-tuning under matched data and optimization budgets?
 reassessment_queue:
 - id: adapter_tuning_preserves_tts_capability_better_than_full_fine_tuning
   type: claim_status
@@ -118,7 +253,9 @@ open_questions:
 - How should adapter capacity and placement scale with the amount and type of adaptation data?
 - When does parameter-efficient tuning outperform full fine-tuning after controlling for training budget?
 - How can target-language speaker diversity be separated from total data volume in adaptation studies?
+- How should adapter rank or capacity be selected when generative validation loss and listener preference disagree?
+- Which TTS control representations make weight-space task-vector arithmetic transferable across architectures?
 trend_notes:
 - The Q3 evidence introduces parameter-efficient adapters as an alternative to full multilingual TTS fine-tuning.
-- The available evidence suggests adaptation quality depends on pre-training speaker coverage as well as the tuning
-  method itself.
+- The available evidence suggests adaptation quality depends on pre-training speaker coverage as well as the tuning method itself.
+- Q2 2026 fine-tuning evidence adds low-rank language adaptation and exposes limits of transferring weight-space task vectors into codec language models. Gains depend on pretraining coverage, adapter capacity, data source, and perceptual rather than loss-only model selection.

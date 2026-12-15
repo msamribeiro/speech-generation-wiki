@@ -1,6 +1,6 @@
 concept: rlhf-speech
-last_updated: '2026-11-13'
-paper_count: 57
+last_updated: '2026-11-30'
+paper_count: 77
 papers:
 - id: '2406.00654'
   published_date: '2024-06-02'
@@ -4050,11 +4050,1227 @@ papers:
   caveats:
   - For rlhf-speech, this paper contributes high-relevance evidence bounded to the ingested version and reported
     evaluation setting.
+- id: '2604.08709'
+  published_date: '2026-04-09'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - autoregressive-LM
+  - diffusion
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  current_role: active_evidence
+  method_family:
+  - rl_policy_gradient_reward_optimization
+  - reward_model_infrastructure
+  - localized_token_level_reward_alignment
+  claims:
+  - claim_id: curated_reference_prompts_used_as_in_context_conditioning_can_substantially
+    role: supports
+    claim: Curated reference prompts used as in-context conditioning can substantially improve perceived expressivity and naturalness of prompt-conditioned TTS without training on additional annotated emotional speech.
+    source: §4.1, Table 1
+    evidence: Cascaded prompting with one human-selected prompt per fine-grained style beats a no-prompt zero-shot baseline by +7.5% naturalness CMOS and +79.6% CVAD expressivity CMOS, and beats the GPT-4o API by +5.6% CVAD CMOS.
+    confidence: high
+    relevance: low
+  - claim_id: optimizing_an_autoregressive_speech_token_tts_model_against_an_automatic
+    role: complicates
+    claim: Optimizing an autoregressive speech-token TTS model against an automatic perceptual quality reward alone leads to reward hacking in the form of text hallucination, so an alignment or intelligibility constraint is needed.
+    source: §3.3, §4.2, Figure 3
+    evidence: Using AES-CE alone as reward produces severe text hallucinations; adding a CTC loss against the transcript keeps CTC loss controlled while AES-CE rises, whereas CTC loss grows when the term is disabled.
+    confidence: high
+    relevance: high
+  - claim_id: online_reinforcement_learning_with_a_kl_anchor_to_the_supervised
+    role: supports
+    claim: Online reinforcement learning with a KL anchor to the supervised model improves human-rated quality of autoregressive TTS over supervised fine-tuning alone.
+    source: §4.2, Table 2
+    evidence: The RL-AES-CTC model trained after SFT achieves a +7.1% average CMOS win rate over the SFT-only model (95% CI 3.97% to 10.23%).
+    confidence: high
+    relevance: high
+  - claim_id: in_two_stage_tts_with_a_token_level_ar_model
+    role: refines
+    claim: In two-stage TTS with a token-level AR model and an acoustic model, prosody is governed mainly by the AR stage and timbre mainly by the acoustic stage, so their reference prompts can be chosen independently.
+    source: §3.1.2
+    evidence: The AR prompt speaker need not match the acoustic prompt speaker; voice timbre is predominantly set by the acoustic model while the AR model primarily controls prosody.
+    confidence: high
+    relevance: low
+  - claim_id: varying_reference_prompts_across_turns_at_fine_style_granularity_causes
+    role: complicates
+    claim: Varying reference prompts across turns at fine style granularity causes speaker drift in multi-turn synthesis, even when prompts come from the same speaker.
+    source: §3.1.2, Figure 2
+    evidence: Prompts from one speaker vary in volume, spatial characteristics, and timbre across sessions; grouping fine-grained styles into coarser acoustic-prompt categories reduces speaker drift as measured by ECAPA-TDNN similarity.
+    confidence: high
+    relevance: low
+  limitations:
+  - No objective intelligibility (WER/CER) or speaker similarity numbers are tabulated; the hallucination suppression is shown only through CTC loss curves.
+  - The AES-CE reward measures content enjoyment and acoustic quality, not style appropriateness; whether RL preserves the prompted style is not separately evaluated.
+  - All models, prompt data, and evaluation sets are in-house and no code is released; evaluations use internal protocols rather than a standardized benchmark, so results cannot be reproduced or compared with other systems.
+  - The expressivity gains depend heavily on human-in-the-loop prompt selection, which the authors themselves credit for most of the improvement; the cost and scalability of that curation as the number of styles grows are not quantified.
+  caveats:
+  - To improve generation quality without inference-time re-ranking, the AR prosody model is trained with online RL while conditioned on the same audio prompts used at inference (hence "ICL-based" RL).
+- id: '2604.10065'
+  published_date: '2026-04-11'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - SCA
+  architecture:
+  - autoregressive-LM
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - acceleration_evidence
+  current_role: frontier_probe
+  method_family:
+  - rl_policy_gradient_reward_optimization
+  claims:
+  - claim_id: optimizing_turn_taking_rewards_directly_on_the_full_token_policy
+    role: supports
+    claim: Optimizing turn-taking rewards directly on the full token policy of a full-duplex speech LM degrades semantic coherence and induces repetitive generation.
+    source: §4.1, §4.3, Table 1, Table 2, Table 3
+    evidence: Raw-token GRPO with latency/interruption rewards on Moshi drops the user-interruption GPT-4o score from 3.894 to 3.247 and yields seq-rep-2 of 0.117 and Self-BLEU of 0.369, with qualitative outputs looping on fillers.
+    confidence: high
+    relevance: medium
+  - claim_id: decoupling_when_to_speak_from_what_to_say_by_restricting
+    role: supports
+    claim: Decoupling when to speak from what to say, by restricting reinforcement learning to a binary speak/silence action space, preserves content quality while improving interaction timing in full-duplex speech LMs.
+    source: §2.1, §4.1, §4.3, Table 1, Table 3
+    evidence: GRPO over a projected state policy (summed padding vs. non-padding logits) reduces seq-rep-2 to 0.054 and seq-rep-3 to 0.029 versus standard GRPO, keeps the GPT-4o score at 3.734 (vs. 3.894 for the base), and lowers backchannel TOR to 0.364 while raising interruption TOR to 0.941.
+    confidence: high
+    relevance: high
+  - claim_id: supervised_fine_tuning_on_natural_conversational_data_does_not_by
+    role: complicates
+    claim: Supervised fine-tuning on natural conversational data does not by itself teach full-duplex speech LMs appropriate turn-taking behavior and can damage response quality.
+    source: §4.1, Table 1, Table 2
+    evidence: SFT of Moshi on 43 hours of dual-channel conversation raises backchannel TOR from 0.436 to 0.927, lowers interruption TOR from 0.901 to 0.625, and collapses the GPT-4o score to 0.44.
+    confidence: high
+    relevance: medium
+  - claim_id: in_full_duplex_dialogue_reward_schemes_that_favor_responsiveness_trade
+    role: complicates
+    claim: In full-duplex dialogue, reward schemes that favor responsiveness trade off against yielding behavior, so gains in turn-taking latency often come with more talking over pauses and backchannels.
+    source: §4.1, §4.2, Table 1, Figure 2
+    evidence: Standard GRPO achieves the lowest turn-taking and interruption latencies but the worst pause-handling and backchannel TOR among the RL systems; its interruption score oscillates and declines during training even as total reward rises. ASPIRin's balanced profile comes with higher turn-taking latency than delayed Moshi (0.273 s vs. 0.161 s).
+    confidence: high
+    relevance: medium
+  - claim_id: simple_inference_time_delays_can_be_a_strong_baseline_for
+    role: refines
+    claim: Simple inference-time delays can be a strong baseline for full-duplex interaction timing, against which trained interaction policies show only modest additional gains.
+    source: §4.1, Table 1
+    evidence: A 3-second prompt delay alone reduces Moshi's pause and backchannel TOR by roughly 0.5 and raises the interruption GPT-4o score from 0.765 to 3.894; ASPIRin's further changes over this baseline are within about 0.02 to 0.07 TOR on most dimensions and slightly worse on synthetic pause handling.
+    confidence: high
+    relevance: low
+  limitations:
+  - All results come from a single base model (Moshi), a 43-hour in-house training set that is not released, and a GRPO group size of two, with no variance, seeds, or significance tests reported; semantic quality is judged only by GPT-4o and n-gram statistics, with no human evaluation.
+  - The repetition analysis (Table 3) compares only ASPIRin and standard GRPO, so it does not show whether ASPIRin matches the base model's repetition level.
+  - 'Gains over the delayed-Moshi baseline are small and not uniform: synthetic pause-handling TOR, backchannel JSD, and turn-taking latency are worse than the baseline.'
+  - The projection relies on padding tokens in a text stream marking silence; applicability to full-duplex models without such a stream is not discussed.
+  caveats:
+  - The sequence reward is the product of the two, normalized across the group to give advantages (§2.2).
+- id: '2604.11424'
+  published_date: '2026-04-13'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - SCA
+  - TTS
+  architecture:
+  - autoregressive-LM
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  current_role: frontier_probe
+  method_family:
+  - reward_model_infrastructure
+  claims:
+  - claim_id: in_thinker_talker_speech_lms_injecting_raw_llm_hidden_states
+    role: supports
+    claim: In thinker-talker speech LMs, injecting raw LLM hidden states into the speech generator degrades intelligibility while yielding little expressive benefit, because those states vary at the token rate rather than the utterance rate.
+    source: §5.1, Table 3; §Appendix B.2, Table 6
+    evidence: Element-wise addition of hidden states to token embeddings raises WER from 3.61% to 8.29% for an overall judge gain of 4.17 to 4.20, and plain AdaLN gives 6.50% WER; a VIB latent with an Ornstein-Uhlenbeck prior gives 4.74% WER and the best overall score (4.31).
+    confidence: high
+    relevance: low
+  - claim_id: a_temporally_smoothed_information_bottleneck_on_language_model_states_can
+    role: supports
+    claim: A temporally smoothed information bottleneck on language-model states can extract emotion information that is more linearly separable than either token embeddings or the raw hidden states.
+    source: §5.3, Figure 4
+    evidence: Linear-probe emotion accuracy rises from 18.1% (token embeddings) to 41.4% (LLM hidden states) to 64.5% (VIB latent), with matching t-SNE clustering.
+    confidence: high
+    relevance: low
+  - claim_id: expressive_spoken_reply_generation_benefits_from_conditioning_the_speech_decoder
+    role: supports
+    claim: Expressive spoken reply generation benefits from conditioning the speech decoder on acoustic features of the user's speech rather than on semantic features routed through the language model.
+    source: §5.1, Table 3; §Appendix B.2, Table 6
+    evidence: Across all fusion strategies, replacing the acoustic generation encoder with perception-pathway semantic features raises WER to 9.62% to 15.40%, while removing context entirely lowers expressiveness (VIB+AdaLN overall 4.21 versus 4.31).
+    confidence: high
+    relevance: low
+  - claim_id: self_generated_rubric_rewards_from_a_speech_lm_can_improve
+    role: complicates
+    claim: Self-generated rubric rewards from a speech LM can improve its own expressive delivery without labels, but the gain is small and bounded by the critic's capacity.
+    source: §5.2, Table 4, Figure 3
+    evidence: 3B self-reward UAPO raises the LLM-judge overall score from 4.31 to 4.33 and lowers WER from 4.74% to 4.56%, while a 30B reward model reaches 4.38 and 4.21% and converges faster with lower variance.
+    confidence: high
+    relevance: medium
+  - claim_id: expressiveness_gains_in_end_to_end_speech_lms_often_come
+    role: complicates
+    claim: Expressiveness gains in end-to-end speech LMs often come with an intelligibility cost relative to the best general-purpose systems, and label-driven TTS can still produce better text-speech emotion agreement.
+    source: §4.3, Table 2
+    evidence: SA-SLM's WER (4.56%) exceeds Qwen3-Omni-30B (2.76%) and a CosyVoice2 baseline (3.8%), and that CosyVoice2 baseline with oracle emotion labels attains higher EmoAlign (39.07% versus 35.61%).
+    confidence: high
+    relevance: low
+  limitations:
+  - All conversation-level "subjective" scores, including the headline comparison with GPT-4o-Audio, come from a single LLM judge (Gemini-2.5-Flash); there is no human listening test, and the key margins (0.02 to 0.08 on a 1-5 scale) are reported without variance or significance testing.
+  - The Stage 3 reward is produced by the model being trained, and the evaluation judge is a different LLM scoring similar dimensions (emotion, prosody, naturalness), so improvements may partly reflect alignment with LLM-judge preferences rather than human perception.
+  - The 30B "oracle" reward model's identity is not specified, and code availability is not stated (a project page with demos is linked).
+  - Under the Stage 1-2 ablation, VIB+AdaLN has lower F0 variance (58.37) than the token-only baseline (60.42) or plain AdaLN (62.24) with acoustic grounding (Table 6), so the large F0-Var lead in Table 2 (63.44) is not explained by the VIB module alone and is not decomposed by stage.
+  caveats:
+  - Stage 3 self-reward moves the overall score from 4.31 to 4.33 and WER from 4.74% to 4.56%; swapping in a 30B reward model gives 4.38 and 4.21% (Table 4).
+- id: iclr-2026-CcmDDh070o
+  published_date: '2026-04-27'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: ICLR
+  task:
+  - SCA
+  - evaluation
+  architecture:
+  - autoregressive-LM
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  - infrastructure
+  current_role: frontier_probe
+  method_family:
+  - rl_policy_gradient_reward_optimization
+  - reward_model_infrastructure
+  claims:
+  - claim_id: end_to_end_speech_to_speech_dialogue_models_largely_fail
+    role: supports
+    claim: End-to-end speech-to-speech dialogue models largely fail to adapt response content and speaking style to the user's paralinguistic state when the lexical content is neutral.
+    source: §5.2, Table 4
+    evidence: On ParaS2SBench most open and closed S2S models score close to a Whisper-GPT-TTS cascade that ignores input style (3.176), and Kimi-Audio scores 2.35 overall and below 1.4 on real IEMOCAP and MELD speech.
+    confidence: high
+    relevance: medium
+  - claim_id: end_to_end_audio_llms_used_as_judges_of_spoken
+    role: complicates
+    claim: End-to-end audio LLMs used as judges of spoken dialogue tend to infer paralinguistic cues from the spoken words, making them less reliable than pipelines that score style separately from content.
+    source: §5.1, Table 2
+    evidence: A multi-stage judge projecting transcripts, classifier labels and tone descriptions into text for an LLM reaches 0.776 average Pearson correlation with expert scores versus 0.618 for an end-to-end gpt-audio judge; analysis of the audio LLM's reasoning shows it hallucinates cues from content.
+    confidence: high
+    relevance: medium
+  - claim_id: training_paralinguistic_classifiers_on_utterances_that_share_linguistic_content_across
+    role: supports
+    claim: Training paralinguistic classifiers on utterances that share linguistic content across styles improves their usefulness for judging emotion and attitude in dialogue.
+    source: §5.1, Table 2
+    evidence: PolyTone-trained captioners (O5) give higher judge-human correlation than captioners trained on unique-content data (O6), with the clearest gains on emotion (0.684 vs. 0.645) and sarcasm (0.703 vs. 0.669) and minor gains on age and gender.
+    confidence: high
+    relevance: medium
+  - claim_id: reinforcement_learning_against_a_learned_ai_feedback_reward_can_improve
+    role: supports
+    claim: Reinforcement learning against a learned AI-feedback reward can improve expressive, context-appropriate speech generation in speech LMs beyond supervised fine-tuning while reducing the amount of paired demonstrations needed.
+    source: §5.2, Table 4, Table 7, Figure 2a
+    evidence: GRPO with a reward model distilled from the judge raises Kimi-Audio from 3.955 (SFT) to 4.382 on ParaS2SBench, with a 7.6% relative gain under crowd-sourced human MOS; a 20-hour warm-up plus RL exceeds pure SFT on 100 hours.
+    confidence: high
+    relevance: high
+  - claim_id: post_training_speech_lms_for_a_narrow_conversational_behaviour_risks
+    role: complicates
+    claim: Post-training speech LMs for a narrow conversational behaviour risks degrading general dialogue ability unless the update is regularized.
+    source: §5.2, §A.5, Figure 3c
+    evidence: Without a KL penalty, GRPO causes catastrophic forgetting on VoiceBench; pure SFT for more than 10 epochs shortens responses and degrades general capability, while a 2-epoch warm-up with KL weight 0.2 preserves it.
+    confidence: high
+    relevance: medium
+  limitations:
+  - The reward used for RL and the benchmark judge share the same transcription model, classifiers, LLM and rubric, so automatic-score gains partly measure agreement with the training signal. The crowd-sourced human evaluation corroborates the ordering but covers only 30 prompts per category, and crowd raters were noticeably more lenient than experts (§A.6).
+  - The benchmark judge uses ground-truth input style labels (O2), so it applies only to labeled test sets; the label-free variant used for RL correlates less well with humans (0.723), and no judge reaches 0.9 correlation.
+  - Synthetic queries come from commercial and open TTS systems, and the training data is fully synthetic and not human-verified. The real-speech split covers only emotion (IEMOCAP, MELD); age, gender and sarcasm are evaluated on synthetic speech only, because suitable real queries could not be sourced.
+  - The scoring rubric encodes specific normative choices (e.g., gender-personalized recommendations, sharing the user's emotion) that may not match all users' expectations; crowd raters were more tolerant of tone-deaf replies than the rubric implies.
+  caveats:
+  - '- Alignment (Table 4).'
+- id: iclr-2026-F7GmbfyVg9
+  published_date: '2026-04-27'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: ICLR
+  task:
+  - TTS
+  architecture:
+  - autoregressive-LM
+  - flow-matching
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  - infrastructure
+  current_role: frontier_probe
+  method_family:
+  - dpo_style_preference_optimization_discrete_tts
+  - continuous_generative_preference_optimization
+  claims:
+  - claim_id: preference_and_reinforcement_based_post_training_can_substantially_improve_instruction
+    role: supports
+    claim: Preference and reinforcement-based post-training can substantially improve instruction adherence in LLM-based TTS beyond what supervised pre-training on instruction-speech data achieves.
+    source: §5.2, Table 2; §5.3, Table 4
+    evidence: Progressive Post-Training raises emotion instruction accuracy on text-only input from 72.4% to 97.4% (EN) and InstructTTSEval average from 66.4 to 79.3 (EN) and 58.4 to 70.8 (ZH) over the same pre-trained model.
+    confidence: high
+    relevance: medium
+  - claim_id: training_on_deliberately_conflicting_inputs_with_a_reward_that_penalises
+    role: supports
+    claim: Training on deliberately conflicting inputs, with a reward that penalises style leakage, can separate instruction-specified style from reference timbre and from the emotional content of the target text.
+    source: §3.2.2; §5.4, Table 5; Table 2
+    evidence: Decoupling GRPO with an emotion-recognition reward and speaker-verification reward on NCSSD texts with randomly mismatched emotions raises TO-hard accuracy from 81.4% to 88.0% and TR-hard from 72.2% to 80.2% over DPO alone; the final model leaks the text emotion in only 6.6% (EN) and 0.8% (ZH) of TO-hard outputs.
+    confidence: high
+    relevance: high
+  - claim_id: continuous_speaker_embedding_similarity_is_a_poor_timbre_reward_for
+    role: complicates
+    claim: Continuous speaker-embedding similarity is a poor timbre reward for expressive or emotional speech generation because the embeddings also encode prosodic and emotional cues.
+    source: §Appendix A.6, Figure 4; §5.2, Table 2
+    evidence: Using WavLM speaker similarity alongside an emotion reward in multi-objective GRPO leaves TR accuracy largely unchanged or reduced, while a binary CAM++ verification reward yields clear gains; speaker verification also drops slightly after post-training (EN TR-easy 99.2 to 91.0) as the model alters pitch and energy to follow the instruction.
+    confidence: high
+    relevance: medium
+  - claim_id: when_multiple_rl_objectives_for_controllable_tts_conflict_staged_optimisation
+    role: refines
+    claim: When multiple RL objectives for controllable TTS conflict, staged optimisation can outperform joint optimisation, and stage order matters.
+    source: §5.4, Table 5
+    evidence: S1 → S2 → S3 reaches 88.7 decoupling average and 79.3 InstructTTSEval average, versus 84.1 / 75.5 for joint S2+S3 training and 84.4 / 74.8 for S3 → S1 → S2.
+    confidence: high
+    relevance: medium
+  - claim_id: gains_in_expressive_style_control_from_post_training_can_come
+    role: complicates
+    claim: Gains in expressive style control from post-training can come with a small loss in ASR-measured intelligibility.
+    source: §5.2, Table 3
+    evidence: After post-training, English WER on TO-easy rises from 5.01 to 5.99 and Chinese CER on TO-easy from 5.01 to 7.59 relative to the base model, while human quality MOS stays similar or improves; the authors attribute the gap to ASR weakness on expressive speech.
+    confidence: high
+    relevance: medium
+  limitations:
+  - The disentanglement evaluation covers five emotion categories only and is scored by emotion2vec-Large, the same model family used as the S2 training reward, so decoupling gains may partly reflect reward fitting rather than perceptually verified separation; the human listening tests use only five samples per model per condition.
+  - The S3 reward model agrees with the Gemini benchmark judge only moderately (Macro-F1 about 0.6), and binary yes/no rewards are sparse; how far LLM-judge rewards can push open-ended style control without reward hacking is not examined.
+  - Timbre preservation trails CosyVoice 2 under conflicting references in English, and the paper treats the drop as an inherent trade-off of changing prosody rather than measuring it with human speaker-similarity judgements.
+  - FlexiVoice-Instruct descriptions are written by an LLM from metadata and transcripts without listening to the audio, so labels can mismatch the actual delivery despite the information-value filter.
+  caveats:
+  - '- S2, decoupling GRPO.'
+- id: iclr-2026-I9ED9VWZq6
+  published_date: '2026-04-27'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: ICLR
+  task:
+  - evaluation
+  - TTS
+  architecture:
+  - autoregressive-LM
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  - infrastructure
+  current_role: active_evidence
+  method_family:
+  - dpo_style_preference_optimization_discrete_tts
+  - rl_policy_gradient_reward_optimization
+  - reward_model_infrastructure
+  claims:
+  - claim_id: common_automatic_proxies_for_speech_quality_including_mos_predictors_asr
+    role: complicates
+    claim: Common automatic proxies for speech quality, including MOS predictors, ASR error rate, and speaker similarity, are poor at ranking the naturalness of outputs from current zero-shot TTS systems.
+    source: §4.2, Table 2
+    evidence: On 1,000 full-agreement human preference pairs, WER, SIM, and FAD reach 57.9%, 44.5%, and 48.6% pairwise accuracy, DNSMOS and UTMOS reach 57.9% and 53.7%, and the best zero-shot AudioLLM (Gemini-2.5-Flash) reaches 69.1%.
+    confidence: high
+    relevance: medium
+  - claim_id: generative_reward_models_that_reason_before_judging_trained_with_supervised
+    role: supports
+    claim: Generative reward models that reason before judging, trained with supervised rationales followed by reinforcement learning on human preferences, predict human speech-quality preferences better than scalar Bradley-Terry reward models trained on the same data.
+    source: §5.2, Table 3; §G.1, Table 11
+    evidence: On SpeechJudge-Eval, the Qwen2.5-Omni-7B Bradley-Terry head reaches 72.7%, CoT SFT reaches 75.3%, SFT+RL reaches 77.2%, and majority voting over 10 samples reaches 79.4%; on an out-of-distribution human-vs-SeedTTS-clone set, BTRM is at 50.4% and SFT-only at 40.8%, while SFT+RL reaches 62.4%.
+    confidence: high
+    relevance: high
+  - claim_id: a_learned_naturalness_reward_model_can_be_used_for_preference
+    role: supports
+    claim: A learned naturalness reward model can be used for preference optimization of a TTS model to improve perceived naturalness beyond what intelligibility-focused preference data provides.
+    source: §5.4, Figure 6a, Table 14
+    evidence: Online DPO of Qwen2.5-0.5B-TTS with SpeechJudge-GRM as the reward yields naturalness CMOS +0.25 ± 0.09 over the base, versus +0.18 ± 0.07 for DPO on the intelligibility dataset INTP, while average WER falls from 11.73 to 8.85.
+    confidence: high
+    relevance: high
+  - claim_id: detecting_synthetic_speech_and_judging_the_relative_naturalness_of_two
+    role: complicates
+    claim: Detecting synthetic speech and judging the relative naturalness of two synthetic utterances are distinct capabilities, so anti-spoofing models are not valid naturalness judges.
+    source: §4.2, Table 2; §G.1, Table 11
+    evidence: AASIST and ADV score 46.7% and 38.3% on synthetic-vs-synthetic naturalness pairs but 98.6% and 99.8% on human-recording-vs-SeedTTS-clone pairs.
+    confidence: high
+    relevance: low
+  - claim_id: human_naturalness_preferences_between_modern_tts_outputs_are_only_moderately
+    role: complicates
+    claim: Human naturalness preferences between modern TTS outputs are only moderately consistent, and agreement is lower for expressive speech and for listeners judging a non-native language.
+    source: §3.2, Figure 3; §C.2, Table 5
+    evidence: Only 51.5% of pairs reach full annotator agreement; binary inter-annotator agreement is 69.0% overall, with 74.4% on Chinese but 61.7% on English and 62.5% on code-switched pairs from predominantly native-Mandarin annotators, and expressive subsets show lower agreement than regular ones.
+    confidence: high
+    relevance: medium
+  limitations:
+  - Teacher dependence. The CoT capability is bootstrapped from proprietary Gemini-2.5-Flash, and the RL set is defined by Gemini's errors. Rationale faithfulness was checked only on small samples (an LLM meta-judge for consistency and a small expert rating, Tables 12 and 13).
+  - Read-speech, utterance-level scope. The data is TTS-style read speech, not spontaneous conversation, and naturalness is judged per utterance with no localization of segment-level artifacts.
+  - Residual failure modes. The error analysis finds the GRM over-weights acoustic cleanness against lively prosody, prefers well-articulated flat readings over expressive ones with small errors, penalizes exaggerated but style-appropriate emotional prosody, and is near random when preference gaps are tiny.
+  - Small downstream gains and secondary attributes. Naturalness CMOS differences between post-training methods have overlapping confidence intervals, subjective sets are 70 to 100 samples rated by in-house researchers, and naturalness-focused post-training does not improve speaker similarity, which the authors leave to future alignment work.
+  caveats:
+  - Reward model (Table 3).
+- id: iclr-2026-JbLmIoWwDC
+  published_date: '2026-04-27'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: ICLR
+  task:
+  - codec
+  - TTS
+  architecture:
+  - autoregressive-LM
+  - flow-matching
+  relevance: low
+  evidence_role:
+  - core_evidence
+  - architecture_variant
+  current_role: minor
+  method_family: []
+  claims:
+  - claim_id: grouping_several_frames_into_one_quantization_unit_produces_codec_tokens
+    role: supports
+    claim: Grouping several frames into one quantization unit produces codec tokens that are easier for autoregressive models to predict than frame-wise residual tokens at the same token rate.
+    source: §5.2, Table 2; §Appendix K, Table 10
+    evidence: An LM trained on per-position token sequences reaches lower perplexity for group-wise Gogo tokens than for a 10-layer RVQ frame-wise variant at every position (Table 2), and under matched Emilia training and Llama-3.2-1B initialization a single-stage TTS LM on group-wise tokens reaches SIM 0.642 / WER 3.121 versus 0.592 / 4.117 on frame-wise tokens.
+    confidence: high
+    relevance: low
+  - claim_id: generating_a_low_rate_coarse_speech_representation_first_and_then
+    role: supports
+    claim: Generating a low-rate coarse speech representation first and then conditioning fine acoustic token prediction on it improves stability of codec-LM text-to-speech compared with predicting all tokens in one stage.
+    source: §5.4, Table 3; §Appendix K, Table 8
+    evidence: With 3 of 10 tokens per group generated in Stage I (about 14 Hz), WER on Seed-TTS test-en is 2.394 versus 3.121 when all 10 tokens are generated in one stage; on concatenated long-form samples GogoSpeech reaches the best WER (1.788) among compared systems.
+    confidence: high
+    relevance: low
+  - claim_id: allocating_codec_token_budgets_according_to_local_signal_complexity_can
+    role: supports
+    claim: Allocating codec token budgets according to local signal complexity can reduce generation cost in speech LMs with only small quality loss.
+    source: §5.5, Table 3; §Appendix L, Figures 9-10
+    evidence: A GRPO-trained allocator reading each group's backbone lowers the average token rate from 47 Hz to 36 Hz and RTF from 0.535 to 0.455, while SIM drops 0.667 to 0.662 and WER rises 2.394 to 2.469; visualizations show fewer tokens assigned to silent regions.
+    confidence: high
+    relevance: low
+  - claim_id: auxiliary_linguistic_supervision_on_codec_tokens_matters_more_for_downstream
+    role: refines
+    claim: Auxiliary linguistic supervision on codec tokens matters more for downstream generation than for reconstruction quality.
+    source: §Appendix K, Table 7
+    evidence: Removing the ASR module slightly improves PESQ and SIM for Gogo reconstruction but raises GogoSpeech WER from 2.394 to 4.372; removing the AR prior similarly leaves reconstruction nearly unchanged while degrading TTS.
+    confidence: high
+    relevance: low
+  - claim_id: non_intrusive_quality_predictors_can_rate_codec_reconstructions_from_generative
+    role: complicates
+    claim: Non-intrusive quality predictors can rate codec reconstructions from generative decoders above the original recordings, so they do not measure fidelity to the input.
+    source: §5.1, Table 1
+    evidence: Gogo's flow-matching decoder yields UTMOS 4.19 and DNSMOS 3.99 against 4.13 and 3.83 for ground truth on LibriTTS test-clean, while its intrusive PESQ (2.59 WB) remains far below high-rate codecs such as DAC at 600 TPS (3.52).
+    confidence: high
+    relevance: low
+  limitations:
+  - Reconstruction and TTS baselines are official checkpoints trained on different data, so only the Table 10 comparison is fully controlled.
+  - The authors note that placeholder tokens in the flow-matching decoder occasionally introduce artifacts (§6).
+  - The 47 Hz token rate is higher than recent 25 Hz low-rate codecs, and the 14 Hz backbone only covers Stage I; Stage II still generates most tokens (§6).
+  - GogoSpeech uses a 1B Llama backbone; scaling to larger LMs is untested, and only the English Emilia subset is used for training and evaluation.
+  caveats:
+  - GRPO beats DPO for the allocator (WER 2.469 vs.
+- id: iclr-2026-wbttgzp7MT
+  published_date: '2026-04-27'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: ICLR
+  task:
+  - SCA
+  architecture:
+  - autoregressive-LM
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  - infrastructure
+  current_role: active_evidence
+  method_family:
+  - rl_policy_gradient_reward_optimization
+  - reward_model_infrastructure
+  claims:
+  - claim_id: outcome_only_rule_based_rewards_in_reinforcement_learning_for_speech
+    role: complicates
+    claim: Outcome-only rule-based rewards in reinforcement learning for speech LLMs can raise task accuracy while degrading the quality of the intermediate reasoning, compared with supervised fine-tuning on the same data.
+    source: §4.3, Table 4, Figure 4
+    evidence: On identical EmotionCoT data, plain GRPO raises average SER accuracy from 53.91% (SFT) to 62.91% but lowers the GPT-judged reasoning score from 3.78 to 3.45, and the case study shows GRPO-only outputs with hallucinated acoustic descriptions.
+    confidence: high
+    relevance: high
+  - claim_id: gating_a_learned_reward_model_s_contribution_by_its_agreement
+    role: supports
+    claim: Gating a learned reward model's contribution by its agreement with a verifiable outcome signal mitigates reward hacking when RL-training speech models with learned judges.
+    source: §3.3.2, §4.3, Table 4
+    evidence: The trust weight τ shrinks the reasoning reward when incorrect rollouts in a group score higher than correct ones. Removing τ leaves accuracy similar (67.71% vs. 68.89%) but lowers reasoning quality from 3.98 to 3.74, and an untrained reward model gives a lower reasoning score (3.36) than no reasoning reward at all.
+    confidence: high
+    relevance: high
+  - claim_id: combining_learned_and_rule_based_rewards_in_speech_model_rl
+    role: refines
+    claim: 'Combining learned and rule-based rewards in speech-model RL is sensitive to scheduling and weighting: introducing or over-weighting the learned reward too early destabilises optimisation.'
+    source: §3.3.2, §4.3, Table 4, Table 7
+    evidence: Adding all rewards from the start lowers accuracy from 68.89% to 62.80%, and raising the reasoning-reward weight from 0.5 to 1.0 lowers average accuracy from 68.89% to 65.52%.
+    confidence: high
+    relevance: medium
+  - claim_id: general_purpose_speech_llms_perceive_fine_grained_prosody_pitch_energy
+    role: supports
+    claim: General-purpose speech LLMs perceive fine-grained prosody (pitch, energy, rate, intonation, stress) poorly, and targeted prosody-centric fine-tuning with synthetic comparative augmentation substantially improves it.
+    source: §3.2, §4.3, Table 5
+    evidence: On 1,000 held-out utterances, prosody-centric SFT raises Qwen2.5-Omni-7B accuracy from 25.71% to 75.11% (pitch), 29.94% to 68.7% (speed), 27.67% to 69.42% (energy), 25.83% to 60.25% (intonation) and 30.24% to 71.5% (stress).
+    confidence: high
+    relevance: medium
+  - claim_id: llm_judge_scores_of_paralinguistic_reasoning_quality_are_only_as
+    role: complicates
+    claim: LLM-judge scores of paralinguistic reasoning quality are only as independent as their references, and they agree with human rankings mainly in small samples.
+    source: §4.2, Table 3, Appendix E
+    evidence: The GPT-4o judge scores explanations against GPT-4o-generated reference explanations built from the same extracted cues used to create the training traces. The human check covers only 100 outputs (20 per model) from four raters, although model rankings agree.
+    confidence: high
+    relevance: medium
+  limitations:
+  - The "factual" grounding is factual only relative to automatically extracted labels (DSP-based levels, WhiStress stress, wav2vec 2.0 gender and age). Errors in that pipeline propagate into training traces, reward-model data and evaluation references alike. The paper reports no direct accuracy for these annotators beyond a statement that they were validated externally.
+  - The nine-class emotion inventory includes "Whisper", which is a phonation style rather than an emotion, so the label space mixes emotion and vocal style.
+  - Whether a prosody-aware emotion reasoner of this kind works as an evaluator or reward model for expressive speech synthesis is untested. All evaluation data is natural speech.
+  - The comparison is not fully like-for-like. IEMOCAP and MELD contribute training data to EmotionCoT-35K and are also test sets, while most baselines see them zero-shot. Baselines without native reasoning output are scored on reasoning elicited by a unified prompt.
+  caveats:
+  - GRPO-PTR.
+- id: '2601.16618'
+  published_date: '2026-05-03'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: ICASSP
+  task:
+  - TTS
+  architecture:
+  - autoregressive-LM
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  - infrastructure
+  current_role: active_evidence
+  method_family:
+  - dpo_style_preference_optimization_discrete_tts
+  claims:
+  - claim_id: preference_optimization_can_substantially_improve_llm_based_direct_speech_to
+    role: supports
+    claim: Preference optimization can substantially improve LLM-based direct speech-to-speech translation quality even when the preference pairs used for training are constructed entirely automatically, without any human evaluation.
+    source: §4.2, Table 1
+    evidence: Applying DPO to back-translation-derived preference pairs narrows the BLEU gap between the end-to-end LLM system and a matched cascaded ASR-MT-TTS baseline from 14.38 to 3.15 (en2fra) and from 8.83 to 1.04 (fra2en) on CVSS-C.
+    confidence: high
+    relevance: high
+  - claim_id: explicitly_generating_intermediate_target_language_text_before_target_language_speech
+    role: supports
+    claim: Explicitly generating intermediate target-language text before target-language speech tokens within a single autoregressive pass more effectively bridges the speech-text modality gap for direct S2ST than multi-task training on correlated tasks alone.
+    source: §4.2, Table 1
+    evidence: Chain-of-modality SFT outperforms tri-task-learning SFT on S2ST BLEU across both CVSS-C and CVSS-T, in both translation directions, before any preference optimization is applied (e.g., CVSS-C en2fra 24.20 vs. 18.68).
+    confidence: high
+    relevance: medium
+  - claim_id: preference_pair_construction_via_back_translation_scoring_generalizes_beyond_paired
+    role: supports
+    claim: Preference-pair construction via back-translation scoring generalizes beyond paired parallel corpora, allowing monolingual speech data to substitute for scarce paired speech-to-speech translation data during preference optimization.
+    source: §4.3, Table 2
+    evidence: Preference pairs built from separate monolingual Common Voice English and French speech achieve BLEU scores matching or exceeding those built from the paired CVSS-T corpus, further narrowing the cascaded-system gap to 1.65 (en2fra) and 1.2 (fra2en).
+    confidence: high
+    relevance: high
+  - claim_id: the_specific_automatic_metric_used_to_score_and_select_back
+    role: complicates
+    claim: The specific automatic metric used to score and select back-translation preference pairs has only a secondary effect on downstream translation quality once preference optimization is applied, undercutting the idea that translation-specific metrics (BLEU, METEOR) are necessary for constructing useful preference signals over acoustic or ASR-based ones.
+    source: §4.4, Table 3
+    evidence: Substituting WER or Mel-Cepstral Distortion for BLEU or METEOR as the back-translation scoring metric yields broadly comparable post-DPO S2ST BLEU across settings, with MCD showing only a small edge specific to English-to-French translation.
+    confidence: high
+    relevance: high
+  - claim_id: additional_preference_optimization_training_samples_and_iterations_yield_diminishing_or
+    role: complicates
+    claim: Additional preference-optimization training samples and iterations yield diminishing or no further gains once a model's supervised fine-tuning stage already achieves strong initial task performance, making the benefit of more preference data conditional on how much headroom the SFT baseline leaves.
+    source: §4.5, Table 5
+    evidence: For the chain-of-modality variant, increasing from one 5,000-sample DPO iteration to two 2,500-sample iterations produces no further BLEU improvement, while the weaker vanilla and tri-task-learning variants continue to benefit from the additional iteration.
+    confidence: high
+    relevance: high
+  limitations: []
+  caveats:
+  - Second, the SFT model is used to construct preference data without human labeling.
+- id: '2603.22267'
+  published_date: '2026-05-13'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - SCA
+  architecture:
+  - autoregressive-LM
+  - hybrid
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - acceleration_evidence
+  current_role: frontier_probe
+  method_family:
+  - rl_policy_gradient_reward_optimization
+  - reward_model_infrastructure
+  - localized_token_level_reward_alignment
+  claims:
+  - claim_id: exposing_an_explicit_self_referential_duration_signal_inside_a_generation
+    role: supports
+    claim: Exposing an explicit, self-referential duration signal inside a generation model's own intermediate planning stream enables tighter control over final output duration than approaches that only constrain the amount of content generated.
+    source: §5.1, Table 1
+    evidence: Spoken Time Markers reduce duration MAPE from 43.3% (untrained backbone) to 16.2%, a 2.7x reduction, and outperform a cascaded LLM-planning + TTS baseline (25.2% MAPE) by 1.6x on TiCo-Bench.
+    confidence: high
+    relevance: low
+  - claim_id: pipelines_that_plan_output_length_in_one_modality_text_and
+    role: complicates
+    claim: Pipelines that plan output length in one modality (text) and realize it in another (speech) face a structural duration-control ceiling, because the planning stage cannot observe the downstream module's realized timing.
+    source: §5.1
+    evidence: The cascaded baseline's MAPE rises with target duration on the QA subset (19.9% Short to 24.3% Long) because the text-planning LLM cannot observe the TTS component's realized speaking rate, while TiCo's error falls over the same regime (15.4% to 11.7%) since its timing signal is generated inside the same model that produces the final content.
+    confidence: high
+    relevance: low
+  - claim_id: reinforcement_learning_with_automatically_verifiable_rule_based_rewards_can_be
+    role: supports
+    claim: Reinforcement learning with automatically verifiable, rule-based rewards can be used to train timing/duration behavior in a speech generation system without any paired human-labeled supervision.
+    source: §3.2, §5.4, Table 2
+    evidence: Stage-2 training uses GRPO with a Gaussian duration-matching reward computed directly from the model's own generated time markers, requiring no question-answer paired data; reward-component ablation shows MAPE dropping from 32.2% (main reward alone) to 15.4% (full reward set with presence, monotonicity, repetition, and copy penalties).
+    confidence: high
+    relevance: high
+  - claim_id: a_duration_control_capability_learned_via_post_training_on_a
+    role: complicates
+    claim: A duration-control capability learned via post-training on a bounded target range extrapolates to unseen ranges only when generalization is checked explicitly; performance in the regime underrepresented during training remains a residual weakness.
+    source: §5.1, §5.2, Figure 3
+    evidence: Despite training on responses capped at 41 seconds, TiCo maintains low MAE/MAPE up to 60 seconds on InstructS2S and URO-Bench, but underperforms both a cascaded baseline and a larger open-source SDM specifically on the Short-Summarization cell (long input, short output), a regime rare in the Stage-1 self-generation data.
+    confidence: high
+    relevance: medium
+  limitations:
+  - All experiments use a single backbone (Qwen2.5-Omni-7B with a Thinker-Talker architecture) and training data drawn solely from English instruction-following queries. Whether the Spoken Time Marker mechanism transfers to SDMs with parallel or interleaved generation patterns, or to other languages and conversational domains, is untested.
+  caveats:
+  - The main reward is a Gaussian function of the gap between the target duration and the duration indicated by the final STM in a sampled sequence.
+- id: '2605.19541'
+  published_date: '2026-05-19'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - codec
+  architecture:
+  - VAE
+  - GAN
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  current_role: frontier_probe
+  method_family:
+  - rl_policy_gradient_reward_optimization
+  - reward_model_infrastructure
+  claims:
+  - claim_id: reinforcement_learning_with_an_asr_derived_wer_reward_can_improve
+    role: supports
+    claim: Reinforcement learning with an ASR-derived WER reward can improve the intelligibility of a neural speech codec at a fixed bitrate, beyond what reconstruction-loss training achieves.
+    source: §4.1, Table 1
+    evidence: GRPO fine-tuning of the encoder lowers LibriSpeech WER from 4.64% to 3.55% on test-clean and from 13.3% to 10.4% on test-other at 300 bps, with STOI and SIM unchanged and UTMOS slightly higher.
+    confidence: high
+    relevance: high
+  - claim_id: making_codec_quantisation_stochastic_lets_policy_gradient_methods_optimise_non
+    role: supports
+    claim: Making codec quantisation stochastic lets policy-gradient methods optimise non-differentiable objectives through a discrete bottleneck, while the token-to-waveform decoder stays frozen.
+    source: §2.1.2, §2.3
+    evidence: Gumbel-Softmax sampling over FSQ grid levels, using negative squared distances as logits, makes the encoder a policy; only the encoder is updated with group-normalised GRPO advantages while the quantiser, decoder and vocoder stay frozen.
+    confidence: high
+    relevance: medium
+  - claim_id: optimising_codecs_purely_for_intelligibility_trades_away_some_acoustic_fidelity
+    role: complicates
+    claim: Optimising codecs purely for intelligibility trades away some acoustic fidelity under extreme compression, and a reconstruction anchor reduces but does not remove the loss.
+    source: §4.2, Table 2
+    evidence: RL loss alone lowers PESQ from 1.88 to 1.83; adding a mel reconstruction loss brings it back to 1.87 with almost the same WER (3.55% vs. 3.54%), still below the Stage 1 level.
+    confidence: high
+    relevance: medium
+  - claim_id: at_very_low_bitrates_intelligibility_oriented_training_narrows_but_does
+    role: complicates
+    claim: At very low bitrates, intelligibility-oriented training narrows but does not close the gap to codecs that use explicit ASR or semantic supervision at moderately higher bitrates, especially on harder speech.
+    source: §4.1, Table 1
+    evidence: At 300 bps ClariCodec reaches 3.55% / 10.4% WER on test-clean / test-other, against 2.00% / 4.15% for SAC at 525 bps and 2.57% / 4.69% for FlexiCodec at 640 bps; it also trails both on PESQ and SIM.
+    confidence: high
+    relevance: medium
+  limitations:
+  - Objective metrics only. No human listening test is reported, so the claim that quality is preserved rests on UTMOS, PESQ, STOI and SIM. Intelligibility is measured only by ASR WER, not by human transcription.
+  - Reward and evaluation from the same model family. Both the reward ASR (FastConformer TDT-CTC) and the evaluation ASR (Conformer-Transducer) are NVIDIA NeMo English models. The gains may partly reflect ASR-specific optimisation rather than human-perceived intelligibility; no other ASR or human test checks this.
+  - Downstream use untested. Effects on codec-based TTS or speech LMs are not evaluated, even though the authors name these as future directions (§5).
+  - Single reward. Only a WER reward is used. Adding acoustic-quality rewards is left open, and the small PESQ and SIM values point to speaker fidelity as the main weakness at this bitrate.
+  caveats:
+  - Evaluation WER uses a different ASR model (NeMo Conformer-Transducer XL) from the one that supplies the reward, and SIM uses a WavLM-based speaker verifier.
+- id: '2605.20946'
+  published_date: '2026-05-20'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - SCA
+  architecture:
+  - autoregressive-LM
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - architecture_variant
+  current_role: frontier_probe
+  method_family:
+  - localized_token_level_reward_alignment
+  claims:
+  - claim_id: interleaving_short_hidden_reasoning_segments_with_spoken_answer_segments_lets
+    role: supports
+    claim: Interleaving short hidden reasoning segments with spoken answer segments lets speech LMs recover most of the reasoning accuracy of think-before-speaking models while keeping immediate response onset.
+    source: §4.3.2, Table 1
+    evidence: InterRS averages 49.33 across SATA-Bench, KK-audio, SMQA, and Meta-audio, against 51.10 for a think-first SFT+RL model with no instant response and 36.92 for an instant-response Fast CoT SFT+RL model on the same Qwen2.5-Omni-3B backbone.
+    confidence: high
+    relevance: low
+  - claim_id: explicit_length_shaping_rewards_during_rl_control_the_size_of
+    role: refines
+    claim: Explicit length-shaping rewards during RL control the size of individual reasoning segments in interleaved speech LMs with little loss of accuracy, which unconstrained interleaving does not do.
+    source: §5.1, Table 2, Figure 4
+    evidence: A quadratic per-segment length penalty cuts total thinking length to 104.88, against 128.64 unconstrained and 123.61 with a segment-count reward, and narrows the per-segment IQR to 11 tokens, with accuracy at 68.65 against 68.63 and 69.02.
+    confidence: high
+    relevance: medium
+  - claim_id: fragmenting_a_spoken_answer_into_interleaved_segments_harms_its_coherence
+    role: supports
+    claim: Fragmenting a spoken answer into interleaved segments harms its coherence unless training explicitly targets the fluency of the concatenated response.
+    source: §5.2, Table 3, Figure 3
+    evidence: Without refined data or the reference-model likelihood reward, the judged fluency of the concatenated answer text is 1.65 out of 2. Data refinement raises it to 1.74, and the Linguistic Quality reward raises it to 1.83, while accuracy rises from 68.65 to 69.29.
+    confidence: high
+    relevance: medium
+  - claim_id: interleaved_reasoning_gains_are_uneven_across_task_types_and_fast
+    role: complicates
+    claim: Interleaved reasoning gains are uneven across task types, and fast-CoT training can still match or beat interleaving on some multi-answer reasoning benchmarks.
+    source: §4.3, Table 1
+    evidence: On SATA-Bench, Fast CoT SFT+RL scores 25.20 and think-first SFT+RL scores 24.00, both above InterRS at 21.10, even though InterRS is far ahead on KK-audio (42.57 vs 28.57).
+    confidence: high
+    relevance: low
+  - claim_id: latency_and_fluency_benefits_claimed_for_thinking_while_speaking_speech
+    role: complicates
+    claim: Latency and fluency benefits claimed for thinking-while-speaking speech LMs are often assessed only on text, leaving the quality and timing of the generated speech untested.
+    source: §4.2.2, §4.2.3
+    evidence: Instant response is a yes/no label, fluency is a DeepSeek-V3 score on the concatenated answer text, and no synthesised audio, measured latency, or human rating is reported.
+    confidence: high
+    relevance: low
+  limitations:
+  - Fluency is judged only by an LLM (DeepSeek-V3) on text. No human raters are used, and the judge is not validated against human judgement.
+  - Training data comes from two domains (K&K logic and MetaMath math), and the ablations use math only. Whether the method generalises to open-domain spoken dialogue is untested.
+  - The only external interleaved baseline (Mini-Omni-Reasoner) is reported on a single benchmark, with no detail on how its number was obtained.
+  - The authors note that evaluation uses static turn-taking. How interleaved reasoning should be cut short or adapted when the user interrupts is left to future work (§Limitations).
+  caveats:
+  - '- Accuracy reward.'
+- id: '2605.25930'
+  published_date: '2026-05-26'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - autoregressive-LM
+  - flow-matching
+  - GAN
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  current_role: active_evidence
+  method_family:
+  - dpo_style_preference_optimization_discrete_tts
+  - rl_policy_gradient_reward_optimization
+  - continuous_generative_preference_optimization
+  - localized_token_level_reward_alignment
+  claims:
+  - claim_id: reinforcement_learning_with_rewards_computed_on_decoded_speech_can_overcome
+    role: supports
+    claim: Reinforcement learning with rewards computed on decoded speech can overcome the trade-off between content accuracy and acoustic preservation that supervised fine-tuning on spliced editing pairs produces in end-to-end speech editors.
+    source: §4.3, Table 2
+    evidence: On RealEdit, supervised adaptation of CosyVoice2 lowers MCD from 6.68 to 5.82 but raises WER from 4.14 to 5.83; adding editing-oriented GRPO reduces WER to 4.71 while lowering MCD further to 5.50 and raising SS from 97.05 to 97.23.
+    confidence: high
+    relevance: high
+  - claim_id: preference_optimization_of_a_speech_token_language_model_on_speech
+    role: supports
+    claim: Preference optimization of a speech-token language model on speech-editing prompts can transfer to zero-shot TTS, improving intelligibility on difficult and cross-lingual prompts, including languages absent from the post-training data.
+    source: §4.4, Tables 3-5
+    evidence: With only the language model replaced and CosyVoice2's flow and vocoder kept, CER/WER drops from 15.70 to 8.06 on CV3-Eval hard-zh and from 8.11 to 5.93 on hard-en, falls in all ten cross-lingual pairs, and improves in Japanese and Korean, despite English-only GRPO prompts; the Stage 1 model alone degrades hard-en WER to 11.99.
+    confidence: high
+    relevance: high
+  - claim_id: for_speech_editing_rewards_on_intelligibility_and_speaker_similarity_are
+    role: refines
+    claim: For speech editing, rewards on intelligibility and speaker similarity are insufficient on their own; preservation of unedited regions needs an explicit reward because WER-oriented optimization can trade naturalness for recognizability.
+    source: §3.3, Appendix D.5
+    evidence: The authors add a thresholded DTW-aligned MCD reward over unedited regions, multiplicatively gated by the WER reward, citing reward hacking toward word-by-word prosody; this paper reports no ablation that removes the MCD term, so the hacking claim rests on the authors' training observations.
+    confidence: high
+    relevance: medium
+  - claim_id: absolute_perceptual_quality_predictors_and_asr_error_rates_can_favour
+    role: complicates
+    claim: Absolute perceptual quality predictors and ASR error rates can favour regenerated studio-clean speech over faithful edits, so editing evaluation needs consistency measures against the original recording.
+    source: §4.3, Table 2; §4.2
+    evidence: The CosyVoice2 zero-shot baseline has the lowest WER (4.14) and highest DNSMOS (3.28) on RealEdit yet the worst MCD (6.68) and MAE-DNSMOS (0.275); CosyEdit2 has a lower WER than the ground-truth recordings (4.31 vs. 6.06), and the authors attribute its residual errors to preserved background noise rather than editing errors.
+    confidence: high
+    relevance: low
+  - claim_id: end_to_end_editors_without_explicit_alignment_still_trail_alignment
+    role: complicates
+    claim: End-to-end editors without explicit alignment still trail alignment-based cascaded editors on deletion, where localizing removed content is the main difficulty.
+    source: §4.2, Table 6
+    evidence: On Ming-Freeform-Audio-Edit English deletion, SSR-Speech has lower WER (5.22 | 5.29 vs. 5.52 | 5.83) and higher SS (0.91 vs. 0.90) than CosyEdit2, while CosyEdit2 leads only on MAE-DNSMOS.
+    confidence: high
+    relevance: low
+  limitations:
+  - The zero-shot TTS gains are attributed to the editing formulation, but there is no baseline that applies conventional TTS GRPO (WER and speaker rewards on ordinary TTS prompts) to the same CosyVoice2 checkpoint. Without it, the improvement could come largely from GRPO with an ASR reward rather than from editing-oriented training. The comparison is also against CosyVoice2 rather than a newer RL-post-trained CosyVoice release.
+  - Reward formulation and hyperparameters were tuned by iterative human listening during training (§Limitations). No ablation isolates the MCD reward, the speaker reward, or the weight schedule.
+  - Language coverage is bounded by CosyVoice2 (Chinese, English, Japanese, Korean), and all editing post-training is English (GigaEdit-S, GigaSpeech-XL). The cross-lingual gains are inherited-capability preservation plus transfer, not multilingual training (§Limitations, §4.5).
+  - Editing covers only content (insertion, deletion, substitution); emotion, pitch, and speaking-style edits are not explored (§Limitations).
+  caveats:
+  - GRPO on the language model recovers WER to 4.71 and further lowers MCD to 5.50.
+- id: '2605.27190'
+  published_date: '2026-05-26'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - SCA
+  architecture:
+  - autoregressive-LM
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - acceleration_evidence
+  current_role: frontier_probe
+  method_family:
+  - dpo_style_preference_optimization_discrete_tts
+  - rl_policy_gradient_reward_optimization
+  - localized_token_level_reward_alignment
+  claims:
+  - claim_id: reinforcement_learning_over_full_streaming_trajectories_can_move_a_speech
+    role: supports
+    claim: Reinforcement learning over full streaming trajectories can move a speech LM toward reasoning during the audio stream, improving accuracy while shortening post-endpoint deliberation.
+    source: §5.1, Table 2
+    evidence: Under the same deployment harness, the 6-reward DAPO controller raises synthetic SRQA row-weighted accuracy from 67.6% (base) to 70.3% and lowers mean final-think length from 10.44 to 8.99 tokens.
+    confidence: high
+    relevance: high
+  - claim_id: supervised_imitation_of_interleaved_reasoning_traces_teaches_the_streaming_action
+    role: complicates
+    claim: Supervised imitation of interleaved reasoning traces teaches the streaming action format but can reduce task accuracy relative to the untuned model.
+    source: §5.1, Table 2
+    evidence: The SFT controller falls to 66.1% synthetic SRQA accuracy against 67.6% for the base controller; task-level reward from DAPO is needed to recover and exceed it.
+    confidence: high
+    relevance: medium
+  - claim_id: rewarding_answer_correctness_format_and_timing_alone_does_not_shorten
+    role: refines
+    claim: Rewarding answer correctness, format and timing alone does not shorten post-endpoint reasoning in a streaming speech LM; content-level rewards on intermediate thoughts are needed for the latency gain.
+    source: Appendix D, Table 7
+    evidence: The 4- and 5-reward DAPO variants improve accuracy but lengthen final-think length to 10.87 and 10.94 tokens; only adding the chain-consistency term brings it to 8.99.
+    confidence: high
+    relevance: medium
+  - claim_id: streaming_reasoning_gains_measured_on_tts_rendered_spoken_questions_may
+    role: complicates
+    claim: Streaming-reasoning gains measured on TTS-rendered spoken questions may not transfer reliably to human-recorded speech.
+    source: §5.2, Table 3; Appendix D.1, Table 8
+    evidence: On 186 human recordings, the controller that is best on synthetic data gains only +1.1 accuracy over the base while SFT gains +4.8, and the 95% bootstrap intervals overlap across all lanes.
+    confidence: high
+    relevance: medium
+  - claim_id: token_count_proxies_for_response_latency_in_streaming_speech_lms
+    role: complicates
+    claim: Token-count proxies for response latency in streaming speech LMs can diverge from wall-clock cost when the serving stack lacks incremental caching.
+    source: Appendix B.1, Table 5; Appendix B.2
+    evidence: Full-prefix replay gives real-time factors above 1 for every controller (mean 1.134 to 1.353), so final-think length reductions are reported separately from runtime, and a cache-native implementation exists only as an unscored prototype.
+    confidence: high
+    relevance: low
+  limitations:
+  - Training and the main benchmark both use TTS-rendered speech (Qwen3-TTS for training inputs); the only human-speech evaluation is 186 recordings from five speakers with overlapping confidence intervals.
+  - Two reward terms depend on a local LLM judge, and reward weights were tuned on the synthetic validation set.
+  - Latency is measured as post-endpoint final-think token count inside the authors' replay harness, answer timing is fixed to the speech endpoint, and the actual replay system runs slower than real time; no wall-clock response-delay improvement is demonstrated.
+  - A single base model (Qwen2.5-Omni-7B) is studied; external baselines run only in offline mode, and Moshi numbers are copied from Shih et al. with an incomparable latency unit.
+  caveats:
+  - Ablations add R_t and R_c progressively, giving 4-, 5- and 6-reward variants.
+- id: '2605.30993'
+  published_date: '2026-05-29'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - flow-matching
+  - VAE
+  - GAN
+  relevance: low
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - infrastructure
+  current_role: minor
+  method_family:
+  - reward_model_infrastructure
+  claims:
+  - claim_id: non_autoregressive_flow_matching_models_can_generate_multi_speaker_dialogue
+    role: supports
+    claim: Non-autoregressive flow-matching models can generate multi-speaker dialogue as a single sequence when speaker identity is supplied as a per-token turn label aligned with the text.
+    source: §3.2, §3.3, §4.5, Table 2
+    evidence: A 2B flow-matching DiT with token-level speaker-turn embeddings synthesizes 2-4-speaker conversations and has the highest judged richness and hierarchy among seven dialogue systems while tying for best timbre consistency (0.92).
+    confidence: high
+    relevance: low
+  - claim_id: training_a_dialogue_capable_speech_generator_benefits_from_staging_data
+    role: refines
+    claim: Training a dialogue-capable speech generator benefits from staging data from monologue to synthetic concatenated conversations before real conversations, rather than training on conversational data directly.
+    source: §3.4, §4.4, Table 1
+    evidence: The authors report that training directly on conversational data from scratch produces unintelligible speech, and use a three-stage curriculum with monologue examples retained at every stage; the resulting model stays at or above the open-source average on timbre, fidelity, and prosody in monologue. No ablation of the curriculum is reported.
+    confidence: high
+    relevance: low
+  - claim_id: gains_in_judged_expressiveness_for_long_form_tts_can_coexist
+    role: complicates
+    claim: Gains in judged expressiveness for long-form TTS can coexist with worse content accuracy than simpler baselines.
+    source: §3.5, §4.4, Table 1
+    evidence: In monologue, SwanVoice has the highest richness (3.81) and hierarchy (3.62) but a content error of 0.172, worse than the 10-baseline average (0.12) and ninth of 11 systems, despite RL post-training on a phone-level WER reward.
+    confidence: high
+    relevance: low
+  - claim_id: rewriting_transcript_punctuation_from_measured_acoustic_pauses_gives_tts_training
+    role: supports
+    claim: Rewriting transcript punctuation from measured acoustic pauses gives TTS training text whose pause symbols correspond to actual silences, which ASR punctuation chosen for readability does not guarantee.
+    source: §2.4.2, Appendix A.1, Table 3
+    evidence: The pipeline maps aligner-measured gaps to `<|sp|>`, comma, or sentence-final punctuation by duration thresholds (0.08/0.18/0.45 s), deletes punctuation where no pause occurs, and uses a dedicated forced aligner whose AAS is lower than released baselines on Chinese and LibriSpeech-Clean. The effect on synthesized pause behaviour is not measured.
+    confidence: high
+    relevance: low
+  - claim_id: expressiveness_comparisons_for_long_form_speech_that_rely_only_on
+    role: complicates
+    claim: Expressiveness comparisons for long-form speech that rely only on an audio-LLM judge are hard to interpret without human listening tests.
+    source: §4.2, Tables 1-2
+    evidence: Richness and hierarchy, the only axes where SwanVoice leads outright in monologue, are both scored by Gemini-3-Pro on 1-5 rubrics, with no human rating reported to validate the judge.
+    confidence: high
+    relevance: low
+  limitations:
+  - Every TTS result is an automatic score (expressiveness from a single Gemini-3-Pro judge, prosody from SpeechJudge) with no human listening test, and no ablation isolates the curriculum, DiffusionNFT post-training, staircase CFG, pinyin substitution, or pause-corrected data, so the attribution of the expressiveness gains to these components is untested.
+  - Reproducibility. Training data is mostly internal (about 2.59M raw hours), the 3K post-training set and the 80K-hour aligner set are internal, and no code or checkpoint release is stated; only a demo page is provided.
+  - RL side effects. Improvements in recording-environment consistency and expressiveness after post-training are described only from qualitative inspection (§3.5).
+  - 'Content accuracy. The authors name content accuracy as the main limitation: monologue content error is worse than most baselines, and speaker switching still fails for acoustically similar voices or short prompts (§5).'
+  caveats:
+  - The reward averages a phone-tone recognition reward, exp(-phone WER), and prompt speaker cosine similarity, with a regularizer toward the reference policy.
+- id: '2606.05889'
+  published_date: '2026-06-04'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - autoregressive-LM
+  - flow-matching
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  current_role: frontier_probe
+  method_family:
+  - rl_policy_gradient_reward_optimization
+  - continuous_generative_preference_optimization
+  - reward_model_infrastructure
+  claims:
+  - claim_id: group_relative_policy_optimization_with_automatic_non_differentiable_acoustic_rewards
+    role: supports
+    claim: Group-relative policy optimization with automatic, non-differentiable acoustic rewards can teach a frozen zero-shot TTS model targeted prosodic shifts without any style-labelled training data.
+    source: §3.3, §4.2, Table 1
+    evidence: LoRA adapters trained with token-length or mean-F0 rewards plus a WER anchor shift speaking rate from 3.65 to 5.59 or 2.30 SPS and mean F0 by up to +35.7 Hz (male) on unseen Seed-TTS-eval speakers, matching or approaching DSP-level target shifts.
+    confidence: high
+    relevance: medium
+  - claim_id: model_side_prosody_manipulation_preserves_speaker_identity_and_naturalness_far
+    role: supports
+    claim: Model-side prosody manipulation preserves speaker identity and naturalness far better than signal-processing transforms of the synthesized waveform at comparable target shifts.
+    source: §4.2, Table 1
+    evidence: At similar SPS/F0 targets, LoRA SpkSim is 0.609 to 0.650 vs. 0.158 to 0.500 for DSP, UTMOSv2 is 3.05 to 3.37 vs. 1.45 to 1.57, and human S-MOS/N-MOS are 4.12 to 4.72 / 4.24 to 4.84 vs. 1.40 to 3.08 / 2.00 to 2.76.
+    confidence: high
+    relevance: medium
+  - claim_id: low_rank_weight_updates_learned_for_separate_prosodic_directions_combine
+    role: refines
+    claim: Low-rank weight updates learned for separate prosodic directions combine approximately additively in weight space, but only when scaled down; summing them at full strength overshoots or degrades phonation.
+    source: §Appendix C, Tables 3 and 4
+    evidence: At w = 0.5 each, speed and pitch adapters retain 80% to 121% of their single-axis effects; at w = 1.0 each, fast ⊕ high reaches 318.9 Hz male mean F0 (about 5.6× the single-axis shift) and pairings with low drop voicing ratio to 0.32 to 0.37 from 0.65.
+    confidence: high
+    relevance: low
+  - claim_id: reward_driven_style_steering_of_zero_shot_tts_carries_an
+    role: complicates
+    claim: Reward-driven style steering of zero-shot TTS carries an intelligibility cost even when an ASR-based reward anchor is included.
+    source: §4.2, §4.3, Tables 1 and 2
+    evidence: All four single-direction adapters raise WER above the 2.81 baseline (3.01 to 3.49), DSP gives lower WER than the matching adapter for slow-down and pitch-up, and interpolation endpoints reach 4.50% WER (slow) while the α = 0.5 blend reaches 2.16%.
+    confidence: high
+    relevance: medium
+  limitations:
+  - The only comparisons are DSP post-processing and the unmodified backbone, and the unmodified backbone was not included in the human listening test. The claim that adapters preserve naturalness and speaker similarity relative to the original model therefore rests on automatic metrics (UTMOSv2, WavLM SpkSim), and no conditioned or prompt-based controllable TTS baseline is tested.
+  - Only two acoustic axes are studied, speaking rate and pitch, and both have simple automatic proxies. The authors note that emotion, effort, accent or conversational style would need reliable automatic rewards or human preference feedback (§Limitations).
+  - Rewards and most evaluations rely on proxies (token length, pyworld mean F0, Whisper WER, automatic similarity and naturalness), which may not capture perceptual style quality (§Limitations). Speech-token length as a rate reward also does not separate faster articulation from shorter pauses or dropped content.
+  - 'The human test is small: 25 utterances per system, five ratings each.'
+  caveats:
+  - Each style direction k gets its own adapter trained with GRPO (DeepSeekMath, DeepSeek-R1).
+- id: '2606.09234'
+  published_date: '2026-06-08'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - autoregressive-LM
+  - flow-matching
+  relevance: low
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  - infrastructure
+  current_role: minor
+  method_family: []
+  claims:
+  - claim_id: jointly_optimizing_the_speech_tokenizer_with_downstream_language_modelling_and
+    role: supports
+    claim: Jointly optimizing the speech tokenizer with downstream language-modelling and reconstruction objectives yields better discrete-token TTS than training the tokenizer separately and cascading the components.
+    source: §3.2.1, Table 1
+    evidence: 'With identical data, the full three-stage system beats a pipeline with an independently pretrained tokenizer on every Seed-TTS-Eval column: CER 0.78 vs 0.87 (test-zh), WER 1.56 vs 1.89 (test-en), CER 6.61 vs 7.35 (test-hard), with higher SS on all three sets.'
+    confidence: high
+    relevance: low
+  - claim_id: backpropagating_reconstruction_and_recognition_losses_through_the_language_model_s
+    role: supports
+    claim: Backpropagating reconstruction and recognition losses through the language model's own sampled tokens reduces train-inference mismatch and improves pronunciation accuracy in LLM-based TTS.
+    source: §2.2, §3.2.1, Table 1
+    evidence: Stage 3, which adds the second-order loss through Gumbel-Softmax samples, lowers error rates from Stage 2 (test-zh CER 0.86 to 0.78, test-en WER 1.72 to 1.56, test-hard CER 7.21 to 6.61) and raises test-en SS from 0.696 to 0.705.
+    confidence: high
+    relevance: low
+  - claim_id: speech_tokens_that_are_easier_for_a_language_model_to
+    role: refines
+    claim: 'Speech tokens that are easier for a language model to predict need not lose information: next-token-prediction and reconstruction losses on the tokenizer increase both token entropy and adjacent-token mutual information.'
+    source: §3.2.4, Table 4, Figure 3
+    evidence: On LibriTTS, the RM-only tokenizer gives H(X_n) 10.905 and I(X_{n+1};X_n) 2.50; adding L_FM gives 11.254 and 2.53; adding L_LM as well gives 11.363 and 2.55. Without these losses, token use is heavily long-tailed despite near-full codebook utilization.
+    confidence: high
+    relevance: low
+  - claim_id: end_to_end_joint_training_of_a_tts_pipeline_is
+    role: complicates
+    claim: End-to-end joint training of a TTS pipeline is not stable or beneficial in a single stage; separate per-module fine-tuning after joint tokenizer training is needed to realize the gains.
+    source: §3.2.1, §3.2.3, Tables 1 and 3
+    evidence: Stage 1 joint training alone (CER 1.16, WER 2.09, test-hard CER 7.68) is worse than the separately trained cascade (0.87, 1.89, 7.35), and the RM's ASR and SER accuracy also improve from Stage 1 to Stage 2. The authors attribute this to the LM's inputs and targets both shifting during Stage 1.
+    confidence: high
+    relevance: low
+  - claim_id: gains_in_content_accuracy_from_joint_optimization_of_discrete_token
+    role: complicates
+    claim: Gains in content accuracy from joint optimization of discrete-token TTS do not automatically carry over to speaker similarity.
+    source: §3.2.1, §3.2.2, Tables 1 and 2
+    evidence: Stage 3 posts the lowest test-zh CER and test-en WER in the comparison, but its test-en SS of 0.705 trails Seed-TTS (0.762), OmniVoice (0.741), JoyVoice (0.736) and CosyVoice3-1.5B (0.720). In FM reconstruction, Stage 3 improves WER over Stage 2 while SS stays flat.
+    confidence: high
+    relevance: low
+  limitations:
+  - No subjective listening tests (MOS, SMOS or CMOS) are reported; quality is judged only by WER/CER and speaker similarity.
+  - Emotion conditioning is mentioned (the SER loss is "applied only when emotion conditioning is required") but no emotional TTS evaluation is reported, and the RM's SER accuracy trails dedicated emotion models.
+  - Table 2 reconstruction error rates (e.g. test-zh CER 2.93) are higher than the corresponding TTS error rates in Table 1 (0.78). The paper does not discuss the evaluation setup behind this gap.
+  - All training uses an in-house ~100k-hour corpus with no code, demo or release mentioned, and the only controlled comparison is against one cascaded baseline described in a single sentence; the separate contributions of tokenizer co-training and the second-order loss to the final system are not isolated.
+  caveats:
+  - The authors call this a reinforcement-style alignment; it works through a differentiable reward rather than a policy-gradient method.
+- id: '2606.14528'
+  published_date: '2026-06-12'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - SCA
+  architecture:
+  - autoregressive-LM
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - architecture_variant
+  current_role: frontier_probe
+  method_family:
+  - dpo_style_preference_optimization_discrete_tts
+  claims:
+  - claim_id: full_duplex_turn_taking_and_interruption_can_be_learned_by
+    role: supports
+    claim: Full-duplex turn-taking and interruption can be learned by a single autoregressive speech LM as ordinary next-token prediction over in-vocabulary dialogue-state tokens, without an external VAD or a dedicated turn-taking module.
+    source: §2.1, §4.3, Table 2
+    evidence: Four state tokens in a block-interleaved text channel on top of an unmodified GLM-4-Voice backbone reach 92.0% turn-taking success within 3 s and 100% interruption success within 2 s on InstructS2S-Eval, versus 71.9% and 81.9% for Moshi.
+    confidence: high
+    relevance: low
+  - claim_id: converting_a_turn_based_speech_lm_to_full_duplex_operation
+    role: supports
+    claim: Converting a turn-based speech LM to full-duplex operation through fine-tuning on interleaved dialogue data need not degrade its response content quality.
+    source: §4.4, Table 5
+    evidence: Against a turn-based SFT model on the same data and backbone, the duplex model scores 44.3 vs 45.3 on Llama Questions, 18.0 vs 15.9 on Web Questions and 3.23 vs 3.16 on Alpaca-Eval S2S.
+    confidence: high
+    relevance: low
+  - claim_id: when_dialogue_state_tokens_are_heavily_imbalanced_in_a_duplex
+    role: refines
+    claim: When dialogue-state tokens are heavily imbalanced in a duplex training sequence, uniform cross-entropy drives the model toward permanent silence, so rare turn-taking tokens need explicit loss reweighting.
+    source: §4.4, Table 3
+    evidence: Uniform weights give 60.3% turn-taking success; reducing the [SILENCE] weight to 0.1 gives 82.4%, raising the role-token weight to 10 alone gives 73.9%, and both together give 88.9%.
+    confidence: high
+    relevance: low
+  - claim_id: preference_optimization_over_pairs_that_differ_only_in_response_timing
+    role: supports
+    claim: Preference optimization over pairs that differ only in response timing improves the timing behaviour of a spoken dialogue model while preserving or improving response content.
+    source: §3, §4.3, Tables 1 and 2
+    evidence: DPO with timing-perturbed negatives lowers interruption overlap from 1.51 s to 1.10 s and raises ISR@2s from 91.4% to 100%, while the speech-response score rises from 3.23 to 3.39 and spoken-QA accuracy from 44.3/18.0 to 46.0/18.1.
+    confidence: high
+    relevance: high
+  - claim_id: block_based_duplex_layouts_trade_response_latency_against_the_text
+    role: complicates
+    claim: Block-based duplex layouts trade response latency against the text budget available per block, setting a floor on how quickly the model can respond.
+    source: §2.1, §Limitations
+    evidence: With N = 10 the block spans 0.8 s, which caps minimum response latency at 0.8 s; smaller blocks leave too few text slots and produce jittery turn-taking, and no systematic sweep over N is reported.
+    confidence: high
+    relevance: low
+  limitations:
+  - Backchannels, multi-party conversation and emotion-aware turn-taking are not addressed; the training data contains only clean turn-taking and interruption scenarios with fixed or uniformly sampled gaps.
+  - All training and evaluation audio is synthesized (described by the authors as single-speaker, near-field and noise-free), the only external baseline is Moshi, and every quality score is automatic (Whisper transcription plus GPT-4o judging) with no human listening test. Robustness to real conversational audio with noise, reverberation and competing speakers is untested.
+  - The block size is fixed at N = 10 (0.8 s granularity) and not swept, so the latency/quality trade-off and the conjectured benefit of contiguous text over per-token interleaving remain unverified.
+  - Absolute end-to-end latency (for example, time from user end to first audio) is not reported beyond threshold success rates.
+  caveats:
+  - '- DPO sweep (Table 4): ISR@2s is 100% for all nine (β, auxiliary weight) settings.'
+- id: '2606.18323'
+  published_date: '2026-06-16'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - autoregressive-LM
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - infrastructure
+  current_role: active_evidence
+  method_family:
+  - dpo_style_preference_optimization_discrete_tts
+  - reward_model_infrastructure
+  claims:
+  - claim_id: catastrophic_failures_in_autoregressive_codec_token_tts_are_largely_stochastic
+    role: supports
+    claim: Catastrophic failures in autoregressive codec-token TTS are largely stochastic rather than systematic, so selecting among a few samples with an ASR check removes most of them across model families and codec token formats.
+    source: §5.1, Table 1, Table 2
+    evidence: Best-of-2 reaches no observed failures on LibriSpeech for Llasa-1B (0.058 base), Orpheus-3B (0.008) and CSM-1B (0.017), and Llasa-1B's hard-set rate falls from 0.269 to none at N=4; Llasa-3B falls from 0.108 to 0.033 but does not reach zero.
+    confidence: high
+    relevance: medium
+  - claim_id: supervised_fine_tuning_on_self_verified_samples_transfers_part_of
+    role: supports
+    claim: Supervised fine-tuning on self-verified samples transfers part of the robustness of best-of-N selection into single-shot decoding, with the gain concentrated on inputs where the base model fails often.
+    source: §5.2, Table 1, Table 3
+    evidence: Hard-set single-shot failure falls from 0.199 to 0.096 (SFT) and 0.083 (DPO) after one distillation pass, while LibriSpeech stays at 0.058 for Llasa-1B and regresses for near-floor models (Orpheus-3B 0.008 to 0.033, Llasa-3B 0.108 to 0.142).
+    confidence: high
+    relevance: high
+  - claim_id: offline_preference_optimisation_with_asr_derived_chosen_rejected_pairs_does
+    role: complicates
+    claim: Offline preference optimisation with ASR-derived chosen/rejected pairs does not necessarily improve over plain supervised distillation on the selected samples for TTS robustness.
+    source: §5.3
+    evidence: Offline DPO (0.292), FTPO (0.292) and IPO (0.319) did not beat SFT-on-best (0.264) on the hard set, and matched SFT (0.096) versus DPO (0.083) differ by 0.013 against a standard error of about 0.032; an online iterative variant reaches 0.013/0.026 but on 78 generations with overlapping intervals.
+    confidence: high
+    relevance: high
+  - claim_id: sampling_based_verification_and_self_distillation_cannot_repair_failures_that
+    role: complicates
+    claim: Sampling-based verification and self-distillation cannot repair failures that reflect a missing capability of the base model.
+    source: §6
+    evidence: Only 2 of 10 rare-word prompts yield a faithful sample within N=3, so both best-of-N and distillation plateau high on this bucket.
+    confidence: high
+    relevance: medium
+  - claim_id: wer_is_an_unreliable_measure_of_number_and_date_robustness
+    role: complicates
+    claim: WER is an unreliable measure of number and date robustness in TTS because digit-versus-word formatting differences dominate the error.
+    source: §3, §6
+    evidence: Number/date WER sits around 0.14 to 0.15 from canonicalisation noise, and a raw-versus-normalised A/B leaves it essentially unchanged (0.155 vs. 0.143), leading the authors to centre the metric on dropout/collapse instead.
+    confidence: high
+    relevance: medium
+  limitations:
+  - 'The headline best-of-N numbers are oracle upper bounds: the verifier scores candidates against the reference transcript, which is unavailable at deployment. The deployable result is the distilled single-shot rate, which closes only about 52-58% of hard-set failures and does not improve, or slightly regresses, on LibriSpeech (§5.1, §5.2, Table 1).'
+  - Distillation is evaluated on Llasa-1B/3B and Orpheus-3B only; CSM-1B gets no distillation, and the SFT-versus-preference comparisons are on Llasa-1B only (§5.1, §7).
+  - The claim that distillation gains depend on difficulty rests on a two-regime comparison (hand-written hard set vs. LibriSpeech) that also differs in source, length, word frequency and speaker reference; the within-corpus difficulty sweep that would isolate it was not run (§7).
+  - Every distilled number is a single training run; the hard set is small (156 generations) and the online iterative evaluation smaller (78) (§3, §5.3).
+  caveats:
+  - Best-of-N on the primary model (Table 2).
+- id: '2606.28249'
+  published_date: '2026-06-26'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - autoregressive-LM
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  current_role: active_evidence
+  method_family:
+  - dpo_style_preference_optimization_discrete_tts
+  - rl_policy_gradient_reward_optimization
+  - differentiable_reward_gradient_backprop
+  - localized_token_level_reward_alignment
+  claims:
+  - claim_id: reward_optimization_for_emotional_tts_is_prone_to_intelligibility_collapse
+    role: supports
+    claim: Reward optimization for emotional TTS is prone to intelligibility collapse when lexical-content constraints are removed from the reward.
+    source: §III-D, Table III
+    evidence: Training without the content-related rewards (ASR loss and content-token alignment) raises WER from 4.02% to 13.61%, and also lowers wVAD-CCC and EMO-SIM.
+    confidence: high
+    relevance: high
+  - claim_id: in_multi_scale_reward_optimization_a_sentence_level_emotion_objective
+    role: complicates
+    claim: In multi-scale reward optimization, a sentence-level emotion objective improves global emotion similarity at a small cost to word-level prosodic tracking and intelligibility.
+    source: §III-C, Table II
+    evidence: Adding the sentence-level SER reward after the word-level stage raises EMO-SIM from 0.653 to 0.672 but lowers wVAD-CCC from 0.350 to 0.339 and moves WER from 3.99% to 4.02%.
+    confidence: high
+    relevance: high
+  - claim_id: dense_frame_level_reward_terms_help_stabilise_differentiable_reward_optimization
+    role: supports
+    claim: Dense frame-level reward terms help stabilise differentiable reward optimization of autoregressive speech-token LMs, compared with sparse utterance-level rewards alone.
+    source: §III-D, Table III
+    evidence: Dropping the frame-level rewards raises WER to 4.97% and lowers EMO-SIM to 0.608. A DiffRO-style configuration with only sentence-level and ASR rewards (no frame or wVAD terms) reaches WER 4.35% and wVAD-CCC 0.315, against 4.02% and 0.339 for full HPRO.
+    confidence: high
+    relevance: high
+  - claim_id: gains_in_emotional_expressiveness_from_preference_style_optimization_trade_off
+    role: complicates
+    claim: Gains in emotional expressiveness from preference-style optimization trade off against intelligibility, and removing emotion objectives gives the best WER.
+    source: §III-D, Table III
+    evidence: The variant without emotion rewards has the lowest WER (3.80%) and highest DNSMOS (3.78) in the reward ablation, but lower wVAD-CCC (0.295) and EMO-SIM (0.637) than full HPRO.
+    confidence: high
+    relevance: medium
+  - claim_id: explicit_emotion_embedding_conditioning_can_raise_perceived_emotional_intensity_while
+    role: refines
+    claim: Explicit emotion-embedding conditioning can raise perceived emotional intensity while lowering naturalness and objective emotion alignment to the reference.
+    source: §III-B, Table I
+    evidence: IndexTTS2 has the highest MOS-E (3.692) but the lowest MOS-N (4.026), the lowest EMO-SIM (0.526), and a WER of 6.74%; the authors attribute this to stereotyped emotion from text-predicted emotion embeddings.
+    confidence: high
+    relevance: medium
+  limitations:
+  - The content/style factorisation of the HD-Emo reward model, which the paper presents as its fix for information conflict, is never ablated against a single-stream reward model. The DiffRO comparison is a simulation inside HPRO's own framework, not the published system.
+  - The reward ablation (Table III) is described as non-progressive, yet its HPRO row matches the progressive full model in Tables I and II, so the comparison settings are not fully clear.
+  - The paper does not explain how the target emotion is specified at inference, beyond the speech prompt.
+  - The subjective study (18 raters, 90 utterances) reports standard deviations of about 0.2 to 0.4 MOS and no significance tests. HPRO's MOS-N lead (4.171 against 4.137 for CosyVoice 3) is well within that spread.
+  caveats:
+  - HD-Emo codec (reward model).
 claim_clusters:
 - id: rlhf_posttraining_beats_sft_baseline
-  claim: Preference- or reward-based post-training (DPO, KTO, GRPO, differentiable-reward optimization) for TTS/SLM
-    generation consistently improves intelligibility, speaker similarity, or naturalness beyond what supervised
-    fine-tuning alone achieves.
+  claim: Preference- or reward-based post-training (DPO, KTO, GRPO, differentiable-reward optimization) for TTS/SLM generation consistently improves intelligibility, speaker similarity, or naturalness beyond what supervised fine-tuning alone achieves.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -4089,18 +5305,28 @@ claim_clusters:
   - '2602.13891'
   - '2603.08823'
   - '2603.15981'
+  - iclr-2026-CcmDDh070o
+  - iclr-2026-F7GmbfyVg9
+  - iclr-2026-wbttgzp7MT
+  - '2605.19541'
+  - '2605.27190'
+  - '2606.05889'
+  - '2606.18323'
   contradicting_papers: []
   refining_papers:
   - '2508.20916'
+  - iclr-2026-F7GmbfyVg9
+  - '2605.19541'
+  - '2605.27190'
+  - '2606.05889'
+  - '2606.18323'
+  - '2606.28249'
   caveats:
-  - This is the headline result replicated across 11 independent papers spanning DPO, KTO, GRPO, and differentiable-reward
-    methods, but each paper measures a different subset of WER/SIM/MOS metrics, so the effect size is not directly
-    comparable across papers.
-  last_reviewed: '2026-11-13'
+  - This is the headline result replicated across 11 independent papers spanning DPO, KTO, GRPO, and differentiable-reward methods, but each paper measures a different subset of WER/SIM/MOS metrics, so the effect size is not directly comparable across papers.
+  - Q2 2026 adds 19 concept-relevant claims across 8 papers; reward, architecture, task, language, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: rlhf_reward_hacking_risk
-  claim: RL/RLHF post-training for speech generation optimized against an automatically measured proxy reward is
-    prone to reward hacking, degrading unmeasured or complementary perceptual qualities (prosody naturalness, emotional
-    appropriateness, non-targeted objectives) unless explicitly counteracted.
+  claim: RL/RLHF post-training for speech generation optimized against an automatically measured proxy reward is prone to reward hacking, degrading unmeasured or complementary perceptual qualities (prosody naturalness, emotional appropriateness, non-targeted objectives) unless explicitly counteracted.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -4119,6 +5345,7 @@ claim_clusters:
   - '2512.14291'
   - '2601.22661'
   - '2602.13891'
+  - iclr-2026-wbttgzp7MT
   contradicting_papers: []
   refining_papers:
   - interspeech-2025-0063
@@ -4126,17 +5353,15 @@ claim_clusters:
   - '2512.04552'
   - '2601.19063'
   - '2603.15981'
+  - '2604.08709'
+  - iclr-2026-wbttgzp7MT
   caveats:
-  - No paper in the corpus disputes that reward hacking is a real risk; disagreement (where it exists) is only about
-    which mitigation works best, not whether the phenomenon occurs.
-  - '2509.18531 (Prosody-GRPO) is the most extreme documented case: GRPO on a harmonic-mean CER/likelihood reward
-    achieved the lowest CER of any tested system while producing the lowest human-preference ELO score, with pitch
-    collapsing toward monotone speech.'
-  last_reviewed: '2026-11-13'
+  - No paper in the corpus disputes that reward hacking is a real risk; disagreement (where it exists) is only about which mitigation works best, not whether the phenomenon occurs.
+  - '2509.18531 (Prosody-GRPO) is the most extreme documented case: GRPO on a harmonic-mean CER/likelihood reward achieved the lowest CER of any tested system while producing the lowest human-preference ELO score, with pitch collapsing toward monotone speech.'
+  - Q2 2026 adds 3 concept-relevant claims across 2 papers; reward, architecture, task, language, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: preference_pair_construction_determines_dpo_success
-  claim: The construction strategy for DPO/preference training pairs in speech generation (checkpoint diversity,
-    cross-model vs. self-comparison sourcing, natural vs. synthetic pairing, automatic scoring of noisy intermediate
-    states) has a first-order effect on alignment outcome quality, independent of the DPO objective itself.
+  claim: The construction strategy for DPO/preference training pairs in speech generation (checkpoint diversity, cross-model vs. self-comparison sourcing, natural vs. synthetic pairing, automatic scoring of noisy intermediate states) has a first-order effect on alignment outcome quality, independent of the DPO objective itself.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -4151,19 +5376,19 @@ claim_clusters:
   - '2506.21864'
   - '2511.03601'
   - '2512.19090'
+  - '2601.16618'
+  - '2606.18323'
   contradicting_papers: []
   refining_papers:
   - '2510.00743'
+  - '2601.16618'
+  - '2606.18323'
   caveats:
-  - '2025.icnlsp-1.34 found DPO from an ASR-fine-tuned checkpoint underperforms DPO from the base model because
-    standard fine-tuning narrows generation diversity, leaving insufficient variation for the preference signal:
-    a direct mechanistic explanation for why 2406.00654 (UNO) argues pairwise DPO is impractical for codec TTS in
-    the first place.'
-  last_reviewed: '2026-09-26'
+  - '2025.icnlsp-1.34 found DPO from an ASR-fine-tuned checkpoint underperforms DPO from the base model because standard fine-tuning narrows generation diversity, leaving insufficient variation for the preference signal: a direct mechanistic explanation for why 2406.00654 (UNO) argues pairwise DPO is impractical for codec TTS in the first place.'
+  - Q2 2026 adds 5 concept-relevant claims across 2 papers; reward, architecture, task, language, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: differentiable_reward_backprop_cheaper_than_policy_gradient
-  claim: Backpropagating gradients from a frozen differentiable reward/critic model through discrete speech tokens
-    via Gumbel-Softmax achieves comparable or better alignment gains than PPO-style policy-gradient RL or standard
-    DPO, at lower computational cost, by avoiding multi-sample rollout or multi-forward-pass overhead.
+  claim: Backpropagating gradients from a frozen differentiable reward/critic model through discrete speech tokens via Gumbel-Softmax achieves comparable or better alignment gains than PPO-style policy-gradient RL or standard DPO, at lower computational cost, by avoiding multi-sample rollout or multi-forward-pass overhead.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -4174,13 +5399,10 @@ claim_clusters:
   refining_papers:
   - '2512.04552'
   caveats:
-  - 'Validated only within the CosyVoice architecture family (CosyVoice 2, CosyVoice 3, and the Interspeech DiffRO
-    paper all build on the same lineage): no independent replication on an unrelated backbone yet.'
+  - 'Validated only within the CosyVoice architecture family (CosyVoice 2, CosyVoice 3, and the Interspeech DiffRO paper all build on the same lineage): no independent replication on an unrelated backbone yet.'
   last_reviewed: '2026-09-26'
 - id: grpo_extends_to_non_autoregressive_tts
-  claim: GRPO/policy-gradient RL, originally developed for discrete-token generation, can be extended to non-autoregressive
-    flow-matching TTS pipelines by reformulating a continuous output as a probabilistic (Gaussian) distribution
-    or by applying RL to a discrete upstream subcomponent, yielding measurable WER/SIM gains.
+  claim: GRPO/policy-gradient RL, originally developed for discrete-token generation, can be extended to non-autoregressive flow-matching TTS pipelines by reformulating a continuous output as a probabilistic (Gaussian) distribution or by applying RL to a discrete upstream subcomponent, yielding measurable WER/SIM gains.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -4188,17 +5410,15 @@ claim_clusters:
   - '2507.14988'
   - '2512.04779'
   - '2512.04793'
+  - '2606.05889'
   contradicting_papers: []
   refining_papers: []
   caveats:
-  - 'Both papers apply RL to a narrow, isolated component (F5R-TTS: the final output layer; DMOSpeech2: only the
-    duration predictor) rather than the full flow-matching generation process.'
-  last_reviewed: '2026-09-26'
+  - 'Both papers apply RL to a narrow, isolated component (F5R-TTS: the final output layer; DMOSpeech2: only the duration predictor) rather than the full flow-matching generation process.'
+  - Q2 2026 adds 1 concept-relevant claims across 1 papers; reward, architecture, task, language, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: rlhf_alignment_is_data_and_compute_efficient
-  claim: Preference or reward-based post-training for speech generation can achieve substantial quality gains using
-    only a small fraction of pretraining-scale data, compute, or update steps, and a single fine-tuning run can
-    match or exceed the gains from inference-time best-of-K sampling or iterative rejection-sampling fine-tuning
-    (RAFT).
+  claim: Preference or reward-based post-training for speech generation can achieve substantial quality gains using only a small fraction of pretraining-scale data, compute, or update steps, and a single fine-tuning run can match or exceed the gains from inference-time best-of-K sampling or iterative rejection-sampling fine-tuning (RAFT).
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -4209,19 +5429,16 @@ claim_clusters:
   - '2510.05799'
   - '2511.15848'
   - '2511.21270'
+  - iclr-2026-CcmDDh070o
+  - '2603.22267'
   contradicting_papers: []
   refining_papers: []
   caveats:
-  - '2025.findings-acl.631 (Slam) frames this as scaling laws being too pessimistic because they don''t factor in
-    a subsequent DPO stage, rather than a direct efficiency claim about DPO itself: a related but distinct framing
-    worth keeping separate in future review.'
-  last_reviewed: '2026-09-26'
+  - '2025.findings-acl.631 (Slam) frames this as scaling laws being too pessimistic because they don''t factor in a subsequent DPO stage, rather than a direct efficiency claim about DPO itself: a related but distinct framing worth keeping separate in future review.'
+  - Q2 2026 adds 2 concept-relevant claims across 2 papers; reward, architecture, task, language, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: preference_optimization_extends_to_continuous_generative_tts
-  claim: DPO-style preference optimization, originally formulated for discrete autoregressive token sequences, can
-    be reformulated for continuous or iterative-denoising generative TTS architectures (flow-matching, diffusion,
-    autoregressive-diffusion hybrids) by operating in velocity space, marginalizing over intermediate diffusion
-    states, or applying local win/lose preference supervision at each denoising step, without requiring an external
-    reward model.
+  claim: DPO-style preference optimization, originally formulated for discrete autoregressive token sequences, can be reformulated for continuous or iterative-denoising generative TTS architectures (flow-matching, diffusion, autoregressive-diffusion hybrids) by operating in velocity space, marginalizing over intermediate diffusion states, or applying local win/lose preference supervision at each denoising step, without requiring an external reward model.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -4232,17 +5449,14 @@ claim_clusters:
   refining_papers:
   - '2512.04779'
   - '2512.04793'
+  - iclr-2026-F7GmbfyVg9
   caveats:
-  - 2509.25416 (EASPO) additionally shows that endpoint-propagated preference optimization (applying preference
-    supervision only to the final output) underperforms local, stepwise supervision, because the assumption that
-    intermediate states toward a preferred output are themselves preferred does not reliably hold.
-  - Each of the 3 papers validates on a different, non-overlapping backbone (F5-TTS/MaskGCT, DiTAR, Grad-TTS); no
-    cross-backbone replication yet.
-  last_reviewed: '2026-09-26'
+  - 2509.25416 (EASPO) additionally shows that endpoint-propagated preference optimization (applying preference supervision only to the final output) underperforms local, stepwise supervision, because the assumption that intermediate states toward a preferred output are themselves preferred does not reliably hold.
+  - Each of the 3 papers validates on a different, non-overlapping backbone (F5-TTS/MaskGCT, DiTAR, Grad-TTS); no cross-backbone replication yet.
+  - Q2 2026 adds 1 concept-relevant claims across 1 papers; reward, architecture, task, language, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: reward_model_training_benefits_from_rl_and_reward_shaping
-  claim: Training automatic reward models / evaluators for speech RLHF benefits from RL-based training (over plain
-    supervised fine-tuning) and from carefully shaped, nonlinear reward functions and chain-of-thought reasoning,
-    mirroring patterns established in text-domain RLHF.
+  claim: Training automatic reward models / evaluators for speech RLHF benefits from RL-based training (over plain supervised fine-tuning) and from carefully shaped, nonlinear reward functions and chain-of-thought reasoning, mirroring patterns established in text-domain RLHF.
   status: contested
   confidence: medium
   supporting_papers:
@@ -4259,14 +5473,10 @@ claim_clusters:
   - '2602.13891'
   - '2603.15981'
   caveats:
-  - Single-paper finding; 2508.08957 (QAMRO) trains a comparable audio-quality predictor but with a ranking loss
-    rather than RL, so it does not independently corroborate the RL-specific portion of this claim.
+  - Single-paper finding; 2508.08957 (QAMRO) trains a comparable audio-quality predictor but with a ranking loss rather than RL, so it does not independently corroborate the RL-specific portion of this claim.
   last_reviewed: '2026-11-13'
 - id: composite_multiobjective_rewards_outperform_single_metric_but_need_balancing
-  claim: RL or preference-optimization reward functions that jointly target multiple speech quality dimensions (intelligibility,
-    speaker similarity, emotion, prosody) outperform single-metric rewards, which improve only their targeted dimension
-    and can degrade complementary ones, but balancing multiple reward terms remains a nontrivial, often under-ablated
-    engineering problem.
+  claim: RL or preference-optimization reward functions that jointly target multiple speech quality dimensions (intelligibility, speaker similarity, emotion, prosody) outperform single-metric rewards, which improve only their targeted dimension and can degrade complementary ones, but balancing multiple reward terms remains a nontrivial, often under-ablated engineering problem.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -4286,18 +5496,21 @@ claim_clusters:
   - '2601.22661'
   - '2603.08823'
   - '2603.15981'
+  - '2605.25930'
   contradicting_papers: []
   refining_papers:
   - '2512.02523'
   - '2601.19063'
   - '2601.22661'
+  - iclr-2026-F7GmbfyVg9
+  - '2605.25930'
+  - '2606.28249'
   caveats:
-  - '2508.16332 (Vevo2) is the clearest negative case: intelligibility-only GRPO reward dropped melody accuracy
-    from 65% to 50%, only resolved by joint multi-objective reward design.'
-  last_reviewed: '2026-11-13'
+  - '2508.16332 (Vevo2) is the clearest negative case: intelligibility-only GRPO reward dropped melody accuracy from 65% to 50%, only resolved by joint multi-objective reward design.'
+  - Q2 2026 adds 4 concept-relevant claims across 3 papers; reward, architecture, task, language, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: rlhf_alignment_generalizes_crosslingually
-  claim: Preference- or reward-based alignment trained on a small set of high-resource languages generalizes intelligibility/quality
-    gains to unseen languages without requiring language- specific alignment data.
+  claim: Preference- or reward-based alignment trained on a small set of high-resource languages generalizes intelligibility/quality gains to unseen languages without requiring language- specific alignment data.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -4305,17 +5518,17 @@ claim_clusters:
   - interspeech-2025-0704
   - '2510.05799'
   - '2512.04552'
+  - '2601.16618'
+  - '2605.25930'
   contradicting_papers: []
-  refining_papers: []
+  refining_papers:
+  - iclr-2026-I9ED9VWZq6
   caveats:
-  - 'Both papers test generalization to a small number of additional languages (INTP: Japanese, Korean, German,
-    French; DiffRO: Japanese, Korean) from an English+Chinese/Mandarin training base: broader multilingual coverage
-    is untested.'
-  last_reviewed: '2026-09-26'
+  - 'Both papers test generalization to a small number of additional languages (INTP: Japanese, Korean, German, French; DiffRO: Japanese, Korean) from an English+Chinese/Mandarin training base: broader multilingual coverage is untested.'
+  - Q2 2026 adds 3 concept-relevant claims across 3 papers; reward, architecture, task, language, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: preference_optimization_improves_slm_semantic_coherence
-  claim: Preference optimization (DPO) with semantic-quality feedback (LLM scoring or synthetic preference data)
-    improves long-range semantic coherence and generation quality in textless spoken language models beyond next-token
-    pretraining, more effectively than perplexity-based selection.
+  claim: Preference optimization (DPO) with semantic-quality feedback (LLM scoring or synthetic preference data) improves long-range semantic coherence and generation quality in textless spoken language models beyond next-token pretraining, more effectively than perplexity-based selection.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -4330,13 +5543,10 @@ claim_clusters:
   - 2025.acl-long.997
   - '2508.20916'
   caveats:
-  - '2025.acl-long.997 (AlignSLM) itself refines this claim: semantic gains do not transfer uniformly to lexical/grammatical
-    correctness (sBLIMP), and even the best preference-optimized variant remains behind a cascaded ASR+LLM topline.'
+  - '2025.acl-long.997 (AlignSLM) itself refines this claim: semantic gains do not transfer uniformly to lexical/grammatical correctness (sBLIMP), and even the best preference-optimized variant remains behind a cascaded ASR+LLM topline.'
   last_reviewed: '2026-11-13'
 - id: rlhf_alignment_bounded_by_base_model_capability
-  claim: 'Gains from preference or reward-based alignment are ultimately bounded by the base model''s underlying
-    capability: iterative alignment rounds show diminishing returns, and RL-optimized systems approach but do not
-    fully close the gap to oracle best-of-N or cascaded-system toplines.'
+  claim: 'Gains from preference or reward-based alignment are ultimately bounded by the base model''s underlying capability: iterative alignment rounds show diminishing returns, and RL-optimized systems approach but do not fully close the gap to oracle best-of-N or cascaded-system toplines.'
   status: strongly_supported
   confidence: medium
   supporting_papers:
@@ -4350,14 +5560,15 @@ claim_clusters:
   - '2510.05799'
   - '2601.19063'
   - '2602.13891'
+  - '2601.16618'
+  - '2603.22267'
+  - '2606.18323'
   caveats:
-  - This is a consistent qualitative pattern across three independent papers, but none directly measures the ceiling's
-    location, only that alignment approaches without fully reaching an oracle or topline comparator.
-  last_reviewed: '2026-11-13'
+  - This is a consistent qualitative pattern across three independent papers, but none directly measures the ceiling's location, only that alignment approaches without fully reaching an oracle or topline comparator.
+  - Q2 2026 adds 3 concept-relevant claims across 3 papers; reward, architecture, task, language, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: rl_posttraining_for_streaming_s2s_translation
-  claim: For streaming/simultaneous end-to-end speech-to-speech translation, RL post-training combining fine-grained
-    process rewards with holistic outcome rewards improves latency more substantially than translation quality,
-    and outperforms cascaded commercial systems on both dimensions.
+  claim: For streaming/simultaneous end-to-end speech-to-speech translation, RL post-training combining fine-grained process rewards with holistic outcome rewards improves latency more substantially than translation quality, and outperforms cascaded commercial systems on both dimensions.
   status: emerging
   confidence: high
   supporting_papers:
@@ -4367,14 +5578,10 @@ claim_clusters:
   refining_papers:
   - '2602.11072'
   caveats:
-  - Single-paper finding from a proprietary system (SeedLiveInterpret) with no public weights or reproducible baseline;
-    the RL framework is specialized for chunk-level read-write policies and duration-matching rewards specific to
-    simultaneous interpretation.
+  - Single-paper finding from a proprietary system (SeedLiveInterpret) with no public weights or reproducible baseline; the RL framework is specialized for chunk-level read-write policies and duration-matching rewards specific to simultaneous interpretation.
   last_reviewed: '2026-11-13'
 - id: rlhf_training_instability_requires_regularization_or_early_stopping
-  claim: RL or DPO fine-tuning of speech generation models (autoregressive or diffusion-based) is prone to training
-    instability, capability collapse, or monotonic degradation of held-out quality metrics without explicit regularization
-    (e.g. cross-entropy penalty) or early stopping, particularly as training progresses beyond an optimal point.
+  claim: RL or DPO fine-tuning of speech generation models (autoregressive or diffusion-based) is prone to training instability, capability collapse, or monotonic degradation of held-out quality metrics without explicit regularization (e.g. cross-entropy penalty) or early stopping, particularly as training progresses beyond an optimal point.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -4387,21 +5594,19 @@ claim_clusters:
   - '2512.04552'
   - '2601.22661'
   - '2602.13891'
+  - '2604.08709'
+  - '2606.28249'
   contradicting_papers: []
   refining_papers:
   - '2512.14291'
   - '2603.15981'
+  - iclr-2026-wbttgzp7MT
   caveats:
-  - 2509.00685 (MPO) documents catastrophic CER inflation (4.72 to 14.52) without CE regularization; 2509.18928
-    (ARDM-DPO) documents monotonically decreasing speaker similarity across all tested beta values with no principled
-    stopping criterion; 2509.18531 (Prosody-GRPO) documents non- monotonic ELO across iterative DPO rounds, peaking
-    at round 2 and declining at round 3.
-  last_reviewed: '2026-11-13'
+  - 2509.00685 (MPO) documents catastrophic CER inflation (4.72 to 14.52) without CE regularization; 2509.18928 (ARDM-DPO) documents monotonically decreasing speaker similarity across all tested beta values with no principled stopping criterion; 2509.18531 (Prosody-GRPO) documents non- monotonic ELO across iterative DPO rounds, peaking at round 2 and declining at round 3.
+  - Q2 2026 adds 3 concept-relevant claims across 3 papers; reward, architecture, task, language, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: sca_rlhf_addresses_distinct_failure_modes_from_tts_quality_alignment
-  claim: RLHF applied to spoken conversational agents / dialogue systems targets qualitatively different failure
-    modes (evasive or unhelpful responses to ambiguous input, semantic inconsistency, token- distribution mismatch)
-    than RLHF applied to raw TTS acoustic quality, and this direction remains substantially underexplored relative
-    to text-LLM RLHF.
+  claim: RLHF applied to spoken conversational agents / dialogue systems targets qualitatively different failure modes (evasive or unhelpful responses to ambiguous input, semantic inconsistency, token- distribution mismatch) than RLHF applied to raw TTS acoustic quality, and this direction remains substantially underexplored relative to text-LLM RLHF.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -4413,18 +5618,19 @@ claim_clusters:
   - '2601.19063'
   - '2602.13891'
   - '2603.15981'
+  - '2604.10065'
+  - '2606.14528'
   contradicting_papers: []
   refining_papers:
   - 2025.acl-long.682
+  - '2604.10065'
+  - iclr-2026-CcmDDh070o
   caveats:
-  - 2025.acl-long.682 is a survey citing this pattern from secondary sources (AlignSLM, SpeechAlign) rather than
-    presenting independent primary evidence, so this cluster currently rests on one primary-research data point
-    (Step-Audio's 'deaf hacking' finding) plus one literature-review corroboration.
-  last_reviewed: '2026-11-13'
+  - 2025.acl-long.682 is a survey citing this pattern from secondary sources (AlignSLM, SpeechAlign) rather than presenting independent primary evidence, so this cluster currently rests on one primary-research data point (Step-Audio's 'deaf hacking' finding) plus one literature-review corroboration.
+  - Q2 2026 adds 6 concept-relevant claims across 3 papers; reward, architecture, task, language, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: intrinsic_backbone_reward_sufficient_for_alignment
-  claim: An intrinsic reward signal derived from a speech LM's own output probability distribution (without an external
-    reward model, human annotations, or ground-truth speech) is sufficient to drive meaningful post-training alignment,
-    when combined with fine-grained trajectory-level (rather than sequence-level) optimization.
+  claim: An intrinsic reward signal derived from a speech LM's own output probability distribution (without an external reward model, human annotations, or ground-truth speech) is sufficient to drive meaningful post-training alignment, when combined with fine-grained trajectory-level (rather than sequence-level) optimization.
   status: emerging
   confidence: high
   supporting_papers:
@@ -4432,17 +5638,11 @@ claim_clusters:
   contradicting_papers: []
   refining_papers: []
   caveats:
-  - 'Single-paper finding (GOAT) using a GFlowNet trajectory-balance objective, a distinct paradigm from every other
-    paper in the corpus: no second paper yet replicates or extends GFlowNet-based intrinsic-reward alignment for
-    speech.'
-  - The paper's own authors acknowledge the core assumption (that the backbone LM assigns higher probability to
-    higher-quality sequences) as a hypothesis, not a proven property.
+  - 'Single-paper finding (GOAT) using a GFlowNet trajectory-balance objective, a distinct paradigm from every other paper in the corpus: no second paper yet replicates or extends GFlowNet-based intrinsic-reward alignment for speech.'
+  - The paper's own authors acknowledge the core assumption (that the backbone LM assigns higher probability to higher-quality sequences) as a hypothesis, not a proven property.
   last_reviewed: '2026-09-26'
 - id: image_domain_rl_techniques_transfer_poorly_to_speech
-  claim: RL/regularization techniques developed for text-to-image diffusion alignment (e.g. plain KL- divergence
-    regularization) transfer poorly to speech diffusion TTS, because audio generation requires stronger temporal
-    coherence than image synthesis; incorporating the model's own diffusion training loss as a penalty term in the
-    reward function works better.
+  claim: RL/regularization techniques developed for text-to-image diffusion alignment (e.g. plain KL- divergence regularization) transfer poorly to speech diffusion TTS, because audio generation requires stronger temporal coherence than image synthesis; incorporating the model's own diffusion training loss as a penalty term in the reward function works better.
   status: emerging
   confidence: high
   supporting_papers:
@@ -4450,14 +5650,10 @@ claim_clusters:
   contradicting_papers: []
   refining_papers: []
   caveats:
-  - 'Single-paper finding (DLPO) benchmarked against 4 image-domain RL baselines (DDPO, DPOK, KLinR, RWR) on a single-speaker
-    dataset with a relatively simple diffusion TTS backbone (WaveGrad 2R): untested on more capable flow-matching
-    or score-based TTS systems.'
+  - 'Single-paper finding (DLPO) benchmarked against 4 image-domain RL baselines (DDPO, DPOK, KLinR, RWR) on a single-speaker dataset with a relatively simple diffusion TTS backbone (WaveGrad 2R): untested on more capable flow-matching or score-based TTS systems.'
   last_reviewed: '2026-09-26'
 - id: lm_level_rlhf_cannot_fix_post_lm_pipeline_quality
-  claim: In cascaded TTS pipelines where an LM component is followed by a separate flow-matching/vocoder stage,
-    RLHF applied only at the LM/token level has limited ability to improve final audio quality attributes (MOS,
-    speaker characteristics) that are primarily determined by the downstream, frozen post-LM stages.
+  claim: In cascaded TTS pipelines where an LM component is followed by a separate flow-matching/vocoder stage, RLHF applied only at the LM/token level has limited ability to improve final audio quality attributes (MOS, speaker characteristics) that are primarily determined by the downstream, frozen post-LM stages.
   status: emerging
   confidence: high
   supporting_papers:
@@ -4467,14 +5663,10 @@ claim_clusters:
   refining_papers:
   - '2512.19090'
   caveats:
-  - Single-paper finding; the paper shows DiffRO can shift codec-level predicted MOS substantially but the final
-    audio MOS change after the frozen flow-matching+vocoder stages is comparatively modest, implying a structural
-    ceiling on LM-level-only RLHF in cascaded architectures.
+  - Single-paper finding; the paper shows DiffRO can shift codec-level predicted MOS substantially but the final audio MOS change after the frozen flow-matching+vocoder stages is comparatively modest, implying a structural ceiling on LM-level-only RLHF in cascaded architectures.
   last_reviewed: '2026-09-26'
 - id: dpo_adapts_to_non_autoregressive_ctc_decoders
-  claim: DPO-style preference optimization can be adapted to non-autoregressive, CTC-trained discrete- unit speech
-    decoders to improve a targeted qualitative attribute (e.g. emotional coherence) without requiring an auxiliary
-    control module.
+  claim: DPO-style preference optimization can be adapted to non-autoregressive, CTC-trained discrete- unit speech decoders to improve a targeted qualitative attribute (e.g. emotional coherence) without requiring an auxiliary control module.
   status: emerging
   confidence: high
   supporting_papers:
@@ -4483,14 +5675,10 @@ claim_clusters:
   contradicting_papers: []
   refining_papers: []
   caveats:
-  - Single-paper finding (OpenOmni); the CTC-DPO contribution is one component of a broader omnimodal LLM system,
-    and the preference dataset used is synthesized rather than human-labeled.
+  - Single-paper finding (OpenOmni); the CTC-DPO contribution is one component of a broader omnimodal LLM system, and the preference dataset used is synthesized rather than human-labeled.
   last_reviewed: '2026-09-26'
 - id: iterative_human_preference_optimization_recovers_rl_induced_degradation
-  claim: When RL post-training optimized for a verifiable proxy reward degrades an unmeasured perceptual quality,
-    a subsequent small-scale iterative human preference optimization (DPO) stage using only a few hundred preference
-    pairs per round can recover much of the lost quality, though gains across rounds are not strictly monotonic
-    and can saturate or reverse.
+  claim: When RL post-training optimized for a verifiable proxy reward degrades an unmeasured perceptual quality, a subsequent small-scale iterative human preference optimization (DPO) stage using only a few hundred preference pairs per round can recover much of the lost quality, though gains across rounds are not strictly monotonic and can saturate or reverse.
   status: emerging
   confidence: high
   supporting_papers:
@@ -4498,13 +5686,10 @@ claim_clusters:
   contradicting_papers: []
   refining_papers: []
   caveats:
-  - 'Single-paper finding (Prosody-GRPO); evaluated on a narrow scope (single fine-tuned speaker voice, Korean call-center
-    dialogue, 50-utterance test set, 27 raters): the generality of the recovery effect across domains/languages
-    is untested.'
+  - 'Single-paper finding (Prosody-GRPO); evaluated on a narrow scope (single fine-tuned speaker voice, Korean call-center dialogue, 50-utterance test set, 27 raters): the generality of the recovery effect across domains/languages is untested.'
   last_reviewed: '2026-09-26'
 - id: localized_token_level_alignment_improves_data_efficiency
-  claim: Localizing preference or reward signals to the erroneous speech segments or tokens concentrates alignment
-    updates where they matter and makes better use of sparse or unpaired preference data.
+  claim: Localizing preference or reward signals to the erroneous speech segments or tokens concentrates alignment updates where they matter and makes better use of sparse or unpaired preference data.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -4512,16 +5697,18 @@ claim_clusters:
   - '2510.20210'
   - '2511.03601'
   - '2602.11072'
+  - '2605.20946'
+  - '2606.28249'
   contradicting_papers: []
-  refining_papers: []
+  refining_papers:
+  - '2605.20946'
+  - '2605.27190'
   caveats:
-  - The three systems localize different signals—token importance, timestamped acoustic errors, and codec-token
-    rewards—so their gains are not directly comparable.
-  last_reviewed: '2026-11-13'
+  - The three systems localize different signals—token importance, timestamped acoustic errors, and codec-token rewards—so their gains are not directly comparable.
+  - Q2 2026 adds 4 concept-relevant claims across 3 papers; reward, architecture, task, language, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: reward_model_domain_shift_and_brittleness_limit_alignment
-  claim: Speech reward models and audio-native judges remain vulnerable to synthetic-speech domain shift, fine-grained
-    ranking errors, long-context degradation, and adversarial exploitation, limiting their reliability as alignment
-    objectives.
+  claim: Speech reward models and audio-native judges remain vulnerable to synthetic-speech domain shift, fine-grained ranking errors, long-context degradation, and adversarial exploitation, limiting their reliability as alignment objectives.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -4530,20 +5717,23 @@ claim_clusters:
   - '2508.20916'
   - '2512.04552'
   - '2602.13891'
+  - iclr-2026-I9ED9VWZq6
   contradicting_papers: []
   refining_papers:
   - '2512.02523'
   - '2603.15981'
+  - '2604.11424'
+  - iclr-2026-CcmDDh070o
+  - iclr-2026-I9ED9VWZq6
+  - iclr-2026-wbttgzp7MT
   caveats:
-  - Failure modes depend on evaluator architecture, speech domain, response duration, reward regularization, and
-    whether feedback is scalar or multidimensional.
-  last_reviewed: '2026-11-13'
+  - Failure modes depend on evaluator architecture, speech domain, response duration, reward regularization, and whether feedback is scalar or multidimensional.
+  - Q2 2026 adds 6 concept-relevant claims across 4 papers; reward, architecture, task, language, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 method_families:
 - id: dpo_style_preference_optimization_discrete_tts
   name: DPO/KTO-style preference optimization on discrete-token TTS/SLM output
-  summary: Offline preference optimization (DPO, KTO, or regularized variants) applied directly to a discrete-token
-    autoregressive TTS or spoken-language-model decoder's own generated output, using a log-ratio or classification-style
-    objective without an explicit policy-gradient rollout.
+  summary: Offline preference optimization (DPO, KTO, or regularized variants) applied directly to a discrete-token autoregressive TTS or spoken-language-model decoder's own generated output, using a log-ratio or classification-style objective without an explicit policy-gradient rollout.
   papers:
   - '2406.00654'
   - '2412.10117'
@@ -4568,14 +5758,19 @@ method_families:
   - '2512.20156'
   - '2601.15621'
   - '2601.19063'
+  - iclr-2026-F7GmbfyVg9
+  - iclr-2026-I9ED9VWZq6
+  - '2601.16618'
+  - '2605.25930'
+  - '2605.27190'
+  - '2606.14528'
+  - '2606.18323'
+  - '2606.28249'
   open_questions:
-  - How much of DPO's reported gain in this family depends on preference-pair construction quality (checkpoint diversity,
-    cross-model sourcing) versus the DPO objective itself?
+  - How much of DPO's reported gain in this family depends on preference-pair construction quality (checkpoint diversity, cross-model sourcing) versus the DPO objective itself?
 - id: rl_policy_gradient_reward_optimization
   name: Policy-gradient RL with explicit reward signals (GRPO/PPO/REINFORCE)
-  summary: Online reinforcement learning (GRPO, PPO, or REINFORCE) using an explicit scalar reward computed on synthesized
-    audio, intermediate tokens, or task-level metrics (WER, speaker similarity, DNSMOS, translation quality), applied
-    to autoregressive-LM, flow-matching, or diffusion TTS/SCA systems via a policy-gradient update.
+  summary: Online reinforcement learning (GRPO, PPO, or REINFORCE) using an explicit scalar reward computed on synthesized audio, intermediate tokens, or task-level metrics (WER, speaker similarity, DNSMOS, translation quality), applied to autoregressive-LM, flow-matching, or diffusion TTS/SCA systems via a policy-gradient update.
   papers:
   - '2406.02430'
   - '2502.11946'
@@ -4599,39 +5794,45 @@ method_families:
   - '2602.13891'
   - '2603.08823'
   - '2603.15981'
+  - '2604.08709'
+  - '2604.10065'
+  - iclr-2026-CcmDDh070o
+  - iclr-2026-I9ED9VWZq6
+  - iclr-2026-wbttgzp7MT
+  - '2603.22267'
+  - '2605.19541'
+  - '2605.25930'
+  - '2605.27190'
+  - '2606.05889'
+  - '2606.28249'
   open_questions:
-  - Does the reward-hacking pattern documented repeatedly in this family (Seed-TTS, Prosody-GRPO, Vevo2, SeedLiveInterpret)
-    have a general mitigation, or is it addressed ad hoc per paper?
+  - Does the reward-hacking pattern documented repeatedly in this family (Seed-TTS, Prosody-GRPO, Vevo2, SeedLiveInterpret) have a general mitigation, or is it addressed ad hoc per paper?
 - id: differentiable_reward_gradient_backprop
   name: Differentiable reward optimization via gradient backpropagation through discrete tokens
-  summary: Backpropagates gradients from a frozen differentiable reward or critic model (e.g. an ASR decoder) directly
-    through discrete speech-token predictions via Gumbel-Softmax, bypassing explicit RL rollout or PPO-style policy-gradient
-    loops.
+  summary: Backpropagates gradients from a frozen differentiable reward or critic model (e.g. an ASR decoder) directly through discrete speech-token predictions via Gumbel-Softmax, bypassing explicit RL rollout or PPO-style policy-gradient loops.
   papers:
   - '2412.10117'
   - '2505.17589'
   - interspeech-2025-0704
   - '2512.04552'
+  - '2606.28249'
   open_questions:
-  - Does differentiable-reward backprop generalize beyond the CosyVoice architecture family it has so far been validated
-    on?
+  - Does differentiable-reward backprop generalize beyond the CosyVoice architecture family it has so far been validated on?
 - id: continuous_generative_preference_optimization
   name: Preference optimization extended to continuous/iterative-denoising generative TTS
-  summary: Adapts DPO-style preference optimization to non-autoregressive continuous generative TTS (flow- matching,
-    diffusion, autoregressive-diffusion hybrids) by operating in velocity space, marginalizing the objective over
-    intermediate diffusion states, or applying local win/lose preference supervision at each denoising step, without
-    requiring an external reward model.
+  summary: Adapts DPO-style preference optimization to non-autoregressive continuous generative TTS (flow- matching, diffusion, autoregressive-diffusion hybrids) by operating in velocity space, marginalizing the objective over intermediate diffusion states, or applying local win/lose preference supervision at each denoising step, without requiring an external reward model.
   papers:
   - 2025.acl-long.598
   - '2509.18928'
   - '2509.25416'
+  - iclr-2026-F7GmbfyVg9
+  - '2605.25930'
+  - '2606.05889'
   open_questions:
-  - 'Each of the 3 papers in this family validates on a single, different backbone (F5-TTS/MaskGCT, DiTAR, Grad-TTS)
-    with no cross-backbone replication yet: does the technique transfer across continuous TTS architectures?'
+  - 'Each of the 3 papers in this family validates on a single, different backbone (F5-TTS/MaskGCT, DiTAR, Grad-TTS) with no cross-backbone replication yet: does the technique transfer across continuous TTS architectures?'
 - id: reward_model_infrastructure
   name: Reward model / automatic evaluator construction for speech RLHF
-  summary: Trains a dedicated reward model or automatic quality predictor for speech (via RL or ranking- based objectives)
-    as reusable infrastructure for future RLHF pipelines, rather than directly aligning a TTS/SCA generation model.
+  summary: Trains a dedicated reward model or automatic quality predictor for speech (via RL or ranking- based objectives) as reusable infrastructure for future RLHF pipelines, rather than directly aligning a TTS/SCA generation model.
   papers:
   - '2505.09558'
   - '2508.08957'
@@ -4644,28 +5845,39 @@ method_families:
   - '2601.22661'
   - '2602.13891'
   - '2603.15981'
+  - '2604.08709'
+  - '2604.11424'
+  - iclr-2026-CcmDDh070o
+  - iclr-2026-I9ED9VWZq6
+  - iclr-2026-wbttgzp7MT
+  - '2603.22267'
+  - '2605.19541'
+  - '2605.30993'
+  - '2606.05889'
+  - '2606.18323'
   open_questions:
-  - 'Neither WavReward nor QAMRO has yet been plugged into an end-to-end RLHF training loop as the reward source
-    for a generation model in the corpus: does either transfer effectively when used that way?'
+  - 'Neither WavReward nor QAMRO has yet been plugged into an end-to-end RLHF training loop as the reward source for a generation model in the corpus: does either transfer effectively when used that way?'
 - id: localized_token_level_reward_alignment
   name: Localized and token-level reward alignment
-  summary: Alignment methods localize preference or reward signals to codec tokens, timestamped error spans, or
-    automatically weighted high-impact positions instead of applying one utterance-level signal uniformly.
+  summary: Alignment methods localize preference or reward signals to codec tokens, timestamped error spans, or automatically weighted high-impact positions instead of applying one utterance-level signal uniformly.
   papers:
   - '2510.05799'
   - '2510.20210'
   - '2511.03601'
   - '2602.11072'
+  - '2604.08709'
+  - '2603.22267'
+  - '2605.20946'
+  - '2605.25930'
+  - '2605.27190'
+  - '2606.28249'
   open_questions:
-  - Do localized reward signals remain reliable when errors span long-range prosody, speaker consistency, or dialogue
-    context rather than isolated tokens or segments?
+  - Do localized reward signals remain reliable when errors span long-range prosody, speaker consistency, or dialogue context rather than isolated tokens or segments?
 reassessment_queue:
 - id: intrinsic_backbone_reward_sufficient_for_alignment
   type: method_family
-  reason: GOAT (2508.15442) is currently the sole paper using a GFlowNet-based intrinsic-reward paradigm for speech
-    alignment; the family threshold (>=2 papers) has not been met.
-  trigger: A second paper adopts GFlowNet trajectory-balance optimization, or otherwise validates intrinsic-reward-only
-    alignment without an external reward model or human preference data, for any speech generation task.
+  reason: GOAT (2508.15442) is currently the sole paper using a GFlowNet-based intrinsic-reward paradigm for speech alignment; the family threshold (>=2 papers) has not been met.
+  trigger: A second paper adopts GFlowNet trajectory-balance optimization, or otherwise validates intrinsic-reward-only alignment without an external reward model or human preference data, for any speech generation task.
   due: 2026-12
   current_assessment: emerging
   watch_for:
@@ -4673,56 +5885,33 @@ reassessment_queue:
   - Replication of the backbone-probability-as-reward assumption on a second architecture.
 - id: preference_optimization_extends_to_continuous_generative_tts
   type: claim_status
-  reason: 'Strongly_supported status rests on 3 papers, each validated on a different, non-overlapping backbone
-    (F5-TTS/MaskGCT, DiTAR, Grad-TTS) with no direct cross-backbone replication: a similar pattern to flow-matching''s
-    cfg_conditioning_mechanism_adopted cluster before it was downgraded to contested.'
-  trigger: A new paper either replicates one of the three specific techniques (DPO-FM/DPO-MGM, ARDM-DPO trajectory
-    marginalization, EASPO stepwise supervision) on a backbone already used by another paper in this cluster, or
-    reports a negative result when attempting to transfer one of them.
+  reason: 'Strongly_supported status rests on 3 papers, each validated on a different, non-overlapping backbone (F5-TTS/MaskGCT, DiTAR, Grad-TTS) with no direct cross-backbone replication: a similar pattern to flow-matching''s cfg_conditioning_mechanism_adopted cluster before it was downgraded to contested.'
+  trigger: A new paper either replicates one of the three specific techniques (DPO-FM/DPO-MGM, ARDM-DPO trajectory marginalization, EASPO stepwise supervision) on a backbone already used by another paper in this cluster, or reports a negative result when attempting to transfer one of them.
   due: 2027-01
   current_assessment: strongly_supported
   watch_for:
   - Direct backbone overlap between two papers in this family (currently zero).
-  - A negative-result paper showing one of these three techniques fails to transfer to a new continuous-generative
-    backbone.
+  - A negative-result paper showing one of these three techniques fails to transfer to a new continuous-generative backbone.
 open_questions:
-- Does GFlowNet-based intrinsic-reward alignment (GOAT) generalize beyond hallucination suppression to other quality
-  dimensions, and does it replicate on a second backbone?
-- Can preference/RL alignment techniques so far validated on a single flow-matching or diffusion TTS backbone (F5R-TTS,
-  DMOSpeech2, ARDM-DPO, EASPO) be shown to transfer across backbones, or is each currently a backbone-specific proof
-  of concept?
-- Is there a principled, generalizable mitigation for RLHF reward hacking in speech generation (dual held-out metrics,
-  human-in-the-loop iterative DPO, constrained multi-objective rewards), or do current mitigations remain ad hoc
-  per-paper workarounds?
-- How does RLHF alignment for spoken conversational agents / dialogue quality differ mechanistically from RLHF alignment
-  for raw TTS acoustic quality, and can a unified framework address both?
-- How should speech reward models be calibrated against synthetic-speech domain shift, long responses, and adversarially
-  exploitable acoustic artifacts before they supervise policy optimization?
-- When do token- or segment-localized rewards miss long-range failures in prosody, identity, discourse coherence,
-  or conversational timing?
-- Can a shared alignment framework balance acoustic quality, semantic reasoning, turn-taking, empathy, and instruction
-  following without collapsing one dimension into a proxy for the others?
-- How should speech RLHF combine semantic, acoustic, intelligibility, speaker, emotion, and latency rewards without
-  hiding regressions behind one aggregate score?
-- Can generative speech reward models retain human-level calibration across unseen domains, long contexts, and adversarially
-  optimized outputs?
+- Does GFlowNet-based intrinsic-reward alignment (GOAT) generalize beyond hallucination suppression to other quality dimensions, and does it replicate on a second backbone?
+- Can preference/RL alignment techniques so far validated on a single flow-matching or diffusion TTS backbone (F5R-TTS, DMOSpeech2, ARDM-DPO, EASPO) be shown to transfer across backbones, or is each currently a backbone-specific proof of concept?
+- Is there a principled, generalizable mitigation for RLHF reward hacking in speech generation (dual held-out metrics, human-in-the-loop iterative DPO, constrained multi-objective rewards), or do current mitigations remain ad hoc per-paper workarounds?
+- How does RLHF alignment for spoken conversational agents / dialogue quality differ mechanistically from RLHF alignment for raw TTS acoustic quality, and can a unified framework address both?
+- How should speech reward models be calibrated against synthetic-speech domain shift, long responses, and adversarially exploitable acoustic artifacts before they supervise policy optimization?
+- When do token- or segment-localized rewards miss long-range failures in prosody, identity, discourse coherence, or conversational timing?
+- Can a shared alignment framework balance acoustic quality, semantic reasoning, turn-taking, empathy, and instruction following without collapsing one dimension into a proxy for the others?
+- How should speech RLHF combine semantic, acoustic, intelligibility, speaker, emotion, and latency rewards without hiding regressions behind one aggregate score?
+- Can generative speech reward models retain human-level calibration across unseen domains, long contexts, and adversarially optimized outputs?
+- Which reward combinations improve intelligibility, naturalness, identity, prosody, emotion, and interaction timing without shifting failures into unmeasured dimensions?
+- How should speech reward models be calibrated against human preferences across synthetic domains, languages, long contexts, and near-tied modern systems?
 trend_notes:
-- Speech alignment has expanded from discrete-token DPO and acoustic-quality rewards toward conversational reasoning,
-  turn-taking, emotion, singing, editing, and multimodal capabilities.
-- Q4 work increasingly localizes preference signals to error spans or codec tokens and uses unpaired preference
-  data, reducing dependence on scarce utterance-level chosen/rejected pairs.
-- Multi-reward policy optimization is becoming common across autoregressive TTS, flow-based singing generation,
-  and spoken agents, but reward balancing and training stability remain central failure modes.
-- 'Reward-model quality is now a first-class bottleneck: synthetic-speech domain gaps, fine-grained ranking failures,
-  rationale-label inconsistency, long-context degradation, and adversarial exploitation all limit downstream alignment.'
-- RLHF for spoken conversational agents now has enough primary evidence to form a distinct branch, targeting acoustic
-  grounding, reasoning persistence, dialogue timing, interruption behavior, empathy, and multimodal instruction
-  following.
-- Evidence for policy-gradient optimization on non-autoregressive flow systems and cross-lingual transfer strengthened
-  in Q4, though continuous preference methods remain fragmented across objectives and backbones.
-- Q1 2026 speech alignment increasingly uses multi-reward and multi-task objectives rather than optimizing one acoustic
-  or semantic proxy in isolation.
-- Generative reward models that extract acoustic evidence and reason over it are emerging as online verifiers, but
-  remain below human agreement and vulnerable to reward hacking.
-- RLHF is expanding from offline TTS quality into duplex dialogue, expressive role-play, paralinguistic response
-  generation, and simultaneous speech translation.
+- Speech alignment has expanded from discrete-token DPO and acoustic-quality rewards toward conversational reasoning, turn-taking, emotion, singing, editing, and multimodal capabilities.
+- Q4 work increasingly localizes preference signals to error spans or codec tokens and uses unpaired preference data, reducing dependence on scarce utterance-level chosen/rejected pairs.
+- Multi-reward policy optimization is becoming common across autoregressive TTS, flow-based singing generation, and spoken agents, but reward balancing and training stability remain central failure modes.
+- 'Reward-model quality is now a first-class bottleneck: synthetic-speech domain gaps, fine-grained ranking failures, rationale-label inconsistency, long-context degradation, and adversarial exploitation all limit downstream alignment.'
+- RLHF for spoken conversational agents now has enough primary evidence to form a distinct branch, targeting acoustic grounding, reasoning persistence, dialogue timing, interruption behavior, empathy, and multimodal instruction following.
+- Evidence for policy-gradient optimization on non-autoregressive flow systems and cross-lingual transfer strengthened in Q4, though continuous preference methods remain fragmented across objectives and backbones.
+- Q1 2026 speech alignment increasingly uses multi-reward and multi-task objectives rather than optimizing one acoustic or semantic proxy in isolation.
+- Generative reward models that extract acoustic evidence and reason over it are emerging as online verifiers, but remain below human agreement and vulnerable to reward hacking.
+- RLHF is expanding from offline TTS quality into duplex dialogue, expressive role-play, paralinguistic response generation, and simultaneous speech translation.
+- Q2 2026 speech alignment expands preference optimization, policy-gradient timing control, decoded-speech rewards, learned AI feedback, localized trajectory rewards, and continuous-generator adaptation, while reward hacking, critic brittleness, capability bounds, and multi-objective balancing remain persistent limitations.

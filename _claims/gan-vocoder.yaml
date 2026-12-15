@@ -1,6 +1,6 @@
 concept: gan-vocoder
-last_updated: '2026-11-13'
-paper_count: 92
+last_updated: '2026-11-30'
+paper_count: 117
 papers:
 - id: '1609.03499'
   published_date: '2016-09-12'
@@ -6452,10 +6452,1471 @@ papers:
   caveats:
   - For gan-vocoder, this paper contributes low-relevance evidence bounded to the ingested version and reported
     evaluation setting.
+- id: '2603.24116'
+  published_date: '2026-04-01'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  - evaluation
+  architecture:
+  - transformer-enc-dec
+  - VAE
+  - GAN
+  - diffusion
+  - flow-matching
+  relevance: low
+  evidence_role:
+  - core_evidence
+  - infrastructure
+  current_role: minor
+  method_family:
+  - adversarial_waveform_vocoders
+  - transformer_conditioned_vocoder_systems
+  - flow_matching_waveform_generation
+  - vae_codec_vocoder_decoders
+  - diffusion_vocoder_and_restoration_systems
+  claims:
+  - claim_id: objective_automatic_naturalness_predictors_e_g_utmos_style_mos_estimators
+    role: supports
+    claim: Objective automatic naturalness predictors (e.g. UTMOS-style MOS estimators) can rank systems differently than human listeners in direct listening tests.
+    source: §4.3, §5
+    evidence: Matcha-TTS scored highest on automatic UTMOS naturalness but was ranked only third by the 31-listener subjective panel for both naturalness and speaker similarity.
+    confidence: high
+    relevance: low
+  - claim_id: word_error_rate_computed_via_automatic_speech_recognition_transcription_can
+    role: complicates
+    claim: Word Error Rate computed via automatic speech recognition transcription can misrepresent the intelligibility of TTS systems whose output contains recognizer-unfriendly artifacts.
+    source: §4.2.1, §5
+    evidence: VITS and Grad-TTS produced Whisper-transcription WERs frequently above 10%, yet none of the 31 listeners spontaneously reported intelligibility problems with these systems' audio.
+    confidence: high
+    relevance: low
+  - claim_id: under_extreme_low_resource_speaker_adaptation_tens_of_seconds_of
+    role: refines
+    claim: Under extreme low-resource speaker adaptation (tens of seconds of target-speaker audio), architecture choice matters more than further increasing adaptation data or training iterations.
+    source: §4.2.6
+    evidence: With only 10 adaptation samples and 120 finetuning steps, FastPitch (WER 0.03, SPK-SIM 0.72, UTMOS 2.94) and Matcha-TTS (WER 0.05, SPK-SIM 0.87, UTMOS 2.98) already matched or exceeded their own higher-data baselines, while VITS and Grad-TTS required substantially more data and iterations to reach comparable quality.
+    confidence: high
+    relevance: low
+  - claim_id: reported_ease_of_use_and_community_support_for_open_source
+    role: complicates
+    claim: Reported ease-of-use and community support for open-source TTS toolkits do not necessarily track their measured synthesis quality.
+    source: §4.1, Table 2, §4.3
+    evidence: Grad-TTS required manual patching of an incomplete monotonic-alignment module and unmerged multi-speaker fixes before it could be trained for a new language, and it ranked last in both objective and subjective quality among the four systems.
+    confidence: high
+    relevance: low
+  limitations: []
+  caveats:
+  - For all systems except VITS, a HiFi-GAN vocoder converts predicted Mel-spectrograms to waveform.
+- id: '2605.00861'
+  published_date: '2026-04-21'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  - evaluation
+  architecture: []
+  relevance: low
+  evidence_role:
+  - core_evidence
+  current_role: minor
+  method_family: []
+  claims:
+  - claim_id: utterance_averaged_objective_metrics_hide_how_a_synthetic_voice_covers
+    role: supports
+    claim: Utterance-averaged objective metrics hide how a synthetic voice covers a speaker's pitch and loudness range. Mapping cycle-level voice-quality measures over the f0–SPL plane exposes differences in dynamic range between TTS systems.
+    source: §3.2, Figure 3; §3.3, Table 2
+    evidence: Voice-map coverage separates the original LJSpeech speaker (widest), VITS (closest to it), mid-range transformer-based systems, and Glow-TTS (narrow range), while mean crest factor differs by at most 0.10 across these same systems.
+    confidence: high
+    relevance: low
+  - claim_id: excess_periodicity_is_a_measurable_acoustic_signature_of_older_statistical
+    role: supports
+    claim: Excess periodicity is a measurable acoustic signature of older statistical-parametric synthesis compared with neural end-to-end TTS.
+    source: §3.3, Table 4; §3.4, Figures 4–5
+    evidence: Merlin's mean CPPs is 12.24 dB against 7.73 dB for the original speaker. Neural systems trained on the same data (Tacotron 2, Transformer TTS, FastSpeech 2, Glow-TTS, VITS) fall between 6.68 and 7.96 dB, and VITS is within 0.02 dB of the speaker.
+    confidence: high
+    relevance: low
+  - claim_id: neural_vocoders_differ_in_how_faithfully_they_preserve_periodicity_and
+    role: refines
+    claim: Neural vocoders differ in how faithfully they preserve periodicity and spectral tilt, and the differences depend on vocal effort rather than being uniform.
+    source: §3.5, Tables 5–6, Figure 7
+    evidence: With Tacotron 2 held fixed, UnivNet gives higher CPPs than Multiband-MelGAN mainly above about 65 dB SPL, while its spectrum-balance advantage becomes inconsistent below 70 dB SPL.
+    confidence: high
+    relevance: medium
+  - claim_id: comparing_synthetic_and_natural_voices_with_voice_range_methods_is
+    role: complicates
+    claim: Comparing synthetic and natural voices with voice-range methods is limited because TTS corpora carry no sound-level calibration.
+    source: §2.3; §4
+    evidence: LJSpeech and most TTS datasets lack SPL calibration, so the authors have to assume system outputs are "self-calibrated". The intensities they map are not physical SPL values, and level affects the voice-quality metrics.
+    confidence: high
+    relevance: low
+  limitations:
+  - Proposed extensions include jitter, shimmer, and HNR mapped over f0–SPL, application to voice conversion assessment, and voice maps computed during training (§4).
+  - The paper reports no listening test or other perceptual validation. Claims that particular CPPs ranges sound "natural" or "robotic", or that higher spectrum balance means better soft phonation, are the authors' interpretations of acoustic measures and have not been tested against listener judgments of these systems.
+  - All results come from one female speaker (LJSpeech) and texts drawn from the models' own training data. Generalization to unseen text, multi-speaker or multilingual models, and zero-shot systems is untested. The authors acknowledge that comparing against the original voice does not suit models trained on mixed corpora (§4).
+  - The systems evaluated date from 2016–2021. Current flow-matching, diffusion, and codec-LM TTS systems are mentioned but not evaluated (§1.3).
+  caveats:
+  - To isolate vocoder effects, Tacotron 2 is held fixed as the acoustic model and paired with Multiband-MelGAN and with UnivNet.
+- id: iclr-2026-Tf4Lfw85lS
+  published_date: '2026-04-27'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: ICLR
+  task:
+  - VC
+  architecture:
+  - GAN
+  - hybrid
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - acceleration_evidence
+  - control_evidence
+  current_role: frontier_probe
+  method_family:
+  - adversarial_waveform_vocoders
+  - hybrid_signal_neural_vocoders
+  claims:
+  - claim_id: replacing_a_static_utterance_level_speaker_embedding_with_frame_synchronous
+    role: supports
+    claim: Replacing a static, utterance-level speaker embedding with frame-synchronous, content-driven timbre conditioning improves the naturalness of streaming voice conversion.
+    source: §5.3, Table 1, Table 2
+    evidence: Removing the TVT block drops NISQA-MOS from 3.91 to 3.42; within the block, removing the Global Timbre Memory drops it to 3.45 and removing the shared learnable priors to 3.62. In the human test, TVTSyn's MOS (3.82) is close to unmodified source speech (3.84).
+    confidence: high
+    relevance: medium
+  - claim_id: in_bottleneck_based_voice_conversion_the_privacy_level_residual_source
+    role: refines
+    claim: In bottleneck-based voice conversion, the privacy level (residual source-speaker similarity) is set mainly by the content pathway, while the speaker-conditioning design mainly affects synthesis quality.
+    source: §5.3, Table 1, Figure 5
+    evidence: Src-SIM stays at 0.48 across all TVT ablations and changes little when TVT or VQ is removed, while NISQA-MOS varies from 3.45 to 3.91.
+    confidence: high
+    relevance: medium
+  - claim_id: gains_in_intelligibility_and_naturalness_for_streaming_speaker_anonymization_do
+    role: complicates
+    claim: Gains in intelligibility and naturalness for streaming speaker anonymization do not necessarily come with stronger privacy against attackers who retrain verification on anonymized data.
+    source: §5.4, Table 3
+    evidence: TVTSyn has the best WER among streaming systems (5.35% vs. 10.80% for DarkStream) but a lower semi-informed EER (14.57%) than DarkStream (20.83%) and GenVC-small (15.94%), despite a lazy-informed EER near chance (47.55%).
+    confidence: high
+    relevance: medium
+  - claim_id: a_discrete_low_dimensional_vq_bottleneck_on_self_supervised_unit
+    role: supports
+    claim: A discrete low-dimensional VQ bottleneck on self-supervised-unit content features reduces speaker information in the content stream.
+    source: §5.1, Figure 3
+    evidence: t-SNE of content embeddings shows tight per-speaker clusters for continuous encoder outputs that loosen markedly after the bottleneck and VQ bottleneck. Native and non-native accent clusters remain separable, which the authors attribute to accent being partly linguistic.
+    confidence: high
+    relevance: low
+  - claim_id: causal_attention_with_a_small_future_token_mask_and_a
+    role: supports
+    claim: Causal attention with a small future-token mask and a rolling KV cache can replace a separate look-ahead module in streaming voice conversion while keeping latency under 100 ms on GPU.
+    source: §3.1, §5.5, Table 4
+    evidence: With 60 ms chunks, TVTSyn's GPU latency is 78.51 ms (RTF 0.308), comparable to DarkStream's 76.12 ms, which additionally needs a 140 ms encoder look-ahead.
+    confidence: high
+    relevance: medium
+  limitations:
+  - GenVC is excluded from the latency comparison because its encoder is non-causal, so the latency comparison covers only the authors' own prior systems (§5.5).
+  - Anonymization uses 28 fixed pseudo-speakers rather than generated pseudo-identities. The authors call this a simplification, and it limits how far the VPC results can be compared with challenge systems (§5.4).
+  - Under the semi-informed attacker, privacy is weaker than DarkStream and GenVC-small, so the overall privacy-utility improvement depends on how utility and privacy are weighted.
+  - Listening tests use 20 crowdsourced listeners per test, each rating 15 utterances per system, and the authors acknowledge that larger tests may be needed (§5.3, footnote 7). Objective quality relies on NISQA, a predicted MOS.
+  caveats:
+  - '![Figure 2: Architecture details for (a) TVT processing block, (b) waveform decoder.](assets/iclr-2026-Tf4Lfw85lS/figure-2.png) Decoder.'
+- id: iclr-2026-U4GXPqm3Va
+  published_date: '2026-04-27'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: ICLR
+  task:
+  - TTS
+  architecture:
+  - GAN
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  current_role: active_evidence
+  method_family:
+  - adversarial_waveform_vocoders
+  - hybrid_signal_neural_vocoders
+  claims:
+  - claim_id: processing_complex_spectrogram_coefficients_with_complex_valued_layers_rather_than
+    role: supports
+    claim: Processing complex spectrogram coefficients with complex-valued layers, rather than as independent real and imaginary channels, improves iSTFT-based vocoder quality beyond what equivalent extra capacity in a real-valued network provides.
+    source: §5.7, Table 10; §5.3, Table 5
+    evidence: A complex generator with a real discriminator (13.28M params, 101 MB) beats both the real Vocos-style generator and a real generator widened to 27.05M params at matched memory on UTMOS, MR-STFT, PESQ, periodicity, and V/UV F1 on LibriTTS.
+    confidence: high
+    relevance: high
+  - claim_id: spectrogram_discriminators_that_operate_natively_on_complex_stft_coefficients_give
+    role: supports
+    claim: Spectrogram discriminators that operate natively on complex STFT coefficients give the generator more structured adversarial feedback than real-valued multi-resolution discriminators.
+    source: §5.3, Table 5, Figure 3
+    evidence: A cMRD-only model beats an MRD-only model on all objective metrics, swapping the discriminator alone to complex lowers MR-STFT and raises PESQ, and Grad-CAM maps of the complex discriminator follow spectral structure where real-valued ones are diffuse.
+    confidence: high
+    relevance: medium
+  - claim_id: constraining_phase_at_the_point_where_a_vocoder_first_forms
+    role: refines
+    claim: Constraining phase at the point where a vocoder first forms complex features acts as a regularizer that trades a small amount of spectral reconstruction accuracy for perceptual quality.
+    source: §5.4, Table 6; Appendix I, Table 15
+    evidence: Phase quantization with 128 levels after the first complex convolution raises UTMOS from 3.66 to 3.69 and PESQ from 3.78 to 3.82, while MR-STFT moves from 0.8435 to 0.8439. Finer quantization gives diminishing returns, and the benefit disappears when the first layer is a real convolution producing two channels.
+    confidence: high
+    relevance: high
+  - claim_id: objective_metric_gains_among_modern_neural_vocoders_often_do_not
+    role: complicates
+    claim: Objective-metric gains among modern neural vocoders often do not translate into distinguishable subjective naturalness differences.
+    source: §5.2, Tables 2 and 4; §5.6, Table 8
+    evidence: ComVo leads every objective metric on LibriTTS and MUSDB18-HQ, but its MOS (4.07 against 4.05 for Vocos and BigVGAN) and MUSDB18-HQ subjective scores fall within ±0.05 to ±0.17 confidence intervals of the strongest baselines, and its TTS-pipeline MOS ties BigVGAN.
+    confidence: high
+    relevance: high
+  - claim_id: complex_valued_vocoders_carry_an_inference_efficiency_penalty_relative_to
+    role: complicates
+    claim: Complex-valued vocoders carry an inference efficiency penalty relative to real-valued iSTFT vocoders of the same parameter count.
+    source: §5.7, Table 9; §6
+    evidence: At 13.28M parameters ComVo uses 101 MB of weight memory against 52 MB for Vocos and runs at 819× real time against 4658× for Vocos. Multi-GPU training was under-optimized for complex parameters, with occasional numerical issues, so results are single-GPU only.
+    confidence: high
+    relevance: low
+  limitations:
+  - 'Perceptual gains are not established: MOS, CMOS, and stem-level subjective scores sit within confidence intervals of Vocos or BigVGAN, so the improvement claim rests mainly on objective metrics and ablations.'
+  - Memory roughly doubles at fixed parameter count, and inference is several times slower than Vocos, the real-valued architecture it is derived from.
+  - 'The design is only partially complex: split GELU, component-wise hinge losses on real and imaginary outputs, and a real-valued MPD. The authors leave fully complex activations and losses to future work.'
+  - Training data is LibriTTS only (English read speech); there is no evaluation on other speech corpora beyond the music set, no multilingual evaluation, and the TTS pipeline test uses a single acoustic model (Matcha-TTS) trained on the same corpus.
+  caveats:
+  - The subjective average is 3.89, essentially tied with BigVGAN at 3.88 (Table 4).
+- id: 2026.lrec-1.465
+  published_date: '2026-05-01'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: LREC 2026
+  task:
+  - TTS
+  architecture:
+  - VAE
+  - GAN
+  relevance: low
+  evidence_role:
+  - core_evidence
+  - infrastructure
+  current_role: minor
+  method_family:
+  - adversarial_waveform_vocoders
+  - vae_codec_vocoder_decoders
+  claims:
+  - claim_id: in_languages_with_near_phonemic_orthography_end_to_end_neural
+    role: supports
+    claim: In languages with near-phonemic orthography, end-to-end neural TTS trained directly on character input, without a separate grapheme-to-phoneme front end, can reach naturalness close to recorded speech given several hours of studio data per speaker.
+    source: §5.2, §5.2.1, Table 3
+    evidence: Per-speaker VITS models trained on tokenized raw Malayalam characters for 60k steps average 4.50 ± 0.04 MOS, against 4.68 ± 0.08 for ground truth, across 8 speakers with 4.37 to 9.57 hours each.
+    confidence: high
+    relevance: low
+  - claim_id: a_studio_quality_single_speaker_tts_corpus_needs_several_hours
+    role: supports
+    claim: A studio-quality single-speaker TTS corpus needs several hours per speaker, so crowdsourced multi-speaker corpora with only minutes per speaker cannot on their own support single-speaker voice building.
+    source: §5.3, Table 2, Table 4, Table 3
+    evidence: The authors argue that He et al. (2020), with 5.51 hours over 42 speakers (under 8 minutes each), makes single-speaker TTS infeasible, whereas every IMaSC speaker has at least 4.37 hours (average 6.20) and supports a model rated 4.38 to 4.60 MOS.
+    confidence: high
+    relevance: low
+  - claim_id: corpus_papers_that_validate_data_with_a_single_high_mos
+    role: complicates
+    claim: Corpus papers that validate data with a single high MOS score from a model trained only on the new corpus show that the data is sufficient, not that it is better than existing corpora.
+    source: §5.2.1, §5.3, Table 3, Table 4
+    evidence: Table 4 compares IMaSC with other Malayalam corpora on size and speaker count only. No model is trained on IndicSpeech or the other corpora under the same protocol, and no objective intelligibility metric is reported. The ground-truth MOS for each speaker rests on 2 sentences.
+    confidence: high
+    relevance: low
+  limitations:
+  - The paper presents the corpus as suited to multi-speaker TTS, but no multi-speaker model is trained or evaluated. Speaker separability and cross-speaker effects are untested.
+  - The MOS test uses 20 crowdsourced raters and 10 synthesized sentences per speaker. Ground truth is scored on only 2 sentences per speaker, so its intervals are wide (±0.14 to ±0.26), which limits per-speaker comparisons.
+  - The parsed text does not give a test-set split procedure, a release URL or a licence. Wikipedia sourcing is described as public domain, but the terms for the audio are not stated.
+  - The sentence set is shared across speakers (8,853 unique sentences for 34,473 recordings), so the corpus has less lexical diversity than its total pair count suggests. Text coverage is limited to encyclopedic Wikipedia prose, with no conversational or expressive material.
+  caveats:
+  - VITS is an end-to-end conditional VAE with adversarial (GAN) waveform training, which is why the architecture is tagged VAE and GAN.
+- id: 2026.lrec-1.771
+  published_date: '2026-05-01'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: LREC 2026
+  task:
+  - TTS
+  architecture:
+  - VAE
+  - GAN
+  - flow-matching
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - infrastructure
+  current_role: frontier_probe
+  method_family:
+  - adversarial_waveform_vocoders
+  - flow_matching_waveform_generation
+  - vae_codec_vocoder_decoders
+  claims:
+  - claim_id: single_speaker_corpora_of_under_20_hours_with_deliberately_balanced
+    role: supports
+    claim: Single-speaker corpora of under 20 hours with deliberately balanced phonetic and sentence-type coverage are sufficient to train end-to-end neural TTS that listeners rate well above the midpoint for naturalness in a lesser-resourced language.
+    source: §3, §4.1, Figure 2
+    evidence: VITS trained from scratch on the 18-hour Nos_Brais-GL corpus reaches 3.99 quality and 3.74 naturalness MOS from 34 listeners, on a test set that includes interrogative, exclamatory, elliptical and spontaneous-speech sentences.
+    confidence: high
+    relevance: low
+  - claim_id: automatic_mos_predictors_trained_mostly_on_english_synthetic_speech_can
+    role: complicates
+    claim: Automatic MOS predictors trained mostly on English synthetic speech can be miscalibrated for other languages, to the point of reversing the human ranking of TTS systems.
+    source: §4.2, Figure 3, Figure 2
+    evidence: UTMOSv2 scores Matcha-TTS (3.55) above VITS (3.22), while listeners significantly prefer VITS on naturalness (3.74 against 3.38), and UTMOSv2 rates natural Galician recordings at 3.66 against 4.37 subjective naturalness.
+    confidence: high
+    relevance: low
+  - claim_id: the_gap_between_synthetic_and_natural_speech_in_mos_depends
+    role: complicates
+    claim: The gap between synthetic and natural speech in MOS depends on how listeners rate the source voice, so similar absolute synthetic scores can hide very different shortfalls from the original recordings.
+    source: §4.1
+    evidence: VITS on the male corpus matches the earlier female-corpus best model on naturalness (3.74), but the higher ground-truth ratings for the male recordings (4.65 and 4.37, against 4.37 and 4.10) widen the gap to 0.66 and 0.63, against 0.18 and 0.36 for the female corpus.
+    confidence: high
+    relevance: low
+  - claim_id: when_the_training_corpus_is_the_only_thing_that_changes
+    role: refines
+    claim: When the training corpus is the only thing that changes, a jointly trained VAE-GAN end-to-end model can be rated more natural than a flow-matching acoustic model with a separate vocoder, even when the two are rated about equal on quality.
+    source: §3, §4.1, Figure 2
+    evidence: VITS beats Matcha-TTS significantly on naturalness (3.74 against 3.38), but the quality difference (3.99 against 3.89) is not significant at 95% confidence. Matcha-TTS used default hyperparameters, which the authors say may need tuning for this corpus.
+    confidence: high
+    relevance: high
+  limitations:
+  - Neither model was tuned for the corpus, and the paper does not say whether the Matcha-TTS HiFi-GAN vocoder was adapted to the new speaker, which may account for part of Matcha-TTS's lower naturalness.
+  - The corpus has a single male speaker reading in a neutral style with moderate expressiveness. It supports single-voice TTS but not multi-speaker, zero-shot or expressive synthesis.
+  - 'The validation listening test is small: 21 test sentences, with each listener hearing only five randomly sampled stimuli per condition. Only one exclamatory and one elliptical sentence are included, so the test says little about whether the improved modality balance actually helps synthesis of those sentence types.'
+  - The paper does not compare models trained on Nos_Brais-GL with models trained on Nos_Celtia-GL in the same listening test. The cross-corpus comparisons rest on separate tests with different listeners and different voices, so they cannot isolate the effect of the corpus-design changes.
+  caveats:
+  - The paper does not say whether the Matcha-TTS vocoder was fine-tuned on the new corpus or used pretrained.
+- id: 2026.lrec-1.859
+  published_date: '2026-05-01'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: LREC 2026
+  task:
+  - TTS
+  - evaluation
+  architecture:
+  - VAE
+  - GAN
+  relevance: low
+  evidence_role:
+  - core_evidence
+  - infrastructure
+  current_role: minor
+  method_family:
+  - adversarial_waveform_vocoders
+  - vae_codec_vocoder_decoders
+  claims:
+  - claim_id: phoneme_level_input_improves_naturalness_and_intelligibility_over_lossy_grapheme
+    role: supports
+    claim: Phoneme-level input improves naturalness and intelligibility over lossy grapheme or transliterated input for neural TTS in languages whose script under-specifies pronunciation.
+    source: §6, Table 4, Table 5
+    evidence: Trained from scratch on the same single-speaker Urdu data, espeak-ng phonemes beat a vowelless Romanized transliteration for both VITS (MOS 4.38 vs 3.86; WER 12.3 vs 15.1%) and Glow-TTS (MOS 3.34 vs 2.64; WER 12.5 vs 25.0%).
+    confidence: high
+    relevance: low
+  - claim_id: how_much_an_under_specified_text_representation_costs_depends_on
+    role: refines
+    claim: 'How much an under-specified text representation costs depends on the acoustic model architecture: end-to-end VAE-GAN models degrade less than two-stage flow-based acoustic models.'
+    source: §6, Table 4, Table 5
+    evidence: Moving from phonemized to Romanized input raises WER by 2.8 points for VITS but by 12.5 points for Glow-TTS, and CER by 1.2 vs 6.0 points. The MOS drop is 0.52 vs 0.70.
+    confidence: high
+    relevance: medium
+  - claim_id: mel_cepstral_distortion_can_rank_tts_architectures_in_the_opposite
+    role: complicates
+    claim: Mel-cepstral distortion can rank TTS architectures in the opposite order from human naturalness judgements.
+    source: §6, Table 4, Table 5
+    evidence: Glow-TTS systems have lower DTW and slope-limited DTW MCD than the corresponding VITS systems (e.g., 6.74 vs 7.97 DTW for phonemized input) while scoring roughly one MOS point lower (3.34 vs 4.38).
+    confidence: high
+    relevance: low
+  - claim_id: signal_to_noise_ratio_measured_on_synthetic_speech_is_a
+    role: complicates
+    claim: Signal-to-noise ratio measured on synthetic speech is a poor proxy for quality, because synthesized outputs can exceed the SNR of the natural recordings they imitate.
+    source: §4.5, §6, Table 4
+    evidence: VITS-Phonemized reaches 61.86 dB VAD-SNR, above the 48.52 dB measured on the URDUTTS recordings. Glow-TTS systems sit near 10 dB regardless of input representation (10.40 vs 10.27).
+    confidence: high
+    relevance: low
+  - claim_id: retroflex_and_other_language_specific_phonemic_contrasts_are_lost_when
+    role: supports
+    claim: Retroflex and other language-specific phonemic contrasts are lost when a TTS model is trained on transliterated input lacking explicit phonetic encoding.
+    source: §7.2, Table 7
+    evidence: The retroflex minimal pair "baṛī/barī" ('big' vs 'bad') is among the top substitution errors for both Romanized models (5 occurrences each) but does not appear among the phonemized models' top confusions. The dominant Romanized-model error, with 11 occurrences each, is a se/use function-word confusion that the authors label initial-alef deletion.
+    confidence: high
+    relevance: low
+  limitations:
+  - The "Romanized" condition is an upper-case consonant skeleton with no short vowels (Table 1), not the vowelled informal Romanization the introduction motivates. The headline phonemized-vs-Romanized gap therefore largely measures the cost of removing vowel information. Its relevance to conventional Romanized Urdu TTS input is untested.
+  - Single speaker, single recipe. All models are trained only on Speaker 1 (a male audiobook narrator), so the multi-speaker portion of the corpus is never benchmarked. Preliminary results for the other five architectures are not reported.
+  - Transcript quality. Urdu transcripts are produced by faster-whisper, and no manual correction or transcript error rate is reported. The same faster-whisper model is then used to compute WER/CER on synthesized speech, so recognizer biases enter both the training labels and the intelligibility metric.
+  - Phonemizer reliability. espeak-ng must infer short vowels the Perso-Arabic script omits. Its accuracy on Urdu is not evaluated, so phonemization errors are an unmeasured confound in the "phonemized" condition.
+  caveats:
+  - The vocoder used with Glow-TTS and the model sizes are not reported.
+- id: 2026.sigul-1.11
+  published_date: '2026-05-01'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: SIGUL 2026
+  task:
+  - TTS
+  architecture:
+  - VAE
+  - GAN
+  relevance: low
+  evidence_role:
+  - core_evidence
+  - infrastructure
+  current_role: minor
+  method_family:
+  - adversarial_waveform_vocoders
+  - vae_codec_vocoder_decoders
+  claims:
+  - claim_id: for_low_resource_tts_fine_tuning_the_historically_related_source
+    role: complicates
+    claim: For low-resource TTS fine-tuning, the historically related source language of a creole (its lexifier or substrate) is not necessarily the best pretraining source.
+    source: §3.1, Figure 1, Figure 2
+    evidence: A French-pretrained VITS model gave the best mean MCD (16.98 versus 17.36 English, 17.33 Yoruba) and PESQ (1.08 versus 1.06, 1.05) for English-lexified Nigerian Pidgin, though neither difference was significant (Friedman p = 0.22 and 0.51).
+    confidence: high
+    relevance: low
+  - claim_id: fine_tuning_from_a_lexifier_language_tts_model_can_benefit
+    role: supports
+    claim: Fine-tuning from a lexifier-language TTS model can benefit a creole whose orthography and vocabulary derive from that lexifier.
+    source: §3.2, Figure 3, Figure 4
+    evidence: For French-lexified Guadeloupean Creole, the French base model reached the highest mean PESQ (1.14 versus 1.08 English and 1.09 Yoruba), the only statistically significant difference in the study (Friedman p = 0.0006), and had the lowest mean MCD (17.25 versus 17.69, 17.78; p = 0.12).
+    confidence: high
+    relevance: low
+  - claim_id: phonotactic_mismatch_between_a_pretraining_language_and_the_target_can
+    role: complicates
+    claim: Phonotactic mismatch between a pretraining language and the target can outweigh segmental similarity in cross-lingual TTS transfer.
+    source: §3.1, §4
+    evidence: Yoruba-based models, whose source language prefers V and CV syllables, repeatedly failed on consonant clusters in both creoles (repeated syllables, epenthetic vowels, unnatural pauses) even though the Yoruba-based Naijá model had the closest vowel quality, in the authors' informal listening.
+    confidence: high
+    relevance: low
+  - claim_id: with_grapheme_inputs_and_very_small_fine_tuning_sets_target
+    role: refines
+    claim: With grapheme inputs and very small fine-tuning sets, target-language orthographic depth may affect achievable TTS quality as much as the choice of pretraining language.
+    source: §3.2, §4
+    evidence: All Guadeloupean Creole models (shallow orthography) were judged more natural than any Nigerian Pidgin model (opaque English-derived spellings) with the same 300-sample fine-tuning budget, though the authors also note a speaker reading-experience confound.
+    confidence: high
+    relevance: low
+  limitations:
+  - MCD and PESQ are reference-based signal metrics and all six systems score very low on PESQ; no intelligibility metric (WER/CER) or formal MOS test is reported.
+  - Base models themselves were not evaluated, so differences in base-model quality are not controlled.
+  - The two creole datasets differ in speaker reading experience as well as orthography, confounding the cross-creole comparison.
+  - Grapheme inputs entangle phonology with orthography; the authors propose repeating the experiment with phonetized text, and note that Yoruba spelling encodes tone while Naijá spelling does not.
+  caveats:
+  - 'GAN-vocoder conclusions inherit this limit: MCD and PESQ are reference-based signal metrics and all six systems score very low on PESQ; no intelligibility metric (WER/CER) or formal MOS test is reported.'
+- id: '2407.15828'
+  published_date: '2026-05-01'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: LREC 2026
+  task:
+  - SCA
+  architecture:
+  - autoregressive-LM
+  - GAN
+  relevance: low
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  - infrastructure
+  current_role: minor
+  method_family:
+  - adversarial_waveform_vocoders
+  - autoregressive_waveform_and_token_decoders
+  claims:
+  - claim_id: web_mined_automatically_filtered_in_the_wild_audio_can_supply
+    role: supports
+    claim: Web-mined, automatically filtered in-the-wild audio can supply open spoken dialogue corpora at the scale needed to train end-to-end spoken dialogue language models, avoiding the cost of manual dialogue recording.
+    source: §3, Table 2, Table 3
+    evidence: A pipeline of language ID, diarization-based dialogue segmentation with a single-speaker-dominance filter, and music removal turns about 320k hours of YouTube and podcast audio into 76,036 hours of Japanese dialogue in 5.4M dialogues. A dGSLM trained on it reaches naturalness MOS 2.28 against 2.55 for resynthesis.
+    confidence: high
+    relevance: low
+  - claim_id: for_spoken_dialogue_language_models_source_diversity_in_the_training
+    role: refines
+    claim: For spoken dialogue language models, source diversity in the training corpus can matter more than raw data volume from a single source.
+    source: §5.4, Table 3
+    evidence: dGSLM trained on the podcast subset (about 4.3 times as many dialogues as YouTube) scores the same as the YouTube-trained model (naturalness 1.44 vs 1.44, meaningfulness 1.52 vs 1.56). The model trained on both sources scores 2.28 / 2.18, with non-overlapping 95% CIs. The combined model also has more total training data, so diversity and volume are not fully separated.
+    confidence: high
+    relevance: low
+  - claim_id: textless_unit_based_dialogue_language_models_trained_on_large_in
+    role: complicates
+    claim: Textless unit-based dialogue language models trained on large in-the-wild corpora still produce largely incoherent dialogue, with quality limited by both the language model and the unit-to-speech pipeline.
+    source: §5.4, Table 3
+    evidence: Even the best J-CHAT-trained dGSLM is significantly below resynthesis on naturalness (2.28 vs 2.55) and meaningfulness (2.18 vs 2.48). The authors note that generated dialogue only occasionally contains sensible words. Resynthesis itself, through a vocoder trained on read speech, scores only 2.55.
+    confidence: high
+    relevance: medium
+  - claim_id: web_sourced_dialogue_audio_remains_measurably_noisier_than_studio_dialogue
+    role: complicates
+    claim: Web-sourced dialogue audio remains measurably noisier than studio dialogue corpora even after source separation, and podcast sources are cleaner than video platforms.
+    source: §4.2
+    evidence: After Demucs cleansing, mean NISQA is 2.99 (Podcast) and 2.37 (YouTube), against 4.01 for studio-recorded STUDIES and 1.98 for telephone CallHome-JP.
+    confidence: high
+    relevance: low
+  limitations:
+  - Narrow validation. The corpus is validated with only one textless model, dGSLM, using one vocoder and two fixed JVS voices. No transcript-conditioned model such as Moshi is trained, and no baseline dGSLM is trained on another corpus (for example CallHome-JP), so the gain over existing data is not measured directly.
+  - Unvalidated pipeline components. Diarization accuracy, Demucs artifacts and ASR transcript error rates are not reported. The claim that the podcast noise level is "sufficiently low for use in speech synthesis" rests on NISQA alone, with no TTS experiment (§4.2).
+  - Volume and diversity are confounded. The full-corpus model has more training data (about 68k train hours) than the podcast-only model (about 57k), so the conclusion's statement that multi-source training "significantly improves" results cannot be attributed to source diversity alone (§4.1, §6).
+  - Proxy diversity measures. Topic and phonetic diversity are measured on 120 dialogues per corpus with sentence-embedding cosine similarity and a t-SNE plot. These are coarse proxies, and the phonetic analysis is qualitative (§4.3).
+  caveats:
+  - A HiFi-GAN vocoder conditioned on x-vectors converts units back to speech.
+- id: '2607.01238'
+  published_date: '2026-05-01'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - transformer-enc-dec
+  - VAE
+  - GAN
+  relevance: low
+  evidence_role:
+  - core_evidence
+  - architecture_variant
+  current_role: minor
+  method_family:
+  - adversarial_waveform_vocoders
+  - transformer_conditioned_vocoder_systems
+  - vae_codec_vocoder_decoders
+  claims:
+  - claim_id: pretraining_a_grapheme_encoder_to_align_with_self_supervised_acoustic
+    role: supports
+    claim: Pretraining a grapheme encoder to align with self-supervised acoustic representations improves intelligibility of low-resource TTS relative to learned-from-scratch character embeddings.
+    source: §5, Table 1
+    evidence: Replacing ParrotTTS character embeddings with SPARCLE lowers Whisper WER on VCTK at every budget, from 85.7 to 42.2 at 10 min and 24.7 to 7.5 at 1 h, with the gap narrowing to 14.4 versus 9.9 at 10 h.
+    confidence: high
+    relevance: low
+  - claim_id: dictionary_based_phoneme_inputs_can_underperform_raw_graphemes_when_the
+    role: complicates
+    claim: Dictionary-based phoneme inputs can underperform raw graphemes when the pronunciation dictionary's accent does not match the target speakers.
+    source: §5, Table 1
+    evidence: A g2pE (CMUdict-based) phoneme ParrotTTS is worse than the character model on British English VCTK at 10 min, 1 h, 5 h and 10 h, better only at 30 min (32.6 versus 35.3), contrasting with earlier LJSpeech-based findings that phonemes help at low resource.
+    confidence: high
+    relevance: low
+  - claim_id: when_transferring_a_pretrained_text_front_end_into_tts_training
+    role: refines
+    claim: When transferring a pretrained text front end into TTS training, partial fine-tuning of upper layers outperforms both freezing and full fine-tuning.
+    source: §5, Table 1
+    evidence: Without timbre at 10 min, WER is 53.4 frozen, 42.4 with the last seven blocks unfrozen, and 52.1 fully unfrozen; at 1 h the pattern is 13.7, 9.2 and 11.6.
+    confidence: high
+    relevance: low
+  - claim_id: speaker_conditioning_of_a_text_representation_can_harm_intelligibility_unless
+    role: complicates
+    claim: Speaker conditioning of a text representation can harm intelligibility unless the conditioned layers are adapted to the downstream speaker distribution.
+    source: §5, Table 1
+    evidence: Adding FaCodec timbre to a frozen SPARCLE raises 1 h WER from 13.7 to 18.0 and 10 min WER from 53.4 to 69.2, while with K=7 fine-tuning it lowers 1 h WER from 9.2 to 7.5.
+    confidence: high
+    relevance: low
+  - claim_id: improved_text_representations_alone_do_not_rescue_end_to_end
+    role: complicates
+    claim: Improved text representations alone do not rescue end-to-end TTS trained on extremely little multi-speaker data.
+    source: §5, Table 2
+    evidence: VITS with 1 h of VCTK produces WER above 100% with both character inputs (121.7) and SPARCLE inputs (117.34), although speaker EER improves from 5.6 to 3.9.
+    confidence: high
+    relevance: low
+  limitations:
+  - The ParrotTTS vocoder and aligner are trained on full VCTK and frozen across budgets, so the "10 min" condition is not a true 10-minute end-to-end setup.
+  - The paper states the SPARCLE pretraining checkpoint was chosen as "the best checkpoint on the test data" (§3.5), a further source of optimistic selection.
+  - 'Table 2''s ParrotTTS row at 1 h (24.8 / 1.9 versus 9.2 / 1.5) does not correspond exactly to any single Table 1 configuration: 9.2 WER appears for K=3 +T (EER 1.18) and K=7 -T (EER 1.56), and the baseline WER is 24.7 in Table 1 (checked against table-1.png and table-2.png). The text also quotes the VITS SPARCLE WER as 117.39 while Table 2 shows 117.34. These are minor, but the configuration behind Table 2 is unspecified.'
+  - EER values for ParrotTTS are all near or below 2% after the 10 min budget, so the speaker-consistency comparison operates near a floor and small differences may not be meaningful; the speaker set is identical between training and test, so unseen-speaker cloning is not evaluated.
+  caveats:
+  - In ParrotTTS, the aligner and vocoder are trained once on full VCTK and held fixed across all budgets.
+- id: '2601.03892'
+  published_date: '2026-05-03'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: ICASSP
+  task:
+  - VC
+  architecture:
+  - GAN
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  - infrastructure
+  current_role: frontier_probe
+  method_family:
+  - adversarial_waveform_vocoders
+  claims:
+  - claim_id: a_gan_based_lightweight_streaming_voice_conversion_architecture_designed_for
+    role: supports
+    claim: A GAN-based lightweight streaming voice conversion architecture designed for healthy speaker-to-speaker conversion can be adapted to disordered, non-prosodic source speech (electro-laryngeal speech) by removing its pitch and energy conditioning modules and adding perceptually guided auxiliary losses during fine-tuning.
+    source: §5, Table 1, Table 2
+    evidence: Adapting StreamVC with pitch/energy modules removed and fine-tuning with a WavLM-feature perceptual loss plus a human-feedback (UTMOS-based) loss reduces CER from 88.2% (unconverted EL speech) to 41.9% and raises subjective naturalness MOS from 1.1 to 3.3, in a ~30M-parameter, 123MB model.
+    confidence: high
+    relevance: medium
+  - claim_id: adding_more_than_a_small_number_of_auxiliary_perceptual_and
+    role: complicates
+    claim: Adding more than a small number of auxiliary perceptual and intelligibility losses to a GAN-based voice conversion training objective does not reliably improve, and can degrade, both intelligibility and perceptual quality.
+    source: §5, Table 1, Table 2
+    evidence: Combining a single perceptual loss (WavLM or Whisper-encoder-output) with the human-feedback loss achieves the best results, while adding further terms (F0 contour, additional intelligibility losses) or using a more content-constrained bottleneck-feature intelligibility loss increases CER despite comparable or better naturalness and speaker-similarity scores.
+    confidence: high
+    relevance: medium
+  - claim_id: aligning_severely_acoustically_mismatched_parallel_speech_pairs_is_more_effective
+    role: supports
+    claim: Aligning severely acoustically mismatched parallel speech pairs is more effective using content-oriented ASR encoder features than low-level acoustic features, and expanding alignment beyond strict one-to-one utterance pairs meaningfully increases usable training data.
+    source: §3.2
+    evidence: A Whisper-encoder-output DTW alignment pipeline is used because standard mel-spectral or MFCC-based alignment proved suboptimal for the EL-HE acoustic mismatch, and aligning each EL utterance against all available HE realizations of the same content, rather than one-to-one, increased the training pair count from 3,298 to 19,592.
+    confidence: high
+    relevance: low
+  - claim_id: perceptually_guided_voice_conversion_of_disordered_source_speech_remains_substantially
+    role: complicates
+    claim: Perceptually guided voice conversion of disordered source speech remains substantially more vulnerable to background noise than clean-condition intelligibility gains would suggest, with converted speech becoming less intelligible than the unconverted source below a moderate noise threshold.
+    source: §5, Figure 5
+    evidence: CER for the best model configuration degrades as SNR decreases under both quasi-stationary and non-stationary noise, and below approximately 5dB SNR the converted speech shows lower intelligibility than the unconverted electro-laryngeal input.
+    confidence: high
+    relevance: medium
+  limitations:
+  - 'Prosody remains a stated open problem: the converted speech''s F0 contour approximates ground truth closely except for flattened pitch excursions at sentence endings, and log-F0 RMSE is one of only two metrics where the best model does not approach ground-truth performance.'
+  - Evaluation is limited to German (Austrian-German ELHE corpus, 8 pseudo-EL, 8 real-EL, 8 HE speakers, 2.75 hours each), so generalization to other languages or larger, more diverse EL speaker populations is untested.
+  - No standardized open-source EL-HE VC baseline exists, so the FreeVC and XVC comparisons are indirect (general-purpose VC models fine-tuned on the HE portion of the same corpus) rather than systems designed for this specific task.
+  - Below approximately 5dB SNR, the proposed system's converted output becomes less intelligible than leaving the electro-laryngeal input unconverted, a practical failure mode for real-world noisy-environment deployment that the authors flag but do not resolve.
+  caveats:
+  - The resulting ~30M-parameter (18M content encoder, 4M speaker encoder, 8M decoder), 123MB model is trained in a GAN framework with a HiFi-GAN-style multi-period/multi-scale discriminator design.
+- id: '2601.14472'
+  published_date: '2026-05-03'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: ICASSP
+  task:
+  - TTS
+  architecture:
+  - GAN
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  current_role: active_evidence
+  method_family:
+  - adversarial_waveform_vocoders
+  - transformer_conditioned_vocoder_systems
+  - hybrid_signal_neural_vocoders
+  claims:
+  - claim_id: conditioning_a_vocoder_s_spectral_encoder_on_an_explicit_f0
+    role: supports
+    claim: Conditioning a vocoder's spectral encoder on an explicit F0-driven attention mechanism, rather than treating pitch as an auxiliary input feature, can measurably improve pitch-tracking accuracy relative to mel-spectrogram-conditioned and representation-conditioned vocoders.
+    source: §4, Table I
+    evidence: The harmonic attention module reduces F0-RMSE by 22% relative to HiFi-GAN (16.8 vs. 21.6) and by 18% relative to AutoVocoder (16.8 vs. 19.7), with a corresponding drop in voiced/unvoiced error rate.
+    confidence: high
+    relevance: high
+  - claim_id: predicting_the_complex_stft_spectrum_directly_and_reconstructing_via_inverse
+    role: supports
+    claim: Predicting the complex STFT spectrum directly and reconstructing via inverse STFT, instead of predicting magnitude-only mel features and estimating phase separately, can reduce spectral distortion and improve perceived naturalness.
+    source: §4, Table I
+    evidence: The proposed complex-spectrum decoder attains lower MCD (0.72) and higher MOS (4.45) than mel-conditioned HiFi-GAN (MCD 0.84, MOS 4.2) and than Vocos (MCD 0.81, MOS 4.1), which also predicts spectral components directly but without explicit phase supervision.
+    confidence: high
+    relevance: medium
+  - claim_id: letting_a_conditioning_signal_such_as_f0_actively_reweight_a
+    role: refines
+    claim: Letting a conditioning signal (such as F0) actively reweight a spectral representation via attention is a more effective use of that signal than appending it as a concatenated auxiliary feature.
+    source: §2.1
+    evidence: The paper contrasts its query-key-value harmonic attention formulation, where F0 embeddings shape attention weights over encoded spectral features, with BigVGAN's approach of appending F0 as an auxiliary conditioning feature.
+    confidence: high
+    relevance: medium
+  - claim_id: reported_mos_gains_between_competing_neural_vocoder_designs_can_be
+    role: complicates
+    claim: Reported MOS gains between competing neural vocoder designs can be numerically small relative to the scale of the listening study used to measure them.
+    source: §3.2, §4
+    evidence: The MOS study used only 20 listeners rating randomized samples, and the proposed system's 4.45 MOS exceeds the next-best baseline (AutoVocoder, 4.3) by only 0.15 points, with no statistical significance test reported for this gap.
+    confidence: high
+    relevance: high
+  limitations: []
+  caveats:
+  - The three losses are combined with empirically tuned weights $\lambda_{STFT}$, $\lambda_{adv}$, $\lambda_{phase}$.
+- id: '2602.05443'
+  published_date: '2026-05-03'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: ICASSP
+  task:
+  - TTS
+  architecture:
+  - diffusion
+  - GAN
+  - VAE
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  current_role: frontier_probe
+  method_family:
+  - adversarial_waveform_vocoders
+  - vae_codec_vocoder_decoders
+  - diffusion_vocoder_and_restoration_systems
+  - hybrid_signal_neural_vocoders
+  claims:
+  - claim_id: trainable_target_informed_noise_priors_can_substitute_for_hand_crafted
+    role: supports
+    claim: Trainable, target-informed noise priors can substitute for hand-crafted signal-processing priors in fixed-point iteration and diffusion-style vocoders when conditioning on features that are not derived from signal processing.
+    source: §4.2.1, Table 1
+    evidence: Replacing WaveFit's Gaussian initial noise with a VAE-based prior trained to approximate the posterior over the target waveform improved SpeechBERTScore, MCD, Log-F0-RMSE, and speaker-similarity across all three tested SSL feature types on LibriTTS-R test-clean.
+    confidence: high
+    relevance: medium
+  - claim_id: reference_aware_gain_adjustment_derived_from_a_learned_prior_can
+    role: supports
+    claim: Reference-aware gain adjustment derived from a learned prior can replace an implicit, self-inferred energy-normalization step in iterative vocoders.
+    source: §3.4, §4.2.2, Figure 3
+    evidence: The gain-adjustment operator computed from the prior's learned energy (Eq. 10) consistently improved reference-aware objective metrics over WaveFit's self-gain-adjustment operator across SSL feature types and iteration counts.
+    confidence: high
+    relevance: low
+  - claim_id: improvements_in_reference_aware_objective_metrics_from_a_trainable_prior
+    role: complicates
+    claim: Improvements in reference-aware objective metrics from a trainable-prior vocoder do not guarantee consistent gains in naturalness MOS across different SSL feature types.
+    source: §4.2.1, Table 1
+    evidence: WaveTrainerFit's naturalness MOS (N-MOS) exceeded WaveFit's when conditioned on Whisper-encoder features (3.87 vs. 3.23) but fell below WaveFit's when conditioned on WavLM (3.50 vs. 3.76) or XLS-R (3.21 vs. 3.79) features, despite objective metric gains in all three cases.
+    confidence: high
+    relevance: high
+  - claim_id: the_benefit_of_a_learned_target_informed_initial_noise_prior
+    role: refines
+    claim: The benefit of a learned, target-informed initial noise prior over Gaussian sampling in iterative vocoders is more pronounced when the conditioning feature carries less acoustic detail.
+    source: §4.2.3, Table 2
+    evidence: On WavLM features from the 24th transformer layer (deep, low-acoustic-detail), WaveTrainerFit's gains over WaveFit were substantially larger (SpeechBERTScore +3.11, Log-F0-RMSE -0.1322) than on 2nd-layer features (SpeechBERTScore +0.18, Log-F0-RMSE +0.0002), where the two methods were nearly tied.
+    confidence: high
+    relevance: low
+  limitations: []
+  caveats:
+  - WaveFit's 3.23 and HiFi-GAN's 2.41) but underperformed WaveFit with XLS-R features (3.21 vs.
+- id: '2602.18104'
+  published_date: '2026-05-03'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: ICASSP
+  task:
+  - VC
+  architecture:
+  - flow-matching
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  current_role: frontier_probe
+  method_family:
+  - flow_matching_waveform_generation
+  claims:
+  - claim_id: average_velocity_mean_flow_training_can_replace_instantaneous_velocity_flow
+    role: supports
+    claim: Average-velocity (mean flow) training can replace instantaneous-velocity flow matching to enable stable one-step nonparallel voice conversion trained entirely from scratch, without a distillation teacher or adversarial loss.
+    source: §4.3, Table 2
+    evidence: MeanVoiceFlow (nMOS 3.87, SECS 0.886) matches or exceeds distillation- and adversarial-training-based one-step baselines FastVoiceGrad (nMOS 3.73) and FastVoiceGrad+ (nMOS 3.81) while requiring neither a pretrained teacher nor adversarial training.
+    confidence: high
+    relevance: medium
+  - claim_id: regularizing_average_velocity_training_with_a_direct_element_wise_reconstruction
+    role: complicates
+    claim: Regularizing average-velocity training with a direct element-wise reconstruction loss trades off one quality dimension for another rather than improving quality uniformly.
+    source: §4.2, Table 1
+    evidence: Adding an L1 or L2 zero-input reconstruction loss to the base mean-flow objective raised pMOS_s (3.72 to 3.81 / 3.80) but degraded pMOS_n (3.73 to 3.65 / 3.66) and pMOS_v (4.00 to 3.96 / 3.98) due to over-smoothing, whereas the proposed SSIM-based margin loss improved all three metrics together.
+    confidence: high
+    relevance: medium
+  - claim_id: matching_the_input_distribution_seen_during_training_to_the_distribution
+    role: supports
+    claim: Matching the input distribution seen during training to the distribution encountered at inference improves one-step conditional generation, beyond simply using a good input distribution at inference alone.
+    source: §4.2, Figure 3
+    evidence: Conditional diffused-input training, which exposes the model to diffused source data during training (not only at inference as in prior work), improved robustness to the inference-time mixing ratio and peak pMOS_s/SECS scores relative to a model trained only on pure noise.
+    confidence: high
+    relevance: low
+  - claim_id: the_apparent_quality_gap_between_one_step_and_multi_step
+    role: refines
+    claim: The apparent quality gap between one-step and multi-step generative VC narrows substantially once the one-step model's training procedure, not only its architecture, is specifically designed for one-step inference.
+    source: §4.3, Table 2
+    evidence: One-step VoiceGrad-DM/FM variants trained with standard flow matching or diffusion objectives lag their 30-step counterparts by roughly 0.6-1.0 nMOS points, while MeanVoiceFlow trained with the mean-flow objective for one-step inference closes most of this gap (nMOS 3.87 vs. 3.79 for the 30-step versions) on the same VCTK evaluation protocol.
+    confidence: high
+    relevance: low
+  limitations: []
+  caveats:
+  - Log-mel spectrograms serve as the generation target, later vocoded to waveform with a pretrained HiFi-GAN.
+- id: '2605.12310'
+  published_date: '2026-05-03'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: ICASSP
+  task:
+  - singing
+  - VC
+  architecture:
+  - flow-matching
+  - GAN
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  current_role: frontier_probe
+  method_family:
+  - adversarial_waveform_vocoders
+  - flow_matching_waveform_generation
+  - hybrid_signal_neural_vocoders
+  claims:
+  - claim_id: polyphonic_pitch_representations_such_as_the_cqt_let_singing_voice
+    role: supports
+    claim: Polyphonic pitch representations such as the CQT let singing voice conversion preserve residual harmonies that monophonic F0 conditioning cannot represent.
+    source: §3.3, Table 1, Fig. 3
+    evidence: On polyphonic source clips the CQT-conditioned system reaches MOS 3.75 against 3.35 for an F0-based SeedVC baseline with the same U-DiT decoder, and a spectrogram example shows the baseline keeping only the lead line while the proposed system retains the harmony lines.
+    confidence: high
+    relevance: medium
+  - claim_id: vocal_accompaniment_separation_leaves_residual_harmonies_that_sharply_degrade_f0
+    role: complicates
+    claim: Vocal-accompaniment separation leaves residual harmonies that sharply degrade F0-conditioned singing voice conversion, so results on clean solo vocals overstate real-world quality.
+    source: §3.3, Table 1
+    evidence: so-vits-svc drops from MOS 3.57 on single-melody input to 1.64 on harmony-rich separated vocals, and DDSP-SVC from 3.83 to 2.98, while ground truth falls only from 4.12 to 3.92.
+    confidence: high
+    relevance: medium
+  - claim_id: supervising_a_rich_spectral_pitch_representation_with_a_small_amount
+    role: supports
+    claim: Supervising a rich spectral pitch representation with a small amount of symbolic score data reduces non-pitch leakage into the pitch conditioning of voice conversion.
+    source: §2.2, §3.3, Table 1
+    evidence: An L1 loss aligning the CQT encoder to a MIDI encoder on the M4Singer MIDI subset, combined through the Random Sampler, is removed in an ablation, and all four MOS/SIM-MOS scores fall (harmony MOS 3.75 to 3.62).
+    confidence: high
+    relevance: medium
+  - claim_id: perturbing_the_source_timbre_during_training_reduces_timbre_leakage_through
+    role: supports
+    claim: Perturbing the source timbre during training reduces timbre leakage through content features in prompt-based voice conversion.
+    source: §2, §3.3, Table 1
+    evidence: Removing the OpenVoice-based Timbre Shifter lowers SIM-MOS from 3.78 to 3.66 on single-melody and from 3.42 to 3.32 on harmony input, with smaller MOS changes.
+    confidence: high
+    relevance: medium
+  - claim_id: gains_in_naturalness_from_better_pitch_modelling_do_not_necessarily
+    role: complicates
+    claim: Gains in naturalness from better pitch modelling do not necessarily carry over to speaker similarity in singing voice conversion.
+    source: §3.3, Table 1
+    evidence: On harmony input the proposed system improves MOS over SeedVC by 0.40 but SIM-MOS by only 0.02 (3.42 vs 3.40), within the reported intervals.
+    confidence: high
+    relevance: medium
+  limitations:
+  - 'The evaluation is small and subjective only: 20 source clips, two target singers, and 12 raters from a single linguistic background, with no objective metrics (for example pitch accuracy, intelligibility or speaker-embedding similarity) to corroborate the MOS results.'
+  - The target singers come from PopBuTFy, which is also in the training data ("the remaining recordings were used for training"), so the evaluation does not clearly test the zero-shot setting the paper claims.
+  - The harmony training and test vocals are produced by UVR separation rather than ground-truth stems, so there is no clean reference for what the harmonies should sound like after conversion.
+  - Section 2.2 does not specify how the Random Sampler chooses between the CQT and MIDI paths, and neither code nor the 70-hour harmony set is released, limiting reproducibility.
+  caveats:
+  - A pretrained Firefly-GAN vocoder (from Fish-Speech), fine-tuned on the authors' harmony data, renders the waveform.
+- id: '2605.17085'
+  published_date: '2026-05-03'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: ICASSP
+  task:
+  - TTS
+  - codec
+  architecture:
+  - VAE
+  - GAN
+  - diffusion
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - infrastructure
+  current_role: frontier_probe
+  method_family:
+  - adversarial_waveform_vocoders
+  - vae_codec_vocoder_decoders
+  - diffusion_vocoder_and_restoration_systems
+  claims:
+  - claim_id: continuous_latent_bottlenecks_scale_reconstruction_quality_with_bitrate_more_effectively
+    role: supports
+    claim: Continuous latent bottlenecks scale reconstruction quality with bitrate more effectively than residual vector quantization in otherwise matched audio autoencoders.
+    source: §4, Figure 1
+    evidence: On AudioSet, the Gaussian-bottleneck DAC-VAE lies below discrete DAC and EnCodec on the mel-loss vs bitrate curve at every rate tested. The authors note that discrete DAC uses quantizer dropout for multiple rates while each VAE is trained separately.
+    confidence: high
+    relevance: medium
+  - claim_id: better_autoencoder_reconstruction_does_not_translate_into_better_latent_diffusion
+    role: refines
+    claim: Better autoencoder reconstruction does not translate into better latent diffusion generation; downstream quality peaks at an intermediate latent bitrate.
+    source: §4, Table 2, Figure 1
+    evidence: For text-to-sound, the 11.56 kbps VAE is best on text-audio similarity (70.67) and KAD (1.70), while both the 7.65 kbps and 74.10 kbps VAEs score worse, even though reconstruction error falls steadily with bitrate.
+    confidence: high
+    relevance: medium
+  - claim_id: the_latent_bitrate_that_suits_zero_shot_tts_can_differ
+    role: complicates
+    claim: The latent bitrate that suits zero-shot TTS can differ from the one that suits general audio generation, because less-regularized prompt latents let the generator copy information from the prompt.
+    source: §4, Table 3
+    evidence: On Seed-TTS test-en, the lowest-bitrate VAE (7.65 kbps) ties for the best WER (1.61) and, with the 11.56 kbps VAE, for the best speaker similarity (0.68). A high-bitrate VAE (74.10 kbps) matches that WER but sounded less natural and more monotonous on informal inspection, which the authors link to prompt-latent copying.
+    confidence: high
+    relevance: medium
+  - claim_id: wer_and_speaker_similarity_alone_can_miss_naturalness_and_prosody
+    role: complicates
+    claim: WER and speaker similarity alone can miss naturalness and prosody differences between TTS systems built on different latent spaces.
+    source: §4
+    evidence: The authors report that a high-bitrate VAE with low WER produced monotonous speech that the automatic metrics did not capture, and call for metrics that better reflect prosody and naturalness.
+    confidence: high
+    relevance: low
+  - claim_id: regressing_the_vae_kl_term_to_a_target_value_makes
+    role: supports
+    claim: Regressing the VAE KL term to a target value makes the latent bitrate a controllable training hyperparameter, replacing manual tuning of the KL weight.
+    source: §2, §3.1, Table 2
+    evidence: With targets of 80 to 1280 (normalized), measured KL lands near the target (e.g. 132.63, 200.39, 341.26, 642.35, 1284.21), with the spread depending on the target-KL loss weight λ ∈ {1, 2, 10}.
+    confidence: high
+    relevance: low
+  limitations:
+  - Reconstruction is evaluated only with mel loss on the AudioSet evaluation subset, which mixes speech, music and sound effects. There is no speech-only reconstruction test, and no PESQ, STOI, ViSQOL or listening test, so speech-specific codec quality is not directly measured.
+  - TTS evidence consists of one model size and one English test set, with no human ratings. The between-bitrate differences in WER (1.61 to 1.98) and speaker similarity (0.66 to 0.68) are small, and no variance is reported. The naturalness concern rests on informal inspection.
+  - The bitrate is a theoretical proxy derived from KL, not the size of an actually entropy-coded bitstream, so the comparison with discrete codecs mixes a realized rate with a bound.
+  - The VAE and text-to-sound training data are proprietary, and no code or checkpoints are released, which limits reproducibility.
+  caveats:
+  - Reconstruction (Figure 1, AudioSet eval subset).
+- id: '2605.25506'
+  published_date: '2026-05-03'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: ICASSP
+  task:
+  - TTS
+  architecture:
+  - GAN
+  - diffusion
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - acceleration_evidence
+  - control_evidence
+  current_role: frontier_probe
+  method_family:
+  - adversarial_waveform_vocoders
+  - diffusion_vocoder_and_restoration_systems
+  claims:
+  - claim_id: iterative_refinement_with_a_lightweight_convolutional_generator_can_recover_multi
+    role: supports
+    claim: Iterative refinement with a lightweight convolutional generator can recover multi-speaker vocoding quality that a single-pass generator of the same family loses, while keeping CPU inference well under real time.
+    source: §4.2, Table 1, Figure 4
+    evidence: Single-pass WaveNeXt scores UTMOS 3.20 on LibriTTS-R, while the 4-iteration GAN-WaveNeXt 2 reaches UTMOS 4.04 and MOS 4.24 (ground truth 4.25) at CPU RTF 0.20, against 4.28 for WaveFit with the same iteration count.
+    confidence: high
+    relevance: medium
+  - claim_id: training_a_separate_denoiser_for_each_noise_level_range_is
+    role: supports
+    claim: Training a separate denoiser for each noise-level range is critical for few-step diffusion vocoders; a single shared denoiser at four steps loses much of the attainable quality.
+    source: §4.1 "Ablation study", Table 1
+    evidence: Without sub-modeling, the diffusion WaveNeXt variant reaches UTMOS 3.55 and MCD 7.34; with four independent sub-models it reaches UTMOS 3.87 and MCD 4.16, and FastDiff shows the same direction (UTMOS 3.50 to 3.78).
+    confidence: high
+    relevance: low
+  - claim_id: per_step_sub_models_trade_parameter_count_for_inference_speed
+    role: complicates
+    claim: Per-step sub-models trade parameter count for inference speed and quality, so fast iterative vocoders can be several times larger than single-pass GAN vocoders.
+    source: §4.2, Table 1
+    evidence: GAN-WaveNeXt 2 grows from 29.97M parameters at 2 iterations to 74.93M at 5, and Diff-WaveNeXt 2 has 57.68M, against 13.9M for HiFi-GAN V1 and 15.51M for WaveFit; the authors list this growth as a limitation.
+    confidence: high
+    relevance: medium
+  - claim_id: diffusion_vocoders_train_far_faster_than_gan_vocoders_but_at
+    role: refines
+    claim: Diffusion vocoders train far faster than GAN vocoders but, at very few steps, still trail them in perceived naturalness even when sharing a generator backbone.
+    source: §4.2, Table 2, Figure 4
+    evidence: Diff-WaveNeXt 2 trains in 32 GPU-hours vs 410 for GAN-WaveNeXt 2, but scores MOS 3.81 vs 4.24 (HiFi-GAN 4.04), although the two variants also differ in hop size (256 vs 300).
+    confidence: high
+    relevance: medium
+  - claim_id: objective_vocoder_metrics_can_rank_systems_inconsistently_so_spectral_distortion
+    role: complicates
+    claim: Objective vocoder metrics can rank systems inconsistently, so spectral distortion and pitch error do not track each other or perceived quality.
+    source: §4.2, Table 1, Figure 4
+    evidence: HiFi-GAN V1 has far higher MCD than GAN-WaveNeXt 2 (2.34 vs 0.95) yet lower log F0 RMSE (0.16 vs 0.30), and the highest UTMOS (4.05) while trailing GAN-WaveNeXt 2 in MOS (4.04 vs 4.24).
+    confidence: high
+    relevance: high
+  limitations:
+  - The MOS test uses 20 utterances and 20 listeners with no reported significance testing, so the small MOS differences between GAN-WaveNeXt 2, WaveFit and ground truth are not resolved.
+  - GAN-WaveNeXt 2 offers no training-cost advantage over WaveFit (410 hours each) and costs more than HiFi-GAN (270 hours).
+  - No code release is mentioned; baselines rely on unofficial HiFi-GAN and WaveFit implementations.
+  - Evaluation is limited to one English read-speech corpus (LibriTTS-R) with copy-synthesis from ground-truth mel-spectrograms; there is no TTS pipeline test, no out-of-domain or unseen-recording-condition evaluation, and no other languages.
+  caveats:
+  - '- GAN family.'
+- id: '2605.06407'
+  published_date: '2026-05-07'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  - codec
+  architecture:
+  - flow-matching
+  - GAN
+  relevance: low
+  evidence_role:
+  - core_evidence
+  - architecture_variant
+  - control_evidence
+  current_role: frontier_probe
+  method_family:
+  - adversarial_waveform_vocoders
+  - flow_matching_waveform_generation
+  claims:
+  - claim_id: semantically_structured_continuous_latents_are_easier_targets_for_diffusion_and
+    role: supports
+    claim: Semantically structured continuous latents are easier targets for diffusion and flow-matching TTS than purely reconstruction-trained acoustic latents, producing better intelligibility and speaker similarity and faster convergence at fixed model size.
+    source: §4.3.2, Table 3, Figure 2
+    evidence: With the same 337M F5-TTS DiT, the WavCube latent gives WER 1.86 / SIM-o 0.678 on LibriTTS, against 2.02 / 0.598 for Mel and 2.10 / 0.593 for a VAE latent. Convergence curves show both semantic latents (WavCube, Semantic-VAE) converging faster than Mel and VAE.
+    confidence: high
+    relevance: low
+  - claim_id: high_dimensional_raw_ssl_features_are_poor_direct_targets_for
+    role: supports
+    claim: High-dimensional raw SSL features are poor direct targets for diffusion-based speech generation, and compressing them through a learned low-dimensional bottleneck restores generative tractability.
+    source: §5, Table 6
+    evidence: A 338.7M DiT on 1024-dim WavLM-Large features collapses (WER 110.28%, SIM-o 0.09), and a 753.5M DiT only reaches WER 3.38% / SIM-o 0.27. A 128-dim Stage 1 bottleneck with a 335.9M DiT reaches WER 2.24% while reconstructing worse than raw WavLM.
+    confidence: high
+    relevance: low
+  - claim_id: for_ssl_derived_generative_latents_intelligibility_and_speaker_fidelity_depend
+    role: refines
+    claim: 'For SSL-derived generative latents, intelligibility and speaker fidelity depend on different properties: compression of the semantic space fixes intelligibility, while speaker similarity requires explicit acoustic-detail injection through end-to-end reconstruction.'
+    source: §5, Table 6
+    evidence: Stage 1 compression alone gives TTS SIM-o 0.32 and reconstruction SIM 0.54. Adding Stage 2 encoder fine-tuning with reconstruction loss and semantic anchoring raises these to 0.68 and 0.94 and lowers TTS WER from 2.24% to 1.86%.
+    confidence: high
+    relevance: low
+  - claim_id: injecting_acoustic_detail_into_an_ssl_derived_latent_trades_away
+    role: complicates
+    claim: Injecting acoustic detail into an SSL-derived latent trades away some content and semantic discriminability, so a single latent does not fully reach SSL-level understanding performance.
+    source: §4.2.2, Table 2; §4.4.2, Table 5
+    evidence: Compared with the Stage 1 latent, the final WavCube has worse SUPERB ASR WER (6.91 → 9.36), PR PER (8.68 → 9.91), and IC accuracy (91.58 → 90.41), and worse SUPERB-SG VC WER (11.0 → 24.9) and ASV (100 → 67). It remains far below WavLM-Large on SID (42.36 vs 93.78).
+    confidence: high
+    relevance: low
+  - claim_id: choosing_a_speech_latent_dimension_trades_intelligibility_against_speaker_similarity
+    role: complicates
+    claim: Choosing a speech-latent dimension trades intelligibility against speaker similarity in generation.
+    source: §Appendix B, Table 7
+    evidence: Reducing the WavCube latent from 128 to 64 dims lowers TTS WER (2.09 → 1.98) but reduces SIM-o (0.660 → 0.581), and halving the frame rate to 25Hz worsens both (2.36 / 0.638).
+    confidence: high
+    relevance: low
+  limitations:
+  - Data exposure in the comparisons. The Table 3 "# Recon. Data" column (960h for WavCube vs 6,000h for VAEs) understates WavCube's data exposure, because WavCube starts from a pre-trained WavLM-Large whose own pre-training data is not counted. The Emilia comparison uses WavCube-Pro at 6,000h, which equalises the reconstruction data.
+  - Narrow language and rate coverage. Output is 16kHz only. Reconstruction and understanding are evaluated on English only, and although the large-scale TTS model trains on Chinese and English, Chinese output is never evaluated.
+  - Unmeasured streaming behaviour. The acoustic decoder uses causal Transformer layers, but streaming behaviour and latency are not measured.
+  - No human listening tests are reported anywhere, and generated TTS speech is scored only by WER and speaker similarity on one English test set (LibriSpeech-PC test-clean). There is no UTMOS or naturalness measure for synthesised speech. This leaves the "state-of-the-art zero-shot TTS" claim resting on two automatic metrics, with system-level baselines copied from the F5-TTS paper.
+  caveats:
+  - Reconstruction (Table 1, LibriSpeech test-clean).
+- id: '2605.25930'
+  published_date: '2026-05-26'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - autoregressive-LM
+  - flow-matching
+  - GAN
+  relevance: low
+  evidence_role:
+  - core_evidence
+  - architecture_variant
+  - control_evidence
+  current_role: minor
+  method_family:
+  - adversarial_waveform_vocoders
+  - flow_matching_waveform_generation
+  - autoregressive_waveform_and_token_decoders
+  claims:
+  - claim_id: reinforcement_learning_with_rewards_computed_on_decoded_speech_can_overcome
+    role: supports
+    claim: Reinforcement learning with rewards computed on decoded speech can overcome the trade-off between content accuracy and acoustic preservation that supervised fine-tuning on spliced editing pairs produces in end-to-end speech editors.
+    source: §4.3, Table 2
+    evidence: On RealEdit, supervised adaptation of CosyVoice2 lowers MCD from 6.68 to 5.82 but raises WER from 4.14 to 5.83; adding editing-oriented GRPO reduces WER to 4.71 while lowering MCD further to 5.50 and raising SS from 97.05 to 97.23.
+    confidence: high
+    relevance: low
+  - claim_id: preference_optimization_of_a_speech_token_language_model_on_speech
+    role: supports
+    claim: Preference optimization of a speech-token language model on speech-editing prompts can transfer to zero-shot TTS, improving intelligibility on difficult and cross-lingual prompts, including languages absent from the post-training data.
+    source: §4.4, Tables 3-5
+    evidence: With only the language model replaced and CosyVoice2's flow and vocoder kept, CER/WER drops from 15.70 to 8.06 on CV3-Eval hard-zh and from 8.11 to 5.93 on hard-en, falls in all ten cross-lingual pairs, and improves in Japanese and Korean, despite English-only GRPO prompts; the Stage 1 model alone degrades hard-en WER to 11.99.
+    confidence: high
+    relevance: low
+  - claim_id: for_speech_editing_rewards_on_intelligibility_and_speaker_similarity_are
+    role: refines
+    claim: For speech editing, rewards on intelligibility and speaker similarity are insufficient on their own; preservation of unedited regions needs an explicit reward because WER-oriented optimization can trade naturalness for recognizability.
+    source: §3.3, Appendix D.5
+    evidence: The authors add a thresholded DTW-aligned MCD reward over unedited regions, multiplicatively gated by the WER reward, citing reward hacking toward word-by-word prosody; this paper reports no ablation that removes the MCD term, so the hacking claim rests on the authors' training observations.
+    confidence: high
+    relevance: low
+  - claim_id: absolute_perceptual_quality_predictors_and_asr_error_rates_can_favour
+    role: complicates
+    claim: Absolute perceptual quality predictors and ASR error rates can favour regenerated studio-clean speech over faithful edits, so editing evaluation needs consistency measures against the original recording.
+    source: §4.3, Table 2; §4.2
+    evidence: The CosyVoice2 zero-shot baseline has the lowest WER (4.14) and highest DNSMOS (3.28) on RealEdit yet the worst MCD (6.68) and MAE-DNSMOS (0.275); CosyEdit2 has a lower WER than the ground-truth recordings (4.31 vs. 6.06), and the authors attribute its residual errors to preserved background noise rather than editing errors.
+    confidence: high
+    relevance: low
+  - claim_id: end_to_end_editors_without_explicit_alignment_still_trail_alignment
+    role: complicates
+    claim: End-to-end editors without explicit alignment still trail alignment-based cascaded editors on deletion, where localizing removed content is the main difficulty.
+    source: §4.2, Table 6
+    evidence: On Ming-Freeform-Audio-Edit English deletion, SSR-Speech has lower WER (5.22 | 5.29 vs. 5.52 | 5.83) and higher SS (0.91 vs. 0.90) than CosyEdit2, while CosyEdit2 leads only on MAE-DNSMOS.
+    confidence: high
+    relevance: low
+  limitations:
+  - The zero-shot TTS gains are attributed to the editing formulation, but there is no baseline that applies conventional TTS GRPO (WER and speaker rewards on ordinary TTS prompts) to the same CosyVoice2 checkpoint. Without it, the improvement could come largely from GRPO with an ASR reward rather than from editing-oriented training. The comparison is also against CosyVoice2 rather than a newer RL-post-trained CosyVoice release.
+  - Reward formulation and hyperparameters were tuned by iterative human listening during training (§Limitations). No ablation isolates the MCD reward, the speaker reward, or the weight schedule.
+  - Language coverage is bounded by CosyVoice2 (Chinese, English, Japanese, Korean), and all editing post-training is English (GigaEdit-S, GigaSpeech-XL). The cross-lingual gains are inherited-capability preservation plus transfer, not multilingual training (§Limitations, §4.5).
+  - Editing covers only content (insertion, deletion, substitution); emotion, pitch, and speaking-style edits are not explored (§Limitations).
+  caveats:
+  - At inference, speech editing uses the GRPO language model with the Stage 1 flow and BigVGAN.
+- id: '2605.25669'
+  published_date: '2026-05-27'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: IEEE TASLP
+  task:
+  - codec
+  architecture:
+  - flow-matching
+  - GAN
+  - VAE
+  relevance: low
+  evidence_role:
+  - core_evidence
+  - architecture_variant
+  current_role: minor
+  method_family:
+  - adversarial_waveform_vocoders
+  - flow_matching_waveform_generation
+  - vae_codec_vocoder_decoders
+  claims:
+  - claim_id: at_ultra_low_bitrates_a_generative_refinement_stage_that_restores
+    role: supports
+    claim: At ultra-low bitrates, a generative refinement stage that restores detail in a coarsely decoded intermediate representation contributes more to perceived quality than refinements to the quantizer or training schedule.
+    source: §IV-H, Figure 8
+    evidence: Feeding FMelCodec's coarse decoded mel straight to the vocoder without CFM refinement produced the largest ABX gap of any ablation (73.06% preference for the full system vs 10.33% for the ablation), larger than removing online clustering or stage-wise training.
+    confidence: high
+    relevance: medium
+  - claim_id: single_codebook_vector_quantizers_trained_at_very_low_bitrates_are
+    role: supports
+    claim: Single-codebook vector quantizers trained at very low bitrates are prone to codebook collapse, and usage-aware codeword re-initialization during training restores full codebook utilization with a perceptible quality gain.
+    source: §IV-H, Figure 8
+    evidence: A plain VQ used 359 of 1024 codewords (35.06%), while the online-clustering VQ used the full codebook, and listeners preferred the OC-VQ system (37.21% vs 26.76%, p < 0.01).
+    confidence: high
+    relevance: low
+  - claim_id: regularizing_a_conditional_flow_matching_model_toward_time_invariant_velocity
+    role: supports
+    claim: Regularizing a conditional flow-matching model toward time-invariant velocity along its trajectories reduces the ODE steps needed at inference without a quality loss.
+    source: §IV-H, Figure 8, Figure 9
+    evidence: With a self-consistency loss, 4 Euler steps matched the ViSQOL of the unregularized model at 8 steps for about half the refiner FLOPs. At equal 4 steps listeners preferred the regularized model (40.97% vs 30.16%, p < 0.01), and against 8 steps the preference was not significant (p = 0.43).
+    confidence: high
+    relevance: low
+  - claim_id: purely_acoustic_codecs_at_extreme_compression_can_preserve_naturalness_and
+    role: complicates
+    claim: Purely acoustic codecs at extreme compression can preserve naturalness and speaker identity competitively but lose linguistic content substantially more than codecs built on self-supervised speech representations.
+    source: §IV-E, §IV-F, Table I, Table III
+    evidence: At 250 bps on LibriTTS, FMelCodec had dWER 27.01% vs 4.97% for a retrained FocalCodec and 3.21% for FocalCodec's 330 bps checkpoint, while matching or exceeding it on SMOS and ViSQOL. The authors name content preservation as the main open weakness.
+    confidence: high
+    relevance: low
+  - claim_id: codecs_built_on_self_supervised_encoders_trade_sampling_rate_flexibility
+    role: complicates
+    claim: Codecs built on self-supervised encoders trade sampling-rate flexibility for content preservation, because the upstream model fixes the input rate.
+    source: §IV-C, §IV-E, Table I
+    evidence: FocalCodec could not be evaluated in the 48 kHz VCTK setting because its WavLM encoder expects 16 kHz input, while the mel-domain FMelCodec ran at 48 kHz and 750 bps with the best dWER (4.80%) among the evaluated acoustic codecs.
+    confidence: high
+    relevance: low
+  limitations:
+  - Not the cheapest codec. The abstract's claim of lower complexity holds against BigCodec, DAC, FlowDec, FocalCodec and SemantiCodec, but MDCTCodec and WavTokenizer use less compute and run faster (Table II). Most of FMelCodec's cost comes from the vocoder, which the paper does not optimize.
+  - Scope. The system is non-streaming (streaming is listed as future work), English read speech only, and complexity is reported only at 16 kHz. The codec's tokens are not tested as a modeling target for downstream TTS or speech LMs.
+  - Content preservation. At 250 bps, FMelCodec's dWER (27.01%) is several times that of SSL-based FocalCodec, so intelligibility at the lowest bitrate is materially worse even though naturalness and speaker similarity are competitive. The authors leave semantic auxiliary features to future work.
+  - Baselines retrained under one budget. Retraining every baseline with a single 1024-entry codebook and 640× downsampling puts them all at the same bitrate, but it also takes some of them (DAC, FlowDec, WavTokenizer) far from the configurations they were designed for. Their very poor 16 kHz scores partly reflect that forced setting.
+  caveats:
+  - The overall waveform-to-token compression factor is 640.
+- id: '2606.04418'
+  published_date: '2026-06-03'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - codec
+  architecture:
+  - VAE
+  - GAN
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  current_role: frontier_probe
+  method_family:
+  - adversarial_waveform_vocoders
+  - vae_codec_vocoder_decoders
+  claims:
+  - claim_id: training_a_speech_codec_to_reconstruct_clean_speech_from_degraded
+    role: supports
+    claim: Training a speech codec to reconstruct clean speech from degraded input improves intelligibility and speaker similarity at very low token rates, because the bottleneck stops spending capacity on noise and recording artefacts.
+    source: §4.8, Table 6
+    evidence: Removing the degradation pipeline from CleanCodec@12.5 training raises WER from 2.7 to 3.4 and lowers SIM from 0.86 to 0.82, UTMOS from 4.32 to 4.24 and SI-SDR from 21.96 to 20.55, although Mel L1 improves slightly (0.44 to 0.41).
+    confidence: high
+    relevance: low
+  - claim_id: explicitly_supervising_a_codec_s_utterance_level_embedding_with_a
+    role: supports
+    claim: Explicitly supervising a codec's utterance-level embedding with a pretrained speaker-verification model improves speaker preservation in reconstruction and supports cleaner content/speaker factorization than unsupervised global pooling.
+    source: §3.2.3, §4.5, §4.8, Tables 3, 4, 6
+    evidence: Removing the TitaNet cosine loss drops reconstruction SIM from 0.86 to 0.74, and replacing TitaNet with WavLM-SV gives 0.77. The global embedding alone reaches VoxCeleb1 EER 0.58 vs 3.38 for Kanade, and voice conversion by embedding swap reaches SIM 0.81 vs 0.52.
+    confidence: high
+    relevance: medium
+  - claim_id: semantic_distillation_from_a_self_supervised_speech_model_is_what
+    role: supports
+    claim: Semantic distillation from a self-supervised speech model is what keeps low-token-rate codecs intelligible, and the choice of SSL teacher matters little.
+    source: §4.8, Table 6
+    evidence: Dropping the WavLM-large regression branch roughly triples WER (2.7 to 8.1) and CER (1.4 to 4.3) while non-linguistic metrics change little or improve; swapping the teacher to HuBERT gives WER 2.9 and SIM 0.85.
+    confidence: high
+    relevance: low
+  - claim_id: in_global_local_disentangled_codecs_separation_of_speaker_identity_from
+    role: complicates
+    claim: In global/local disentangled codecs, separation of speaker identity from local tokens weakens as the local token rate increases, so higher-rate variants are worse for voice conversion even when reconstruction improves.
+    source: §4.6, Table 4, §Limitations
+    evidence: VCTK voice-conversion SIM falls from 0.81 (12.5 t/s) to 0.76 (31.25 t/s) and 0.70 (62.5 t/s), and UTMOS falls from 4.09 to 3.93, while LibriTTS reconstruction SIM rises from 0.86 to 0.90. BiCodec shows the same leakage more strongly.
+    confidence: high
+    relevance: medium
+  - claim_id: signal_fidelity_and_reference_free_quality_metrics_can_misrepresent_denoising
+    role: complicates
+    claim: Signal-fidelity and reference-free quality metrics can misrepresent denoising codecs, which score above ground truth on predicted quality while trailing on signal-level similarity.
+    source: §4.4, Table 1
+    evidence: CleanCodec@12.5 scores UTMOS 4.32 against ground-truth 4.20 on LibriTTS test-clean, yet ranks third of four low-rate codecs on SI-SDR (21.96 vs FocalCodec 25.19). CleanCodec@31.25 loses only SI-SDR to BiCodec and XCodec2.
+    confidence: high
+    relevance: low
+  limitations:
+  - All quality evidence is automatic (UTMOS, Squim SI-SDR, ReDimNet SIM, ASR-based WER). No human listening test is reported, and because the codec is trained to remove noise, reverberation and channel effects, it intentionally does not reproduce the recording conditions of its input.
+  - The authors acknowledge that disentanglement degrades as the token rate rises, and that how best to decode local and global information at high token rates is left open (§Limitations).
+  - Downstream TTS and ASR use a single 96M model trained for 10K steps on LibriTTS. The authors note that the gaps between codecs may shrink with larger compute budgets (§Limitations, Appendix A).
+  - Training data is English-heavy (LibriTTS-R plus an Emilia-YODAS subset). The multilingual CML-TTS WER of 12.1 is well above that of 50 t/s codecs, so generalisation beyond English is partial (Table 7).
+  caveats:
+  - Training the autoencoder and vocoder jointly from scratch caused adversarial training to collapse.
+- id: '2606.09295'
+  published_date: '2026-06-08'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - VAE
+  - GAN
+  relevance: low
+  evidence_role:
+  - core_evidence
+  - infrastructure
+  current_role: minor
+  method_family:
+  - adversarial_waveform_vocoders
+  - vae_codec_vocoder_decoders
+  claims:
+  - claim_id: explicit_frame_level_f0_supervision_added_to_an_end_to
+    role: supports
+    claim: Explicit frame-level F0 supervision added to an end-to-end variational TTS model can improve spectral and pitch fidelity when training data is extremely scarce and tone annotations are available.
+    source: §6.1, Table 3
+    evidence: Nüshu-PitchVITS lowers MCD from 5.19 to 3.11 and F0 RMSE from 23.42 to 13.23, and raises F0 correlation from 0.73 to 0.92, relative to standard VITS on the NüshuVoice test split. Whether the VITS baseline used the same initialization and two-stage schedule is not stated.
+    confidence: high
+    relevance: low
+  - claim_id: end_to_end_models_with_learned_monotonic_alignment_hold_up
+    role: supports
+    claim: End-to-end models with learned monotonic alignment hold up better than attention-based autoregressive or duration-supervised non-autoregressive TTS when trained on around an hour of target-language speech.
+    source: §6.1, §6.2, Table 3
+    evidence: Trained on 79 minutes, Tacotron 2, FastSpeech 2 and Glow-TTS get MCD of 37.53 to 44.26 and intelligibility MOS of 1.03 to 1.10. VITS reaches MCD 5.19 and intelligibility MOS 3.90.
+    confidence: high
+    relevance: low
+  - claim_id: concatenating_isolated_archival_syllable_recordings_into_sentence_level_training_audio
+    role: complicates
+    claim: Concatenating isolated archival syllable recordings into sentence-level training audio makes extremely low-resource TTS possible, but it leaves out coarticulation and phrase-level prosody, and it lets train and test share acoustic units, so objective scores may overstate generalization.
+    source: §3.3, §Limitations
+    evidence: The authors state that NüshuVoice audio is assembled from 873 isolated syllable WAVs, that it cannot capture coarticulation, pauses, rhythm or discourse prosody, and that train and test splits may share underlying acoustic units.
+    confidence: high
+    relevance: low
+  - claim_id: without_a_recognizer_for_the_target_language_intelligibility_has_to
+    role: complicates
+    claim: Without a recognizer for the target language, intelligibility has to be judged by human listeners, and near-ceiling scores are hard to interpret when the panel size and the raters' language competence are not reported.
+    source: §5.3, Appendix B.2, Table 3
+    evidence: WER is replaced by a 5-point intelligibility MOS because no Nüshu ASR exists. The proposed system scores 4.97 ± 0.18, and the paper does not report rater count, rater background, or a ground-truth intelligibility score.
+    confidence: high
+    relevance: low
+  limitations:
+  - The training audio has no natural coarticulation, sandhi, pauses or sentence-level intonation, so the model cannot learn them. Its output can only be as natural as concatenated dictionary speech. That may explain why the ground-truth naturalness MOS is only 3.34.
+  - There is no ablation that isolates the F0 branch, the English initialization, or the two-stage schedule. The pretraining data of the English VITS checkpoint is not reported.
+  - The MOS test does not report the number of raters, their familiarity with Nüshu or the Jiangyong dialect, the number of samples rated, or any significance test.
+  - The paper does not report the number or identity of speakers in the source dictionary, so it is unclear whether the output is single-speaker.
+  caveats:
+  - The predicted log-F0 is linearly projected to the hidden dimension and added to the latent before the waveform decoder.
+- id: '2606.09553'
+  published_date: '2026-06-08'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  - evaluation
+  architecture:
+  - transformer-enc-dec
+  - VAE
+  - GAN
+  - flow-matching
+  relevance: low
+  evidence_role:
+  - core_evidence
+  - control_evidence
+  - infrastructure
+  current_role: minor
+  method_family:
+  - adversarial_waveform_vocoders
+  - transformer_conditioned_vocoder_systems
+  - flow_matching_waveform_generation
+  - vae_codec_vocoder_decoders
+  claims:
+  - claim_id: small_single_language_tts_models_trained_from_scratch_on_about
+    role: supports
+    claim: Small single-language TTS models trained from scratch on about 100 hours of target-language read speech can match or exceed large multilingual pretrained TTS systems on intelligibility for low-resource languages.
+    source: §5.1, Table 4
+    evidence: Monolingual EveryVoice (FastSpeech 2, 18.2M) reaches 16.95% mean WER over 36 languages, against 21.50% for OmniVoice and 26.86% for Gemini-TTS, and has the lowest synthetic-system WER in 25 of 36 languages.
+    confidence: high
+    relevance: low
+  - claim_id: nominal_language_coverage_in_large_multilingual_tts_models_does_not
+    role: complicates
+    claim: Nominal language coverage in large multilingual TTS models does not guarantee usable synthesis on low-resource languages outside their explicitly supported set.
+    source: §5.1, §5.2, Table 3
+    evidence: Gemini-TTS averages 3.88% WER on supported African languages but 40.59% on unsupported ones, and receives MOS 2.36-2.92 in Yoruba, Shona and Oromo while scoring above 4.5 on supported mid-resource languages.
+    confidence: high
+    relevance: low
+  - claim_id: english_trained_automatic_mos_predictors_are_unreliable_proxies_for_human
+    role: complicates
+    claim: English-trained automatic MOS predictors are unreliable proxies for human naturalness judgments on low-resource languages, where ASR-based WER tracks listener ratings more closely.
+    source: §5.2, Table 3
+    evidence: Spearman |ρ| ≥ 0.7 with human MOS holds for WER in 7 of 10 languages but for UTMOSv2 in only 3; UTMOSv2 ranks Gemini first in all ten languages, whereas native listeners prefer it in six, and UTMOSv2 correlates negatively with MOS in Oromo (-0.61).
+    confidence: high
+    relevance: low
+  - claim_id: tts_models_trained_on_narrow_domain_read_speech_lose_quality
+    role: complicates
+    claim: TTS models trained on narrow-domain read speech lose quality on out-of-domain text even when their in-domain intelligibility is high, while large pretrained systems degrade less.
+    source: §5.3, Figure 3
+    evidence: Pooled human MOS for EveryVoice drops from Open Bible to FLEURS and BOUQuET, while Gemini stays roughly flat and OmniVoice catches up out of domain; in the four low-resource languages EveryVoice still leads across domains.
+    confidence: high
+    relevance: low
+  - claim_id: at_a_fixed_update_budget_on_about_100_hours_per
+    role: refines
+    claim: At a fixed update budget on about 100 hours per language, larger from-scratch TTS architectures do not yield better intelligibility.
+    source: §5.1, Table 4, Table 5
+    evidence: 'Mean WER grows with parameter count across the from-scratch systems: EveryVoice 18.2M at 16.95%, VITS 36.3M at 31.13%, F5-TTS 335.8M at 44.51%, all trained for 500k updates; the systems also differ in paradigm and vocoder, so size is not isolated.'
+    confidence: high
+    relevance: low
+  limitations:
+  - 'System comparisons are confounded by toolchain defaults: EveryVoice fine-tunes its vocoder, F5-TTS uses a frozen Vocos, and tokenization and inference schedules differ. Upstream default hyperparameters may also not suit a 336M-parameter F5-TTS trained on about 100 hours (§Limitations, Appendix B).'
+  - 'Training and in-domain evaluation are scripture-only: narrow vocabulary, formal style and repetitive phrasing. Out-of-domain evidence is limited to 20 FLEURS and 20 BOUQuET utterances per language in the 10-language human study (§Limitations, §5.3).'
+  - Human evaluation uses three raters per language and a single combined naturalness-plus-intelligibility score, so the two dimensions cannot be separated. No inter-rater agreement statistic is reported (§4.2, Appendix C).
+  - All trained models are monolingual. Whether pooled multilingual or cross-lingual training on OpenBibleTTS would help the weakest (African, tonal) languages remains untested; the authors attribute the African-language gap to tonal contrasts and orthographic variation without testing that hypothesis (§5.1).
+  caveats:
+  - '- VITS (Coqui implementation, 36.3M parameters): end-to-end conditional VAE with flow prior and adversarial (GAN) training, with learned speaker embeddings.'
+- id: '2606.16668'
+  published_date: '2026-06-15'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - VAE
+  - GAN
+  relevance: low
+  evidence_role:
+  - core_evidence
+  - architecture_variant
+  current_role: minor
+  method_family:
+  - adversarial_waveform_vocoders
+  - vae_codec_vocoder_decoders
+  claims:
+  - claim_id: injecting_pre_trained_subword_level_language_model_representations_into_a
+    role: supports
+    claim: Injecting pre-trained subword-level language model representations into a phoneme encoder sharply reduces the phoneme-level pre-training needed to reach the naturalness and prosody gains of pre-trained phoneme encoders in TTS.
+    source: §IV-B, Table II
+    evidence: CraBERT-1e (9,000 steps) scores 3.21 ± 0.18 MOS vs. 3.14 ± 0.17 (MP BERT) and 3.13 ± 0.19 (PL BERT) at 90,000 steps each, and CraBERT-0e with no phoneme-level pre-training already reaches 3.09 ± 0.17, against 2.83 for an untrained encoder in VITS.
+    confidence: high
+    relevance: low
+  - claim_id: where_external_linguistic_features_enter_a_tts_phoneme_encoder_matters
+    role: refines
+    claim: 'Where external linguistic features enter a TTS phoneme encoder matters: fusing them at the encoder input (before self-attention) is more effective than adding them to the encoder output.'
+    source: §IV-B, Table II
+    evidence: With no pre-training in either case, cascade fusion (CraBERT-0e) scores 3.09 ± 0.17 MOS vs. 2.90 ± 0.18 for parallel output fusion (CraBERT-para-0e), which barely improves on the 2.83 baseline.
+    confidence: high
+    relevance: low
+  - claim_id: when_a_masked_phoneme_language_model_is_conditioned_on_a
+    role: refines
+    claim: When a masked phoneme language model is conditioned on a strong contextual prior, the conventional 15% masking rate under-trains it, and much higher masking rates give better downstream TTS.
+    source: §IV-A, Table I
+    evidence: At 9,000 pre-training steps, TTS MOS rises from 3.10 at 15% masking to a high of 3.29 at 75%, then drops to 3.15 at 90%.
+    confidence: high
+    relevance: low
+  - claim_id: longer_phoneme_level_language_model_pre_training_does_not_reliably
+    role: complicates
+    claim: Longer phoneme-level language-model pre-training does not reliably translate into better TTS naturalness, which points to a mismatch between language-modelling features and TTS needs.
+    source: §IV-B, Table II
+    evidence: CraBERT-10e (90,000 steps) scores 3.15 ± 0.19 MOS vs. 3.21 ± 0.18 for CraBERT-1e, and the authors leave the LM-vs-TTS feature discrepancy to future work.
+    confidence: high
+    relevance: low
+  limitations:
+  - All MOS differences among the pre-trained encoders (3.13 to 3.21) fall within overlapping 95% confidence intervals from one 50-listener test, so the evidence supports parity at lower pre-training cost, not a quality improvement over MP BERT or PL BERT.
+  - The evaluation is English-only, uses one dataset (a LibriTTS-R subset with pause and breath annotations) and one TTS backbone (VITS). Transfer to other acoustic models (e.g. StyleTTS 2, which PL BERT was built for) and to other languages or phonetic notations, which motivate the efficiency argument, is not tested.
+  - Naturalness and prosody are rated jointly on a single scale. No objective metrics (WER, F0 statistics, duration error) or prosody-specific tests are reported, so the prosody claims rest on the combined MOS alone.
+  - Baselines are re-implementations trained on BookCorpus plus Wikipedia with a shared G2P, not the published models, and XPhoneBERT and PnG BERT are excluded.
+  caveats:
+  - 'GAN-vocoder conclusions inherit this limit: All MOS differences among the pre-trained encoders (3.13 to 3.21) fall within overlapping 95% confidence intervals from one 50-listener test, so the evidence supports parity at lower pre-training cost, not a quality improvement over MP BERT or PL BERT.'
+- id: '2608.26146'
+  published_date: '2026-06-28'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - flow-matching
+  - GAN
+  relevance: low
+  evidence_role:
+  - core_evidence
+  current_role: minor
+  method_family:
+  - adversarial_waveform_vocoders
+  - flow_matching_waveform_generation
+  claims:
+  - claim_id: adding_a_text_side_prosody_embedding_to_a_self_infilling
+    role: contradicts
+    claim: Adding a text-side prosody embedding to a self-infilling flow-matching TTS model gives explicit control over the melodic contour.
+    source: §7, Appendix C
+    evidence: A swara or syllable-weight conditioner on the IndicF5 backbone had a gradient norm near 0.02. Outputs with it on and off could not be told apart, and the effect at high guidance was about zero semitones. An implicit meter-conditioning ablation changed results by +0.00 percent. The paper attributes this to the context mel already revealing pitch during infilling.
+    confidence: high
+    relevance: low
+  - claim_id: in_prompt_based_flow_matching_tts_without_explicit_duration_or
+    role: supports
+    claim: In prompt-based flow-matching TTS without explicit duration or pitch predictors, the choice and construction of the audio reference is the main lever over pace and melodic contour.
+    source: §5.2, §7, Appendix C
+    evidence: Meter-matched reference selection sets the prosodic template. A clean half-verse reference repeated to about 20 seconds improves the contour more than a full verse, which swallows the first syllable. The reference alone caused a 1.6 times swing in duration (E35). Different references with the same verse gave pitch correlations of about 0.40 to 0.54.
+    confidence: high
+    relevance: low
+  - claim_id: in_multilingual_indic_tts_backbones_the_input_script_can_change
+    role: complicates
+    claim: In multilingual Indic TTS backbones, the input script can change pronunciation rules, so a language written in a shared script may need to be routed through another orthography.
+    source: §3.1, §4, Appendix C
+    evidence: Devanagari input made the Indic backbone apply Hindi-style schwa deletion to Sanskrit. Transliterating to Kannada avoided this, and a Kannada-versus-transliteration fine-tune ablation favored Kannada.
+    confidence: high
+    relevance: low
+  - claim_id: a_short_single_speaker_fine_tune_of_a_large_pretrained
+    role: supports
+    claim: A short single-speaker fine-tune of a large pretrained flow-matching backbone can overcome phonetic failures that smaller TTS models trained on the same low-resource data could not fix.
+    source: §4, Table 1
+    evidence: StyleTTS2, VITS2 and Matcha-TTS trained on the same Sanskrit data all left conjuncts muffled or prosody missing. A five-hour fine-tune of the 337M IndicF5 backbone rendered all conjuncts, including retroflex aspirates, at an expert single-listener MOS of about 4.6. The paper notes that these MOS values are not comparable across rows.
+    confidence: high
+    relevance: low
+  - claim_id: classifier_free_guidance_strength_in_flow_matching_tts_trades_prosodic
+    role: complicates
+    claim: Classifier-free guidance strength in flow-matching TTS trades prosodic expressiveness against pitch tremor.
+    source: §7, Appendix A
+    evidence: A low guidance value gave expressive but tremulous output, and a high value gave clean but flatter output, because both ride the same stochastic pitch and jitter. Batch rendering used guidance of about 3.0 to suppress tremor.
+    confidence: high
+    relevance: low
+  limitations:
+  - Verse-independent, designable prosody is out of reach on this backbone. It would need an explicit duration predictor and length regulator, which was designed but not built.
+  - The released weights are single-speaker. Chanting zero-shot in an arbitrary voice would need a multi-reciter chant fine-tune.
+  - Synthesis on the held-out meters (rucira, malini) is planned in the corpus design but not reported.
+  - Repeated syllables beyond a depth of about four cannot be recovered, and some rare artifacts are fixed per clip.
+  caveats:
+  - '- Vocoder.'
 claim_clusters:
 - id: gan_vocoders_match_autoregressive_quality_at_lower_latency
-  claim: GAN vocoders can match autoregressive perceptual quality while reducing waveform-generation latency by
-    orders of magnitude.
+  claim: GAN vocoders can match autoregressive perceptual quality while reducing waveform-generation latency by orders of magnitude.
   status: emerging
   confidence: medium
   supporting_papers:
@@ -6509,8 +7970,7 @@ claim_clusters:
   - No single discriminator family is uniformly best across waveform, spectrogram, and codec-decoder generators.
   last_reviewed: '2026-09-26'
 - id: frequency_domain_generation_improves_phase_and_efficiency
-  claim: Time–frequency-domain vocoders can improve phase modeling, artifact control, and efficiency relative to
-    direct waveform generation.
+  claim: Time–frequency-domain vocoders can improve phase modeling, artifact control, and efficiency relative to direct waveform generation.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -6525,13 +7985,17 @@ claim_clusters:
   - '2512.03486'
   - '2601.13758'
   - '2603.08574'
+  - iclr-2026-U4GXPqm3Va
+  - '2601.14472'
   contradicting_papers: []
   refining_papers:
   - '2509.18806'
   - '2511.07116'
+  - iclr-2026-U4GXPqm3Va
   caveats:
   - Frequency-domain systems remain sensitive to phase wrapping, representation alignment, and branch interaction.
-  last_reviewed: '2026-11-13'
+  - Q2 2026 adds 4 concept-relevant claims across 2 papers; task, conditioning, hardware, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: explicit_phase_modeling_can_reduce_adversarial_dependence
   claim: Explicit phase modeling can reduce or remove the need for adversarial training in high-quality vocoders.
   status: emerging
@@ -6545,12 +8009,10 @@ claim_clusters:
   - '2512.16519'
   - '2601.13758'
   caveats:
-  - Evidence is strongest for architectures designed around phase prediction rather than GAN objectives removed
-    post hoc.
+  - Evidence is strongest for architectures designed around phase prediction rather than GAN objectives removed post hoc.
   last_reviewed: '2026-11-13'
 - id: periodic_and_antialiasing_biases_improve_robustness
-  claim: Periodic activations and anti-aliasing constraints improve GAN-vocoder robustness and suppress high-frequency
-    artifacts.
+  claim: Periodic activations and anti-aliasing constraints improve GAN-vocoder robustness and suppress high-frequency artifacts.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -6558,14 +8020,17 @@ claim_clusters:
   - '2306.00814'
   - interspeech-2025-2739
   - '2512.20211'
+  - '2601.14472'
   contradicting_papers: []
-  refining_papers: []
+  refining_papers:
+  - '2605.00861'
+  - '2601.14472'
   caveats:
   - Architectural robustness still depends on diverse training data and matched bandwidth.
-  last_reviewed: '2026-09-26'
+  - Q2 2026 adds 3 concept-relevant claims across 2 papers; task, conditioning, hardware, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: predicted_feature_mismatch_requires_vocoder_adaptation
-  claim: Vocoders benefit from training or adaptation on predicted and reconstructed conditioning features rather
-    than clean references alone.
+  claim: Vocoders benefit from training or adaptation on predicted and reconstructed conditioning features rather than clean references alone.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -6614,8 +8079,7 @@ claim_clusters:
   - Naive capacity increases can destabilize adversarial training or obscure data-quality effects.
   last_reviewed: '2026-09-26'
 - id: signal_processing_constraints_improve_extrapolation_and_efficiency
-  claim: Explicit signal-processing structure can improve vocoder extrapolation, parameter efficiency, and data
-    efficiency.
+  claim: Explicit signal-processing structure can improve vocoder extrapolation, parameter efficiency, and data efficiency.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -6638,8 +8102,7 @@ claim_clusters:
   - Analytic components introduce their own estimation errors, including V/UV and phase failures.
   last_reviewed: '2026-11-13'
 - id: causal_streaming_vocoders_can_approach_offline_quality
-  claim: Causal GAN vocoders can approach offline quality with limited lookahead, normalization changes, or teacher
-    distillation.
+  claim: Causal GAN vocoders can approach offline quality with limited lookahead, normalization changes, or teacher distillation.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -6648,15 +8111,18 @@ claim_clusters:
   - '2510.08392'
   - '2510.09245'
   - neurips-2025-1cURNMriee
+  - iclr-2026-Tf4Lfw85lS
+  - '2601.03892'
   contradicting_papers: []
   refining_papers:
   - '2509.13667'
+  - iclr-2026-Tf4Lfw85lS
   caveats:
   - Causal adaptation remains architecture-dependent and often degrades pitch more than spectral quality.
-  last_reviewed: '2026-09-26'
+  - Q2 2026 adds 4 concept-relevant claims across 2 papers; task, conditioning, hardware, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: flow_and_diffusion_trade_speed_for_iterative_quality
-  claim: Flow-matching and diffusion vocoders can improve iterative waveform refinement but trade quality against
-    inference cost.
+  claim: Flow-matching and diffusion vocoders can improve iterative waveform refinement but trade quality against inference cost.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -6670,14 +8136,21 @@ claim_clusters:
   - '2511.07116'
   - neurips-2025-1cURNMriee
   - '2603.02022'
+  - '2602.05443'
+  - '2602.18104'
+  - '2605.25506'
   contradicting_papers: []
   refining_papers:
   - iclr-2025-tQ1PmLfPBL
   - iclr-2025-uxDFlPGRLX
   - '2603.02022'
+  - 2026.lrec-1.771
+  - '2605.17085'
+  - '2605.25506'
   caveats:
   - One-step distillation narrows the latency gap, but matched subjective comparisons remain limited.
-  last_reviewed: '2026-11-13'
+  - Q2 2026 adds 7 concept-relevant claims across 5 papers; task, conditioning, hardware, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: gan_decoders_support_low_bitrate_neural_codecs
   claim: Adversarial decoders improve perceptual reconstruction in low-bitrate neural audio codecs.
   status: strongly_supported
@@ -6730,6 +8203,9 @@ claim_clusters:
   - neurips-2025-7Z3wQSu3mH
   - '2602.06180'
   - '2603.01476'
+  - '2605.17085'
+  - '2605.25669'
+  - '2606.04418'
   contradicting_papers: []
   refining_papers:
   - '2509.04667'
@@ -6739,9 +8215,11 @@ claim_clusters:
   - '2512.07168'
   - '2602.06180'
   - '2603.01476'
+  - '2605.17085'
   caveats:
   - Objective reconstruction metrics may miss perceptually salient artifacts introduced by quantization.
-  last_reviewed: '2026-11-13'
+  - Q2 2026 adds 4 concept-relevant claims across 3 papers; task, conditioning, hardware, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: objective_metrics_can_misrank_vocoder_quality
   claim: Automatic spectral and MOS-prediction metrics can misrank vocoder perceptual quality.
   status: strongly_supported
@@ -6761,11 +8239,16 @@ claim_clusters:
   - '2601.02073'
   - '2603.01476'
   - '2603.02022'
+  - iclr-2026-U4GXPqm3Va
+  - '2601.03892'
+  - '2601.14472'
+  - '2602.05443'
+  - '2605.25506'
   caveats:
   - Metric disagreement varies with sampling rate, bandwidth, phase, and intended signal transformation.
-  - The late PACC application reports out-of-range or underspecified scores, so it strengthens metric-validity caution
-    rather than any absolute quality ranking.
-  last_reviewed: '2026-11-13'
+  - The late PACC application reports out-of-range or underspecified scores, so it strengthens metric-validity caution rather than any absolute quality ranking.
+  - Q2 2026 adds 5 concept-relevant claims across 5 papers; task, conditioning, hardware, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: vocoder_bottlenecks_interact_with_upstream_acoustic_models
   claim: Vocoder capacity and artifacts interact with upstream acoustic-model representations and prosodic diversity.
   status: strongly_supported
@@ -6792,12 +8275,14 @@ claim_clusters:
   - '2509.18806'
   - '2602.14664'
   - '2601.00217'
+  - 2026.lrec-1.859
+  - '2602.18104'
   caveats:
   - End-to-end gains cannot always be attributed cleanly to the acoustic model or vocoder alone.
-  last_reviewed: '2026-11-13'
+  - Q2 2026 adds 2 concept-relevant claims across 2 papers; task, conditioning, hardware, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: gan_vocoders_remain_effective_in_low_resource_and_cross_domain_settings
-  claim: GAN vocoders remain effective in low-resource, cross-lingual, voice-conversion, and non-standard acoustic
-    settings.
+  claim: GAN vocoders remain effective in low-resource, cross-lingual, voice-conversion, and non-standard acoustic settings.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -6810,16 +8295,21 @@ claim_clusters:
   - '2605.18001'
   - '2601.02073'
   - '2601.14960'
+  - '2605.12310'
   contradicting_papers: []
-  refining_papers: []
+  refining_papers:
+  - iclr-2026-Tf4Lfw85lS
+  - '2407.15828'
+  - '2601.03892'
+  - '2605.12310'
+  - '2606.04418'
   caveats:
   - Evidence spans heterogeneous tasks and rarely controls training data, language, and upstream models jointly.
-  - PACC is a weak cross-domain result because its conditioning module, data, baseline, and listening protocol are
-    unspecified.
-  last_reviewed: '2026-11-13'
+  - PACC is a weak cross-domain result because its conditioning module, data, baseline, and listening protocol are unspecified.
+  - Q2 2026 adds 6 concept-relevant claims across 5 papers; task, conditioning, hardware, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: frequency_structured_representations_improve_wideband_reconstruction
-  claim: Frequency-structured tokenization, band decomposition, and harmonic analysis improve wideband reconstruction
-    by matching model capacity to non-uniform time-frequency structure.
+  claim: Frequency-structured tokenization, band decomposition, and harmonic analysis improve wideband reconstruction by matching model capacity to non-uniform time-frequency structure.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -6830,18 +8320,19 @@ claim_clusters:
   - '2601.14960'
   - '2603.02022'
   - '2603.08574'
+  - '2605.12310'
   contradicting_papers: []
   refining_papers:
   - '2510.22241'
+  - '2605.12310'
   caveats:
-  - 'Benefits vary by domain: aggressive band splitting can fragment speech-dominant low-frequency information,
-    and spatial or harmonic structure requires task-specific losses.'
-  last_reviewed: '2026-11-13'
+  - 'Benefits vary by domain: aggressive band splitting can fragment speech-dominant low-frequency information, and spatial or harmonic structure requires task-specific losses.'
+  - Q2 2026 adds 3 concept-relevant claims across 1 papers; task, conditioning, hardware, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 method_families:
 - id: adversarial_waveform_vocoders
   name: Adversarial waveform vocoders
-  summary: GAN vocoders synthesize waveforms or time–frequency representations with discriminator-guided perceptual
-    training and predominantly one-pass inference.
+  summary: GAN vocoders synthesize waveforms or time–frequency representations with discriminator-guided perceptual training and predominantly one-pass inference.
   papers:
   - '2605.18001'
   - '2010.05646'
@@ -6912,13 +8403,34 @@ method_families:
   - '2603.02022'
   - '2603.08574'
   - '2601.00217'
+  - '2603.24116'
+  - iclr-2026-Tf4Lfw85lS
+  - iclr-2026-U4GXPqm3Va
+  - 2026.lrec-1.465
+  - 2026.lrec-1.771
+  - 2026.lrec-1.859
+  - 2026.sigul-1.11
+  - '2407.15828'
+  - '2607.01238'
+  - '2601.03892'
+  - '2601.14472'
+  - '2602.05443'
+  - '2605.12310'
+  - '2605.17085'
+  - '2605.25506'
+  - '2605.06407'
+  - '2605.25930'
+  - '2605.25669'
+  - '2606.04418'
+  - '2606.09295'
+  - '2606.09553'
+  - '2606.16668'
+  - '2608.26146'
   open_questions:
-  - Which discriminator and generator inductive biases transfer reliably across speakers, languages, sampling rates,
-    and non-speech audio?
+  - Which discriminator and generator inductive biases transfer reliably across speakers, languages, sampling rates, and non-speech audio?
 - id: transformer_conditioned_vocoder_systems
   name: Transformer-conditioned vocoder systems
-  summary: Transformer encoder–decoder pipelines pair learned acoustic representations with neural vocoders for
-    end-to-end or modular speech generation.
+  summary: Transformer encoder–decoder pipelines pair learned acoustic representations with neural vocoders for end-to-end or modular speech generation.
   papers:
   - '1712.05884'
   - '2006.04558'
@@ -6934,13 +8446,15 @@ method_families:
   - interspeech-2025-2031
   - interspeech-2025-2586
   - '2602.14664'
+  - '2603.24116'
+  - '2607.01238'
+  - '2601.14472'
+  - '2606.09553'
   open_questions:
-  - How should acoustic intermediates be matched to vocoder capacity under low-resource, multilingual, and quantized
-    deployment?
+  - How should acoustic intermediates be matched to vocoder capacity under low-resource, multilingual, and quantized deployment?
 - id: flow_matching_waveform_generation
   name: Flow-matching waveform generation
-  summary: Flow-matching vocoders and postfilters replace or complement adversarial generation with iterative or
-    distilled continuous transport.
+  summary: Flow-matching vocoders and postfilters replace or complement adversarial generation with iterative or distilled continuous transport.
   papers:
   - '2106.15561'
   - iclr-2025-tQ1PmLfPBL
@@ -6957,13 +8471,20 @@ method_families:
   - '2603.02022'
   - '2601.00217'
   - '2603.16783'
+  - '2603.24116'
+  - 2026.lrec-1.771
+  - '2602.18104'
+  - '2605.12310'
+  - '2605.06407'
+  - '2605.25930'
+  - '2605.25669'
+  - '2606.09553'
+  - '2608.26146'
   open_questions:
-  - Can flow-matching vocoders retain their quality advantage at the one-step and streaming inference budgets where
-    GANs are strongest?
+  - Can flow-matching vocoders retain their quality advantage at the one-step and streaming inference budgets where GANs are strongest?
 - id: vae_codec_vocoder_decoders
   name: VAE and codec vocoder decoders
-  summary: VAE and neural-codec systems use adversarial or hybrid decoders to reconstruct waveform detail from compressed
-    continuous or discrete latents.
+  summary: VAE and neural-codec systems use adversarial or hybrid decoders to reconstruct waveform detail from compressed continuous or discrete latents.
   papers:
   - '2104.00355'
   - '2106.15561'
@@ -6990,13 +8511,24 @@ method_families:
   - '2603.01476'
   - '2603.02022'
   - '2601.00217'
+  - '2603.24116'
+  - 2026.lrec-1.465
+  - 2026.lrec-1.771
+  - 2026.lrec-1.859
+  - 2026.sigul-1.11
+  - '2607.01238'
+  - '2602.05443'
+  - '2605.17085'
+  - '2605.25669'
+  - '2606.04418'
+  - '2606.09295'
+  - '2606.09553'
+  - '2606.16668'
   open_questions:
-  - How should quantizer structure, decoder capacity, and adversarial losses be co-designed across bitrates and
-    audio domains?
+  - How should quantizer structure, decoder capacity, and adversarial losses be co-designed across bitrates and audio domains?
 - id: diffusion_vocoder_and_restoration_systems
   name: Diffusion vocoder and restoration systems
-  summary: Diffusion systems generate or restore waveforms iteratively, often trading inference cost for robust
-    stochastic reconstruction.
+  summary: Diffusion systems generate or restore waveforms iteratively, often trading inference cost for robust stochastic reconstruction.
   papers:
   - '2106.15561'
   - '2508.01796'
@@ -7006,12 +8538,15 @@ method_families:
   - '2509.07038'
   - '2509.08379'
   - '2511.07116'
+  - '2603.24116'
+  - '2602.05443'
+  - '2605.17085'
+  - '2605.25506'
   open_questions:
   - Which distillation and conditioning strategies preserve restoration quality without the full iterative cost?
 - id: hybrid_signal_neural_vocoders
   name: Hybrid signal-processing and neural vocoders
-  summary: Hybrid vocoders combine learned generation with explicit phase, filterbank, source–filter, codec, or
-    signal-degradation structure.
+  summary: Hybrid vocoders combine learned generation with explicit phase, filterbank, source–filter, codec, or signal-degradation structure.
   papers:
   - 2025.findings-naacl.279
   - 2025.naacl-short.65
@@ -7023,12 +8558,16 @@ method_families:
   - '2512.16519'
   - '2601.13758'
   - '2603.08574'
+  - iclr-2026-Tf4Lfw85lS
+  - iclr-2026-U4GXPqm3Va
+  - '2601.14472'
+  - '2602.05443'
+  - '2605.12310'
   open_questions:
   - Which analytic constraints improve extrapolation and efficiency without imposing brittle estimation bottlenecks?
 - id: autoregressive_waveform_and_token_decoders
   name: Autoregressive waveform and token decoders
-  summary: Autoregressive systems generate waveform samples or acoustic tokens sequentially and provide a quality
-    reference for faster vocoders.
+  summary: Autoregressive systems generate waveform samples or acoustic tokens sequentially and provide a quality reference for faster vocoders.
   papers:
   - '1609.03499'
   - '2106.15561'
@@ -7037,9 +8576,10 @@ method_families:
   - 2025.findings-naacl.279
   - 2025.findings-acl.115
   - '2603.16783'
+  - '2407.15828'
+  - '2605.25930'
   open_questions:
-  - Where do autoregressive decoders remain preferable once latency, context length, and acoustic-token hierarchy
-    are controlled?
+  - Where do autoregressive decoders remain preferable once latency, context length, and acoustic-token hierarchy are controlled?
 reassessment_queue:
 - id: gan_vocoders_match_autoregressive_quality_at_lower_latency
   type: claim_status
@@ -7061,8 +8601,7 @@ reassessment_queue:
   - Matched subjective evaluations
 - id: objective_metrics_can_misrank_vocoder_quality
   type: benchmark_validity
-  reason: Metric disagreement now recurs across codec, diffusion-vocoder, phase, bandwidth, and downstream-semantic
-    evaluations, but robust calibration remains unresolved.
+  reason: Metric disagreement now recurs across codec, diffusion-vocoder, phase, bandwidth, and downstream-semantic evaluations, but robust calibration remains unresolved.
   trigger: Cross-domain listener-calibration studies identify robust metric combinations for vocoder ranking.
   due: 2026-10
   current_assessment: strongly_supported
@@ -7088,36 +8627,24 @@ reassessment_queue:
   - Controlled diversity ablations
   - Out-of-domain speech and non-speech tests
 open_questions:
-- Which discriminator combination gives the best transferable quality–compute trade-off across speech, music, and
-  codec decoding?
-- When can explicit phase and signal-processing constraints replace adversarial supervision without reducing perceptual
-  quality?
-- How should vocoders be trained against predicted, quantized, bandwidth-limited, and otherwise mismatched conditioning
-  features?
+- Which discriminator combination gives the best transferable quality–compute trade-off across speech, music, and codec decoding?
+- When can explicit phase and signal-processing constraints replace adversarial supervision without reducing perceptual quality?
+- How should vocoders be trained against predicted, quantized, bandwidth-limited, and otherwise mismatched conditioning features?
 - Can one-step flow or diffusion vocoders consistently match GAN latency while retaining iterative-generation robustness?
 - Which evaluation suite reliably captures phase, pitch, bandwidth, transient, and out-of-domain vocoder artifacts?
-- How should causal, low-bit, and hardware-aware vocoders trade model size, lookahead, energy use, and listener
-  quality?
-- Can one vocoder preserve perceptual quality across unseen mel layouts, channel counts, and bandwidths without
-  configuration-specific retraining?
-- Which phase- and bandwidth-aware metric combination best predicts listener rankings across waveform vocoders and
-  codec decoders?
+- How should causal, low-bit, and hardware-aware vocoders trade model size, lookahead, energy use, and listener quality?
+- Can one vocoder preserve perceptual quality across unseen mel layouts, channel counts, and bandwidths without configuration-specific retraining?
+- Which phase- and bandwidth-aware metric combination best predicts listener rankings across waveform vocoders and codec decoders?
+- Can complex-valued and explicit-phase vocoders retain their perceptual advantage under matched parameter, latency, and hardware budgets?
+- Which listener-calibrated metric combination reliably ranks GAN, flow, diffusion, codec, and hybrid vocoders across languages, sampling rates, and upstream representations?
 trend_notes:
-- GAN vocoders continue to move from generic waveform discrimination toward harmonic, dynamic-resolution, multi-band,
-  and aliasing-aware designs.
-- 'Q4 evidence strengthens frequency-structured generation: two-dimensional tokenization, residual band cascades,
-  band-split codecs, and harmonic discriminators all allocate capacity around non-uniform spectral structure.'
-- Adversarial decoders remain central to low-bitrate neural codecs, while decoder complexity, quantizer structure,
-  and conditioning-distribution alignment are increasingly co-designed.
-- Flow-matching and restoration-based vocoders are narrowing the latency gap through streaming, single-step, and
-  short-trajectory generation, but several still depend on adversarial fine-tuning.
-- Streaming GAN and hybrid vocoders increasingly approach offline quality, though chunk size, lookahead, CPU kernels,
-  and upstream conditioning mismatch preserve practical latency-quality trade-offs.
-- Evaluation is shifting toward mixed subjective, spectral, semantic, and downstream-task evidence because single
-  objective reconstruction metrics repeatedly misrank perceptual and functional quality.
-- Q1 2026 evidence increasingly treats GAN vocoders as structured inverse problems, using fixed projections, sub-bands,
-  phase derivatives, and channel-aware constraints rather than only larger black-box generators.
-- Codec-oriented GAN decoders are expanding from mono speech reconstruction toward semantic token allocation, multichannel
-  audio, and ultra-low-bitrate operation.
-- Q1 2026 comparisons continue to show that spectral, ASR, and learned perceptual metrics can rank vocoder and bandwidth-extension
-  systems differently.
+- GAN vocoders continue to move from generic waveform discrimination toward harmonic, dynamic-resolution, multi-band, and aliasing-aware designs.
+- 'Q4 evidence strengthens frequency-structured generation: two-dimensional tokenization, residual band cascades, band-split codecs, and harmonic discriminators all allocate capacity around non-uniform spectral structure.'
+- Adversarial decoders remain central to low-bitrate neural codecs, while decoder complexity, quantizer structure, and conditioning-distribution alignment are increasingly co-designed.
+- Flow-matching and restoration-based vocoders are narrowing the latency gap through streaming, single-step, and short-trajectory generation, but several still depend on adversarial fine-tuning.
+- Streaming GAN and hybrid vocoders increasingly approach offline quality, though chunk size, lookahead, CPU kernels, and upstream conditioning mismatch preserve practical latency-quality trade-offs.
+- Evaluation is shifting toward mixed subjective, spectral, semantic, and downstream-task evidence because single objective reconstruction metrics repeatedly misrank perceptual and functional quality.
+- Q1 2026 evidence increasingly treats GAN vocoders as structured inverse problems, using fixed projections, sub-bands, phase derivatives, and channel-aware constraints rather than only larger black-box generators.
+- Codec-oriented GAN decoders are expanding from mono speech reconstruction toward semantic token allocation, multichannel audio, and ultra-low-bitrate operation.
+- Q1 2026 comparisons continue to show that spectral, ASR, and learned perceptual metrics can rank vocoder and bandwidth-extension systems differently.
+- Q2 2026 vocoder work expands complex-valued spectral generation, one-step and few-step iterative decoding, explicit pitch and timbre conditioning, low-bitrate refinement, and causal conversion, while metric disagreement and upstream-representation sensitivity remain persistent limitations.

@@ -1,6 +1,6 @@
 concept: speech-to-speech
-last_updated: '2026-11-11'
-paper_count: 124
+last_updated: '2026-11-29'
+paper_count: 151
 papers:
 - id: '2303.03926'
   published_date: "2023-03-07"
@@ -9216,11 +9216,1623 @@ papers:
   caveats:
   - For speech-to-speech systems, this paper provides high-relevance evidence; claims primarily concerning adjacent
     tasks remain included at lower relevance.
+- id: '2604.16456'
+  published_date: '2026-04-08'
+  entry_date: '2026-11-29'
+  year: 2026
+  venue: arXiv
+  task:
+  - SCA
+  - evaluation
+  architecture: []
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - acceleration_evidence
+  - infrastructure
+  current_role: active_evidence
+  method_family:
+  - full_duplex_dual_stream_architectures
+  claims:
+  - claim_id: full_duplex_spoken_conversational_agents_frequently_fail_to_revise_their
+    role: supports
+    claim: Full-duplex spoken conversational agents frequently fail to revise their task state correctly when new task-relevant information arrives mid-response, even when they acknowledge the interruption.
+    source: §6, Table 1
+    evidence: Across 200 interrupted conversations no commercial realtime model exceeds 48.5% mean pass rate (Gemini Live 16.5%, Nova Sonic 2 26.5%, GPT-realtime 45.0%, Grok 48.5%), and contextual inertia (acknowledging but not applying the update) is a major failure category for every model.
+    confidence: high
+    relevance: high
+  - claim_id: interruptions_are_themselves_a_significant_source_of_reasoning_error_in
+    role: supports
+    claim: Interruptions are themselves a significant source of reasoning error in spoken dialogue models, beyond the difficulty of the underlying task.
+    source: §1, §6
+    evidence: In a paired control on 48 conversations across four models, delivering the same content after a complete assistant response instead of as a barge-in reduces total failures from 92 to 55 (40.22%) under the same rubric.
+    confidence: high
+    relevance: high
+  - claim_id: post_interruption_failures_in_full_duplex_dialogue_decompose_into_distinct
+    role: refines
+    claim: Post-interruption failures in full-duplex dialogue decompose into distinct mechanisms (ignoring the update, forgetting earlier constraints, abandoning the original request) whose relative frequency differs across systems, so a single aggregate score hides model-specific weaknesses.
+    source: §2, §6, Table 1
+    evidence: Nova Sonic 2's failures concentrate in contextual inertia (73 of 147), Gemini Live's in interruption amnesia (65) and objective displacement (64), while Grok shows only 16 objective-displacement failures.
+    confidence: high
+    relevance: high
+  - claim_id: timing_and_turn_taking_based_full_duplex_metrics_do_not
+    role: complicates
+    claim: Timing- and turn-taking-based full-duplex metrics do not capture whether a model's continuation after an interruption is semantically correct.
+    source: §3.3, §Appendix C.1
+    evidence: The authors argue that Full-Duplex-Bench v1/v1.5 and FD-Bench measure yielding, resumption, and detection timing, and FLEXI's Topic Shift Score rewards any pivot to the interrupting topic, whereas EchoChain's rubric failures (e.g. recommending a caffeinated drink after acknowledging a no-caffeine constraint) are invisible to such measures.
+    confidence: high
+    relevance: high
+  - claim_id: conversation_level_pass_rates_and_criterion_level_scores_can_rank
+    role: complicates
+    claim: Conversation-level pass rates and criterion-level scores can rank spoken dialogue systems very differently in magnitude, depending on whether failures are concentrated or spread across criteria.
+    source: §6, Table 1
+    evidence: GPT-realtime's MPR is roughly 70% higher than Nova Sonic 2's in relative terms, but the MCP gap narrows to about 4% because 49.09% of GPT-realtime's failed conversations violate two or more criteria versus 42.86% for Nova.
+    confidence: high
+    relevance: high
+  limitations:
+  - 'Benchmark items are selected through the failure pipeline: a conversation is generated against one randomly assigned responder, and only exchanges flagged as failures by the GPT-5.2 classifier are replayed to the other three models and enter human review. Absolute pass rates therefore describe performance on hard, failure-enriched cases rather than a representative sample, and the model that generated a given conversation may be disadvantaged on it; the paper does not report per-originating-model breakdowns.'
+  - Only four closed-source commercial systems are evaluated; no open-weight full-duplex speech LMs are included (§7).
+  - Each conversation is screened, rubric-authored, and scored by a single rater (followed by an expert audit); inter-annotator agreement is not reported (§5).
+  - The half-duplex control uses 48 conversations, much smaller than the 200-conversation main set (§1).
+  caveats:
+  - All user speech is pre-synthesized before the interaction, so runtime TTS latency cannot shift barge-in timing across models.
+- id: '2604.10065'
+  published_date: '2026-04-11'
+  entry_date: '2026-11-29'
+  year: 2026
+  venue: arXiv
+  task:
+  - SCA
+  architecture:
+  - autoregressive-LM
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - acceleration_evidence
+  current_role: active_evidence
+  method_family:
+  - native_joint_speech_text_lm
+  - full_duplex_dual_stream_architectures
+  - explicit_dialogue_state_control_agents
+  claims:
+  - claim_id: optimizing_turn_taking_rewards_directly_on_the_full_token_policy
+    role: supports
+    claim: Optimizing turn-taking rewards directly on the full token policy of a full-duplex speech LM degrades semantic coherence and induces repetitive generation.
+    source: §4.1, §4.3, Table 1, Table 2, Table 3
+    evidence: Raw-token GRPO with latency/interruption rewards on Moshi drops the user-interruption GPT-4o score from 3.894 to 3.247 and yields seq-rep-2 of 0.117 and Self-BLEU of 0.369, with qualitative outputs looping on fillers.
+    confidence: high
+    relevance: high
+  - claim_id: decoupling_when_to_speak_from_what_to_say_by_restricting
+    role: supports
+    claim: Decoupling when to speak from what to say, by restricting reinforcement learning to a binary speak/silence action space, preserves content quality while improving interaction timing in full-duplex speech LMs.
+    source: §2.1, §4.1, §4.3, Table 1, Table 3
+    evidence: GRPO over a projected state policy (summed padding vs. non-padding logits) reduces seq-rep-2 to 0.054 and seq-rep-3 to 0.029 versus standard GRPO, keeps the GPT-4o score at 3.734 (vs. 3.894 for the base), and lowers backchannel TOR to 0.364 while raising interruption TOR to 0.941.
+    confidence: high
+    relevance: high
+  - claim_id: supervised_fine_tuning_on_natural_conversational_data_does_not_by
+    role: complicates
+    claim: Supervised fine-tuning on natural conversational data does not by itself teach full-duplex speech LMs appropriate turn-taking behavior and can damage response quality.
+    source: §4.1, Table 1, Table 2
+    evidence: SFT of Moshi on 43 hours of dual-channel conversation raises backchannel TOR from 0.436 to 0.927, lowers interruption TOR from 0.901 to 0.625, and collapses the GPT-4o score to 0.44.
+    confidence: high
+    relevance: high
+  - claim_id: in_full_duplex_dialogue_reward_schemes_that_favor_responsiveness_trade
+    role: complicates
+    claim: In full-duplex dialogue, reward schemes that favor responsiveness trade off against yielding behavior, so gains in turn-taking latency often come with more talking over pauses and backchannels.
+    source: §4.1, §4.2, Table 1, Figure 2
+    evidence: Standard GRPO achieves the lowest turn-taking and interruption latencies but the worst pause-handling and backchannel TOR among the RL systems; its interruption score oscillates and declines during training even as total reward rises. ASPIRin's balanced profile comes with higher turn-taking latency than delayed Moshi (0.273 s vs. 0.161 s).
+    confidence: high
+    relevance: high
+  - claim_id: simple_inference_time_delays_can_be_a_strong_baseline_for
+    role: refines
+    claim: Simple inference-time delays can be a strong baseline for full-duplex interaction timing, against which trained interaction policies show only modest additional gains.
+    source: §4.1, Table 1
+    evidence: A 3-second prompt delay alone reduces Moshi's pause and backchannel TOR by roughly 0.5 and raises the interruption GPT-4o score from 0.765 to 3.894; ASPIRin's further changes over this baseline are within about 0.02 to 0.07 TOR on most dimensions and slightly worse on synthetic pause handling.
+    confidence: high
+    relevance: high
+  limitations:
+  - 'Gains over the delayed-Moshi baseline are small and not uniform: synthetic pause-handling TOR, backchannel JSD, and turn-taking latency are worse than the baseline.'
+  - The projection relies on padding tokens in a text stream marking silence; applicability to full-duplex models without such a stream is not discussed.
+  - All results come from a single base model (Moshi), a 43-hour in-house training set that is not released, and a GRPO group size of two, with no variance, seeds, or significance tests reported; semantic quality is judged only by GPT-4o and n-gram statistics, with no human evaluation.
+  - The repetition analysis (Table 3) compares only ASPIRin and standard GRPO, so it does not show whether ASPIRin matches the base model's repetition level.
+  caveats:
+  - '(b) Rule-Based Rewards: The state policy is guided by continuous temporal constraints that penalize user interruption and excessive response latency.'
+- id: '2604.11424'
+  published_date: '2026-04-13'
+  entry_date: '2026-11-29'
+  year: 2026
+  venue: arXiv
+  task:
+  - SCA
+  - TTS
+  architecture:
+  - autoregressive-LM
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  current_role: frontier_probe
+  method_family:
+  - native_joint_speech_text_lm
+  - modular_gated_streaming_tts_decoder
+  claims:
+  - claim_id: in_thinker_talker_speech_lms_injecting_raw_llm_hidden_states
+    role: supports
+    claim: In thinker-talker speech LMs, injecting raw LLM hidden states into the speech generator degrades intelligibility while yielding little expressive benefit, because those states vary at the token rate rather than the utterance rate.
+    source: §5.1, Table 3; §Appendix B.2, Table 6
+    evidence: Element-wise addition of hidden states to token embeddings raises WER from 3.61% to 8.29% for an overall judge gain of 4.17 to 4.20, and plain AdaLN gives 6.50% WER; a VIB latent with an Ornstein-Uhlenbeck prior gives 4.74% WER and the best overall score (4.31).
+    confidence: high
+    relevance: low
+  - claim_id: a_temporally_smoothed_information_bottleneck_on_language_model_states_can
+    role: supports
+    claim: A temporally smoothed information bottleneck on language-model states can extract emotion information that is more linearly separable than either token embeddings or the raw hidden states.
+    source: §5.3, Figure 4
+    evidence: Linear-probe emotion accuracy rises from 18.1% (token embeddings) to 41.4% (LLM hidden states) to 64.5% (VIB latent), with matching t-SNE clustering.
+    confidence: high
+    relevance: medium
+  - claim_id: expressive_spoken_reply_generation_benefits_from_conditioning_the_speech_decoder
+    role: supports
+    claim: Expressive spoken reply generation benefits from conditioning the speech decoder on acoustic features of the user's speech rather than on semantic features routed through the language model.
+    source: §5.1, Table 3; §Appendix B.2, Table 6
+    evidence: Across all fusion strategies, replacing the acoustic generation encoder with perception-pathway semantic features raises WER to 9.62% to 15.40%, while removing context entirely lowers expressiveness (VIB+AdaLN overall 4.21 versus 4.31).
+    confidence: high
+    relevance: low
+  - claim_id: self_generated_rubric_rewards_from_a_speech_lm_can_improve
+    role: complicates
+    claim: Self-generated rubric rewards from a speech LM can improve its own expressive delivery without labels, but the gain is small and bounded by the critic's capacity.
+    source: §5.2, Table 4, Figure 3
+    evidence: 3B self-reward UAPO raises the LLM-judge overall score from 4.31 to 4.33 and lowers WER from 4.74% to 4.56%, while a 30B reward model reaches 4.38 and 4.21% and converges faster with lower variance.
+    confidence: high
+    relevance: medium
+  - claim_id: expressiveness_gains_in_end_to_end_speech_lms_often_come
+    role: complicates
+    claim: Expressiveness gains in end-to-end speech LMs often come with an intelligibility cost relative to the best general-purpose systems, and label-driven TTS can still produce better text-speech emotion agreement.
+    source: §4.3, Table 2
+    evidence: SA-SLM's WER (4.56%) exceeds Qwen3-Omni-30B (2.76%) and a CosyVoice2 baseline (3.8%), and that CosyVoice2 baseline with oracle emotion labels attains higher EmoAlign (39.07% versus 35.61%).
+    confidence: high
+    relevance: high
+  limitations:
+  - All conversation-level "subjective" scores, including the headline comparison with GPT-4o-Audio, come from a single LLM judge (Gemini-2.5-Flash); there is no human listening test, and the key margins (0.02 to 0.08 on a 1-5 scale) are reported without variance or significance testing.
+  - The Stage 3 reward is produced by the model being trained, and the evaluation judge is a different LLM scoring similar dimensions (emotion, prosody, naturalness), so improvements may partly reflect alignment with LLM-judge preferences rather than human perception.
+  - Under the Stage 1-2 ablation, VIB+AdaLN has lower F0 variance (58.37) than the token-only baseline (60.42) or plain AdaLN (62.24) with acoustic grounding (Table 6), so the large F0-Var lead in Table 2 (63.44) is not explained by the VIB module alone and is not decomposed by stage.
+  - Evaluation is limited to one empathy-oriented benchmark (EchoMind) for expressiveness; the Stage 2 user questions are synthesized text voiced by CosyVoice2, and the Genshin Dataset is game voice acting, so behaviour on natural conversational speech is untested.
+  caveats:
+  - 'On EchoMind (an empathy-oriented spoken dialogue benchmark with seven emotion categories), SA-SLM reports the best expressiveness numbers among open-source systems (Table 2): F0 variance 63.44 versus 49.76 for Qwen3-Omni-30B, EmoAlign 35.61% versus 25.03%, and an LLM-judge overall score of 4.33 versus 4.25.'
+- id: '2604.16287'
+  published_date: '2026-04-17'
+  entry_date: '2026-11-29'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  - evaluation
+  architecture:
+  - transformer-enc-dec
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  - infrastructure
+  current_role: frontier_probe
+  method_family:
+  - speech_to_speech_translation_systems
+  claims:
+  - claim_id: translation_quality_rather_than_the_speech_synthesis_stage_is_the
+    role: supports
+    claim: Translation quality, rather than the speech synthesis stage, is the main bottleneck of speech-to-speech translation for low-resource languages.
+    source: §5.2, Table 6
+    evidence: Cascaded and audio-LLM pipelines share the same TTS yet differ mostly according to the translation component, and the weaker translation of the fine-tuned end-to-end model propagates into its generated speech (far lower ASR-COMET than both).
+    confidence: high
+    relevance: high
+  - claim_id: embedding_based_translation_metrics_can_mask_wrong_language_outputs_so
+    role: complicates
+    claim: Embedding-based translation metrics can mask wrong-language outputs, so low-resource translation evaluation needs several complementary metrics.
+    source: §5.1, Tables 3, 4
+    evidence: Zero-shot SeamlessM4T English-to-Igbo and English-to-Yorùbá obtain moderate SSA-COMET (53.1, 55.4) but much lower ChrF (24.5, 14.2) because many outputs remained in the source language.
+    confidence: high
+    relevance: medium
+  - claim_id: automatic_scoring_of_generated_speech_through_asr_transcripts_is_biased
+    role: complicates
+    claim: Automatic scoring of generated speech through ASR transcripts is biased by the ASR system's accent robustness and by the accent of the synthesized speech.
+    source: §5.2, Table 7
+    evidence: Replacing base Omnilingual-ASR with an accent-fine-tuned version raised ASR-COMET for both Nigerian- and British-accented TTS output, and British-accent output still scored slightly higher than Nigerian-accent output.
+    confidence: high
+    relevance: low
+  - claim_id: whether_monolingual_or_multilingual_fine_tuning_is_better_for_adapting
+    role: refines
+    claim: Whether monolingual or multilingual fine-tuning is better for adapting a multilingual translation model to low-resource languages depends on translation direction.
+    source: §5.1, Table 3
+    evidence: Mono-FT gave the best SSA-COMET into English (e.g. Yorùbá 60.3), whereas Multi-FT was better from English for Hausa and Igbo and roughly tied for Yorùbá (62.2 versus 45.2 average, driven by the Hausa collapse of Mono-FT at 12.1).
+    confidence: high
+    relevance: medium
+  limitations: []
+  caveats:
+  - For S2ST, translation quality dominates.
+- id: '2604.15804'
+  published_date: '2026-04-21'
+  entry_date: '2026-11-29'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  - SCA
+  architecture:
+  - autoregressive-LM
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - acceleration_evidence
+  - control_evidence
+  current_role: frontier_probe
+  method_family:
+  - native_joint_speech_text_lm
+  - modular_gated_streaming_tts_decoder
+  claims:
+  - claim_id: constraining_the_cumulative_speech_to_text_token_ratio_over_every
+    role: supports
+    claim: Constraining the cumulative speech-to-text token ratio over every generated prefix allows text and speech tokens to be interleaved in a single autoregressive stream without forced alignment or a fixed interleaving rate.
+    source: §2.4, §2.5, Table 8
+    evidence: ARIA replaces Qwen3-Omni's dual-channel Talker input with a single interleaved stream in which the prefix speech-to-text ratio may not exceed the utterance-level ratio; the authors motivate it by skipped words and number errors under mismatched tokenization rates, and the resulting model improves Seed-TTS test-en WER from 1.39 (Qwen3-Omni-30B-A3B) to 1.26, though model scale and data also change.
+    confidence: high
+    relevance: low
+  - claim_id: a_conversational_speech_lm_talker_trained_at_large_multilingual_scale
+    role: supports
+    claim: A conversational speech LM Talker trained at large multilingual scale can reach content accuracy and speaker similarity comparable to or better than dedicated commercial zero-shot TTS systems in many languages.
+    source: §5.2.2, §5.2.3, Tables 9 and 11
+    evidence: On the 20-language TTS multilingual test set, Qwen3.5-Omni-Plus has the lowest WER in 13 languages and highest speaker similarity in 15 against MiniMax and ElevenLabs, and the lowest cross-lingual error rate in 11 of 12 CV3-Eval directions.
+    confidence: high
+    relevance: medium
+  - claim_id: gains_in_multilingual_speech_generation_from_scale_are_uneven_across
+    role: complicates
+    claim: Gains in multilingual speech generation from scale are uneven across languages, with lower-resource or less-tokenization-efficient languages still trailing specialised systems.
+    source: §5.2.2, §5.2.4, Tables 9 and 12
+    evidence: Qwen3.5-Omni-Plus trails MiniMax or ElevenLabs on WER in Arabic, Vietnamese, Turkish, Polish, Hindi, Dutch, and Czech, and its custom-voice WER remains above 10 for Urdu, Icelandic, and Persian.
+    confidence: high
+    relevance: medium
+  - claim_id: streaming_speech_generation_with_a_multi_codebook_codec_a_lightweight
+    role: supports
+    claim: Streaming speech generation with a multi-codebook codec, a lightweight residual-codebook predictor, and a causal convolutional decoder keeps speech synthesis off the critical latency path in large omni models.
+    source: §2.5, Table 2
+    evidence: For audio input on the Plus variant, the Talker's time-to-first-chunk is 54-95 ms across one to eight concurrent streams and codec decoding takes 3-5 ms, with generation RTF between 0.178 and 0.334 across all settings, while first-packet latency is dominated by the Thinker's time-to-first-token (162-260 ms for audio input on Plus).
+    confidence: high
+    relevance: medium
+  - claim_id: speaker_fine_tuning_on_monolingual_data_can_transfer_a_custom
+    role: complicates
+    claim: Speaker fine-tuning on monolingual data can transfer a custom voice across many languages, but intelligibility after transfer varies widely by language.
+    source: §5.2.4, Table 12
+    evidence: The speaker-fine-tuned model generates all 29 languages, achieving the best WER among five systems in 10 languages, yet is clearly behind commercial preset voices in Danish (7.183 vs. 2.604) and Czech (3.769 vs. 1.766).
+    confidence: high
+    relevance: low
+  limitations: []
+  caveats:
+  - Spoken dialogue and audio understanding (Table 5).
+- id: '2604.20842'
+  published_date: '2026-04-22'
+  entry_date: '2026-11-29'
+  year: 2026
+  venue: arXiv
+  task:
+  - SCA
+  - evaluation
+  architecture: []
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  - infrastructure
+  current_role: frontier_probe
+  method_family: []
+  claims:
+  - claim_id: fine_grained_paralinguistic_control_in_end_to_end_spoken_assistants
+    role: complicates
+    claim: 'Fine-grained paralinguistic control in end-to-end spoken assistants is uneven across feature types and languages: no current system controls expressive, prosodic and acoustic dimensions equally well.'
+    source: §4.1, Table 3, Figure 5
+    evidence: On Chinese Paralanguage Control, Doubao is stronger on expressive and acoustic features but weaker on prosodic ones, while GPT and Gemini lead on pause and stress but trail on expressive dimensions. Model rankings flip between the Chinese and English subsets (Doubao 71.86 vs. 28.05 control score).
+    confidence: high
+    relevance: medium
+  - claim_id: changing_paralinguistic_features_within_a_single_utterance_is_harder_for
+    role: supports
+    claim: Changing paralinguistic features within a single utterance is harder for speech-generating language models than holding one style across an utterance.
+    source: §4.1, Table 3, Table 4
+    evidence: Averaged across five evaluated LALMs, the judge's initial scores are lowest for Dynamic Variation (56.51/100), compared with 66.01 for Paralanguage Control and 68.64 for Situational Adaptation. The Qwen3-Omni models often fail to turn variation instructions into acoustic change (5.00 to 7.92 on English Dynamic Variation).
+    confidence: high
+    relevance: medium
+  - claim_id: spoken_dialogue_models_often_fail_to_respond_appropriately_to_paralinguistic
+    role: complicates
+    claim: Spoken dialogue models often fail to respond appropriately to paralinguistic cues in user speech, such as sarcasm or laughter, even when the lexical content is understood.
+    source: §4.3, Figure 6, Table 5
+    evidence: Manual analysis of Gemini Audio on Chinese Situational Adaptation finds 67 failures out of 190 samples. 43.3% of these come from ignoring paralinguistic information, e.g. reading a sarcastic "truly 'perfect'" literally as praise.
+    confidence: high
+    relevance: high
+  - claim_id: pairwise_comparison_against_a_fixed_baseline_judged_by_an_audio
+    role: supports
+    claim: Pairwise comparison against a fixed baseline, judged by an audio-capable LLM, can produce system rankings for paralinguistic speech quality that closely match human pairwise preferences.
+    source: §4.2
+    evidence: Human raters judged 416 response pairs (5% of each task). Spearman correlation between judge-derived and human-derived model rankings is 0.90 on Chinese and 1.00 on English, both statistically significant.
+    confidence: high
+    relevance: medium
+  - claim_id: in_speech_generating_language_models_following_explicit_style_instructions_and
+    role: complicates
+    claim: In speech-generating language models, following explicit style instructions and producing context-appropriate empathetic replies are separable abilities, so one cannot stand in for the other.
+    source: §4.1, Table 3
+    evidence: Qwen3-Omni-Realtime scores 4.72 (ZH) and 6.75 (EN) on Paralanguage Control yet places in the top three on Situational Adaptation in both languages (49.29 ZH, 48.57 EN).
+    confidence: high
+    relevance: low
+  limitations:
+  - All scores come from one proprietary judge, Gemini 3 Pro, and the English baseline is Gemini Audio, from the same model family. Gemini 2.5 Flash also wrote all benchmark instructions. The human validation is a rank correlation over five systems, so it does not rule out item-level or same-family judge bias.
+  - Queries are synthesised by a single TTS system (IndexTTS2), and Control and Variation items use one fixed male reference voice. Robustness to natural human speech, other speakers and recording conditions is untested.
+  - Scores are relative to a per-language baseline, so absolute numbers are not comparable across the Chinese and English subsets, and the baseline's score depends on the candidate pool (Eq. 3).
+  - Only five API-accessed systems are evaluated, with default decoding. No open research checkpoints are included beyond the Qwen3-Omni product variants.
+  caveats:
+  - '- Qwen3-Omni models fail on control but not on dialogue.'
+- id: '2604.21406'
+  published_date: '2026-04-24'
+  entry_date: '2026-11-29'
+  year: 2026
+  venue: arXiv
+  task:
+  - SCA
+  - evaluation
+  architecture: []
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - acceleration_evidence
+  - infrastructure
+  current_role: active_evidence
+  method_family:
+  - native_joint_speech_text_lm
+  - full_duplex_dual_stream_architectures
+  - explicit_dialogue_state_control_agents
+  claims:
+  - claim_id: full_duplex_spoken_dialogue_systems_with_an_explicit_separately_designed
+    role: supports
+    claim: Full-duplex spoken dialogue systems with an explicit, separately designed turn-taking decision component currently handle interruptions and non-actionable speech better than end-to-end speech LMs that rely on implicit turn control.
+    source: §5.2, Table 2; §6.1
+    evidence: The top-ranked cascaded and semi-cascaded submissions reach final scores of 76.6 and 73.5, against 59.2 and 55.0 for the best end-to-end submissions, and 43.8 (Freeze-Omni) and 34.5 (Moshi) for open-source end-to-end reference models. However, the cascaded "Cascade" team scores only 37.7, so pipeline design alone does not guarantee good turn-taking.
+    confidence: high
+    relevance: high
+  - claim_id: responsiveness_to_user_barge_in_and_robustness_against_non_actionable
+    role: complicates
+    claim: Responsiveness to user barge-in and robustness against non-actionable speech (backchannels, pauses, third-party speech) pull in opposite directions in current full-duplex systems.
+    source: §5.2, Table 2
+    evidence: Gemini 2.5 scores 79.8 on interruption but 36.5 on rejection, and Badcat scores 89.7 vs. 57.8. Freeze-Omni shows the reverse pattern (29.6 interruption, 50.2 rejection). Only the top-ranked system exceeds 70 on both.
+    confidence: high
+    relevance: high
+  - claim_id: low_turn_taking_latency_does_not_imply_correct_turn_taking
+    role: complicates
+    claim: Low turn-taking latency does not imply correct turn-taking behaviour, so latency-only or latency-weighted evaluations of full-duplex speech LMs can hide behavioural failures.
+    source: §4.3; §5.2, Table 2
+    evidence: HelloWorld has the lowest mean latency (0.624 s, delay score 100) but scores only 51.3 on interruption and 36.3 on rejection, ranking 7th of 9. The ranked winner has a mean latency of 1.260 s.
+    confidence: high
+    relevance: high
+  - claim_id: delegating_turn_decisions_to_an_llm_improves_handling_of_semantically
+    role: refines
+    claim: Delegating turn decisions to an LLM improves handling of semantically ambiguous pauses but leaves systems weaker on purely acoustic rejection cues such as third-party speech without lexical evidence.
+    source: §6.2; §5.2
+    evidence: The authors' cross-team analysis contrasts LLM-as-judge systems (Unity Squad with Qwen2.5 completeness labels, Badcat with Qwen3-Omni Switch/Continue tokens) against dedicated acoustic classifiers (Whisper-tiny four-class, TinyBERT plus rules). They also note degraded performance across systems with multi-speaker overlap and background noise. The argument is qualitative, with no per-scenario breakdown.
+    confidence: high
+    relevance: low
+  limitations:
+  - Coarse reporting. Only aggregate interruption, rejection, and delay scores are reported. Per-scenario, per-language (Chinese vs. English), and per-latency-type (stop, response, first response) results are absent, so the paper's statements about multi-speaker and noise failures cannot be checked against numbers.
+  - Textual inconsistencies. §3.1 says the dataset has "a total of eight scenarios" and that Rejection "includes four sub-scenarios", but Table 1 and the scenario descriptions list nine (five interruption plus four rejection). §4.3 says L_base "is set to 60". However, the formula and Table 2 show L_base is the baseline's latency (2.531 s), with 60 being the resulting delay score. The baseline description cites reference [17] for Easy-Turn, but [17] is the Unit-Based Agent paper that is also cited for the Badcat submission.
+  - Behaviour labels come from an unvalidated LLM judge. Every Respond/Resume decision is made by DeepSeek-V3 from ASR transcripts, and the paper reports no agreement with human annotators. Because the classifier only sees transcripts, prosodic and acoustic aspects of the response are not assessed.
+  - Scripted data. Dialogues are LLM-scripted and then acted. This preserves natural overlap timing better than synthetic mixing, but the interactions are not spontaneous.
+  caveats:
+  - The protocol extends Full-Duplex-Bench v1.5.
+- id: iclr-2026-5o0ZvYzh6B
+  published_date: '2026-04-27'
+  entry_date: '2026-11-29'
+  year: 2026
+  venue: ICLR
+  task:
+  - TTS
+  architecture:
+  - autoregressive-LM
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  - infrastructure
+  current_role: active_evidence
+  method_family:
+  - native_joint_speech_text_lm
+  - speech_to_speech_translation_systems
+  claims:
+  - claim_id: generating_intermediate_source_and_target_text_before_target_speech_tokens
+    role: supports
+    claim: Generating intermediate source and target text before target speech tokens substantially improves translation fidelity in LLM-based speech-to-speech translation compared with direct speech-token generation.
+    source: §5.6.3, Table 4; §5.5, Table 3
+    evidence: Running the same trained model in direct S2ST mode without intermediate text lowers CVSS-T Speech-BLEU by 14.94 (EN-ZH) and 14.40 (ZH-EN) relative to the Performance-mode base. Quality mode, which also transcribes the source, is a further 1.84 points better on average than Performance mode.
+    confidence: high
+    relevance: high
+  - claim_id: discrete_speech_tokens_optimized_for_waveform_reconstruction_are_poorer_inputs
+    role: supports
+    claim: Discrete speech tokens optimized for waveform reconstruction are poorer inputs for content understanding than tokens derived from a supervised ASR encoder, which motivates separate tokenizers for the understanding and generation sides of a speech LM.
+    source: §3.1.2, §5.6.2, Table 4
+    evidence: Replacing the GLM-4 (quantized Whisper encoder) linguistic tokens with BiCodec semantic tokens as the source representation drops Speech-BLEU by 15.01 (EN-ZH) and 8.73 (ZH-EN), while BiCodec semantic tokens remain the generation target.
+    confidence: high
+    relevance: medium
+  - claim_id: explicit_speech_text_alignment_pre_training_of_a_text_llm
+    role: supports
+    claim: Explicit speech-text alignment pre-training of a text LLM is a prerequisite for learning speech-to-speech translation from parallel speech data.
+    source: §5.6.1, Table 4
+    evidence: Training only on UniST S2ST data without the Phase 1 ASR/TTS/S2TT/MT alignment stage costs 7.18 (EN-ZH) and 10.15 (ZH-EN) Speech-BLEU, while Phase 3 high-quality annealing adds 0.90 and 2.06.
+    confidence: high
+    relevance: high
+  - claim_id: carrying_a_fixed_length_global_speaker_token_sequence_from_source
+    role: supports
+    claim: Carrying a fixed-length global speaker-token sequence from source to decoder can preserve voice and emotion across languages in single-stage speech translation without a separate acoustic-generation stage.
+    source: §3.1.3, §5.4, Table 2, Appendix C.2
+    evidence: UniSS (Q) gets subjective emotion-similarity 4.51 and speaker-similarity 4.42, against 3.56 and 2.94 for SeamlessExpressive and 4.33–4.35 speaker similarity for CosyVoice 2 cascades, from six bilingual raters on ESD/CREMA-D samples.
+    confidence: high
+    relevance: high
+  - claim_id: general_purpose_speech_llms_can_lead_on_output_speech_quality
+    role: complicates
+    claim: General-purpose speech LLMs can lead on output speech quality and translation in some directions while failing at expressive S2ST, because they do not preserve the source voice and can translate very unevenly across directions.
+    source: §5.3, Table 1; Appendix A
+    evidence: GPT-4o and Qwen2.5-Omni have the highest ZH-EN UTMOS on CVSS-T (4.18, 4.30) but do not preserve source voice. Qwen2.5-Omni gets only 7.10 EN-ZH Speech-BLEU despite 34.85 Text-BLEU, and both trail on duration compliance (SLC-0.2 ≤ 0.47).
+    confidence: high
+    relevance: high
+  limitations:
+  - All S2ST training targets are Spark-TTS syntheses of LLM translations. Voice and emotion preservation is therefore distilled from one TTS model rather than learned from natural cross-lingual speech, and evaluation covers only English-Chinese.
+  - Voice preservation is evaluated only subjectively, with six raters and no confidence intervals or significance tests. No objective speaker-similarity score is reported for S2ST outputs.
+  - Prosody preservation (A.PCP) is slightly below SeamlessExpressive and the cascades. The strong SLC duration scores benefit from speed-token conditioning and from duration-ratio filtering of the training targets.
+  - Performance mode gives only a 1.07× LM speedup. End-to-end latency, streaming, and detokenizer cost are not measured, so suitability for simultaneous interpretation is untested.
+  caveats:
+  - Cross-modal chain-of-thought (CoT) prompting breaks translation into steps (§3.2).
+- id: iclr-2026-CcmDDh070o
+  published_date: '2026-04-27'
+  entry_date: '2026-11-29'
+  year: 2026
+  venue: ICLR
+  task:
+  - SCA
+  - evaluation
+  architecture:
+  - autoregressive-LM
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  - infrastructure
+  current_role: active_evidence
+  method_family:
+  - native_joint_speech_text_lm
+  claims:
+  - claim_id: end_to_end_speech_to_speech_dialogue_models_largely_fail
+    role: supports
+    claim: End-to-end speech-to-speech dialogue models largely fail to adapt response content and speaking style to the user's paralinguistic state when the lexical content is neutral.
+    source: §5.2, Table 4
+    evidence: On ParaS2SBench most open and closed S2S models score close to a Whisper-GPT-TTS cascade that ignores input style (3.176), and Kimi-Audio scores 2.35 overall and below 1.4 on real IEMOCAP and MELD speech.
+    confidence: high
+    relevance: high
+  - claim_id: end_to_end_audio_llms_used_as_judges_of_spoken
+    role: complicates
+    claim: End-to-end audio LLMs used as judges of spoken dialogue tend to infer paralinguistic cues from the spoken words, making them less reliable than pipelines that score style separately from content.
+    source: §5.1, Table 2
+    evidence: A multi-stage judge projecting transcripts, classifier labels and tone descriptions into text for an LLM reaches 0.776 average Pearson correlation with expert scores versus 0.618 for an end-to-end gpt-audio judge; analysis of the audio LLM's reasoning shows it hallucinates cues from content.
+    confidence: high
+    relevance: high
+  - claim_id: training_paralinguistic_classifiers_on_utterances_that_share_linguistic_content_across
+    role: supports
+    claim: Training paralinguistic classifiers on utterances that share linguistic content across styles improves their usefulness for judging emotion and attitude in dialogue.
+    source: §5.1, Table 2
+    evidence: PolyTone-trained captioners (O5) give higher judge-human correlation than captioners trained on unique-content data (O6), with the clearest gains on emotion (0.684 vs. 0.645) and sarcasm (0.703 vs. 0.669) and minor gains on age and gender.
+    confidence: high
+    relevance: medium
+  - claim_id: reinforcement_learning_against_a_learned_ai_feedback_reward_can_improve
+    role: supports
+    claim: Reinforcement learning against a learned AI-feedback reward can improve expressive, context-appropriate speech generation in speech LMs beyond supervised fine-tuning while reducing the amount of paired demonstrations needed.
+    source: §5.2, Table 4, Table 7, Figure 2a
+    evidence: GRPO with a reward model distilled from the judge raises Kimi-Audio from 3.955 (SFT) to 4.382 on ParaS2SBench, with a 7.6% relative gain under crowd-sourced human MOS; a 20-hour warm-up plus RL exceeds pure SFT on 100 hours.
+    confidence: high
+    relevance: medium
+  - claim_id: post_training_speech_lms_for_a_narrow_conversational_behaviour_risks
+    role: complicates
+    claim: Post-training speech LMs for a narrow conversational behaviour risks degrading general dialogue ability unless the update is regularized.
+    source: §5.2, §A.5, Figure 3c
+    evidence: Without a KL penalty, GRPO causes catastrophic forgetting on VoiceBench; pure SFT for more than 10 epochs shortens responses and degrades general capability, while a 2-epoch warm-up with KL weight 0.2 preserves it.
+    confidence: high
+    relevance: medium
+  limitations:
+  - Synthetic queries come from commercial and open TTS systems, and the training data is fully synthetic and not human-verified. The real-speech split covers only emotion (IEMOCAP, MELD); age, gender and sarcasm are evaluated on synthetic speech only, because suitable real queries could not be sourced.
+  - The scoring rubric encodes specific normative choices (e.g., gender-personalized recommendations, sharing the user's emotion) that may not match all users' expectations; crowd raters were more tolerant of tone-deaf replies than the rubric implies.
+  - The reward used for RL and the benchmark judge share the same transcription model, classifiers, LLM and rubric, so automatic-score gains partly measure agreement with the training signal. The crowd-sourced human evaluation corroborates the ordering but covers only 30 prompts per category, and crowd raters were noticeably more lenient than experts (§A.6).
+  - The benchmark judge uses ground-truth input style labels (O2), so it applies only to labeled test sets; the label-free variant used for RL correlates less well with humans (0.723), and no judge reaches 0.9 correlation.
+  caveats:
+  - Free-form tone descriptions of the response beat discrete emotion tags (O2 0.776 vs.
+- id: iclr-2026-Pv5l6cvfno
+  published_date: '2026-04-27'
+  entry_date: '2026-11-29'
+  year: 2026
+  venue: ICLR
+  task:
+  - SCA
+  - evaluation
+  architecture: []
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  - infrastructure
+  current_role: active_evidence
+  method_family:
+  - native_joint_speech_text_lm
+  claims:
+  - claim_id: current_speech_to_speech_dialogue_systems_remain_readily_distinguishable_from
+    role: supports
+    claim: Current speech-to-speech dialogue systems remain readily distinguishable from humans in multi-turn spoken interaction, even when prompted to role-play and behave humanlike.
+    source: §4, Figure 4a; §C.2, Table 9
+    evidence: Across nine commercial and open systems and 2,968 judgments, every system's success rate stays below the 0.5 pass threshold (best 30.8%, Kimi-K1.5 English), versus 86.7% and 70.0% for human-human dialogues in English and Chinese.
+    confidence: high
+    relevance: high
+  - claim_id: the_human_likeness_gap_of_spoken_conversational_agents_lies_in
+    role: refines
+    claim: The human-likeness gap of spoken conversational agents lies in paralinguistic delivery, emotional expressivity, and conversational persona rather than in semantic coherence or pronunciation.
+    source: §5, Figure 5
+    evidence: Crowd ratings on an 18-dimension taxonomy show systems near human level on memory consistency, logical coherence, and pronunciation accuracy, but low on rhythm, intonation, stress, fillers, breath noise, acoustic emotion, sycophancy, and written-style expression; acoustic emotion scores fall below textual sentiment scores.
+    confidence: high
+    relevance: high
+  - claim_id: reasoning_and_understanding_benchmark_performance_does_not_predict_human_likeness
+    role: complicates
+    claim: Reasoning and understanding benchmark performance does not predict human-likeness of speech-to-speech systems.
+    source: §A, Table 6
+    evidence: For four systems scored on both MMAU-Pro reasoning and the Turing test, the Pearson correlation between reasoning accuracy and Turing pass rate is 0.0456, though the sample is only four models.
+    confidence: high
+    relevance: high
+  - claim_id: off_the_shelf_audio_llms_are_unreliable_zero_shot_judges
+    role: complicates
+    claim: Off-the-shelf audio LLMs are unreliable zero-shot judges of whether spoken dialogue is human or machine, often showing strong systematic label bias.
+    source: §6.1, Table 2
+    evidence: Nine audio LLMs average 0.4527 accuracy against 0.7284 for human listeners; GPT-4o-Audio-Preview labels 96.5% of human-human but only 0.7% of TTS pseudo-human dialogues correctly, and SeaLLMs-Audio shows the reverse bias.
+    confidence: high
+    relevance: high
+  - claim_id: supervising_an_automatic_human_likeness_judge_on_ordinal_attribute_level
+    role: supports
+    claim: Supervising an automatic human-likeness judge on ordinal, attribute-level human ratings yields more accurate and interpretable discrimination than direct fine-tuning on binary labels.
+    source: §6.2.2, Table 3; §E.4, Table 17; §D.3, Table 14
+    evidence: The ODL-plus-linear judge reaches 0.9605 accuracy versus 0.5744 for LoRA-tuned Qwen2.5-Omni; replacing the ordinal layer with a plain linear layer lowers accuracy to 0.9233, and using pre-expert-revision ratings lowers it to 0.8791.
+    confidence: high
+    relevance: low
+  limitations:
+  - The judge's 18 dimension labels were revised by experts who were given the true human-or-machine identity of each dialogue, and these revisions raise judge accuracy substantially (0.8791 to 0.9605 in-domain). The headline judge results may therefore partly reflect identity information leaking into the attribute labels, and it is unclear how the judge would perform with ratings collected fully blind.
+  - Inter-turn gaps are normalized and interrupting human-human dialogues are filtered out, so latency, overlap, and turn-taking, which are central to real-time interaction, are excluded from the test.
+  - The out-of-domain checks use 64 dialogues per set, and each set is single-class (all synthetic or all human), so per-set accuracy measures only one error type; ROC-AUC is reported only for the pooled sets.
+  - The paper does not describe how voice interaction was accessed for systems known mainly as text LLMs (for example Qwen3, Kimi-K1.5, Claude-Sonnet 4), so the evaluated pipelines (native speech model vs. app-level cascade) are not specified.
+  caveats:
+  - Dialogue length shows no significant trend in accuracy (Cochran-Armitage tests, Table 11).
+- id: iclr-2026-h5AiVx0Aiv
+  published_date: '2026-04-27'
+  entry_date: '2026-11-29'
+  year: 2026
+  venue: ICLR
+  task:
+  - SCA
+  - TTS
+  architecture:
+  - autoregressive-LM
+  - flow-matching
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - architecture_variant
+  - control_evidence
+  current_role: active_evidence
+  method_family:
+  - native_joint_speech_text_lm
+  claims:
+  - claim_id: reducing_the_speech_token_rate_seen_by_an_llm_backbone
+    role: supports
+    claim: Reducing the speech token rate seen by an LLM backbone toward the text token rate can improve both spoken-language understanding and spoken response quality, while cutting training compute.
+    source: §4.3, §Appendix C, Table 7, Figure 2
+    evidence: Grouping 25Hz S3 tokens by k=5 raises Llama Q. speech-to-text accuracy from 55.67 to 63.33 and speech-to-multimodal from 4.00/2.67 to 37.67/28.00 relative to k=1, and it roughly halves GPU hours. k=7 is worse than k=5 on speech output.
+    confidence: high
+    relevance: high
+  - claim_id: grouped_low_rate_speech_representations_suit_comprehension_but_generation_needs
+    role: refines
+    claim: Grouped low-rate speech representations suit comprehension, but generation needs a fine-grained autoregressive decoder at the original token rate, not parallel prediction of grouped tokens.
+    source: §4.3, Table 4
+    evidence: Replacing the autoregressive Speech Refined Head with a projection-and-split parallel head drops speech-to-multimodal text accuracy from 38.33 to 21.67 and text-to-multimodal from 59.33 to 45.22, while text-to-text stays at 73 to 73.33.
+    confidence: high
+    relevance: low
+  - claim_id: joint_speech_text_speech_lms_that_pass_only_hidden_states
+    role: complicates
+    claim: Joint speech-text speech LMs that pass only hidden states to a speech head can match text-driven systems on perceived speech quality yet lag them on consistency between generated speech and generated text.
+    source: §4.2, Table 3
+    evidence: DrVoice-7B reaches UTMOS 4.29 (vs. 4.28 for Qwen2.5-Omni), but its ASR-WER against its own text output is 8.36 vs. 3.48. The authors attribute this to Qwen2.5-Omni's Talker receiving text directly.
+    confidence: high
+    relevance: low
+  - claim_id: adapting_a_text_llm_to_joint_speech_text_generation_degrades
+    role: supports
+    claim: Adapting a text LLM to joint speech-text generation degrades its text abilities, and model merging with the base LLM followed by low-learning-rate fine-tuning recovers part of the loss.
+    source: §4.3, §Appendix C, Table 6
+    evidence: Stage 1 high-learning-rate training drops VoiceBench from a text-only training ceiling of 81.77 to 70.19. After merging and Stage 2 low-learning-rate training it recovers to 74.73, still short of the ceiling.
+    confidence: high
+    relevance: low
+  - claim_id: generating_an_intermediate_text_transcription_or_text_response_before_parallel
+    role: supports
+    claim: Generating an intermediate text transcription or text response before parallel speech-text output improves spoken response quality in speech LMs.
+    source: §4.3, Table 4
+    evidence: The speech-text chain pattern scores 75.67/68.33 (text/speech) on Llama Q., against 68.67/56.00 for direct speech-to-multimodal generation. Removing CoM-Mixing data lowers direct speech-to-multimodal text accuracy to 58.00.
+    confidence: high
+    relevance: high
+  limitations:
+  - The model is half-duplex. The authors list full-duplex interaction (via time-division multiplexing input) as future work, and they do not measure latency or first-packet delay despite arguing that the lower frame rate reduces it.
+  - Training speech is almost entirely CosyVoice-synthesized and filtered by WER. The assistant voice comes from a frozen detokenizer, and expressive, paralinguistic, or emotion-aware output is neither targeted nor evaluated.
+  - Evaluation is benchmark accuracy plus LLM-judge scoring (G-Eval) and automatic speech metrics (UTMOS, ASR-WER). There is no human listening test. Most baselines were re-run by the authors, while GLM-4-Voice and most Big Bench Audio numbers are cited from other reports.
+  - The RL stage (DPO, GSPO) described in Appendix C has no reported isolated effect. It is unclear which reported numbers include it.
+  caveats:
+  - 76.93, UltraEval-Audio speech-to-speech 56.66 vs.
+- id: iclr-2026-l5re5ppqrX
+  published_date: '2026-04-27'
+  entry_date: '2026-11-29'
+  year: 2026
+  venue: ICLR
+  task:
+  - SCA
+  - evaluation
+  architecture: []
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  - infrastructure
+  current_role: frontier_probe
+  method_family:
+  - native_joint_speech_text_lm
+  claims:
+  - claim_id: speech_lms_that_transcribe_expressive_speech_accurately_can_still_fail
+    role: supports
+    claim: Speech LMs that transcribe expressive speech accurately can still fail to perceive the paralinguistic and environmental cues carried by the same audio.
+    source: §4.2, Table 4; Appendix C.2
+    evidence: Across 12 models, SemSim on ASR exceeds 96.7 wherever reported, while voice-understanding multiple-choice accuracy ranges from 25.24% to 66.25%. Background sound detection and voice-style (physiological state) detection are the hardest sub-tasks.
+    confidence: high
+    relevance: medium
+  - claim_id: in_current_speech_lms_the_empathy_gap_in_spoken_responses
+    role: supports
+    claim: In current speech LMs, the empathy gap in spoken responses comes more from failing to perceive vocal cues than from failing to generate an appropriate reply once the cue is known.
+    source: §4.3 RQ3, Table 7
+    evidence: Giving the vocal-cue label alongside the audio raises C-SpeechRel by 0.76 to 1.10 and VES by 0.51 to 1.08 for Qwen2.5-Omni-7B, Step-Audio, and GPT-4o-Audio. GPT-4o-Audio reaches 4.42 VES, against 3.34 without the label.
+    confidence: high
+    relevance: low
+  - claim_id: speech_output_quality_metrics_do_not_capture_whether_a_spoken
+    role: complicates
+    claim: Speech-output quality metrics do not capture whether a spoken reply's vocal delivery is emotionally matched to the interlocutor.
+    source: §4.2, Table 4
+    evidence: NISQA for speech-output models clusters between 3.94 and 4.99, while the Vocal Empathy Score ranges from 1.40 to 3.34 and EmoAlign from 23.60 to 51.31 on the same responses.
+    confidence: high
+    relevance: low
+  - claim_id: benchmarks_built_entirely_from_synthesised_speech_can_overstate_how_well
+    role: complicates
+    claim: Benchmarks built entirely from synthesised speech can overstate how well speech LMs handle vocal cues in natural human speech.
+    source: §4.3 RQ2, Figure 4; Appendix B.4, Table 18
+    evidence: The three strongest models score lower on the human-recorded EchoMind-Human inputs than on TTS renderings of the same scripts at all three task levels, most sharply in conversation. The largest gaps are for non-verbal expressions (average -0.35) and physiological state (-0.18).
+    confidence: high
+    relevance: medium
+  - claim_id: llm_judge_ratings_of_vocal_cue_relevance_and_vocal_empathy
+    role: complicates
+    claim: LLM-judge ratings of vocal-cue relevance and vocal empathy agree less with human listeners than LLM-judge ratings of content fit or fluency do.
+    source: §4.2, Table 5; Appendix B.4; Appendix C.1
+    evidence: GPT-4o and Gemini-2.5-Pro judges correlate at 0.64 on C-SpeechRel, compared with 0.81 to 0.90 on the other text dimensions. Human-versus-model agreement is lowest on C-SpeechRel and VES, and human VES for GPT-4o-Audio is 2.49 against a Gemini score of 3.34.
+    confidence: high
+    relevance: low
+  limitations:
+  - The main benchmark audio is synthesised with commercial systems (Doubao TTS and app agents, GPT-4o-mini-TTS), and many paralinguistic clips were curated by hand. Some attributes (coughs, fatigue, hoarseness) depend on vendor-specific workarounds that may not be reproducible.
+  - Dialogues are single-turn. Empathy in extended multi-turn conversation is not tested.
+  - The response-level empathy scores (C-SpeechRel, VES, EmoAlign references) all depend on proprietary LLM judges or GPT-4o-generated labels. Human validation covers only three models on a small sample, and agreement with the judges is weakest on exactly these vocal-cue dimensions.
+  - EchoMind-Human uses two non-native speakers, which the authors justify as typical usage. It is not a sample of natural, spontaneous emotional speech.
+  caveats:
+  - EmoAlign compares emotion2vec's prediction on the response audio with a GPT-4o-predicted reference emotion.
+- id: '2604.27393'
+  published_date: '2026-04-30'
+  entry_date: '2026-11-29'
+  year: 2026
+  venue: arXiv
+  task:
+  - SCA
+  - TTS
+  architecture:
+  - autoregressive-LM
+  - flow-matching
+  - hybrid
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  current_role: active_evidence
+  method_family:
+  - native_joint_speech_text_lm
+  - full_duplex_dual_stream_architectures
+  - modular_gated_streaming_tts_decoder
+  claims:
+  - claim_id: delegating_speech_token_generation_to_a_small_decoder_conditioned_on
+    role: supports
+    claim: Delegating speech-token generation to a small decoder conditioned on LLM hidden states lets an omni-modal model reach dedicated-TTS-level intelligibility and speaker similarity while the backbone only emits text tokens.
+    source: §2, §6.3, Table 5
+    evidence: A ~0.3B speech token decoder fed with projected Qwen3-8B hidden states reaches 0.86 CER / 2.38 WER on SeedTTS test-zh/en against 1.45 / 2.57 for CosyVoice 2, with SIM-o on par (74.5 vs. 74.8, 64.9 vs. 65.2); the backbone needs only 3-4 decoding steps per second.
+    confidence: high
+    relevance: low
+  - claim_id: aligning_streamed_speech_output_to_wall_clock_time_for_full
+    role: complicates
+    claim: Aligning streamed speech output to wall-clock time for full-duplex interaction costs intelligibility relative to fixed-ratio text/speech interleaving.
+    source: §6.6, Table 10, Table 5
+    evidence: On SeedTTS test sets, time-aligned interleaving (TAIL) gives 1.04 CER / 3.93 WER versus 0.86 / 2.38 for fixed-ratio interleaving, with SIM-o essentially unchanged; the English WER in full-duplex mode is worse than the CosyVoice 2 and Qwen3-Omni baselines.
+    confidence: high
+    relevance: high
+  - claim_id: generating_speech_in_chunks_interleaved_with_text_improves_pronunciation_accuracy
+    role: supports
+    claim: Generating speech in chunks interleaved with text improves pronunciation accuracy over synthesising speech only after the full text response is complete.
+    source: §6.6, Table 10
+    evidence: Fixed-ratio interleaving lowers CER from 1.44 to 0.86 and WER from 2.70 to 2.38 compared with non-interleaved generation, with SIM-o unchanged or slightly higher.
+    confidence: high
+    relevance: low
+  - claim_id: in_time_chunked_full_duplex_serialisation_chunk_granularity_trades_responsiveness
+    role: refines
+    claim: In time-chunked full-duplex serialisation, chunk granularity trades responsiveness against output quality, and too-short chunks break stable listen/speak decisions.
+    source: §3.3, Table 1
+    evidence: With explicit boundaries and a separate listen/speak control token, 1.0 s chunks give MMLU 0.65 and AlpacaEval 3.56, while 0.2 s chunks drop to 0.45 and 1.22 and 0.1 s chunks to 0.32 and 2.40; explicit boundaries and a decoupled control token both beat their alternatives at 1.0 s.
+    confidence: high
+    relevance: high
+  limitations:
+  - 'The full-duplex speech capability is not quantitatively evaluated: the only full-duplex benchmark (LiveSports-3K-CC) is audio-free, and there are no turn-taking, interruption, backchannel or speech response-latency measurements. The SeedTTS headline numbers come from the fixed-ratio mode, not the TAIL mode used in full-duplex interaction.'
+  - All speech generation results are automatic (CER/WER, SIM-o, an undefined emotion/style control score); there is no MOS or other human listening test, and naturalness of the streamed speech is unmeasured.
+  - Speech baselines are limited to CosyVoice 2 and Qwen3-Omni for generation and Kimi-Audio and Qwen3-Omni for understanding; no dedicated full-duplex speech LM is compared.
+  - The authors note that speech in omni-modal streaming mode can be unstable, with mispronunciations and unintended English/Chinese code-mixing, and that proactive behaviour is still simple.
+  caveats:
+  - Full-duplex and omni-modal (Tables 7-8).
+- id: '2407.15828'
+  published_date: '2026-05-01'
+  entry_date: '2026-11-29'
+  year: 2026
+  venue: LREC 2026
+  task:
+  - SCA
+  architecture:
+  - autoregressive-LM
+  - GAN
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  - infrastructure
+  current_role: active_evidence
+  method_family:
+  - native_joint_speech_text_lm
+  claims:
+  - claim_id: web_mined_automatically_filtered_in_the_wild_audio_can_supply
+    role: supports
+    claim: Web-mined, automatically filtered in-the-wild audio can supply open spoken dialogue corpora at the scale needed to train end-to-end spoken dialogue language models, avoiding the cost of manual dialogue recording.
+    source: §3, Table 2, Table 3
+    evidence: A pipeline of language ID, diarization-based dialogue segmentation with a single-speaker-dominance filter, and music removal turns about 320k hours of YouTube and podcast audio into 76,036 hours of Japanese dialogue in 5.4M dialogues. A dGSLM trained on it reaches naturalness MOS 2.28 against 2.55 for resynthesis.
+    confidence: high
+    relevance: high
+  - claim_id: for_spoken_dialogue_language_models_source_diversity_in_the_training
+    role: refines
+    claim: For spoken dialogue language models, source diversity in the training corpus can matter more than raw data volume from a single source.
+    source: §5.4, Table 3
+    evidence: dGSLM trained on the podcast subset (about 4.3 times as many dialogues as YouTube) scores the same as the YouTube-trained model (naturalness 1.44 vs 1.44, meaningfulness 1.52 vs 1.56). The model trained on both sources scores 2.28 / 2.18, with non-overlapping 95% CIs. The combined model also has more total training data, so diversity and volume are not fully separated.
+    confidence: high
+    relevance: high
+  - claim_id: textless_unit_based_dialogue_language_models_trained_on_large_in
+    role: complicates
+    claim: Textless unit-based dialogue language models trained on large in-the-wild corpora still produce largely incoherent dialogue, with quality limited by both the language model and the unit-to-speech pipeline.
+    source: §5.4, Table 3
+    evidence: Even the best J-CHAT-trained dGSLM is significantly below resynthesis on naturalness (2.28 vs 2.55) and meaningfulness (2.18 vs 2.48). The authors note that generated dialogue only occasionally contains sensible words. Resynthesis itself, through a vocoder trained on read speech, scores only 2.55.
+    confidence: high
+    relevance: medium
+  - claim_id: web_sourced_dialogue_audio_remains_measurably_noisier_than_studio_dialogue
+    role: complicates
+    claim: Web-sourced dialogue audio remains measurably noisier than studio dialogue corpora even after source separation, and podcast sources are cleaner than video platforms.
+    source: §4.2
+    evidence: After Demucs cleansing, mean NISQA is 2.99 (Podcast) and 2.37 (YouTube), against 4.01 for studio-recorded STUDIES and 1.98 for telephone CallHome-JP.
+    confidence: high
+    relevance: medium
+  limitations:
+  - Narrow validation. The corpus is validated with only one textless model, dGSLM, using one vocoder and two fixed JVS voices. No transcript-conditioned model such as Moshi is trained, and no baseline dGSLM is trained on another corpus (for example CallHome-JP), so the gain over existing data is not measured directly.
+  - Volume and diversity are confounded. The full-corpus model has more training data (about 68k train hours) than the podcast-only model (about 57k), so the conclusion's statement that multi-source training "significantly improves" results cannot be attributed to source diversity alone (§4.1, §6).
+  - Unvalidated pipeline components. Diarization accuracy, Demucs artifacts and ASR transcript error rates are not reported. The claim that the podcast noise level is "sufficiently low for use in speech synthesis" rests on NISQA alone, with no TTS experiment (§4.2).
+  - Proxy diversity measures. Topic and phonetic diversity are measured on 120 dialogues per corpus with sentence-embedding cosine similarity and a t-SNE plot. These are coarse proxies, and the phonetic analysis is qualitative (§4.3).
+  caveats:
+  - '- Dialogue extraction.'
+- id: '2601.16618'
+  published_date: '2026-05-03'
+  entry_date: '2026-11-29'
+  year: 2026
+  venue: ICASSP
+  task:
+  - TTS
+  architecture:
+  - autoregressive-LM
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  - infrastructure
+  current_role: active_evidence
+  method_family:
+  - native_joint_speech_text_lm
+  - speech_to_speech_translation_systems
+  claims:
+  - claim_id: preference_optimization_can_substantially_improve_llm_based_direct_speech_to
+    role: supports
+    claim: Preference optimization can substantially improve LLM-based direct speech-to-speech translation quality even when the preference pairs used for training are constructed entirely automatically, without any human evaluation.
+    source: §4.2, Table 1
+    evidence: Applying DPO to back-translation-derived preference pairs narrows the BLEU gap between the end-to-end LLM system and a matched cascaded ASR-MT-TTS baseline from 14.38 to 3.15 (en2fra) and from 8.83 to 1.04 (fra2en) on CVSS-C.
+    confidence: high
+    relevance: high
+  - claim_id: explicitly_generating_intermediate_target_language_text_before_target_language_speech
+    role: supports
+    claim: Explicitly generating intermediate target-language text before target-language speech tokens within a single autoregressive pass more effectively bridges the speech-text modality gap for direct S2ST than multi-task training on correlated tasks alone.
+    source: §4.2, Table 1
+    evidence: Chain-of-modality SFT outperforms tri-task-learning SFT on S2ST BLEU across both CVSS-C and CVSS-T, in both translation directions, before any preference optimization is applied (e.g., CVSS-C en2fra 24.20 vs. 18.68).
+    confidence: high
+    relevance: high
+  - claim_id: preference_pair_construction_via_back_translation_scoring_generalizes_beyond_paired
+    role: supports
+    claim: Preference-pair construction via back-translation scoring generalizes beyond paired parallel corpora, allowing monolingual speech data to substitute for scarce paired speech-to-speech translation data during preference optimization.
+    source: §4.3, Table 2
+    evidence: Preference pairs built from separate monolingual Common Voice English and French speech achieve BLEU scores matching or exceeding those built from the paired CVSS-T corpus, further narrowing the cascaded-system gap to 1.65 (en2fra) and 1.2 (fra2en).
+    confidence: high
+    relevance: high
+  - claim_id: the_specific_automatic_metric_used_to_score_and_select_back
+    role: complicates
+    claim: The specific automatic metric used to score and select back-translation preference pairs has only a secondary effect on downstream translation quality once preference optimization is applied, undercutting the idea that translation-specific metrics (BLEU, METEOR) are necessary for constructing useful preference signals over acoustic or ASR-based ones.
+    source: §4.4, Table 3
+    evidence: Substituting WER or Mel-Cepstral Distortion for BLEU or METEOR as the back-translation scoring metric yields broadly comparable post-DPO S2ST BLEU across settings, with MCD showing only a small edge specific to English-to-French translation.
+    confidence: high
+    relevance: medium
+  - claim_id: additional_preference_optimization_training_samples_and_iterations_yield_diminishing_or
+    role: complicates
+    claim: Additional preference-optimization training samples and iterations yield diminishing or no further gains once a model's supervised fine-tuning stage already achieves strong initial task performance, making the benefit of more preference data conditional on how much headroom the SFT baseline leaves.
+    source: §4.5, Table 5
+    evidence: For the chain-of-modality variant, increasing from one 5,000-sample DPO iteration to two 2,500-sample iterations produces no further BLEU improvement, while the weaker vanilla and tri-task-learning variants continue to benefit from the additional iteration.
+    confidence: high
+    relevance: low
+  limitations: []
+  caveats:
+  - 'All experiments target English-French translation on the CVSS corpus (CVSS-C: single-speaker target speech; CVSS-T: multi-speaker/voice-cloned target speech).'
+- id: '2605.10199'
+  published_date: '2026-05-11'
+  entry_date: '2026-11-29'
+  year: 2026
+  venue: arXiv
+  task:
+  - SCA
+  architecture:
+  - autoregressive-LM
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - acceleration_evidence
+  - infrastructure
+  current_role: active_evidence
+  method_family:
+  - native_joint_speech_text_lm
+  - full_duplex_dual_stream_architectures
+  claims:
+  - claim_id: injecting_the_user_speech_stream_directly_into_the_llm_s
+    role: supports
+    claim: Injecting the user speech stream directly into the LLM's input context gives stronger semantic grounding for spoken question answering than exposing it through cross-attention memory.
+    source: §6.3.1, Table 1; §6.3.4, Table 4
+    evidence: Under the same Qwen3-1.7B backbone, curriculum and data, channel fusion beats cross-attention routing on all four spoken QA sets in speech and text responses (e.g., LLaMA Questions 50.7 | 57.3 vs. 38.3 | 40.3), and the gap is already present on S2TD/S2TSD at stage 2.
+    confidence: high
+    relevance: low
+  - claim_id: merging_user_speech_into_the_same_context_that_drives_the
+    role: complicates
+    claim: Merging user speech into the same context that drives the model's own generation leaves full-duplex speech LMs vulnerable to semantically corrupted continuations when an interruption is not acted on.
+    source: §6.3.3; §Appendix G, Figures 5-7
+    evidence: In missed-interruption cases, the channel-fusion model blends the user's interrupting content into its ongoing answer, while the cross-attention model continues coherently but still fails to yield; shown on three qualitative examples with no quantified rate.
+    confidence: high
+    relevance: high
+  - claim_id: structurally_separating_the_user_stream_from_the_generation_context_does
+    role: complicates
+    claim: Structurally separating the user stream from the generation context does not by itself improve full-duplex turn management, and can weaken interruption handling.
+    source: §6.3.2, Tables 2-3
+    evidence: The cross-attention variant has the best Smooth Turn Taking TOR (0.983) and latency (0.161 s) but responds to only 0.32 of v1.5 interruptions (vs. 0.72), resumes its old response in 0.41, scores 2.23 vs. 3.96 on v1.0 interruption response quality, and sometimes talks over the user.
+    confidence: high
+    relevance: high
+  - claim_id: interruption_handling_in_end_to_end_full_duplex_models_improves
+    role: refines
+    claim: Interruption handling in end-to-end full-duplex models improves with explicit interruption-token supervision and with randomised overlap timing during training.
+    source: §6.4, Table 5
+    evidence: Removing interruption tokens drops v1.5 Respond from 0.72 to 0.56 and raises stop latency from 0.74 s to 1.90 s; fixed overlaps of 2 or 3 steps give Respond 0.58 or 0.67 vs. 0.72 for the randomised 2 to 6 range.
+    confidence: high
+    relevance: high
+  - claim_id: adding_full_duplex_dialogue_training_to_a_unified_speech_llm
+    role: complicates
+    claim: Adding full-duplex dialogue training to a unified speech LLM degrades its base ASR and streaming TTS accuracy.
+    source: §6.3.4, Table 4
+    evidence: From stage 1 to stage 3, channel-fusion WER rises from 2.90 | 8.17 to 3.90 | 10.04 on LibriSpeech and TTS WER from 2.37 | 2.13 to 2.93 | 3.37 on seed-tts-eval EN | ZH; the cross-attention variant degrades similarly.
+    confidence: high
+    relevance: high
+  limitations:
+  - 'The variants are not parameter-matched: XA-Duplex has 469M of cross-attention adapters on top of a 27.3M fusion module (3.40B vs. 2.90B total), and its adapter placement was tuned on stage-1 ASR/TTS rather than dialogue.'
+  - All dialogue training data are synthetic (LLM-rewritten text QA voiced by IndexTTS2), with simulated interruptions and backchannels; behaviour on natural conversational overlap is untested.
+  - Only two routing strategies are compared, at a single model scale with one frozen backbone and one training recipe; the authors state that how the trade-off changes with scale is open (§Limitations).
+  - Interleaved routing, the third strategy discussed in the introduction, is not included in the experiments.
+  caveats:
+  - Full-duplex behaviour (Tables 2 and 3).
+- id: '2603.22267'
+  published_date: '2026-05-13'
+  entry_date: '2026-11-29'
+  year: 2026
+  venue: arXiv
+  task:
+  - SCA
+  architecture:
+  - autoregressive-LM
+  - hybrid
+  relevance: low
+  evidence_role:
+  - core_evidence
+  - architecture_variant
+  current_role: minor
+  method_family:
+  - native_joint_speech_text_lm
+  - incremental_concurrent_reasoning_agents
+  claims:
+  - claim_id: exposing_an_explicit_self_referential_duration_signal_inside_a_generation
+    role: supports
+    claim: Exposing an explicit, self-referential duration signal inside a generation model's own intermediate planning stream enables tighter control over final output duration than approaches that only constrain the amount of content generated.
+    source: §5.1, Table 1
+    evidence: Spoken Time Markers reduce duration MAPE from 43.3% (untrained backbone) to 16.2%, a 2.7x reduction, and outperform a cascaded LLM-planning + TTS baseline (25.2% MAPE) by 1.6x on TiCo-Bench.
+    confidence: high
+    relevance: low
+  - claim_id: pipelines_that_plan_output_length_in_one_modality_text_and
+    role: complicates
+    claim: Pipelines that plan output length in one modality (text) and realize it in another (speech) face a structural duration-control ceiling, because the planning stage cannot observe the downstream module's realized timing.
+    source: §5.1
+    evidence: The cascaded baseline's MAPE rises with target duration on the QA subset (19.9% Short to 24.3% Long) because the text-planning LLM cannot observe the TTS component's realized speaking rate, while TiCo's error falls over the same regime (15.4% to 11.7%) since its timing signal is generated inside the same model that produces the final content.
+    confidence: high
+    relevance: low
+  - claim_id: reinforcement_learning_with_automatically_verifiable_rule_based_rewards_can_be
+    role: supports
+    claim: Reinforcement learning with automatically verifiable, rule-based rewards can be used to train timing/duration behavior in a speech generation system without any paired human-labeled supervision.
+    source: §3.2, §5.4, Table 2
+    evidence: Stage-2 training uses GRPO with a Gaussian duration-matching reward computed directly from the model's own generated time markers, requiring no question-answer paired data; reward-component ablation shows MAPE dropping from 32.2% (main reward alone) to 15.4% (full reward set with presence, monotonicity, repetition, and copy penalties).
+    confidence: high
+    relevance: medium
+  - claim_id: a_duration_control_capability_learned_via_post_training_on_a
+    role: complicates
+    claim: A duration-control capability learned via post-training on a bounded target range extrapolates to unseen ranges only when generalization is checked explicitly; performance in the regime underrepresented during training remains a residual weakness.
+    source: §5.1, §5.2, Figure 3
+    evidence: Despite training on responses capped at 41 seconds, TiCo maintains low MAE/MAPE up to 60 seconds on InstructS2S and URO-Bench, but underperforms both a cascaded baseline and a larger open-source SDM specifically on the Short-Summarization cell (long input, short output), a regime rare in the Stage-1 self-generation data.
+    confidence: high
+    relevance: low
+  limitations:
+  - All experiments use a single backbone (Qwen2.5-Omni-7B with a Thinker-Talker architecture) and training data drawn solely from English instruction-following queries. Whether the Spoken Time Marker mechanism transfers to SDMs with parallel or interleaved generation patterns, or to other languages and conversational domains, is untested.
+  caveats:
+  - '![Overview of TiCo, a two-stage framework for time-controllable speech generation.'
+- id: '2605.16026'
+  published_date: '2026-05-15'
+  entry_date: '2026-11-29'
+  year: 2026
+  venue: arXiv
+  task:
+  - SCA
+  - TTS
+  architecture:
+  - autoregressive-LM
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  current_role: active_evidence
+  method_family:
+  - native_joint_speech_text_lm
+  - speech_to_speech_translation_systems
+  - cascade_pipeline_systems
+  claims:
+  - claim_id: structured_linguistically_grounded_language_representations_condition_multilingual_speech_translation_models
+    role: supports
+    claim: Structured, linguistically grounded language representations condition multilingual speech translation models better than flat per-language embeddings of equal dimensionality.
+    source: §IV-B, Table III
+    evidence: Replacing the four-channel typology-informed encoding with a 320-dim flat per-language embedding lowers average BLEU from 37.73 to 36.09 and ASR-BLEU from 35.00 to 33.68 on CVSS-C Fr/De/Es to En, the largest drop among all ablations.
+    confidence: high
+    relevance: high
+  - claim_id: the_benefit_of_explicit_linguistic_priors_in_multilingual_speech_translation
+    role: refines
+    claim: The benefit of explicit linguistic priors in multilingual speech translation grows as supervised training data shrink, and narrows as data become abundant.
+    source: §IV-D, Figure 2, Table VIII
+    evidence: Against the flat-label S2ST-Omni baseline, the BLEU gain grows from +2.06 (5.8%) at 561 h to +3.93 (about 15.1%) at 30 h. In a separate Japanese to English setting with about 3 h of supervision, gains are +2.39 BLEU and +2.34 ASR-BLEU.
+    confidence: high
+    relevance: high
+  - claim_id: in_compositional_speech_to_speech_translation_with_an_explicit_text
+    role: supports
+    claim: In compositional speech-to-speech translation with an explicit text interface, translation quality of the synthesized speech depends mainly on the text frontend and is only modestly affected by the choice of modern TTS backend.
+    source: §IV-D, Table VII, Table II
+    evidence: With the S2TT frontend fixed, six publicly available TTS systems (IndexTTS2, CosyVoice3, Qwen3-TTS, FireRedTTS-2, ZipVoice, VoxCPM1.5) give average ASR-BLEU between 33.87 and 35.00, a 1.13-point spread. All six exceed the strongest prior non-Omni system's ASR-BLEU of 27.68.
+    confidence: high
+    relevance: high
+  - claim_id: frame_adaptive_gating_of_language_conditioned_feature_modulation_outperforms_applying
+    role: supports
+    claim: Frame-adaptive gating of language-conditioned feature modulation outperforms applying the same modulation strength uniformly across an utterance.
+    source: §IV-B, Table III
+    evidence: Replacing the per-frame gate, computed from the acoustic frame and the language vector, with a static scalar gate reduces average BLEU by 0.77 and ASR-BLEU by 0.93.
+    confidence: high
+    relevance: low
+  - claim_id: unified_speech_llm_translation_frontends_do_not_uniformly_beat_a
+    role: complicates
+    claim: Unified speech-LLM translation frontends do not uniformly beat a strong cascaded ASR-plus-LLM text translation pipeline.
+    source: §IV-A, Table II
+    evidence: S2ST-Omni 2 beats a Whisper-Large-V3 plus Qwen3-4B cascade on average BLEU (37.73 vs. 36.54) but trails it on German to English (35.70 vs. 36.07), the direction where its gain over the flat-label baseline was largest.
+    confidence: high
+    relevance: medium
+  limitations:
+  - The speech output is produced by unmodified off-the-shelf TTS systems. Speech is evaluated only through ASR-BLEU and BLASER 2.0, with no MOS, naturalness, speaker-similarity, latency or human evaluation. The target side is English only, and CVSS-C targets are themselves synthetic single-speaker speech.
+  - Most baselines in Table II come from their original papers under differing settings. Only S2ST-Omni (and the Whisper-Qwen reference) are run under the paper's own protocol. No variance across runs or significance tests are reported, which matters for gains of 1 to 2 BLEU.
+  - The Japanese experiment uses about 3 h and compares only against S2ST-Omni, so it cannot show how the system ranks against other low-resource S2ST methods.
+  - The typology is hand-assigned for four languages and is coarse by design. French and Spanish share all three typological categories. It is unclear how the scheme scales to many source languages, to languages with mixed or contested profiles, or to non-English targets, where the English-directed reordering profile would need redefining.
+  caveats:
+  - Only S2ST-Omni and RosettaSpeech are marked as many-to-one models evaluated across the three directions.
+- id: '2605.30792'
+  published_date: '2026-05-29'
+  entry_date: '2026-11-29'
+  year: 2026
+  venue: arXiv
+  task:
+  - SCA
+  - evaluation
+  architecture: []
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  - infrastructure
+  current_role: active_evidence
+  method_family:
+  - speech_to_speech_translation_systems
+  claims:
+  - claim_id: in_speech_to_speech_translation_text_side_translation_quality_does
+    role: complicates
+    claim: In speech-to-speech translation, text-side translation quality does not predict how well the target speech preserves speaker identity or other speech-side attributes.
+    source: §5.1, §5.2, Table 5, Table 6
+    evidence: Qwen3-LiveTranslate leads all eight translation-quality columns but has the lowest WavLM speaker similarity of the five speech-output systems in both EN→ZH (0.2255) and ZH→EN (0.0288), while UniSS and Doubao AST 2.0 hold the top two speaker-similarity positions.
+    confidence: high
+    relevance: high
+  - claim_id: automatic_naturalness_predictors_and_asr_based_intelligibility_can_rank_speech
+    role: complicates
+    claim: Automatic naturalness predictors and ASR-based intelligibility can rank speech generation systems in opposite orders, so neither substitutes for the other.
+    source: §5.2, Table 6
+    evidence: Doubao AST 2.0 has the lowest UTMOS among speech-output systems in both directions (2.87, 3.40) and simultaneously the lowest CER/WER in both (0.0782, 0.0346).
+    confidence: high
+    relevance: medium
+  - claim_id: embedding_based_speaker_similarity_across_languages_is_confounded_by_language
+    role: complicates
+    claim: Embedding-based speaker similarity across languages is confounded by language mismatch and by whether the reference is natural or synthesized, so the choice of anchor materially changes the score.
+    source: §4.2, Table 4, Appendix A.1, Table 8
+    evidence: For the same speaker, LibriTTS vs. Qwen3-TTS resynthesis scores WavLM 0.7721 in English but 0.4556 in Chinese (Resemblyzer 0.9073 vs. 0.8462); swapping source anchors for target-language anchors moves WavLM similarity for EN→ZH outputs from 0.0195 to 0.2669 (SeamlessM4T-v2) and from 0.4516 to 0.6849 (Doubao AST 2.0).
+    confidence: high
+    relevance: low
+  - claim_id: current_speech_to_speech_translation_systems_largely_fail_to_carry
+    role: supports
+    claim: Current speech-to-speech translation systems largely fail to carry nonverbal vocal events across languages.
+    source: §5.2, Table 6
+    evidence: Across five S2ST systems and both directions, Event Content F1 stays at or below 0.1502 and Event Timing F1 at or below 0.0843, measured with CLAP detection against NonverbalTTS and SynParaSpeech event annotations.
+    confidence: high
+    relevance: high
+  - claim_id: streaming_responsiveness_and_output_duration_consistency_are_distinct_properties_of
+    role: refines
+    claim: Streaming responsiveness and output duration consistency are distinct properties of streaming speech generation and need separate measurement.
+    source: §5.3, Table 7
+    evidence: 'Doubao AST 2.0 has the lowest ATD and Custom ATD in both directions but a lower SLC 0.2 than Qwen3-LiveTranslate in both (0.2725 vs. 0.4209 EN→ZH; 0.1527 vs. 0.2670 ZH→EN), and the lowest of the three streaming speech-output systems in ZH→EN (GPT Realtime Translate: 0.4521).'
+    confidence: high
+    relevance: medium
+  limitations:
+  - Streaming APIs and offline local models differ in input regime, hardware, and output form; the paper flags that strictly matched comparisons are not possible on some dimensions.
+  - Only EN↔ZH is evaluated, so the cross-dimensional ranking patterns are not shown to generalise to other language pairs.
+  - Different datasets serve different dimensions (MSLT, LibriTTS paired set, RAVDESS / MCAE-SPPS, NonverbalTTS / SynParaSpeech), so per-system profiles combine scores from unrelated test distributions.
+  - EN→ZH speaker anchors are Qwen3-TTS syntheses rather than natural speech, which the appendix shows depresses or shifts WavLM scores; the anchor itself introduces a natural-vs-synthetic mismatch.
+  caveats:
+  - '- Speech quality (Table 6): rankings do not follow translation quality.'
+- id: '2606.00851'
+  published_date: '2026-05-30'
+  entry_date: '2026-11-29'
+  year: 2026
+  venue: arXiv
+  task:
+  - SCA
+  architecture:
+  - autoregressive-LM
+  - flow-matching
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  - infrastructure
+  current_role: active_evidence
+  method_family:
+  - native_joint_speech_text_lm
+  claims:
+  - claim_id: explicit_affect_conditioning_lets_an_end_to_end_spoken_dialogue
+    role: supports
+    claim: Explicit affect conditioning lets an end-to-end spoken dialogue model produce emotionally appropriate responses when the user's speech carries little affective evidence, a capability that prompting general speech LMs with discrete emotion labels does not reliably deliver.
+    source: §4.1, Table 1; Appendix C.2, Table 11
+    evidence: On neutral spoken queries with the target emotion supplied, the LoRA-tuned model scores 4.37 (judge) and 3.86 Emotion MOS against at most 3.64 and 3.32 for six baselines given a discrete label in the prompt; removing the VA cue drops it to 1.88, near the 1.76 base model.
+    confidence: high
+    relevance: high
+  - claim_id: fine_tuning_a_speech_lm_on_contrastive_data_that_pairs
+    role: supports
+    claim: Fine-tuning a speech LM on contrastive data that pairs one query with multiple emotion-conditioned spoken responses makes its output prosody track the target affect, particularly along the arousal dimension.
+    source: §4.2, Table 2
+    evidence: Spearman correlations between target arousal and F0 mean, F0 standard deviation, and F0 range of generated speech reach 0.40, 0.46, and 0.45, against at most 0.18, 0.14, and 0.16 for baselines; valence correlations with speaking rate and spectral centroid remain weak (0.01, 0.08).
+    confidence: high
+    relevance: medium
+  - claim_id: a_continuous_valence_arousal_interface_allows_emotion_estimates_from_heterogeneous
+    role: supports
+    claim: A continuous valence-arousal interface allows emotion estimates from heterogeneous non-speech sensors to steer spoken response generation without retraining the dialogue model, with gains that scale with sensor reliability.
+    source: §4.3, Table 3; Appendix C.7, Table 19
+    evidence: Face, text, EEG, eye-tracking, ECG, and GSR modules all raise the judge score over the no-cue condition (3.64 vs. 1.92 for offline face, 2.74 vs. 1.84 for GSR), and the ordering follows standalone classifier accuracy (64.7% text, 62.9% face, 41.7% to 48.4% physiological).
+    confidence: high
+    relevance: high
+  - claim_id: emotion_targeted_lora_fine_tuning_of_a_spoken_dialogue_model
+    role: refines
+    claim: Emotion-targeted LoRA fine-tuning of a spoken dialogue model need not degrade its general conversational quality or speech naturalness.
+    source: §4.4, Table 3
+    evidence: On 100 neutral VoiceAssistant-400K QA queries without emotion conditioning, the fine-tuned model matches or slightly exceeds base GLM-4-Voice (UTMOS 4.18 vs. 4.02, BERTScore F1 0.627 vs. 0.569, WER 5.42% vs. 5.73%); the sample is small and no significance test is reported.
+    confidence: high
+    relevance: high
+  - claim_id: empathy_evaluations_of_spoken_dialogue_models_that_rely_on_an
+    role: complicates
+    claim: Empathy evaluations of spoken dialogue models that rely on an audio LLM judge from the same model family as the data-generation pipeline may be biased toward that family's style.
+    source: §Limitations; Appendix C.4, Table 13
+    evidence: Training audio is synthesized by Qwen3-TTS from Qwen3-32B text and the main metric is a Qwen3-Omni judge; the authors flag model-family bias as a risk, and only one human study (20 raters, neutral queries) cross-checks the automated scores.
+    confidence: high
+    relevance: high
+  limitations:
+  - The VA anchor coordinates are heuristic; the authors note there is no universal mapping from emotion labels to valence-arousal across datasets, cultures, or individuals, and a single VA point cannot represent blended or rapidly shifting affect.
+  - Affect is conditioned per turn; temporal emotion tracking across a dialogue is left to future work.
+  - The human evaluation covers only the neutral-query setting with 20 raters and six queries each; perceived empathy, trust, and sincerity in spontaneous long-horizon conversation are untested.
+  - The system inherits GLM-4-Voice's tokenizer and decoder; neither speaker identity nor latency is evaluated, and the approach is demonstrated only on one backbone.
+  caveats:
+  - Qwen3-32B writes query-response pairs under emotion-specific empathetic response strategies (for example, gentle reassurance for sad users rather than emotion mirroring), and Qwen3-TTS voices them with emotion-specific style instructions.
+- id: '2606.03241'
+  published_date: '2026-06-02'
+  entry_date: '2026-11-29'
+  year: 2026
+  venue: arXiv
+  task:
+  - SCA
+  - evaluation
+  architecture: []
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  - infrastructure
+  current_role: active_evidence
+  method_family:
+  - speech_to_speech_translation_systems
+  - cascade_pipeline_systems
+  claims:
+  - claim_id: automatic_mos_predictors_are_poor_proxies_for_listener_perceived_quality
+    role: complicates
+    claim: Automatic MOS predictors are poor proxies for listener-perceived quality of translated speech, and can correlate negatively with emotional fidelity.
+    source: §6, §F.4, Table 12
+    evidence: UTMOS and NISQA-MOS have near-zero or negative system-level correlations with human ratings in the dubbing, podcast and medical domains. NISQA-MOS reaches ρ = -0.90 against dubbing emotional match, and no MOS predictor appears among the top-10 metrics by average |ρ|.
+    confidence: high
+    relevance: low
+  - claim_id: in_speech_to_speech_translation_cascades_with_a_dedicated_voice
+    role: supports
+    claim: In speech-to-speech translation, cascades with a dedicated voice-cloning TTS stage preserve source speaker identity better than current end-to-end models, while end-to-end models produce more natural-sounding speech.
+    source: §5 RQ3, §E.5, Table 7
+    evidence: On FLEURS X→EN, the S2TT+TTS cascade reaches speaker similarity 0.915 vs. 0.606 to 0.663 for the end-to-end models. Qwen3-Omni leads on UTMOS (3.591) and EN→X NISQA-MOS (4.321) over both cascades.
+    confidence: high
+    relevance: high
+  - claim_id: translation_accuracy_metrics_alone_barely_separate_s2st_architectures_so_single
+    role: complicates
+    claim: Translation-accuracy metrics alone barely separate S2ST architectures, so single-metric rankings hide large differences in voice, naturalness and timing.
+    source: §5 RQ3, Table 7
+    evidence: COMET-DA (text) on FLEURS X→EN spans 0.833 to 0.880 across the four representative systems. Speaker similarity spans 0.606 to 0.915, and best-vs-worst gaps exceed 30% on naturalness and speaker preservation.
+    confidence: high
+    relevance: high
+  - claim_id: the_best_automatic_metric_subset_for_speech_generation_evaluation_depends
+    role: refines
+    claim: The best automatic metric subset for speech generation evaluation depends on the target language and the deployment domain, not only on the task.
+    source: §5 RQ2, Table 2; §6, §F.5
+    evidence: Correlation filtering selects UTMOS for English targets but NISQA-MOS for non-English targets, and TER vs. ChrF++ for text quality. In the human study, the strongest predictors are translation metrics for medical and podcasts, timing and prosody metrics for dubbing, and isometry metrics for podcast naturalness.
+    confidence: high
+    relevance: medium
+  - claim_id: on_read_speech_corpora_speaker_and_prosody_metrics_vary_together
+    role: complicates
+    claim: On read-speech corpora, speaker and prosody metrics vary together so strongly that they look redundant, and this redundancy partly disappears on spontaneous, emotional speech.
+    source: §5 RQ1, §E.3, Table 5
+    evidence: The speaker-prosody cluster has mean |ρ| > 0.85 on FLEURS and CVSS but about 0.75 on MELD-ST. F0 and energy contour similarity correlate -0.70 with speaker similarity in EN→JA.
+    confidence: high
+    relevance: medium
+  limitations:
+  - Noisy source audio. Speaker and prosody metrics compare outputs against the noisy source, which can penalize systems that denoise.
+  - Offline only. No latency is measured, so streaming and simultaneous systems are out of scope.
+  - Every metric-human correlation is computed over only 4-5 systems per domain and direction. The authors state that these ρ values should be read as indicative rather than statistically confirmed (§F.4). Headline values such as ρ = 1.00 or -1.00 therefore rest on very few points, even with bootstrap confidence intervals.
+  - Read speech only in the large-scale benchmark. FLEURS and CVSS may suppress prosodic and emotional variation (§Limitations).
+  caveats:
+  - The rest of the top ten are isometry, prosody and translation metrics.
+- id: '2502.14145'
+  published_date: '2026-06-03'
+  entry_date: '2026-11-29'
+  year: 2026
+  venue: arXiv
+  task:
+  - SCA
+  architecture:
+  - autoregressive-LM
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - acceleration_evidence
+  current_role: active_evidence
+  method_family:
+  - native_joint_speech_text_lm
+  - full_duplex_dual_stream_architectures
+  - cascade_pipeline_systems
+  - explicit_dialogue_state_control_agents
+  claims:
+  - claim_id: in_cascaded_full_duplex_dialogue_semantic_analysis_of_transcribed_partial
+    role: supports
+    claim: In cascaded full-duplex dialogue, semantic analysis of transcribed partial queries reduces premature responses compared with silence-duration endpointing alone.
+    source: §4.3, Table 3
+    evidence: On real recordings with instructed hesitations, a silence-threshold acoustic VAD answers every incomplete query (132 to 532 cases depending on threshold); adding the fine-tuned 0.5B semantic VAD raises accuracy to 0.935 to 0.971 across 300 to 1800 ms thresholds.
+    confidence: high
+    relevance: high
+  - claim_id: distinguishing_genuine_interruptions_from_backchannels_during_system_speech_is_easier
+    role: refines
+    claim: Distinguishing genuine interruptions from backchannels during system speech is easier for a text-based turn-taking model than detecting whether a user's query is complete.
+    source: §4.2, Table 1
+    evidence: On the synthetic test set, Continue-Speaking and Start-Listening reach F1 1.000 and 0.999, while Continue-Listening and Start-Speaking reach F1 0.956 and 0.959, with 74 of 1,000 incomplete queries classified as complete; the authors attribute this to query completeness depending on speaking style and linguistic nuance.
+    confidence: high
+    relevance: medium
+  - claim_id: turn_taking_models_trained_and_tested_on_llm_generated_synthetic
+    role: complicates
+    claim: Turn-taking models trained and tested on LLM-generated synthetic dialogue overstate performance relative to real spoken interaction.
+    source: §4.2, §4.3, Tables 1 and 3
+    evidence: Continue-Listening F1 is 0.956 on the synthetic test set but 0.880 to 0.920 on internal real recordings, where ASR errors also introduce mispredictions.
+    confidence: high
+    relevance: high
+  - claim_id: training_turn_taking_models_on_interaction_heavy_synthetic_data_requires
+    role: complicates
+    claim: Training turn-taking models on interaction-heavy synthetic data requires balancing scenario proportions to avoid overfitting.
+    source: §3.4
+    evidence: Training sets with over 50% or exclusively real/fake interruptions or incomplete queries overfit and degrade performance, and uninterrupted dialogues are added to preserve base-model behaviour.
+    confidence: high
+    relevance: medium
+  limitations:
+  - The main evaluation uses synthetic text dialogues produced by the same generation pipeline as the training data, and the baseline comparison (Table 2) quotes numbers from other papers on different test sets; neither establishes performance on real full-duplex speech. The claimed computational savings are never measured.
+  - The real-recording test (Table 3) covers only query completion; barge-in handling (real versus fake interruptions) is evaluated only on synthetic text.
+  - No latency figures are given for the DM, the ASR-to-DM loop, or time to response; the authors list system delay as future work (§5).
+  - The DM sees only ASR text, so prosodic and acoustic turn-taking cues are ignored beyond the acoustic VAD's silence threshold, and ASR errors propagate directly into turn decisions.
+  caveats:
+  - Table 2 places these numbers next to figures reported by Duplex Conversation and RTTL-DG in their own papers.
+- id: '2606.06559'
+  published_date: '2026-06-04'
+  entry_date: '2026-11-29'
+  year: 2026
+  venue: arXiv
+  task:
+  - SCA
+  architecture:
+  - autoregressive-LM
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - acceleration_evidence
+  - control_evidence
+  current_role: active_evidence
+  method_family:
+  - native_joint_speech_text_lm
+  - full_duplex_dual_stream_architectures
+  claims:
+  - claim_id: acoustic_interference_in_the_user_channel_degrades_not_only_response
+    role: supports
+    claim: Acoustic interference in the user channel degrades not only response content but also turn-taking reliability in end-to-end full-duplex speech LMs.
+    source: §4.3, Tables 1 and 2
+    evidence: A model trained on clean speech reaches RSR of 6.2% and BLEU 0.66 on MS MARCO with interfering speakers, and RSR 13.9% on InstructS2S-200K; augmentation-trained models still miss 30.8% of responses in multi-turn dialogue with interfering speakers.
+    confidence: high
+    relevance: high
+  - claim_id: frame_level_speaker_aware_gating_of_user_audio_before_llm
+    role: supports
+    claim: Frame-level, speaker-aware gating of user audio before LLM fusion improves the robustness of full-duplex dialogue models to interfering speakers beyond what interference augmentation alone achieves.
+    source: §2.2, §4.3, Tables 1 and 2
+    evidence: Against the same architecture trained with the same augmentation, the gate raises multi-turn BLEU from 9.64 to 13.76 and RSR from 69.2% to 91.0%, and lowers response latency from 0.97 s to 0.82 s; it also improves BLEU, sBERT and RSR in all six single-turn test conditions.
+    confidence: high
+    relevance: high
+  - claim_id: interference_robustness_gains_in_full_duplex_dialogue_are_larger_for
+    role: refines
+    claim: Interference robustness gains in full-duplex dialogue are larger for multi-turn interaction than for single-turn QA, and shrink when competing speech is combined with background noise.
+    source: §4.3, Tables 1 and 2
+    evidence: The RSR gain over augmentation is +2.6 points on single-turn MS MARCO (ALL, interfering speakers) but +21.8 points on multi-turn InstructS2S-200K; on InstructS2S-200K, adding background noise reduces the BLEU gain from +4.12 to +1.51 and the RSR gain from +21.8 to +13.2 points.
+    confidence: high
+    relevance: high
+  - claim_id: barge_in_stop_behaviour_in_simulated_full_duplex_training_can
+    role: complicates
+    claim: Barge-in stop behaviour in simulated full-duplex training can saturate under augmentation, leaving little headroom for input-robustness methods to show gains on interruption handling.
+    source: §4.3, Table 2
+    evidence: The augmentation-only baseline already reaches SSR of 99.0% and 99.6% with SL of 0.74 s, and the gate changes these by at most 0.8 points and 0.01 s.
+    confidence: high
+    relevance: high
+  limitations:
+  - No external baselines. The paper does not compare against other full-duplex systems or against a cascaded target-speaker extraction front-end, which is the most obvious alternative.
+  - Evaluation is fully automatic. Response quality is ASR-transcript BLEU and sBERT against references, and turn-taking timing comes from VAD; there is no human evaluation, no assessment of output speech quality, and no significance testing.
+  - All results come from simulated interference (MUSAN speech and noise mixed at controlled SNRs, synthetic CosyVoice 2 user speech for MS MARCO), compared only against ablations of the authors' own model, and no clean-condition test results are reported, so it is unknown whether the gate costs anything on clean input or holds up on real recorded multi-talker audio.
+  - Target-speaker enrollment is under-specified. The gate depends on an ECAPA-TDNN target-speaker embedding, but the paper does not say where the enrollment audio comes from at test time, and speakers from different conversations are simply assumed to be distinct identities. Robustness to enrollment mismatch or a target speaker resembling an interferer is not tested.
+  caveats:
+  - MS MARCO QA pairs are voiced with CosyVoice 2 for single-turn spoken QA, and InstructS2S-200K supplies multi-turn dialogue.
+- id: '2606.14528'
+  published_date: '2026-06-12'
+  entry_date: '2026-11-29'
+  year: 2026
+  venue: arXiv
+  task:
+  - SCA
+  architecture:
+  - autoregressive-LM
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - acceleration_evidence
+  current_role: active_evidence
+  method_family:
+  - native_joint_speech_text_lm
+  - full_duplex_dual_stream_architectures
+  - explicit_dialogue_state_control_agents
+  claims:
+  - claim_id: full_duplex_turn_taking_and_interruption_can_be_learned_by
+    role: supports
+    claim: Full-duplex turn-taking and interruption can be learned by a single autoregressive speech LM as ordinary next-token prediction over in-vocabulary dialogue-state tokens, without an external VAD or a dedicated turn-taking module.
+    source: §2.1, §4.3, Table 2
+    evidence: Four state tokens in a block-interleaved text channel on top of an unmodified GLM-4-Voice backbone reach 92.0% turn-taking success within 3 s and 100% interruption success within 2 s on InstructS2S-Eval, versus 71.9% and 81.9% for Moshi.
+    confidence: high
+    relevance: high
+  - claim_id: converting_a_turn_based_speech_lm_to_full_duplex_operation
+    role: supports
+    claim: Converting a turn-based speech LM to full-duplex operation through fine-tuning on interleaved dialogue data need not degrade its response content quality.
+    source: §4.4, Table 5
+    evidence: Against a turn-based SFT model on the same data and backbone, the duplex model scores 44.3 vs 45.3 on Llama Questions, 18.0 vs 15.9 on Web Questions and 3.23 vs 3.16 on Alpaca-Eval S2S.
+    confidence: high
+    relevance: high
+  - claim_id: when_dialogue_state_tokens_are_heavily_imbalanced_in_a_duplex
+    role: refines
+    claim: When dialogue-state tokens are heavily imbalanced in a duplex training sequence, uniform cross-entropy drives the model toward permanent silence, so rare turn-taking tokens need explicit loss reweighting.
+    source: §4.4, Table 3
+    evidence: Uniform weights give 60.3% turn-taking success; reducing the [SILENCE] weight to 0.1 gives 82.4%, raising the role-token weight to 10 alone gives 73.9%, and both together give 88.9%.
+    confidence: high
+    relevance: medium
+  - claim_id: preference_optimization_over_pairs_that_differ_only_in_response_timing
+    role: supports
+    claim: Preference optimization over pairs that differ only in response timing improves the timing behaviour of a spoken dialogue model while preserving or improving response content.
+    source: §3, §4.3, Tables 1 and 2
+    evidence: DPO with timing-perturbed negatives lowers interruption overlap from 1.51 s to 1.10 s and raises ISR@2s from 91.4% to 100%, while the speech-response score rises from 3.23 to 3.39 and spoken-QA accuracy from 44.3/18.0 to 46.0/18.1.
+    confidence: high
+    relevance: high
+  - claim_id: block_based_duplex_layouts_trade_response_latency_against_the_text
+    role: complicates
+    claim: Block-based duplex layouts trade response latency against the text budget available per block, setting a floor on how quickly the model can respond.
+    source: §2.1, §Limitations
+    evidence: With N = 10 the block spans 0.8 s, which caps minimum response latency at 0.8 s; smaller blocks leave too few text slots and produce jittery turn-taking, and no systematic sweep over N is reported.
+    confidence: high
+    relevance: medium
+  limitations:
+  - The block size is fixed at N = 10 (0.8 s granularity) and not swept, so the latency/quality trade-off and the conjectured benefit of contiguous text over per-token interleaving remain unverified.
+  - Backchannels, multi-party conversation and emotion-aware turn-taking are not addressed; the training data contains only clean turn-taking and interruption scenarios with fixed or uniformly sampled gaps.
+  - Absolute end-to-end latency (for example, time from user end to first audio) is not reported beyond threshold success rates.
+  - All training and evaluation audio is synthesized (described by the authors as single-speaker, near-field and noise-free), the only external baseline is Moshi, and every quality score is automatic (Whisper transcription plus GPT-4o judging) with no human listening test. Robustness to real conversational audio with noise, reverberation and competing speakers is untested.
+  caveats:
+  - DPO negatives stretch the response gap to 2 to 5 s or the interruption reaction delay to 3 to 5 s.
+- id: '2606.19453'
+  published_date: '2026-06-17'
+  entry_date: '2026-11-29'
+  year: 2026
+  venue: arXiv
+  task:
+  - SCA
+  architecture: []
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - acceleration_evidence
+  current_role: active_evidence
+  method_family:
+  - full_duplex_dual_stream_architectures
+  - cascade_pipeline_systems
+  claims:
+  - claim_id: full_duplex_capability_in_spoken_dialogue_systems_is_better_described
+    role: refines
+    claim: Full-duplex capability in spoken dialogue systems is better described by where the turn-taking decision is made in the model stack and which interaction types are handled than by a binary cascaded versus end-to-end label.
+    source: not specified
+    evidence: The L0-L3 audit places systems claiming full-duplex at the module level (FireRedChat, FlexDuo, SoulX-Duplug), the hidden-state level (MinMo, Freeze-Omni), and the token level (Moshi, OmniFlatten, SyncLLM, and others). It assigns each layer a different set of reachable states; for example, DUAL is effectively unreachable at L0 and only limited at L1 (§4.2, Table 2).
+    confidence: medium
+    relevance: high
+  - claim_id: architectural_capacity_for_overlapping_speech_does_not_guarantee_demonstrated_full
+    role: complicates
+    claim: Architectural capacity for overlapping speech does not guarantee demonstrated full-duplex behaviour, because training-data coverage of interaction types limits what a trained system realises.
+    source: not specified
+    evidence: Token-level systems that are all architecturally able to reach overlap states differ in the backchannel and concurrent-speech capabilities they claim. The survey attributes this to post-training data (Moshi's Fisher fine-tuning, MinMo's 4,000-hour dialogue mix) but acknowledges that the coverage matrix comes from self-reported claims and that no data-removal ablation exists (§7, §8.3, Table 1).
+    confidence: medium
+    relevance: high
+  - claim_id: public_two_channel_conversational_corpora_under_represent_sustained_concurrent_speech
+    role: complicates
+    claim: Public two-channel conversational corpora under-represent sustained concurrent speech and third-party speech, which limits open training for these full-duplex behaviours.
+    source: not specified
+    evidence: The corpus-by-cell matrix finds no representation of sustained concurrent speech in Fisher, CANDOR, MagicData-RAMC, Easy Turn, or HumDial Track 2, and third-party speech only partially in HumDial Track 2. The survey estimates the public pool at about 5k hours, mostly English telephone audio (§7.2, §7.5, Tables 5-6).
+    confidence: medium
+    relevance: high
+  - claim_id: full_duplex_benchmarks_over_test_standard_turns_and_barge_in
+    role: complicates
+    claim: Full-duplex benchmarks over-test standard turns and barge-in and lack causal-influence probes, so stop-latency scores can reward systems that do not integrate user audio mid-turn.
+    source: not specified
+    evidence: Every benchmark in the audit covers standard turns and barge-in, only FDB v2 partially probes sustained concurrent speech, and none tests whether mid-turn behaviour actually responds to user audio. The survey argues that chunk-alternating designs such as SyncLLM can do well on stop latency without passing such a test (§8.2, §8.4, Table 7).
+    confidence: medium
+    relevance: high
+  - claim_id: telling_a_user_backchannel_apart_from_a_floor_claiming_interruption
+    role: refines
+    claim: Telling a user backchannel apart from a floor-claiming interruption during system speech requires classifying the user's intent, not just detecting voice activity.
+    source: not specified
+    evidence: The state machine sends both cases through the same SPEAK → DUAL transition and separates them only by intent (continue versus yield). The survey describes a half-duplex system as treating every overlap as a handoff, and describes energy-based VAD as breaking off system speech mid-clause (§5.4, §6.3, Table 4).
+    confidence: medium
+    relevance: medium
+  limitations:
+  - The per-system and cell-coverage audits rely on each paper's self-reported capabilities rather than independent reproductions, and several industrial systems are closed-source. Coverage marks in Tables 1, 6, and 7 are therefore the authors' interpretations, not measured behaviour (§Limitations, Table 1).
+  - The frameworks are calibrated on existing L0-L2 systems. The L3 hypotheses are provisional, and the authors expect the ontology and state machine to need extending if L3 systems bring new interaction patterns (§Limitations, §6.6).
+  - The data-bottleneck thesis is stated as conditional on the current, mostly static evaluation regime. The authors themselves note that adaptive multi-turn evaluation could expose reasoning-related gaps that more data would not close (§7.7).
+  - Industrial training corpora are largely undisclosed, so the survey cannot quantitatively compare public and proprietary data, and the open-source versus industrial gap it describes stays unmeasured (§7.3).
+  caveats:
+  - The authors argue that, across L0-L2, training-data cell coverage rather than architecture sets the ceiling on demonstrated full-duplex behaviour.
+- id: '2606.25529'
+  published_date: '2026-06-24'
+  entry_date: '2026-11-29'
+  year: 2026
+  venue: arXiv
+  task:
+  - SCA
+  - evaluation
+  architecture: []
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  - infrastructure
+  current_role: active_evidence
+  method_family:
+  - speech_to_speech_translation_systems
+  - cascade_pipeline_systems
+  claims:
+  - claim_id: current_speech_to_speech_translation_systems_preserve_lexical_content_much
+    role: supports
+    claim: Current speech-to-speech translation systems preserve lexical content much better than expressive attributes such as emotion and nonverbal vocalizations.
+    source: §4.2, Tables 2-4
+    evidence: Cascades reach up to 41.59 BLEU (zh→en) and 59.73 (en→zh), while the highest emotion score across all systems is 3.82/5 and the highest NV score 2.31/5; text-stage BLEU is close to speech-stage BLEU, locating the loss in expressive rather than semantic transfer.
+    confidence: high
+    relevance: high
+  - claim_id: generating_text_style_instructions_for_an_instruction_controllable_tts_stage
+    role: complicates
+    claim: Generating text style instructions for an instruction-controllable TTS stage does not recover source emotion in cascaded speech translation.
+    source: §4.2, Tables 2-3
+    evidence: With and without instructions, the Three-Stage and Two-Stage cascades score 1.67-1.73 on emotion in both directions, while end-to-end systems that operate on speech score 3.10-3.82.
+    confidence: high
+    relevance: high
+  - claim_id: nonverbal_vocalizations_transfer_better_when_represented_as_explicit_discrete_events
+    role: refines
+    claim: Nonverbal vocalizations transfer better when represented as explicit discrete events in an intermediate text than when left implicit in end-to-end speech generation, though absolute preservation remains low.
+    source: §4.2, Tables 2-3
+    evidence: Cascades that insert NV markers before TTS reach 2.31 (zh→en) and 2.21 (en→zh), while end-to-end systems score at most 1.58, including Step-Audio 2 when prompted to preserve NVs.
+    confidence: high
+    relevance: high
+  - claim_id: reference_free_llm_judging_of_paralinguistic_preservation_aligns_with_human
+    role: supports
+    claim: Reference-free LLM judging of paralinguistic preservation aligns with human listeners when the speech is first reduced to short structured attribute descriptions, but not when the judge compares raw audio or long captions directly.
+    source: §4.3, Table 5
+    evidence: The summary-based judge reaches significant Spearman correlation with human scores on emotion (0.515), style (0.427), and NVs (0.518), while audio-based direct scoring and caption-based scoring show no significant correlation on any dimension (ρ from -0.009 to 0.193).
+    confidence: high
+    relevance: medium
+  - claim_id: close_duration_alignment_between_source_and_translated_speech_requires_an
+    role: supports
+    claim: Close duration alignment between source and translated speech requires an explicit duration-control mechanism.
+    source: §4.2, Tables 2-3
+    evidence: UniSS, which models duration explicitly, reaches SLC-0.2 of 0.915 and 0.980, versus at most 0.614 and 0.659 for all other systems.
+    confidence: high
+    relevance: low
+  limitations:
+  - Prosody beyond emotion and style (for example emphasis or speaking rate) is not scored, and no naturalness or audio-quality metric (MOS, UTMOS) is reported for system outputs.
+  - The expressiveness scores are produced by a chain of models (Qwen3-Omni-Captioner, Qwen3-30B-A3B summarizer and judge, BEATs NV detector), and the benchmark's reference annotations come from the same chain. The judge's agreement with humans is significant but moderate (ρ 0.43-0.52, with higher MAE than human-human), and systems that share components with the pipeline (the cascades use Qwen3-ASR, Qwen-family LLMs, and in the Three-Stage case the same BEATs NV detector) may be favoured in ways the paper does not test.
+  - Coverage is Chinese↔English only; the authors describe the pipeline as language-agnostic but do not demonstrate other pairs (§Limitations, §I.2).
+  - Scenario style is the most subjective dimension and has the weakest judge correlation; the authors note room for improvement (§Limitations, Table 5).
+  caveats:
+  - Translation fidelity is strong, especially for cascades.
+- id: '2606.30944'
+  published_date: '2026-06-29'
+  entry_date: '2026-11-29'
+  year: 2026
+  venue: arXiv
+  task:
+  - SCA
+  architecture:
+  - autoregressive-LM
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - acceleration_evidence
+  current_role: active_evidence
+  method_family:
+  - native_joint_speech_text_lm
+  - modular_gated_streaming_tts_decoder
+  claims:
+  - claim_id: keeping_a_speech_to_text_llm_backbone_frozen_and_training
+    role: supports
+    claim: Keeping a speech-to-text LLM backbone frozen and training only a separate speech-output branch preserves its speech understanding and reasoning, whereas adapting the backbone for speech output degrades them.
+    source: §IV-B, §IV-C, Table II, Table III
+    evidence: PRIME-Speech's S2T scores match the frozen Phi-4-MM backbone within about one point across translation, spoken QA, and BigBench-Audio, while LoRA variants trained on the same data drop BigBench-Audio S2T from 66.3 to 53.75 and 52.96 and LLaMA-QA S2T from 79.00 to about 70.
+    confidence: high
+    relevance: medium
+  - claim_id: a_speech_decoder_driven_by_an_llm_s_intermediate_hidden
+    role: supports
+    claim: A speech decoder driven by an LLM's intermediate hidden states in step-by-step synchronization with text decoding can render the LLM's responses with low word error, without forced alignment or waiting for completed text.
+    source: §II-C, §IV-B, Table II
+    evidence: With its post-decoder fed middle-layer states and the previous text and audio tokens at every update, PRIME-Speech reaches rendering WER 3.33 on UltraEval-Audio and 3.34 on the multi-turn set, the lowest among the compared systems, while its multi-turn S2S accuracy (79.33) stays close to its S2T accuracy (80.45).
+    confidence: high
+    relevance: medium
+  - claim_id: in_multi_turn_spoken_dialogue_the_text_side_context_and
+    role: refines
+    claim: 'In multi-turn spoken dialogue, the text-side context and the acoustic-side context of a speech LM need different memory policies: dialogue semantics should persist across turns while acoustic generation state should be reset per response.'
+    source: §IV-C, Table IV
+    evidence: Accumulating text KV cache while resetting audio KV cache and positions per turn keeps WER below 4% in every turn bucket; carrying audio cache across turns raises WER to 65.57 at turn 3 and 143.27 at turn 5+, with S2S accuracy falling to 0.00.
+    confidence: high
+    relevance: high
+  - claim_id: predicting_several_codec_tokens_per_autoregressive_step_can_cut_first
+    role: supports
+    claim: Predicting several codec tokens per autoregressive step can cut first-audio latency and real-time factor several-fold with little loss in spoken task quality.
+    source: §IV-D, Table III, Table V
+    evidence: Raising the MTP horizon from 1 to 4 lowers the effective codec rate from 25 Hz to 6.25 Hz, TTFA from 1.07 s to 0.39 s, and RTF from 1.088 to 0.296, with BigBench-Audio S2S 63.86 vs. 63.38 and multi-turn S2S unchanged at 79.33.
+    confidence: high
+    relevance: high
+  - claim_id: larger_multi_token_horizons_do_not_reduce_rendering_errors_uniformly
+    role: complicates
+    claim: Larger multi-token horizons do not reduce rendering errors uniformly across tasks, so the latency gain can come with task-specific intelligibility costs.
+    source: §IV-C, Table III
+    evidence: At k = 4 FLEURS rendering WER rises to 2.19 from 1.45 (k = 1) and 1.52 (k = 2), and multi-turn WER is 3.34 vs. 2.07 at k = 2, even though UltraEval-Audio WER is lower than at k = 1.
+    confidence: high
+    relevance: medium
+  limitations:
+  - The multi-turn set is small and in-house (28 conversations, 179 turns), and the S2ST synthetic data (about 10k hours) is also in-house.
+  - WER is computed against each system's own text response, so it measures self-consistency of rendering, not correctness; task scores carry the correctness signal.
+  - The heavy 2B post-decoder makes the single-token configuration slower than real time (RTF 1.088 at k = 1); real-time operation depends on MTP, and lightweight-talker designs such as VocalNet remain faster in raw throughput.
+  - The comparison with public systems mixes different backbones, data, and sizes (Qwen3-Omni is 30B), which the authors acknowledge; the controlled evidence is the Backbone-LLM and LoRA comparisons.
+  caveats:
+  - PRIME-Speech has the highest S2S score among systems with S2S results on FLEURS ASR-BLEU (33.24 vs.
 claim_clusters:
 - id: cascade_outperforms_e2e_on_benchmarks
-  claim: Cascaded ASR+LLM+TTS pipelines currently achieve stronger performance than end-to-end speech-to-speech
-    systems on general spoken-instruction-following and reasoning benchmarks, though the gap is narrowing with backbone
-    LLM quality and is concentrated in semantic/task accuracy rather than paralinguistic fidelity.
+  claim: Cascaded ASR+LLM+TTS pipelines currently achieve stronger performance than end-to-end speech-to-speech systems on general spoken-instruction-following and reasoning benchmarks, though the gap is narrowing with backbone LLM quality and is concentrated in semantic/task accuracy rather than paralinguistic fidelity.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -9241,6 +10853,8 @@ claim_clusters:
   - '2601.20230'
   - 2026.loreslm-1.54
   - '2603.05413'
+  - '2605.16026'
+  - '2606.03241'
   contradicting_papers: []
   refining_papers:
   - interspeech-2025-0874
@@ -9252,19 +10866,16 @@ claim_clusters:
   - '2512.18706'
   - '2601.16023'
   - '2603.16924'
+  - '2605.16026'
+  - '2606.25529'
   caveats:
-  - The ESPnet-SDS comparison (2025.naacl-demo.21) is explicitly flagged by its own authors as not strictly fair
-    (different inputs across systems), so it should be read as corroborating rather than independently decisive.
-  - The two survey entries (2411.13577, 2504.08528) synthesize the same underlying literature rather than contributing
-    independent new evidence; counted here as refining/contextual support, not primary evidence.
-  - 'The gap is not uniform: WildSpeech-Bench (2506.21875) and VERA (2509.26542) both find it re-emerges specifically
-    on paralinguistic understanding and reasoning depth rather than general conversational quality.'
-  last_reviewed: '2026-11-11'
+  - The ESPnet-SDS comparison (2025.naacl-demo.21) is explicitly flagged by its own authors as not strictly fair (different inputs across systems), so it should be read as corroborating rather than independently decisive.
+  - The two survey entries (2411.13577, 2504.08528) synthesize the same underlying literature rather than contributing independent new evidence; counted here as refining/contextual support, not primary evidence.
+  - 'The gap is not uniform: WildSpeech-Bench (2506.21875) and VERA (2509.26542) both find it re-emerges specifically on paralinguistic understanding and reasoning depth rather than general conversational quality.'
+  - Q2 2026 adds 4 concept-relevant claims across 3 papers; interaction, language, architecture, and evaluation differences still limit a shared effect size.
+  last_reviewed: '2026-11-29'
 - id: staged_pretraining_effect_on_instruction_following
-  claim: 'Whether staged, modality-specific (ASR/TTS) pretraining before joint spoken-dialogue fine-tuning helps
-    or harms an end-to-end speech LM''s instruction-following ability is unresolved: some systems find single-stage
-    training directly on dialogue data outperforms staged pretraining, while others find staged pretraining necessary
-    to reduce intelligence and instruction-following degradation.'
+  claim: 'Whether staged, modality-specific (ASR/TTS) pretraining before joint spoken-dialogue fine-tuning helps or harms an end-to-end speech LM''s instruction-following ability is unresolved: some systems find single-stage training directly on dialogue data outperforms staged pretraining, while others find staged pretraining necessary to reduce intelligence and instruction-following degradation.'
   status: contested
   confidence: medium
   supporting_papers:
@@ -9280,25 +10891,13 @@ claim_clusters:
   - '2602.04683'
   - '2603.09627'
   caveats:
-  - SLAM-Omni's two paper entries (2412.15649, arXiv preprint, and 2025.findings-acl.115, ACL Findings camera-ready)
-    are the same underlying work; they are counted as one independent data point against this cluster, not two,
-    per the arXiv-full-version-dedup precedent.
-  - 'The tension is confounded by model scale (SLAM-Omni: 0.5B Qwen2 backbone; Baichuan-Audio: 7B backbone) and
-    by differing training regimes (single-stage dialogue-only fine-tuning vs. frozen-then-joint staged pretraining),
-    so the disagreement may partly reflect scale-dependent effects rather than a clean contradiction. Flagged in
-    reassessment_queue pending a scale-matched ablation.'
-  - Mini-Omni2 (2410.11190) and Freeze-Omni (2411.00774) both find staged or frozen-LLM training preserves capability,
-    broadly consistent with Baichuan-Audio's side of the tension, but their claims are about general text-capability
-    forgetting rather than instruction-following specifically, so they are listed as refining context rather than
-    primary support.
-  - The Q4 text-free system (2510.00499) adds a same-scale frozen-pretraining ablation that preserves text benchmarks,
-    but it does not directly compare dialogue-only single-stage training under the instruction-following endpoint
-    required by the reassessment trigger.
+  - SLAM-Omni's two paper entries (2412.15649, arXiv preprint, and 2025.findings-acl.115, ACL Findings camera-ready) are the same underlying work; they are counted as one independent data point against this cluster, not two, per the arXiv-full-version-dedup precedent.
+  - 'The tension is confounded by model scale (SLAM-Omni: 0.5B Qwen2 backbone; Baichuan-Audio: 7B backbone) and by differing training regimes (single-stage dialogue-only fine-tuning vs. frozen-then-joint staged pretraining), so the disagreement may partly reflect scale-dependent effects rather than a clean contradiction. Flagged in reassessment_queue pending a scale-matched ablation.'
+  - Mini-Omni2 (2410.11190) and Freeze-Omni (2411.00774) both find staged or frozen-LLM training preserves capability, broadly consistent with Baichuan-Audio's side of the tension, but their claims are about general text-capability forgetting rather than instruction-following specifically, so they are listed as refining context rather than primary support.
+  - The Q4 text-free system (2510.00499) adds a same-scale frozen-pretraining ablation that preserves text benchmarks, but it does not directly compare dialogue-only single-stage training under the instruction-following endpoint required by the reassessment trigger.
   last_reviewed: '2026-11-11'
 - id: full_duplex_responsiveness_floorholding_tradeoff
-  claim: Full-duplex spoken dialogue systems face an inherent trade-off between fast, low-latency responsiveness/interruption
-    handling and semantic coherence or floor-holding robustness; no current system achieves strong performance on
-    both simultaneously across interaction scenarios.
+  claim: Full-duplex spoken dialogue systems face an inherent trade-off between fast, low-latency responsiveness/interruption handling and semantic coherence or floor-holding robustness; no current system achieves strong performance on both simultaneously across interaction scenarios.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -9326,20 +10925,30 @@ claim_clusters:
   - '2602.09823'
   - '2603.14877'
   - '2603.24144'
+  - '2604.16456'
+  - '2604.10065'
+  - '2606.06559'
+  - '2606.14528'
   contradicting_papers: []
   refining_papers:
   - '2601.19952'
   - '2602.23266'
   - '2603.14877'
+  - '2604.10065'
+  - '2604.21406'
+  - '2604.27393'
+  - '2605.10199'
+  - '2605.30792'
+  - '2502.14145'
+  - '2606.06559'
+  - '2606.14528'
+  - '2606.19453'
   caveats:
-  - Full-Duplex-Bench (2503.04721) and Full-Duplex-Bench v1.5 (2507.23159) are the same authors' original and follow-up
-    benchmark; treated here as two data points because v1.5 adds a genuinely new prosodic-adaptation dimension,
-    but the underlying system pool overlaps substantially.
-  last_reviewed: '2026-11-11'
+  - Full-Duplex-Bench (2503.04721) and Full-Duplex-Bench v1.5 (2507.23159) are the same authors' original and follow-up benchmark; treated here as two data points because v1.5 adds a genuinely new prosodic-adaptation dimension, but the underlying system pool overlaps substantially.
+  - Q2 2026 adds 21 concept-relevant claims across 10 papers; interaction, language, architecture, and evaluation differences still limit a shared effect size.
+  last_reviewed: '2026-11-29'
 - id: full_duplex_backchannel_interruption_unsolved
-  claim: Backchannel generation and robust interruption handling remain largely unsolved in current full-duplex
-    spoken dialogue systems, with most systems showing near-zero or poorly-timed backchannel behavior and degraded
-    turn-taking accuracy under realistic conditions.
+  claim: Backchannel generation and robust interruption handling remain largely unsolved in current full-duplex spoken dialogue systems, with most systems showing near-zero or poorly-timed backchannel behavior and degraded turn-taking accuracy under realistic conditions.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -9357,6 +10966,7 @@ claim_clusters:
   - '2603.14877'
   - '2603.24144'
   - '2603.25750'
+  - '2604.21406'
   contradicting_papers: []
   refining_papers:
   - '2510.02066'
@@ -9364,14 +10974,18 @@ claim_clusters:
   - '2511.11124'
   - '2603.09180'
   - '2603.24144'
+  - '2604.10065'
+  - '2604.21406'
+  - '2605.10199'
+  - '2502.14145'
+  - '2606.06559'
+  - '2606.19453'
   caveats:
-  - OmniFlatten's contribution here (2410.17799) is a caveat on its own headline result (user turn-taking accuracy
-    below 55% at the harder evaluation point), not a dedicated turn-taking study.
-  last_reviewed: '2026-11-11'
+  - OmniFlatten's contribution here (2410.17799) is a caveat on its own headline result (user turn-taking accuracy below 55% at the harder evaluation point), not a dedicated turn-taking study.
+  - Q2 2026 adds 9 concept-relevant claims across 6 papers; interaction, language, architecture, and evaluation differences still limit a shared effect size.
+  last_reviewed: '2026-11-29'
 - id: commercial_vs_opensource_duplex_gap
-  claim: Commercial/closed-source full-duplex and spoken dialogue systems currently show better-calibrated turn-taking,
-    lower paralinguistic decision bias, and more topically coherent interruption handling than open-source research
-    systems.
+  claim: Commercial/closed-source full-duplex and spoken dialogue systems currently show better-calibrated turn-taking, lower paralinguistic decision bias, and more topically coherent interruption handling than open-source research systems.
   status: strongly_supported
   confidence: medium
   supporting_papers:
@@ -9387,12 +11001,10 @@ claim_clusters:
   contradicting_papers: []
   refining_papers: []
   caveats:
-  - None of the four papers control for training data or compute scale between commercial and open-source systems,
-    so the gap may reflect deployment-scale tuning as much as architecture.
+  - None of the four papers control for training data or compute scale between commercial and open-source systems, so the gap may reflect deployment-scale tuning as much as architecture.
   last_reviewed: '2026-11-11'
 - id: internal_interruption_detection_beats_external_vad
-  claim: Integrating interruption / turn-taking detection internally within the dialogue model (rather than relying
-    on an external VAD module) yields more robust barge-in and interruption handling.
+  claim: Integrating interruption / turn-taking detection internally within the dialogue model (rather than relying on an external VAD module) yields more robust barge-in and interruption handling.
   status: strongly_supported
   confidence: medium
   supporting_papers:
@@ -9406,6 +11018,9 @@ claim_clusters:
   - '2603.09180'
   - '2603.14877'
   - '2603.24144'
+  - '2502.14145'
+  - '2606.06559'
+  - '2606.14528'
   contradicting_papers: []
   refining_papers:
   - '2509.06502'
@@ -9414,14 +11029,11 @@ claim_clusters:
   - '2603.09180'
   - '2603.24144'
   caveats:
-  - 'FireRedChat (2509.06502) is listed as refining rather than supporting: it improves VAD itself via speaker-conditioning
-    rather than replacing VAD with fully internal detection, so it is a complementary rather than a like-for-like
-    data point.'
-  last_reviewed: '2026-11-11'
+  - 'FireRedChat (2509.06502) is listed as refining rather than supporting: it improves VAD itself via speaker-conditioning rather than replacing VAD with fully internal detection, so it is a complementary rather than a like-for-like data point.'
+  - Q2 2026 adds 3 concept-relevant claims across 3 papers; interaction, language, architecture, and evaluation differences still limit a shared effect size.
+  last_reviewed: '2026-11-29'
 - id: semantic_acoustic_token_tradeoff
-  claim: Semantic speech tokens provide tighter text-speech alignment and better LLM compatibility but sacrifice
-    acoustic and paralinguistic fidelity relative to acoustic codec tokens, creating a persistent trade-off in speech
-    LM tokenizer design.
+  claim: Semantic speech tokens provide tighter text-speech alignment and better LLM compatibility but sacrifice acoustic and paralinguistic fidelity relative to acoustic codec tokens, creating a persistent trade-off in speech LM tokenizer design.
   status: strongly_supported
   confidence: medium
   supporting_papers:
@@ -9435,6 +11047,9 @@ claim_clusters:
   - '2601.17761'
   - '2602.04683'
   - '2603.07599'
+  - iclr-2026-5o0ZvYzh6B
+  - iclr-2026-h5AiVx0Aiv
+  - '2606.30944'
   contradicting_papers: []
   refining_papers:
   - '2410.00037'
@@ -9442,17 +11057,12 @@ claim_clusters:
   - '2602.04683'
   - '2603.07599'
   caveats:
-  - Three of the five supporting entries (2410.03751, 2411.13577, 2504.08528) are survey papers synthesizing the
-    same underlying tokenizer literature rather than independent primary evidence; treat the effective independent
-    support as closer to 2-3 papers, not 5.
-  - 'Moshi (2410.00037) is listed as refining rather than contradicting: it argues joint acoustic+semantic modeling
-    is necessary precisely because semantic-only tokens cannot capture paralinguistic information, which sharpens
-    rather than opposes the trade-off claim.'
-  last_reviewed: '2026-11-11'
+  - Three of the five supporting entries (2410.03751, 2411.13577, 2504.08528) are survey papers synthesizing the same underlying tokenizer literature rather than independent primary evidence; treat the effective independent support as closer to 2-3 papers, not 5.
+  - 'Moshi (2410.00037) is listed as refining rather than contradicting: it argues joint acoustic+semantic modeling is necessary precisely because semantic-only tokens cannot capture paralinguistic information, which sharpens rather than opposes the trade-off claim.'
+  - Q2 2026 adds 3 concept-relevant claims across 3 papers; interaction, language, architecture, and evaluation differences still limit a shared effect size.
+  last_reviewed: '2026-11-29'
 - id: paralinguistic_semantic_capability_gap
-  claim: Current speech-to-speech and spoken dialogue systems exhibit a persistent capability gap between semantic/content
-    understanding and paralinguistic or non-verbal audio understanding (emotion, ambient sound, speaker traits),
-    with paralinguistic dimensions consistently underperforming.
+  claim: Current speech-to-speech and spoken dialogue systems exhibit a persistent capability gap between semantic/content understanding and paralinguistic or non-verbal audio understanding (emotion, ambient sound, speaker traits), with paralinguistic dimensions consistently underperforming.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -9470,6 +11080,14 @@ claim_clusters:
   - '2603.07599'
   - '2603.11947'
   - '2603.16483'
+  - '2604.11424'
+  - '2604.15804'
+  - '2604.20842'
+  - iclr-2026-CcmDDh070o
+  - iclr-2026-Pv5l6cvfno
+  - iclr-2026-l5re5ppqrX
+  - '2606.00851'
+  - '2606.14528'
   contradicting_papers: []
   refining_papers:
   - '2506.21875'
@@ -9480,11 +11098,16 @@ claim_clusters:
   - '2512.20296'
   - '2603.11947'
   - '2603.16483'
-  caveats: []
-  last_reviewed: '2026-11-11'
+  - '2604.11424'
+  - '2604.20842'
+  - iclr-2026-CcmDDh070o
+  - '2407.15828'
+  - '2606.00851'
+  caveats:
+  - Q2 2026 adds 20 concept-relevant claims across 9 papers; interaction, language, architecture, and evaluation differences still limit a shared effect size.
+  last_reviewed: '2026-11-29'
 - id: multiturn_dialogue_degradation
-  claim: Current spoken dialogue systems degrade across multi-turn interactions, failing to sustain emotional coherence,
-    informational density, or long-range context recall as conversations lengthen.
+  claim: Current spoken dialogue systems degrade across multi-turn interactions, failing to sustain emotional coherence, informational density, or long-range context recall as conversations lengthen.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -9508,14 +11131,13 @@ claim_clusters:
   - 2025.emnlp-main.1492
   - 2026.iwsds-1.16
   - '2603.07599'
+  - '2606.30944'
   caveats:
-  - 'FairDialogue (2510.02352) is listed as refining: its finding (single-turn evaluation understates multi-turn
-    bias) supports the general degradation pattern but in the bias dimension specifically, not coherence or recall.'
-  last_reviewed: '2026-11-11'
+  - 'FairDialogue (2510.02352) is listed as refining: its finding (single-turn evaluation understates multi-turn bias) supports the general degradation pattern but in the bias dimension specifically, not coherence or recall.'
+  - Q2 2026 adds 1 concept-relevant claims across 1 papers; interaction, language, architecture, and evaluation differences still limit a shared effect size.
+  last_reviewed: '2026-11-29'
 - id: llm_judge_automated_eval_limits
-  claim: Automated LLM-as-judge and other automatic metrics for spoken dialogue quality correlate with human judgment
-    only under certain conditions (large score gaps, text-only cues) and are unreliable for paralinguistic, non-verbal,
-    or near-tied comparisons.
+  claim: Automated LLM-as-judge and other automatic metrics for spoken dialogue quality correlate with human judgment only under certain conditions (large score gaps, text-only cues) and are unreliable for paralinguistic, non-verbal, or near-tied comparisons.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -9533,6 +11155,11 @@ claim_clusters:
   - '2602.12135'
   - '2603.07599'
   - '2603.16483'
+  - '2604.20842'
+  - '2407.15828'
+  - '2601.16618'
+  - '2603.22267'
+  - '2606.25529'
   contradicting_papers: []
   refining_papers:
   - '2508.07375'
@@ -9543,11 +11170,21 @@ claim_clusters:
   - '2601.13742'
   - '2601.18281'
   - '2601.19063'
-  caveats: []
-  last_reviewed: '2026-11-11'
+  - '2604.16456'
+  - '2604.16287'
+  - iclr-2026-CcmDDh070o
+  - iclr-2026-Pv5l6cvfno
+  - iclr-2026-l5re5ppqrX
+  - '2601.16618'
+  - '2605.30792'
+  - '2606.00851'
+  - '2606.03241'
+  - '2606.19453'
+  caveats:
+  - Q2 2026 adds 21 concept-relevant claims across 14 papers; interaction, language, architecture, and evaluation differences still limit a shared effect size.
+  last_reviewed: '2026-11-29'
 - id: speech_text_interleaving_improves_alignment
-  claim: Interleaving or jointly training on speech and text tokens (rather than speech-only training) measurably
-    improves cross-modal semantic alignment and transfers text-LLM reasoning capability to the speech modality.
+  claim: Interleaving or jointly training on speech and text tokens (rather than speech-only training) measurably improves cross-modal semantic alignment and transfers text-LLM reasoning capability to the speech modality.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -9560,18 +11197,20 @@ claim_clusters:
   - '2602.04683'
   - '2603.09627'
   - '2602.09823'
+  - iclr-2026-5o0ZvYzh6B
+  - iclr-2026-h5AiVx0Aiv
+  - '2601.16618'
+  - '2606.30944'
   contradicting_papers: []
   refining_papers:
   - 2025.emnlp-demos.70
+  - '2606.25529'
   caveats:
-  - ScheduledILT (interspeech-2025-1595) demonstrates a closely related interleaving benefit but is scoped to S2ST
-    fine-tuning; it is grouped instead under the s2st_streaming_training_strategies cluster to avoid double-counting
-    the same paper toward two thresholds.
-  last_reviewed: '2026-11-11'
+  - ScheduledILT (interspeech-2025-1595) demonstrates a closely related interleaving benefit but is scoped to S2ST fine-tuning; it is grouped instead under the s2st_streaming_training_strategies cluster to avoid double-counting the same paper toward two thresholds.
+  - Q2 2026 adds 6 concept-relevant claims across 5 papers; interaction, language, architecture, and evaluation differences still limit a shared effect size.
+  last_reviewed: '2026-11-29'
 - id: frozen_decoupled_llm_preserves_text_capability
-  claim: Keeping the backbone LLM frozen, or decoupling speech generation into a separate module trained without
-    updating LLM weights, better preserves the LLM's original text reasoning and instruction-following capability
-    than end-to-end fine-tuning on speech data.
+  claim: Keeping the backbone LLM frozen, or decoupling speech generation into a separate module trained without updating LLM weights, better preserves the LLM's original text reasoning and instruction-following capability than end-to-end fine-tuning on speech data.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -9586,15 +11225,14 @@ claim_clusters:
   - neurips-2025-vhPy3NMsO5
   - '2601.16023'
   - '2603.09627'
+  - '2606.30944'
   contradicting_papers: []
   refining_papers: []
-  caveats: []
-  last_reviewed: '2026-11-11'
+  caveats:
+  - Q2 2026 adds 1 concept-relevant claims across 1 papers; interaction, language, architecture, and evaluation differences still limit a shared effect size.
+  last_reviewed: '2026-11-29'
 - id: s2st_streaming_training_strategies
-  claim: For simultaneous / streaming speech-to-speech translation, targeted training strategies, offline training
-    with test-time simultaneous decoding policies, gradual modality-transition fine-tuning, or reinforcement learning,
-    can match or exceed systems trained end-to-end for streaming, though each introduces its own new trade-off (latency
-    overhead, reward exploitation, or evaluation-metric mismatch).
+  claim: For simultaneous / streaming speech-to-speech translation, targeted training strategies, offline training with test-time simultaneous decoding policies, gradual modality-transition fine-tuning, or reinforcement learning, can match or exceed systems trained end-to-end for streaming, though each introduces its own new trade-off (latency overhead, reward exploitation, or evaluation-metric mismatch).
   status: strongly_supported
   confidence: medium
   supporting_papers:
@@ -9610,19 +11248,17 @@ claim_clusters:
   - '2602.11072'
   - '2603.16924'
   caveats:
-  - Seed-LiveInterpret (2507.17527) is a fully proprietary system (undisclosed data, weights, and baseline identities);
-    its headline comparison against commercial cascades should be treated as a frontier claim pending independent
-    replication.
+  - Seed-LiveInterpret (2507.17527) is a fully proprietary system (undisclosed data, weights, and baseline identities); its headline comparison against commercial cascades should be treated as a frontier claim pending independent replication.
   last_reviewed: '2026-11-11'
 - id: cross_lingual_incontext_voice_preservation
-  claim: In-context learning with acoustic token prompts, rather than speaker embeddings, provides stronger cross-lingual
-    speaker/voice preservation in codec-based speech-to-speech translation.
+  claim: In-context learning with acoustic token prompts, rather than speaker embeddings, provides stronger cross-lingual speaker/voice preservation in codec-based speech-to-speech translation.
   status: emerging
   confidence: medium
   supporting_papers:
   - '2303.03926'
   - '2601.16023'
   - '2602.11072'
+  - iclr-2026-5o0ZvYzh6B
   contradicting_papers: []
   refining_papers:
   - '2510.13194'
@@ -9630,14 +11266,14 @@ claim_clusters:
   - '2511.20974'
   - '2601.16023'
   - '2602.11072'
+  - iclr-2026-5o0ZvYzh6B
+  - '2605.30792'
   caveats:
-  - Backed by a single paper (VALL-E X); no later paper in this concept's corpus directly tests the same in-context-vs-embedding
-    comparison for cross-lingual S2ST.
-  last_reviewed: '2026-11-11'
+  - Backed by a single paper (VALL-E X); no later paper in this concept's corpus directly tests the same in-context-vs-embedding comparison for cross-lingual S2ST.
+  - Q2 2026 adds 3 concept-relevant claims across 2 papers; interaction, language, architecture, and evaluation differences still limit a shared effect size.
+  last_reviewed: '2026-11-29'
 - id: rag_tool_use_mixed_benefit
-  claim: Retrieval augmentation and external tool calling can improve knowledge-intensive spoken question answering
-    and reduce hallucination in spoken dialogue agents without retraining the core model, but retrieval augmentation
-    does not reliably improve multi-turn conversational context recall specifically.
+  claim: Retrieval augmentation and external tool calling can improve knowledge-intensive spoken question answering and reduce hallucination in spoken dialogue agents without retraining the core model, but retrieval augmentation does not reliably improve multi-turn conversational context recall specifically.
   status: contested
   confidence: medium
   supporting_papers:
@@ -9650,14 +11286,10 @@ claim_clusters:
   - '2510.06917'
   - 2025.findings-emnlp.241
   caveats:
-  - 'The apparent disagreement is plausibly a scope difference rather than a true contradiction: AURA and Step-Audio2
-    test RAG for knowledge-intensive QA and tool invocation, while ContextDialog tests RAG specifically for recalling
-    prior conversational turns; both may be true simultaneously. Kept as contested rather than silently split into
-    two claims because both papers frame their finding as a general statement about RAG''s value for spoken agents.'
+  - 'The apparent disagreement is plausibly a scope difference rather than a true contradiction: AURA and Step-Audio2 test RAG for knowledge-intensive QA and tool invocation, while ContextDialog tests RAG specifically for recalling prior conversational turns; both may be true simultaneously. Kept as contested rather than silently split into two claims because both papers frame their finding as a general statement about RAG''s value for spoken agents.'
   last_reviewed: '2026-09-20'
 - id: model_scale_doesnt_predict_quality
-  claim: Parameter count and model scale do not reliably predict speech-to-speech / spoken dialogue quality; smaller,
-    well-trained or well-designed models can match or exceed much larger counterparts on naturalness and task performance.
+  claim: Parameter count and model scale do not reliably predict speech-to-speech / spoken dialogue quality; smaller, well-trained or well-designed models can match or exceed much larger counterparts on naturalness and task performance.
   status: strongly_supported
   confidence: medium
   supporting_papers:
@@ -9669,17 +11301,18 @@ claim_clusters:
   - 2025.emnlp-demos.70
   - 2025.findings-emnlp.933
   - '2603.09627'
+  - '2604.15804'
   contradicting_papers: []
   refining_papers:
   - '2510.05150'
+  - '2604.15804'
+  - '2606.30944'
   caveats:
-  - LLaMA-Omni 2's two paper entries (2505.02625, arXiv preprint, and 2025.acl-long.912, ACL camera-ready) are the
-    same underlying work; counted as one independent data point toward this cluster, not two.
-  last_reviewed: '2026-11-11'
+  - LLaMA-Omni 2's two paper entries (2505.02625, arXiv preprint, and 2025.acl-long.912, ACL camera-ready) are the same underlying work; counted as one independent data point toward this cluster, not two.
+  - Q2 2026 adds 3 concept-relevant claims across 2 papers; interaction, language, architecture, and evaluation differences still limit a shared effect size.
+  last_reviewed: '2026-11-29'
 - id: incremental_reasoning_reduces_spoken_response_latency
-  claim: Performing reasoning or tool planning incrementally during user speech, or concurrently with response generation,
-    can improve semantic quality while avoiding the full latency of turn-by-turn reasoning, but short chunks and
-    premature actions create accuracy and coherence trade-offs.
+  claim: Performing reasoning or tool planning incrementally during user speech, or concurrently with response generation, can improve semantic quality while avoiding the full latency of turn-by-turn reasoning, but short chunks and premature actions create accuracy and coherence trade-offs.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -9701,13 +11334,10 @@ claim_clusters:
   - '2602.23266'
   - '2603.24144'
   caveats:
-  - Most demonstrations use synthetic, scripted, or benchmark speech rather than naturally interrupted conversations,
-    and the systems differ in whether they speculate on text, tool calls, latent reasoning, or response tokens.
+  - Most demonstrations use synthetic, scripted, or benchmark speech rather than naturally interrupted conversations, and the systems differ in whether they speculate on text, tool calls, latent reasoning, or response tokens.
   last_reviewed: '2026-11-11'
 - id: synthetic_and_structured_training_improves_direct_s2st
-  claim: Direct speech-to-speech translation benefits from structured prediction objectives and synthetic or pseudo-parallel
-    speech, including multi-token unit prediction, duration/prosody supervision, and discrete-unit transfer, although
-    voice fidelity and multilingual generalization remain uneven.
+  claim: Direct speech-to-speech translation benefits from structured prediction objectives and synthetic or pseudo-parallel speech, including multi-token unit prediction, duration/prosody supervision, and discrete-unit transfer, although voice fidelity and multilingual generalization remain uneven.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -9720,16 +11350,16 @@ claim_clusters:
   - '2602.11072'
   - 2026.loreslm-1.54
   - '2603.16924'
+  - '2601.16618'
+  - '2606.25529'
   contradicting_papers: []
   refining_papers: []
   caveats:
-  - The papers cover different language pairs, supervision regimes, and direct-versus-cascaded boundaries, so they
-    establish a convergent training pattern rather than a single universally superior recipe.
-  last_reviewed: '2026-11-11'
+  - The papers cover different language pairs, supervision regimes, and direct-versus-cascaded boundaries, so they establish a convergent training pattern rather than a single universally superior recipe.
+  - Q2 2026 adds 2 concept-relevant claims across 2 papers; interaction, language, architecture, and evaluation differences still limit a shared effect size.
+  last_reviewed: '2026-11-29'
 - id: multilingual_and_codeswitched_s2s_remains_uneven
-  claim: Multilingual and code-switched speech-to-speech systems remain substantially less reliable than monolingual
-    counterparts, with language choice, mixed-language inputs, and low-resource supervision affecting semantic accuracy
-    and output quality in ways that aggregate scores can obscure.
+  claim: Multilingual and code-switched speech-to-speech systems remain substantially less reliable than monolingual counterparts, with language choice, mixed-language inputs, and low-resource supervision affecting semantic accuracy and output quality in ways that aggregate scores can obscure.
   status: strongly_supported
   confidence: medium
   supporting_papers:
@@ -9739,18 +11369,22 @@ claim_clusters:
   - '2601.16023'
   - 2026.loreslm-1.54
   - '2603.16924'
+  - '2604.16287'
+  - '2605.16026'
+  - '2605.30792'
   contradicting_papers: []
   refining_papers:
   - '2511.12690'
   - '2601.16023'
   - 2026.loreslm-1.54
+  - '2604.16287'
+  - '2605.16026'
   caveats:
-  - Evidence spans code-switched dialogue, multilingual judging, and low-resource translation rather than a shared
-    benchmark; the common conclusion is unevenness, not a common magnitude of degradation.
-  last_reviewed: '2026-11-11'
+  - Evidence spans code-switched dialogue, multilingual judging, and low-resource translation rather than a shared benchmark; the common conclusion is unevenness, not a common magnitude of degradation.
+  - Q2 2026 adds 5 concept-relevant claims across 3 papers; interaction, language, architecture, and evaluation differences still limit a shared effect size.
+  last_reviewed: '2026-11-29'
 - id: conversational_data_structure_shapes_turn_taking_behavior
-  claim: Training-data structure, including overlap, pauses, backchannels, and turn timing, materially shapes the
-    interaction behavior learned by full-duplex speech-to-speech systems.
+  claim: Training-data structure, including overlap, pauses, backchannels, and turn timing, materially shapes the interaction behavior learned by full-duplex speech-to-speech systems.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -9758,17 +11392,16 @@ claim_clusters:
   - 2026.iwsds-1.4
   - '2603.25750'
   contradicting_papers: []
-  refining_papers: []
+  refining_papers:
+  - '2407.15828'
   caveats:
-  - Evidence spans corpus ablations, proficiency-conditioned fine-tuning, and a preprocessing pipeline rather than
-    one shared architecture or evaluation protocol.
-  last_reviewed: '2026-11-11'
+  - Evidence spans corpus ablations, proficiency-conditioned fine-tuning, and a preprocessing pipeline rather than one shared architecture or evaluation protocol.
+  - Q2 2026 adds 1 concept-relevant claims across 1 papers; interaction, language, architecture, and evaluation differences still limit a shared effect size.
+  last_reviewed: '2026-11-29'
 method_families:
 - id: native_joint_speech_text_lm
   name: Native joint speech-text token language models
-  summary: A single autoregressive decoder generates interleaved or parallel speech and text tokens directly from
-    an LLM-derived vocabulary, without a separate downstream TTS module. This is the lineage running from SpeechGPT
-    through Moshi and OmniFlatten to their multilingual, reasoning, and duplex-DST descendants.
+  summary: A single autoregressive decoder generates interleaved or parallel speech and text tokens directly from an LLM-derived vocabulary, without a separate downstream TTS module. This is the lineage running from SpeechGPT through Moshi and OmniFlatten to their multilingual, reasoning, and duplex-DST descendants.
   papers:
   - '2305.11000'
   - '2305.15255'
@@ -9803,16 +11436,32 @@ method_families:
   - '2602.11072'
   - '2603.11947'
   - '2602.09823'
+  - '2604.10065'
+  - '2604.11424'
+  - '2604.15804'
+  - '2604.21406'
+  - iclr-2026-5o0ZvYzh6B
+  - iclr-2026-CcmDDh070o
+  - iclr-2026-Pv5l6cvfno
+  - iclr-2026-h5AiVx0Aiv
+  - iclr-2026-l5re5ppqrX
+  - '2604.27393'
+  - '2407.15828'
+  - '2601.16618'
+  - '2605.10199'
+  - '2603.22267'
+  - '2605.16026'
+  - '2606.00851'
+  - '2502.14145'
+  - '2606.06559'
+  - '2606.14528'
+  - '2606.30944'
   open_questions:
-  - Whether joint token-stream generation can close the remaining semantic and reasoning gap with cascaded systems
-    without reintroducing a text bottleneck.
-  - Whether full-duplex stream-flattening approaches generalize beyond the sub-1B-parameter regimes in which they
-    have mostly been demonstrated.
+  - Whether joint token-stream generation can close the remaining semantic and reasoning gap with cascaded systems without reintroducing a text bottleneck.
+  - Whether full-duplex stream-flattening approaches generalize beyond the sub-1B-parameter regimes in which they have mostly been demonstrated.
 - id: full_duplex_dual_stream_architectures
   name: Dual-stream / asymmetric full-duplex architectures
-  summary: User and agent audio are routed through separate pathways, a pretrained streaming encoder for input and
-    a distinct codec/decoder for output, rather than flattened into a single token stream, allowing full-duplex
-    interaction without requiring the backbone LLM to learn speech representations end-to-end.
+  summary: User and agent audio are routed through separate pathways, a pretrained streaming encoder for input and a distinct codec/decoder for output, rather than flattened into a single token stream, allowing full-duplex interaction without requiring the backbone LLM to learn speech representations end-to-end.
   papers:
   - '2408.02622'
   - '2505.15670'
@@ -9822,15 +11471,21 @@ method_families:
   - '2510.09592'
   - neurips-2025-AsRB5nmlOD
   - '2602.09823'
+  - '2604.16456'
+  - '2604.10065'
+  - '2604.21406'
+  - '2604.27393'
+  - '2605.10199'
+  - '2502.14145'
+  - '2606.06559'
+  - '2606.14528'
+  - '2606.19453'
   open_questions:
-  - Whether asymmetric duplex designs scale to open-domain, high-complexity reasoning tasks as well as the flattened
-    single-stream alternative.
+  - Whether asymmetric duplex designs scale to open-domain, high-complexity reasoning tasks as well as the flattened single-stream alternative.
   - How text-insertion timing and chunking policies generalize across languages with different morphological density.
 - id: modular_gated_streaming_tts_decoder
   name: Modular LLM with gated / aligned streaming TTS decoder
-  summary: The backbone text LLM is kept largely intact (frozen or lightly adapted) and a separately-trained streaming
-    autoregressive or flow-matching TTS decoder is conditioned on its hidden states or text tokens via learned fusion
-    (gating, cross-attention, or CTC), rather than training a single joint token stream from scratch.
+  summary: The backbone text LLM is kept largely intact (frozen or lightly adapted) and a separately-trained streaming autoregressive or flow-matching TTS decoder is conditioned on its hidden states or text tokens via learned fusion (gating, cross-attention, or CTC), rather than training a single joint token stream from scratch.
   papers:
   - '2409.06666'
   - '2411.00774'
@@ -9856,16 +11511,16 @@ method_families:
   - '2602.04683'
   - '2603.09627'
   - '2603.14877'
+  - '2604.11424'
+  - '2604.15804'
+  - '2604.27393'
+  - '2606.30944'
   open_questions:
-  - Whether gated-fusion streaming TTS decoders will fully close the S2T-to-S2S accuracy gap or asymptote at a residual
-    generation-quality penalty.
-  - Whether this modular pattern will consolidate as the dominant production architecture given its consistent latency
-    and text-capability-preservation advantages over training a native joint token stream from scratch.
+  - Whether gated-fusion streaming TTS decoders will fully close the S2T-to-S2S accuracy gap or asymptote at a residual generation-quality penalty.
+  - Whether this modular pattern will consolidate as the dominant production architecture given its consistent latency and text-capability-preservation advantages over training a native joint token stream from scratch.
 - id: speech_to_speech_translation_systems
   name: Speech-to-speech / simultaneous translation systems
-  summary: Direct speech-to-speech and simultaneous translation models, spanning cross-lingual codec language models,
-    boundary-aware streaming decoders, and unit-based translation objectives, distinct from open-domain dialogue
-    systems.
+  summary: Direct speech-to-speech and simultaneous translation models, spanning cross-lingual codec language models, boundary-aware streaming decoders, and unit-based translation objectives, distinct from open-domain dialogue systems.
   papers:
   - '2303.03926'
   - 2025.acl-long.817
@@ -9881,19 +11536,19 @@ method_families:
   - '2602.11072'
   - 2026.loreslm-1.54
   - '2603.16924'
+  - '2604.16287'
+  - iclr-2026-5o0ZvYzh6B
+  - '2601.16618'
+  - '2605.16026'
+  - '2605.30792'
+  - '2606.03241'
+  - '2606.25529'
   open_questions:
-  - Whether RL-trained streaming S2ST systems generalize beyond the single proprietary configuration reported to
-    date.
-  - Whether boundary-aware / wait-k policies remain effective as source-target language pairs diverge further in
-    word order and morphology.
+  - Whether RL-trained streaming S2ST systems generalize beyond the single proprietary configuration reported to date.
+  - Whether boundary-aware / wait-k policies remain effective as source-target language pairs diverge further in word order and morphology.
 - id: cascade_pipeline_systems
   name: Cascaded ASR + LLM + TTS pipeline systems
-  summary: Explicit multi-component pipelines chaining separate ASR, text-LLM reasoning, and TTS synthesis stages,
-    evaluated as complete spoken dialogue or S2S systems; the baseline paradigm against which end-to-end systems
-    are consistently compared in this corpus. Two of the three member papers (ESPnet-SDS, the AI-Interview production
-    study) carry no architecture tag of their own since they instantiate a pipeline of existing components rather
-    than propose a new generative architecture; membership here is a judgment call, not a literal architecture-field
-    match.
+  summary: Explicit multi-component pipelines chaining separate ASR, text-LLM reasoning, and TTS synthesis stages, evaluated as complete spoken dialogue or S2S systems; the baseline paradigm against which end-to-end systems are consistently compared in this corpus. Two of the three member papers (ESPnet-SDS, the AI-Interview production study) carry no architecture tag of their own since they instantiate a pipeline of existing components rather than propose a new generative architecture; membership here is a judgment call, not a literal architecture-field match.
   papers:
   - '2506.23049'
   - 2025.naacl-demo.21
@@ -9908,16 +11563,17 @@ method_families:
   - '2603.09180'
   - '2603.05413'
   - '2603.24144'
+  - '2605.16026'
+  - '2606.03241'
+  - '2502.14145'
+  - '2606.19453'
+  - '2606.25529'
   open_questions:
-  - Whether cascade pipelines' quality advantage on general benchmarks is intrinsic to the paradigm or simply reflects
-    the current maturity gap between dedicated ASR/TTS components and jointly-trained audio LLMs.
-  - How production cascade quality decomposes across component choice (ASR/LLM/TTS) versus system-level orchestration
-    in real deployment settings.
+  - Whether cascade pipelines' quality advantage on general benchmarks is intrinsic to the paradigm or simply reflects the current maturity gap between dedicated ASR/TTS components and jointly-trained audio LLMs.
+  - How production cascade quality decomposes across component choice (ASR/LLM/TTS) versus system-level orchestration in real deployment settings.
 - id: incremental_concurrent_reasoning_agents
   name: Incremental and concurrent reasoning spoken agents
-  summary: Spoken agents that use listening time or overlapping computation to speculate, reason, plan tool calls,
-    or prepare response content before the user finishes, reducing post-utterance delay while preserving an explicit
-    mechanism for revising premature predictions.
+  summary: Spoken agents that use listening time or overlapping computation to speculate, reason, plan tool calls, or prepare response content before the user finishes, reducing post-utterance delay while preserving an explicit mechanism for revising premature predictions.
   papers:
   - '2510.02044'
   - '2510.02066'
@@ -9928,16 +11584,13 @@ method_families:
   - '2601.18281'
   - '2601.19952'
   - '2602.23266'
+  - '2603.22267'
   open_questions:
-  - How an agent should decide when partial speech is sufficient to trigger an external action without making costly
-    premature commitments.
-  - Whether gains measured on synthetic or scripted audio persist under disfluency, correction, overlap, and unpredictable
-    endpointing in natural conversation.
+  - How an agent should decide when partial speech is sufficient to trigger an external action without making costly premature commitments.
+  - Whether gains measured on synthetic or scripted audio persist under disfluency, correction, overlap, and unpredictable endpointing in natural conversation.
 - id: retrieval_augmented_spoken_agents
   name: Retrieval- and tool-augmented spoken agents
-  summary: Speech-in speech-out systems that retrieve external evidence or invoke tools during a spoken turn, including
-    cascaded, modular, and direct-speech retrieval designs; they improve knowledge access but expose latency, output-modality,
-    and conversational-context limitations.
+  summary: Speech-in speech-out systems that retrieve external evidence or invoke tools during a spoken turn, including cascaded, modular, and direct-speech retrieval designs; they improve knowledge access but expose latency, output-modality, and conversational-context limitations.
   papers:
   - '2506.23049'
   - '2507.16632'
@@ -9945,40 +11598,33 @@ method_families:
   - 2025.findings-emnlp.241
   open_questions:
   - Whether direct speech retrieval can match transcript-based retrieval accuracy while retaining its latency advantage.
-  - How retrieval policies should preserve and distinguish long-range conversational context from external factual
-    evidence.
+  - How retrieval policies should preserve and distinguish long-range conversational context from external factual evidence.
 - id: masked_diffusion_speech_to_speech_models
   name: Masked-diffusion speech-to-speech models
-  summary: Unified speech-text systems that generate reasoning and speech tokens through iterative masked denoising
-    rather than left-to-right autoregression.
+  summary: Unified speech-text systems that generate reasoning and speech tokens through iterative masked denoising rather than left-to-right autoregression.
   papers:
   - '2601.22889'
   open_questions:
-  - Whether masked-diffusion speech-to-speech generation can retain its reasoning gains under natural multilingual
-    conversation and interactive latency constraints.
+  - Whether masked-diffusion speech-to-speech generation can retain its reasoning gains under natural multilingual conversation and interactive latency constraints.
 - id: explicit_dialogue_state_control_agents
   name: Explicit dialogue-state control agents
-  summary: Full-duplex systems that add semantic completeness, interruption, or turn-state prediction around modular
-    or cascaded speech-generation components.
+  summary: Full-duplex systems that add semantic completeness, interruption, or turn-state prediction around modular or cascaded speech-generation components.
   papers:
   - '2601.20230'
   - '2603.09180'
   - '2603.14877'
   - '2603.24144'
+  - '2604.10065'
+  - '2604.21406'
+  - '2502.14145'
+  - '2606.14528'
   open_questions:
-  - Under matched data and latency, when does explicit state control outperform turn behavior learned implicitly
-    inside a unified speech model?
+  - Under matched data and latency, when does explicit state control outperform turn behavior learned implicitly inside a unified speech model?
 reassessment_queue:
 - id: staged_pretraining_effect_on_instruction_following
   type: claim_status
-  reason: SLAM-Omni and Baichuan-Audio reach opposite conclusions about whether staged ASR/TTS pretraining before
-    dialogue fine-tuning helps or harms instruction-following, at different model scales (0.5B vs 7B) and under
-    different regimes. Q4 paper 2510.00499 shows a same-scale frozen-pretraining benefit on preserved text competence,
-    but does not use the dialogue-only instruction-following comparison required to resolve the disagreement. Q1
-    adds successful staged and frozen-adapter systems, but still no controlled dialogue-only versus staged comparison
-    with instruction following as the primary endpoint.
-  trigger: A controlled, scale-matched ablation directly comparing single-stage dialogue-only fine-tuning against
-    staged modality-specific pretraining, with instruction-following held out as the primary metric.
+  reason: SLAM-Omni and Baichuan-Audio reach opposite conclusions about whether staged ASR/TTS pretraining before dialogue fine-tuning helps or harms instruction-following, at different model scales (0.5B vs 7B) and under different regimes. Q4 paper 2510.00499 shows a same-scale frozen-pretraining benefit on preserved text competence, but does not use the dialogue-only instruction-following comparison required to resolve the disagreement. Q1 adds successful staged and frozen-adapter systems, but still no controlled dialogue-only versus staged comparison with instruction following as the primary endpoint.
+  trigger: A controlled, scale-matched ablation directly comparing single-stage dialogue-only fine-tuning against staged modality-specific pretraining, with instruction-following held out as the primary metric.
   due: 2027-01
   current_assessment: contested
   watch_for:
@@ -9986,121 +11632,65 @@ reassessment_queue:
   - Any paper explicitly identifying scale, rather than staging strategy, as the true confound.
 - id: '2412.15649'
   type: paper_role
-  reason: '2412.15649 (arXiv preprint) and 2025.findings-acl.115 (ACL Findings camera-ready) appear to be the same
-    SLAM-Omni paper: identical authors and title, and matching headline metrics (UTMOS 4.45, WER 4.54). This is
-    analogous to the already-flagged LLaMA-Omni 2 duplicate pair (2505.02625 / 2025.acl-long.912) but was not identified
-    during Phase 1 and is a new finding from this Phase 2 pass. The ingest-side canonical-ID review remains unresolved
-    and this item is overdue as of 2026-11-11.'
-  trigger: Ingest-side dedup review confirming whether both pages should be merged, or explicitly cross-linked as
-    arXiv/camera-ready pairs per the arXiv-full-version-dedup precedent.
+  reason: '2412.15649 (arXiv preprint) and 2025.findings-acl.115 (ACL Findings camera-ready) appear to be the same SLAM-Omni paper: identical authors and title, and matching headline metrics (UTMOS 4.45, WER 4.54). This is analogous to the already-flagged LLaMA-Omni 2 duplicate pair (2505.02625 / 2025.acl-long.912) but was not identified during Phase 1 and is a new finding from this Phase 2 pass. The ingest-side canonical-ID review remains unresolved and this item is overdue as of 2026-11-11.'
+  trigger: Ingest-side dedup review confirming whether both pages should be merged, or explicitly cross-linked as arXiv/camera-ready pairs per the arXiv-full-version-dedup precedent.
   due: 2026-08
-  current_assessment: Both entries retained as separate wiki pages for now; treated as one independent data point
-    in all Phase 2 claim-cluster support counts in this file.
+  current_assessment: Both entries retained as separate wiki pages for now; treated as one independent data point in all Phase 2 claim-cluster support counts in this file.
   watch_for:
   - Confirmation from the ingest agent that these are the same underlying work.
-  - Any substantive content differences between the two versions worth preserving separately (e.g., additional ablations
-    in the camera-ready version).
+  - Any substantive content differences between the two versions worth preserving separately (e.g., additional ablations in the camera-ready version).
 - id: 2025.naacl-long.484
   type: paper_role
-  reason: Behavior-SD is a full-duplex two-channel dialogue *generation* model producing audio from narrative and
-    behavior conditions, extending the dGSLM/Moshi lineage to controllable generation rather than live interactive
-    use. Its Phase 1 caveat recommends manual verification of whether this changes its weight relative to interactive
-    S2S systems in this concept's synthesis; not yet resolved. No Q1 paper resolves its interactive-versus-generative
-    concept weight; this item is overdue as of 2026-11-11.
-  trigger: Manual review determining whether Behavior-SD should be down-weighted relative to interactive dialogue
-    systems in future concept-page synthesis, or whether generative dialogue modeling is a legitimate first-class
-    member of the end-to-end sub-paradigm.
+  reason: Behavior-SD is a full-duplex two-channel dialogue *generation* model producing audio from narrative and behavior conditions, extending the dGSLM/Moshi lineage to controllable generation rather than live interactive use. Its Phase 1 caveat recommends manual verification of whether this changes its weight relative to interactive S2S systems in this concept's synthesis; not yet resolved. No Q1 paper resolves its interactive-versus-generative concept weight; this item is overdue as of 2026-11-11.
+  trigger: Manual review determining whether Behavior-SD should be down-weighted relative to interactive dialogue systems in future concept-page synthesis, or whether generative dialogue modeling is a legitimate first-class member of the end-to-end sub-paradigm.
   due: 2026-09
-  current_assessment: influential (unchanged from Phase 1; membership in native_joint_speech_text_lm method family
-    retained)
+  current_assessment: influential (unchanged from Phase 1; membership in native_joint_speech_text_lm method family retained)
   watch_for:
-  - Later papers citing Behavior-SD as either a dialogue-generation precedent or an interactive-system precedent,
-    which would help resolve its correct framing.
+  - Later papers citing Behavior-SD as either a dialogue-generation precedent or an interactive-system precedent, which would help resolve its correct framing.
 - id: 2025.iwsds-1.27
   type: method_family
-  reason: This turn-taking survey covers non-generative and classical VAD-based agents broadly, not specifically
-    the end-to-end speech-to-speech paradigm. Its Phase 1 caveat recommends manual verification of whether it should
-    remain tagged to speech-to-speech versus living solely under evaluation-metrics/subjective-evaluation. Q1 adds
-    both system and benchmark turn-taking evidence but does not resolve the survey-scope policy; this item is overdue
-    as of 2026-11-11.
-  trigger: A concept-scope review deciding whether cross-cutting turn-taking surveys belong in speech-to-speech
-    at all, or only in evaluation-focused concepts.
+  reason: This turn-taking survey covers non-generative and classical VAD-based agents broadly, not specifically the end-to-end speech-to-speech paradigm. Its Phase 1 caveat recommends manual verification of whether it should remain tagged to speech-to-speech versus living solely under evaluation-metrics/subjective-evaluation. Q1 adds both system and benchmark turn-taking evidence but does not resolve the survey-scope policy; this item is overdue as of 2026-11-11.
+  trigger: A concept-scope review deciding whether cross-cutting turn-taking surveys belong in speech-to-speech at all, or only in evaluation-focused concepts.
   due: 2026-09
-  current_assessment: minor (unchanged from Phase 1; excluded from all method_families and claim_clusters in this
-    Phase 2 pass as cross-cutting infrastructure)
+  current_assessment: minor (unchanged from Phase 1; excluded from all method_families and claim_clusters in this Phase 2 pass as cross-cutting infrastructure)
   watch_for:
-  - Whether future turn-taking papers ingested into this concept are themselves speech-to-speech systems (making
-    the concept tag clearly correct) or further general surveys (weakening the case for keeping this paper tagged
-    here).
+  - Whether future turn-taking papers ingested into this concept are themselves speech-to-speech systems (making the concept tag clearly correct) or further general surveys (weakening the case for keeping this paper tagged here).
 - id: cascade_e2e_gap_narrowing_with_backbone_quality
   type: claim_status
-  reason: NVDuplex (interspeech-2025-0874) reports that the end-to-end reasoning gap versus cascaded oracles narrows
-    as backbone LLM quality increases. Q4 adds text-free, audio-visual, retrieval, and modular-cascade comparisons,
-    but none supplies the fair matched-backbone longitudinal comparison needed to establish that the gap has closed.
-    Q1 direct S2ST systems outperform cascades on specialized translation settings, but no fair matched-backbone
-    general-instruction benchmark satisfies the trigger.
-  trigger: A new frontier end-to-end system matching cascade performance on VoiceBench or a comparable general-instruction
-    benchmark under a fair, matched-backbone comparison.
+  reason: NVDuplex (interspeech-2025-0874) reports that the end-to-end reasoning gap versus cascaded oracles narrows as backbone LLM quality increases. Q4 adds text-free, audio-visual, retrieval, and modular-cascade comparisons, but none supplies the fair matched-backbone longitudinal comparison needed to establish that the gap has closed. Q1 direct S2ST systems outperform cascades on specialized translation settings, but no fair matched-backbone general-instruction benchmark satisfies the trigger.
+  trigger: A new frontier end-to-end system matching cascade performance on VoiceBench or a comparable general-instruction benchmark under a fair, matched-backbone comparison.
   due: 2026-12
   current_assessment: strongly_supported (cascade_outperforms_e2e_on_benchmarks cluster)
   watch_for:
-  - Any end-to-end system reporting VoiceBench or equivalent scores within a small margin of a matched-backbone
-    cascade.
+  - Any end-to-end system reporting VoiceBench or equivalent scores within a small margin of a matched-backbone cascade.
 - id: incremental_reasoning_natural_interaction_transfer
   type: claim_status
-  reason: Six Q4 systems converge on reasoning, retrieval, or speculation during listening as a latency-quality
-    strategy, but their mechanisms and evaluation conditions differ and mostly rely on synthetic, scripted, or benchmark
-    speech. Q1 expands semantic triggering, discourse-first emission, and explicit state control, but evaluations
-    remain benchmarked, scripted, or synthetic rather than naturally disfluent human conversation.
-  trigger: Independent evaluation showing that an incremental or concurrent reasoning agent retains both its latency
-    and semantic gains during naturally disfluent, interruptible, multi-turn human conversation.
+  reason: Six Q4 systems converge on reasoning, retrieval, or speculation during listening as a latency-quality strategy, but their mechanisms and evaluation conditions differ and mostly rely on synthetic, scripted, or benchmark speech. Q1 expands semantic triggering, discourse-first emission, and explicit state control, but evaluations remain benchmarked, scripted, or synthetic rather than naturally disfluent human conversation.
+  trigger: Independent evaluation showing that an incremental or concurrent reasoning agent retains both its latency and semantic gains during naturally disfluent, interruptible, multi-turn human conversation.
   due: 2027-01
   current_assessment: strongly_supported (incremental_reasoning_reduces_spoken_response_latency cluster)
   watch_for:
   - Natural-conversation replications with corrections, false starts, overlap, and ambiguous endpoints.
-  - Direct comparisons of speculative text, latent reasoning, tool planning, and concurrent response generation
-    under a shared latency and task-quality protocol.
+  - Direct comparisons of speculative text, latent reasoning, tool planning, and concurrent response generation under a shared latency and task-quality protocol.
 open_questions:
-- Whether the cascade-vs-end-to-end performance gap will continue to close as end-to-end backbone LLMs improve,
-  or whether it reflects a structural limitation of joint audio-token generation independent of backbone quality.
-- Whether staged (modality-specific) pretraining helps or harms instruction-following in end-to-end speech LMs (see
-  the staged_pretraining_effect_on_instruction_following contested cluster).
-- Whether backchannel generation and robust barge-in handling can be solved with better training data and architecture,
-  or require a fundamentally different full-duplex training paradigm than current flattened or dual-stream approaches.
-- Whether retrieval-augmented generation genuinely improves multi-turn conversational context recall in spoken dialogue
-  agents, or only knowledge-intensive factual QA (see the rag_tool_use_mixed_benefit contested cluster).
-- How incremental reasoning and tool-use systems should decide when partial speech is sufficient to act, while remaining
-  able to recover from corrections and premature predictions.
-- Whether synthetic and pseudo-parallel training gains in direct S2ST generalize across low-resource and typologically
-  distant language pairs without sacrificing speaker identity, prosody, or naturalness.
-- Which conversational-data properties must be preserved during curation so full-duplex models learn realistic overlap,
-  backchannels, pauses, and interruption rather than dataset-specific timing artifacts?
-- Can explicit dialogue-state controllers retain their latency and robustness advantage over implicit turn modeling
-  under natural multilingual conversation?
+- Whether the cascade-vs-end-to-end performance gap will continue to close as end-to-end backbone LLMs improve, or whether it reflects a structural limitation of joint audio-token generation independent of backbone quality.
+- Whether staged (modality-specific) pretraining helps or harms instruction-following in end-to-end speech LMs (see the staged_pretraining_effect_on_instruction_following contested cluster).
+- Whether backchannel generation and robust barge-in handling can be solved with better training data and architecture, or require a fundamentally different full-duplex training paradigm than current flattened or dual-stream approaches.
+- Whether retrieval-augmented generation genuinely improves multi-turn conversational context recall in spoken dialogue agents, or only knowledge-intensive factual QA (see the rag_tool_use_mixed_benefit contested cluster).
+- How incremental reasoning and tool-use systems should decide when partial speech is sufficient to act, while remaining able to recover from corrections and premature predictions.
+- Whether synthetic and pseudo-parallel training gains in direct S2ST generalize across low-resource and typologically distant language pairs without sacrificing speaker identity, prosody, or naturalness.
+- Which conversational-data properties must be preserved during curation so full-duplex models learn realistic overlap, backchannels, pauses, and interruption rather than dataset-specific timing artifacts?
+- Can explicit dialogue-state controllers retain their latency and robustness advantage over implicit turn modeling under natural multilingual conversation?
+- Which matched natural-conversation evaluation best separates modular and end-to-end speech-to-speech architectures across semantic accuracy, responsiveness, floor control, and paralinguistic fit?
+- Can direct multilingual speech translation preserve lexical content, speaker identity, emotion, nonverbal events, and timing simultaneously without text-side bottlenecks?
 trend_notes:
-- Full-duplex evaluation infrastructure (Full-Duplex-Bench, Full-Duplex-Bench v1.5, the FD-Bench-pipeline paper,
-  Flexi, WildSpeech-Bench, VERA, MTalkBench) proliferated rapidly through 2025, reflecting a shift in the field
-  from proposing new architectures toward diagnostic benchmarking of specific failure modes (backchannel, interruption,
-  multi-turn degradation, paralinguistic capability).
-- Modular architectures pairing a frozen or lightly-adapted text LLM with a separately-trained streaming TTS decoder
-  (gate fusion, CTC, or autoregressive streaming) became the dominant design pattern among 2025 systems in this
-  corpus, appearing to supersede the earlier 2023-2024 approach of training a single native joint speech-text token
-  stream from scratch.
-- Paralinguistic and multi-turn degradation emerged as distinct, heavily-studied evaluation axes separate from semantic
-  accuracy starting around Q2-Q3 2025, with multiple independent benchmarks converging on the same finding that
-  these dimensions lag well behind content understanding.
-- Q4 systems increasingly used the listening interval for incremental reasoning, speculative decoding, retrieval,
-  or tool planning, shifting latency optimization from faster post-turn generation toward useful computation before
-  endpoint detection.
-- Q4 evaluation moved further toward natural multi-turn, emotional, code-switched, and audio-visual settings; these
-  tests repeatedly exposed gaps hidden by transcript-only or single-turn benchmarks and clarified when audio-aware
-  judges are necessary.
-- Direct S2ST work diversified beyond a single streaming recipe toward multi-token unit prediction, duration and
-  prosody supervision, low-resource synthetic speech, and pseudo-parallel multilingual data, while continuing to
-  trade semantic reach against voice and acoustic fidelity.
-- Q1 2026 full-duplex systems increasingly used semantic completeness, dialogue-state prediction, and interruption
-  intent rather than acoustic silence alone to decide when to listen, speak, or yield the floor.
-- 'Conversational data curation became an architectural concern: corpus overlap, pause structure, backchannels,
-  and preprocessing choices measurably changed learned interaction behavior without changing the base model.'
-- Simultaneous S2ST broadened toward reinforcement learning without fine alignment and training-free cross-attention
-  policies for long-form input, while quality-latency and partial-synthesis trade-offs remained language- and decoder-dependent.
+- Full-duplex evaluation infrastructure (Full-Duplex-Bench, Full-Duplex-Bench v1.5, the FD-Bench-pipeline paper, Flexi, WildSpeech-Bench, VERA, MTalkBench) proliferated rapidly through 2025, reflecting a shift in the field from proposing new architectures toward diagnostic benchmarking of specific failure modes (backchannel, interruption, multi-turn degradation, paralinguistic capability).
+- Modular architectures pairing a frozen or lightly-adapted text LLM with a separately-trained streaming TTS decoder (gate fusion, CTC, or autoregressive streaming) became the dominant design pattern among 2025 systems in this corpus, appearing to supersede the earlier 2023-2024 approach of training a single native joint speech-text token stream from scratch.
+- Paralinguistic and multi-turn degradation emerged as distinct, heavily-studied evaluation axes separate from semantic accuracy starting around Q2-Q3 2025, with multiple independent benchmarks converging on the same finding that these dimensions lag well behind content understanding.
+- Q4 systems increasingly used the listening interval for incremental reasoning, speculative decoding, retrieval, or tool planning, shifting latency optimization from faster post-turn generation toward useful computation before endpoint detection.
+- Q4 evaluation moved further toward natural multi-turn, emotional, code-switched, and audio-visual settings; these tests repeatedly exposed gaps hidden by transcript-only or single-turn benchmarks and clarified when audio-aware judges are necessary.
+- Direct S2ST work diversified beyond a single streaming recipe toward multi-token unit prediction, duration and prosody supervision, low-resource synthetic speech, and pseudo-parallel multilingual data, while continuing to trade semantic reach against voice and acoustic fidelity.
+- Q1 2026 full-duplex systems increasingly used semantic completeness, dialogue-state prediction, and interruption intent rather than acoustic silence alone to decide when to listen, speak, or yield the floor.
+- 'Conversational data curation became an architectural concern: corpus overlap, pause structure, backchannels, and preprocessing choices measurably changed learned interaction behavior without changing the base model.'
+- Simultaneous S2ST broadened toward reinforcement learning without fine alignment and training-free cross-attention policies for long-form input, while quality-latency and partial-synthesis trade-offs remained language- and decoder-dependent.
+- Q2 2026 speech-to-speech work expands explicit turn policies, unified dialogue-state tokens, expressive translation, affect conditioning, and streaming decoders, while interruptions, paralinguistic transfer, multilingual reliability, and speech-native evaluation remain persistent weaknesses.

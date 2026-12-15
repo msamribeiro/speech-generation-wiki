@@ -1,6 +1,6 @@
 concept: self-supervised-speech
-last_updated: '2026-11-12'
-paper_count: 193
+last_updated: '2026-11-30'
+paper_count: 219
 papers:
 - id: '2104.00355'
   published_date: "2021-04-01"
@@ -13487,10 +13487,1556 @@ papers:
   - The paper's own framing and every generative experiment (text-to-audio, text-to-music, speech enhancement) are tri-domain or non-speech; it never performs TTS or VC generation, so its relevance to this wiki is confined to the reconstruction and understanding benchmarks discussed above. Within that narrower scope, the SEED-TTS reconstruction comparison does not control for parameter count or total training data across systems (DashengTokenizer's semantic encoder alone is 630M parameters, considerably larger than lightweight discrete codecs such as SNAC or Mimi), so part of its reconstruction advantage may reflect model scale rather than the acoustic-injection mechanism specifically. The X-ARES speech-understanding gap on ASR and intent classification (§5.2) is also only partially explained in the paper and is presented as a trade-off rather than resolved.
   caveats:
   - For self-supervised speech, this paper provides high-relevance evidence; claims primarily concerning downstream generation, evaluation, or system behavior remain included at lower relevance.
+- id: '2604.06356'
+  published_date: '2026-04-07'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  - SCA
+  architecture:
+  - autoregressive-LM
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  - infrastructure
+  current_role: frontier_probe
+  method_family:
+  - autoregressive_ssl_conditioned_models
+  claims:
+  - claim_id: in_context_learning_of_tts_in_interleaved_speech_text_language
+    role: supports
+    claim: In-context learning of TTS in interleaved speech-text language models can emerge from very few demonstrations even when demonstrations share no lexical or semantic content with the target.
+    source: §4.1.1, Figure 2A
+    evidence: SpiritLM one-shot TTS clearly outperforms zero-shot on the PRIME-LM Core condition (no lexical, semantic, tense, or function-word overlap), improves further at two demonstrations, and then plateaus.
+    confidence: high
+    relevance: medium
+  - claim_id: the_prosodic_attributes_that_a_speech_language_model_copies_from
+    role: refines
+    claim: The prosodic attributes that a speech language model copies from in-context speech prompts are dominated by temporal properties; pitch range and loudness are transferred weakly or not at all.
+    source: §4.2, Figure 3
+    evidence: Output speaking rate tracks 2x and 0.5x demonstrations, while flattened-pitch demonstrations leave output pitch range unchanged and 30 dB demonstrations shift output intensity only slightly and only for Kokoro-TTS voices.
+    confidence: high
+    relevance: low
+  - claim_id: fast_speech_in_audio_prompts_degrades_content_accuracy_of_in
+    role: complicates
+    claim: Fast speech in audio prompts degrades content accuracy of in-context speech generation in token-based speech language models.
+    source: §4.1.4, Figure 2D, §A.5
+    evidence: Demonstrations at 2x speaking rate substantially worsen WER and Content Word Recall relative to Core, while 0.5x demonstrations do not and slightly help with one demonstration; the authors attribute this to fewer speech tokens per word.
+    confidence: high
+    relevance: medium
+  - claim_id: in_context_speech_generation_in_speech_language_models_depends_causally
+    role: supports
+    claim: In-context speech generation in speech language models depends causally on induction-style prefix-matching attention heads, as in text LLMs, with some heads specialised for speech tokens.
+    source: §5.2, Figure 4
+    evidence: Zero-ablating the top 50 speech- or text-prefix-matching heads in SpiritLM sharply reduces ICL TTS performance, ablating the 25 speech-unique prefix heads is nearly as harmful, random-head ablation costs little, and ablating top non-prefix heads slightly improves performance.
+    confidence: high
+    relevance: medium
+  - claim_id: exact_match_wer_can_understate_content_accuracy_for_lm_based
+    role: complicates
+    claim: Exact-match WER can understate content accuracy for LM-based TTS whose errors concentrate on function words and inflections, so content-word metrics give a different picture.
+    source: §3.4.1, §4.1.2, §4.1.3, Figure 2B, Figure 2C
+    evidence: The passive-target advantage under WER disappears under lemmatized Content Word Recall, and noun overlap improves Content Word Recall but not WER.
+    confidence: high
+    relevance: low
+  limitations:
+  - All findings come from one model (SpiritLM base 7B) prompted with synthetic speech from two female American English TTS voices on short template sentences, and results are reported only as plots; generality to other speech LMs, natural speech prompts, or longer outputs is untested.
+  - Speech quality, naturalness, and speaker similarity of the generated speech are not evaluated; no human listening test is run, and the only qualitative listening is an informal check of pitch behaviour (§4.2).
+  - Acoustic manipulations are coarse (2x, 0.5x, flattening, 30 dB) and were chosen to cover time, frequency, and amplitude rather than to be comprehensive (§3.2).
+  - Speaking rate is computed from Whisper word counts, so it is coupled to ASR accuracy; the Whisper-size check (§A.2) mitigates but does not remove this dependence.
+  caveats:
+  - Each condition uses 100 targets x 10 demonstration sets x 4 syntax combinations, giving 4,000 items per linguistic condition and 20,000 per acoustic condition (§3.2).
+- id: '2604.12383'
+  published_date: '2026-04-14'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  - codec
+  architecture:
+  - VAE
+  - GAN
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  - infrastructure
+  current_role: active_evidence
+  method_family:
+  - hybrid_semantic_acoustic_ssl_systems
+  - gan_decoders_for_ssl_units
+  - vae_and_quantized_ssl_representations
+  claims:
+  - claim_id: distilling_self_supervised_features_into_continuous_speech_autoencoder_latents_improves
+    role: supports
+    claim: Distilling self-supervised features into continuous speech autoencoder latents improves their usefulness for both downstream understanding and generation relative to an unaligned VAE.
+    source: §4.1, Table 1
+    evidence: Every SSL-aligned VAE, including Semantic-VAE, exceeds the vanilla VAE on the understanding mean (0.449 to 0.751 vs. 0.382) and gives lower F5-TTS WER on LibriSpeech-PC (1.93 to 2.59% vs. 2.72%). With static weights, the PESQ cost is small (3.97 to 3.98 vs. 4.12).
+    confidence: high
+    relevance: high
+  - claim_id: frame_wise_alignment_of_continuous_speech_latents_to_ssl_features
+    role: complicates
+    claim: Frame-wise alignment of continuous speech latents to SSL features, as used for generation-oriented latents, leaves them weak as general-purpose features for speech understanding.
+    source: §4.1, Table 1, Figure 1
+    evidence: The time-axis aligned VAE and Semantic-VAE reach SUPERB ASR WER of 39.97% and 41.75% and intent-classification accuracy below 17%, against 20.86% ASR WER for Fbank, even though their reconstruction and TTS performance are competitive.
+    confidence: high
+    relevance: high
+  - claim_id: stronger_alignment_of_codec_or_autoencoder_latents_to_a_self
+    role: complicates
+    claim: Stronger alignment of codec or autoencoder latents to a self-supervised teacher trades acoustic fidelity and speaker similarity for semantic content unless the alignment is explicitly regularised.
+    source: §4.1, §4.3, Table 1, Figure 4
+    evidence: Gradient-ratio adaptive weighting lowers SUPERB ASR WER to about 15% for time-axis and dimension-axis alignment but drops reconstruction PESQ to 2.73 to 2.92 and TTS speaker similarity to 0.31 to 0.32. In the margin ablation, smaller margins improve understanding and degrade reconstruction and generation.
+    confidence: high
+    relevance: high
+  - claim_id: in_semantic_distillation_for_speech_latents_frame_level_feature_matching
+    role: refines
+    claim: In semantic distillation for speech latents, frame-level feature matching mainly transfers semantic content, while matching the pairwise temporal similarity structure better preserves acoustic and speaker information.
+    source: §4.3, Table 2, §4.1, Table 1
+    evidence: Across 11 joint-marginal VAE runs, the frame-wise marginal cosine distance correlates negatively with understanding (PCC -0.615) and TTS 1-WER (-0.552) but positively with reconstruction (0.723) and TTS SIM (0.701); the pairwise-structure distance shows the opposite signs. A joint-marginal loss with margins and adaptive weighting gives the best authors' overall score (0.772).
+    confidence: high
+    relevance: low
+  limitations:
+  - Only one teacher (WavLM Large, layer 23), one latent configuration (64-dim, 40 Hz), and one English training corpus are explored. The authors leave channel dimension, frame rate, and use in speech LLMs to future work.
+  - The headline ranking depends on the authors' composite score, and the best overall model still loses speaker similarity in TTS (0.57 vs. 0.67 for Semantic-VAE and 0.61 for mel).
+  - Training budgets differ across rows (1100k vs. 600k steps for some aligned VAEs, 550k for the vanilla VAE), and the Semantic-VAE row is not a controlled reimplementation, so some differences between rows may reflect training differences rather than the loss.
+  - Generation is tested with one small F5-TTS model trained on LibriTTS, scored only with automatic WER and SIM. There are no human listening tests and no naturalness metric such as UTMOS or MOS.
+  caveats:
+  - An MLP projects the latent to 1024 dimensions so it can be aligned with layer-23 features of a frozen WavLM Large teacher; the alignment term is a weighted distillation loss added to the usual VAE objective.
+- id: iclr-2026-Tf4Lfw85lS
+  published_date: '2026-04-27'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: ICLR
+  task:
+  - VC
+  architecture:
+  - GAN
+  - hybrid
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - architecture_variant
+  - acceleration_evidence
+  - control_evidence
+  current_role: frontier_probe
+  method_family:
+  - hybrid_semantic_acoustic_ssl_systems
+  - gan_decoders_for_ssl_units
+  claims:
+  - claim_id: replacing_a_static_utterance_level_speaker_embedding_with_frame_synchronous
+    role: supports
+    claim: Replacing a static, utterance-level speaker embedding with frame-synchronous, content-driven timbre conditioning improves the naturalness of streaming voice conversion.
+    source: §5.3, Table 1, Table 2
+    evidence: Removing the TVT block drops NISQA-MOS from 3.91 to 3.42; within the block, removing the Global Timbre Memory drops it to 3.45 and removing the shared learnable priors to 3.62. In the human test, TVTSyn's MOS (3.82) is close to unmodified source speech (3.84).
+    confidence: high
+    relevance: medium
+  - claim_id: in_bottleneck_based_voice_conversion_the_privacy_level_residual_source
+    role: refines
+    claim: In bottleneck-based voice conversion, the privacy level (residual source-speaker similarity) is set mainly by the content pathway, while the speaker-conditioning design mainly affects synthesis quality.
+    source: §5.3, Table 1, Figure 5
+    evidence: Src-SIM stays at 0.48 across all TVT ablations and changes little when TVT or VQ is removed, while NISQA-MOS varies from 3.45 to 3.91.
+    confidence: high
+    relevance: medium
+  - claim_id: gains_in_intelligibility_and_naturalness_for_streaming_speaker_anonymization_do
+    role: complicates
+    claim: Gains in intelligibility and naturalness for streaming speaker anonymization do not necessarily come with stronger privacy against attackers who retrain verification on anonymized data.
+    source: §5.4, Table 3
+    evidence: TVTSyn has the best WER among streaming systems (5.35% vs. 10.80% for DarkStream) but a lower semi-informed EER (14.57%) than DarkStream (20.83%) and GenVC-small (15.94%), despite a lazy-informed EER near chance (47.55%).
+    confidence: high
+    relevance: low
+  - claim_id: a_discrete_low_dimensional_vq_bottleneck_on_self_supervised_unit
+    role: supports
+    claim: A discrete low-dimensional VQ bottleneck on self-supervised-unit content features reduces speaker information in the content stream.
+    source: §5.1, Figure 3
+    evidence: t-SNE of content embeddings shows tight per-speaker clusters for continuous encoder outputs that loosen markedly after the bottleneck and VQ bottleneck. Native and non-native accent clusters remain separable, which the authors attribute to accent being partly linguistic.
+    confidence: high
+    relevance: high
+  - claim_id: causal_attention_with_a_small_future_token_mask_and_a
+    role: supports
+    claim: Causal attention with a small future-token mask and a rolling KV cache can replace a separate look-ahead module in streaming voice conversion while keeping latency under 100 ms on GPU.
+    source: §3.1, §5.5, Table 4
+    evidence: With 60 ms chunks, TVTSyn's GPU latency is 78.51 ms (RTF 0.308), comparable to DarkStream's 76.12 ms, which additionally needs a 140 ms encoder look-ahead.
+    confidence: high
+    relevance: medium
+  limitations:
+  - The claim that time-varying timbre preserves expressivity and accent is supported qualitatively (Figure 4) but not with a measured prosody or accent metric. The low emotion UAR (37.32%) shows that, in the anonymization setting, emotional cues are suppressed rather than preserved.
+  - Training data are English read speech only (LibriTTS). Cross-lingual, noisy, and reverberant conditions are left to future work (§6).
+  - Anonymization uses 28 fixed pseudo-speakers rather than generated pseudo-identities. The authors call this a simplification, and it limits how far the VPC results can be compared with challenge systems (§5.4).
+  - Under the semi-informed attacker, privacy is weaker than DarkStream and GenVC-small, so the overall privacy-utility improvement depends on how utility and privacy are weighted.
+  caveats:
+  - Content encoder.
+- id: iclr-2026-uGai5lYHlV
+  published_date: '2026-04-27'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: ICLR
+  task:
+  - TTS
+  - evaluation
+  architecture: []
+  relevance: low
+  evidence_role:
+  - core_evidence
+  - control_evidence
+  - infrastructure
+  current_role: minor
+  method_family: []
+  claims:
+  - claim_id: distributional_metrics_that_compare_feature_distributions_of_synthetic_and_real
+    role: supports
+    claim: Distributional metrics that compare feature distributions of synthetic and real speech across several perceptual factors track human rankings of TTS systems more consistently across domains than per-utterance MOS predictors.
+    source: §3.4, Table 3
+    evidence: TTSDS2 reaches Spearman ρ of at least 0.50 in all 12 domain-by-rating cells (mean 0.67) across CLEAN, NOISY, WILD and KIDS, while UTMOS, UTMOSv2, NISQA, DNSMOS and the Audiobox Aesthetics subscores average below 0.3.
+    confidence: high
+    relevance: low
+  - claim_id: neural_mos_predictors_trained_largely_on_read_or_audiobook_speech
+    role: complicates
+    claim: Neural MOS predictors trained largely on read or audiobook speech lose most of their ability to rank TTS systems on conversational, in-the-wild or children's speech.
+    source: §3.4, Table 3
+    evidence: UTMOS correlates at 0.51 with MOS on CLEAN but -0.12 on WILD and -0.02 on KIDS; AE-CE falls from 0.60 on CLEAN to -0.02 on KIDS; UTMOSv2 is at or below 0.16 on WILD and KIDS.
+    confidence: high
+    relevance: low
+  - claim_id: human_parity_reported_in_individual_tts_papers_often_does_not
+    role: complicates
+    claim: Human parity reported in individual TTS papers often does not reproduce when systems are compared under a common listener pool, speaker set and text set.
+    source: §Appendix A, Table 6; §2, Table 2
+    evidence: 7 of 13 published systems reported MOS or CMOS within 0.05 of, or above, ground truth, yet in the controlled test every system scores below ground-truth MOS (best 3.41 vs 3.70) and only Vevo has positive CMOS (+0.08 ± 0.18).
+    confidence: high
+    relevance: low
+  - claim_id: speaker_identity_similarity_is_the_single_factor_most_predictive_of
+    role: refines
+    claim: Speaker-identity similarity is the single factor most predictive of naturalness ratings for voice-cloning TTS on clean read speech, but other factors become comparably important on spontaneous and children's speech.
+    source: §Appendix D, Table 8
+    evidence: The SPEAKER factor correlates with MOS at r = 0.84 (CLEAN) and 0.86 (NOISY) but 0.59 on WILD, where GENERIC and INTELLIGIBILITY reach 0.53 and 0.58; on KIDS, GENERIC reaches 0.80 and PROSODY 0.60.
+    confidence: high
+    relevance: medium
+  - claim_id: objective_tts_metrics_still_leave_a_substantial_share_of_listener
+    role: complicates
+    claim: Objective TTS metrics still leave a substantial share of listener judgment unexplained, so they cannot replace listening tests for near-human-quality systems.
+    source: §5 Limitations, Table 3
+    evidence: No metric, TTSDS2 included, exceeds Spearman ρ = 0.85 in any cell and TTSDS2 never exceeds 0.8; the authors state it cannot replace subjective evaluation and misses failures such as unfaithful transcript reproduction.
+    confidence: high
+    relevance: low
+  limitations:
+  - All human validation is English-only, with native UK/US listeners. The 14-language benchmark is validated only through correlation with typological language distances (ρ = -0.51), so its agreement with human judgments in other languages is untested.
+  - 'The aggregation ablation does not uniformly favour the unweighted mean: learned weights perform much better on the held-out KIDS domain (0.853 vs 0.606), so equal weighting is a robustness choice rather than a uniformly optimal one.'
+  - TTSDS2 operates on distributions, not single utterances; it cannot flag individual failures such as hallucinated or skipped words, which the benchmark site reports separately as high-WER counts.
+  - Context and long-form speech are not covered; utterances are capped at 30 seconds because many evaluated systems cannot generate longer.
+  caveats:
+  - For multilingual use, HuBERT is swapped for mHuBERT-147 and wav2vec 2.0 for XLSR-53.
+- id: '2604.25476'
+  published_date: '2026-04-28'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  - evaluation
+  architecture: []
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - control_evidence
+  current_role: frontier_probe
+  method_family: []
+  claims:
+  - claim_id: intelligibility_metrics_such_as_wer_do_not_capture_accent_so
+    role: supports
+    claim: Intelligibility metrics such as WER do not capture accent, so systems ranked by intelligibility can rank differently on distributional distance from native speech.
+    source: §VI.B, §VI.C, Table IV, Table VI
+    evidence: On the Hindi pilot set, Sarvam Bulbul has the lowest XLS-R FAD (211.8) and Cartesia Sonic-3 the highest (267.4), while prior-benchmark WER places ElevenLabs first and Cartesia second; on Telugu, ElevenLabs v3 has a 0.041 LLM-WER but a PSD of 154.4 versus 11.1 for Sarvam.
+    confidence: high
+    relevance: low
+  - claim_id: phonemic_contrasts_specific_to_the_target_language_degrade_faster_than
+    role: supports
+    claim: Phonemic contrasts specific to the target language degrade faster than intelligibility as the target language moves further from the well-resourced core of a TTS system's training data.
+    source: §VI.B to §VI.E, Tables III, V, VII
+    evidence: Mean retroflex collapse across four commercial and open-source systems is about 1% on Hindi, about 40% on Telugu, and about 68% on Tamil, and Tamil vowel-length fidelity is 0.13 to 0.30 for all four systems.
+    confidence: high
+    relevance: low
+  - claim_id: per_phoneme_acoustic_probe_accent_metrics_inherit_the_quality_of
+    role: complicates
+    claim: Per-phoneme acoustic-probe accent metrics inherit the quality of the forced aligner and can fail to separate native from synthetic speech in lower-resource languages.
+    source: §V Signal 5, §VII, Table I, Table III
+    evidence: Held-out native Telugu audio has a retroflex collapse rate of 0.43 (fidelity 0.538, 221 tokens), inside the 0.267 to 0.500 range of the synthetic systems, and native Tamil scores RR 0.47, while native Hindi with a stronger aligner scores 1.00.
+    confidence: high
+    relevance: low
+  - claim_id: increasing_training_data_for_a_lightly_adapted_multilingual_tts_model
+    role: refines
+    claim: Increasing training data for a lightly adapted multilingual TTS model can move utterance-level spectral distance towards native speech while worsening prosody and leaving segmental contrasts unchanged.
+    source: §VI.C, Table III, Table IV
+    evidence: Moving Praxy Voice from about 85 h (R5) to about 1,220 h (R6) of LoRA training data leaves Telugu retroflex collapse at 0.400, reduces FAD from 534.4 to 355.0, and raises PSD from 14.1 to 61.7.
+    confidence: high
+    relevance: medium
+  - claim_id: conditioning_a_tts_model_on_a_native_speaker_voice_prompt
+    role: supports
+    claim: Conditioning a TTS model on a native-speaker voice prompt can recover prosodic and segmental accent features that text-side adaptation alone does not.
+    source: §VI.C, Table III, Table IV
+    evidence: Supplying an 8 to 9 s commercial Telugu clip as Chatterbox's zero-shot voice prompt lowers Praxy R6 retroflex collapse from 0.400 to 0.267 (Sarvam reference) and PSD from 61.7 to 13.1, with LLM-WER unchanged (0.033 to 0.034).
+    confidence: high
+    relevance: medium
+  limitations:
+  - PSP is not yet validated against human accent judgements, all system comparisons use 10-utterance pilot sets (15 to 30 retroflex tokens per cell), and on Telugu and Tamil the per-phoneme probes score held-out native audio no better than the synthetic systems, so per-phoneme Telugu and Tamil rankings are not interpretable as absolute accent quality.
+  - The author recommends reading Telugu and Tamil per-phoneme scores only as relative rankings; even that use is limited because 5-point differences are, by the paper's own account, not statistically distinguishable at these sample sizes.
+  - Centroid and test corpora share IndicTTS and Rasa speaker pools, and the PSD feature vector is not normalised across dimensions of very different scale (nPVI around 100, log-F0 around 1), so PSD may be dominated by the rhythm feature.
+  - The FAD reference set is drawn from studio recordings, so FAD may also reflect channel and speaker-pool mismatch rather than accent alone.
+  caveats:
+  - Supplying a commercial Telugu clip as a zero-shot voice prompt lowers collapse to 0.267 (Sarvam reference) or 0.333 (Cartesia reference) and PSD to 13.1 or 26.5 (Tables III, IV).
+- id: '2407.15828'
+  published_date: '2026-05-01'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: LREC 2026
+  task:
+  - SCA
+  architecture:
+  - autoregressive-LM
+  - GAN
+  relevance: low
+  evidence_role:
+  - core_evidence
+  - infrastructure
+  current_role: minor
+  method_family:
+  - autoregressive_ssl_conditioned_models
+  - gan_decoders_for_ssl_units
+  claims:
+  - claim_id: web_mined_automatically_filtered_in_the_wild_audio_can_supply
+    role: supports
+    claim: Web-mined, automatically filtered in-the-wild audio can supply open spoken dialogue corpora at the scale needed to train end-to-end spoken dialogue language models, avoiding the cost of manual dialogue recording.
+    source: §3, Table 2, Table 3
+    evidence: A pipeline of language ID, diarization-based dialogue segmentation with a single-speaker-dominance filter, and music removal turns about 320k hours of YouTube and podcast audio into 76,036 hours of Japanese dialogue in 5.4M dialogues. A dGSLM trained on it reaches naturalness MOS 2.28 against 2.55 for resynthesis.
+    confidence: high
+    relevance: low
+  - claim_id: for_spoken_dialogue_language_models_source_diversity_in_the_training
+    role: refines
+    claim: For spoken dialogue language models, source diversity in the training corpus can matter more than raw data volume from a single source.
+    source: §5.4, Table 3
+    evidence: dGSLM trained on the podcast subset (about 4.3 times as many dialogues as YouTube) scores the same as the YouTube-trained model (naturalness 1.44 vs 1.44, meaningfulness 1.52 vs 1.56). The model trained on both sources scores 2.28 / 2.18, with non-overlapping 95% CIs. The combined model also has more total training data, so diversity and volume are not fully separated.
+    confidence: high
+    relevance: low
+  - claim_id: textless_unit_based_dialogue_language_models_trained_on_large_in
+    role: complicates
+    claim: Textless unit-based dialogue language models trained on large in-the-wild corpora still produce largely incoherent dialogue, with quality limited by both the language model and the unit-to-speech pipeline.
+    source: §5.4, Table 3
+    evidence: Even the best J-CHAT-trained dGSLM is significantly below resynthesis on naturalness (2.28 vs 2.55) and meaningfulness (2.18 vs 2.48). The authors note that generated dialogue only occasionally contains sensible words. Resynthesis itself, through a vocoder trained on read speech, scores only 2.55.
+    confidence: high
+    relevance: low
+  - claim_id: web_sourced_dialogue_audio_remains_measurably_noisier_than_studio_dialogue
+    role: complicates
+    claim: Web-sourced dialogue audio remains measurably noisier than studio dialogue corpora even after source separation, and podcast sources are cleaner than video platforms.
+    source: §4.2
+    evidence: After Demucs cleansing, mean NISQA is 2.99 (Podcast) and 2.37 (YouTube), against 4.01 for studio-recorded STUDIES and 1.98 for telephone CallHome-JP.
+    confidence: high
+    relevance: low
+  limitations:
+  - Unvalidated pipeline components. Diarization accuracy, Demucs artifacts and ASR transcript error rates are not reported. The claim that the podcast noise level is "sufficiently low for use in speech synthesis" rests on NISQA alone, with no TTS experiment (§4.2).
+  - Proxy diversity measures. Topic and phonetic diversity are measured on 120 dialogues per corpus with sentence-embedding cosine similarity and a t-SNE plot. These are coarse proxies, and the phonetic analysis is qualitative (§4.3).
+  - Narrow validation. The corpus is validated with only one textless model, dGSLM, using one vocoder and two fixed JVS voices. No transcript-conditioned model such as Moshi is trained, and no baseline dGSLM is trained on another corpus (for example CallHome-JP), so the gain over existing data is not measured directly.
+  - Volume and diversity are confounded. The full-corpus model has more training data (about 68k train hours) than the podcast-only model (about 57k), so the conclusion's statement that multi-source training "significantly improves" results cannot be attributed to source diversity alone (§4.1, §6).
+  caveats:
+  - Speech is discretised with k-means (1,000 clusters) over features from a pretrained Japanese HuBERT.
+- id: '2605.00777'
+  published_date: '2026-05-01'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  - evaluation
+  architecture: []
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  - infrastructure
+  current_role: frontier_probe
+  method_family: []
+  claims:
+  - claim_id: speaker_similarity_scores_from_off_the_shelf_speaker_verification_encoders
+    role: complicates
+    claim: Speaker-similarity scores from off-the-shelf speaker-verification encoders conflate language or script with speaker identity, so cross-lingual voice-cloning evaluations that use them can understate identity preservation.
+    source: §VI-A, Table I
+    evidence: On same-voice pairs from eight synthetic voices, WavLM-base-plus-sv's median cosine drops from 0.927 within-script to 0.845 cross-script, and ECAPA-TDNN's drops from 0.499 to 0.394, among English, Hindi, Telugu, and Tamil.
+    confidence: high
+    relevance: medium
+  - claim_id: how_much_a_speaker_encoder_s_similarity_drops_across_languages
+    role: refines
+    claim: How much a speaker encoder's similarity drops across languages depends on the speaker's accent, and the drop is largest when a voice is rendered in a language whose phonetics it does not natively carry.
+    source: §VI-F, Table I
+    evidence: WavLM-base-plus-sv's cross-script gap is 0.083 for Western-accented voices but 0.006 for Indian-accented voices speaking the same Indic scripts, and the synthesis quality gate passes 70% of Western-voice pairs vs 86% of Indian-voice pairs.
+    confidence: high
+    relevance: medium
+  - claim_id: adversarial_removal_of_language_information_from_a_speaker_embedding_can
+    role: supports
+    claim: Adversarial removal of language information from a speaker embedding can reduce cross-lingual identity drift while keeping speakers separable, without large training corpora.
+    source: §VI-A, §VI-E, Table I
+    evidence: A gradient-reversal language classifier plus a supervised contrastive loss on 1118 synthetic pairs brings the Western cross-script gap to 0.013 (CI includes zero) with a 0.662 margin over the across-speaker floor; applying the same objective to an ECAPA-TDNN backbone cuts its gap from 0.107 to 0.027.
+    confidence: high
+    relevance: medium
+  - claim_id: a_speaker_embedding_made_language_invariant_does_not_necessarily_beat
+    role: complicates
+    claim: A speaker embedding made language-invariant does not necessarily beat a large-scale speaker-verification encoder on general speaker clustering.
+    source: §VI-C, Table II
+    evidence: In 50 synthetic code-switching conversations, the language-adversarial encoder ties ECAPA-TDNN on cross-script recall (0.788 vs 0.789) but trails it on mean ARI (0.640 vs 0.693) and median ARI (0.672 vs 0.793).
+    confidence: high
+    relevance: medium
+  limitations:
+  - All training and evaluation audio is synthesised by ElevenLabs Multilingual, and the training corpus and the Western held-out set share the same eight voices (only the sentences are unseen). No natural human cross-script speech and no human same-voice listening judgements are used, so the paper shows that LASE closes a gap in this synthetic distribution, not that its scores track perceived speaker identity.
+  - Corpus pairs were kept only if WavLM-base-plus-sv judged them similar (cosine of at least 0.90 to the voice's first English clip). The held-out sets were therefore filtered with one of the evaluated baselines, which may shape its within- and cross-script distributions. The paper treats the 30% rejection rate as an audit of the synthesiser rather than discussing this selection effect.
+  - The adversarial ablation uses only the ECAPA backbone; a WavLM-plus-head model without the language loss is not reported, so the GRL contribution to LASE itself is inferred, not measured.
+  - Small numeric mismatches between prose and Table I (baseline gaps 0.082/0.105 in text vs 0.083/0.107 in the table; Indian WavLM-SV margin 0.141 in §VI-F vs 0.144 in the table) were checked against the Table I image. In §VI-E, the margin is cited as a WavLM advantage although ECAPA+GRL has the larger Western margin.
+  caveats:
+  - Both clearly beat WavLM-base-plus-sv (ARI 0.444, cross-script recall 0.604).
+- id: '2607.01238'
+  published_date: '2026-05-01'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - transformer-enc-dec
+  - VAE
+  - GAN
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  current_role: frontier_probe
+  method_family:
+  - transformer_ssl_encoders_and_adapters
+  - gan_decoders_for_ssl_units
+  - vae_and_quantized_ssl_representations
+  claims:
+  - claim_id: pretraining_a_grapheme_encoder_to_align_with_self_supervised_acoustic
+    role: supports
+    claim: Pretraining a grapheme encoder to align with self-supervised acoustic representations improves intelligibility of low-resource TTS relative to learned-from-scratch character embeddings.
+    source: §5, Table 1
+    evidence: Replacing ParrotTTS character embeddings with SPARCLE lowers Whisper WER on VCTK at every budget, from 85.7 to 42.2 at 10 min and 24.7 to 7.5 at 1 h, with the gap narrowing to 14.4 versus 9.9 at 10 h.
+    confidence: high
+    relevance: high
+  - claim_id: dictionary_based_phoneme_inputs_can_underperform_raw_graphemes_when_the
+    role: complicates
+    claim: Dictionary-based phoneme inputs can underperform raw graphemes when the pronunciation dictionary's accent does not match the target speakers.
+    source: §5, Table 1
+    evidence: A g2pE (CMUdict-based) phoneme ParrotTTS is worse than the character model on British English VCTK at 10 min, 1 h, 5 h and 10 h, better only at 30 min (32.6 versus 35.3), contrasting with earlier LJSpeech-based findings that phonemes help at low resource.
+    confidence: high
+    relevance: medium
+  - claim_id: when_transferring_a_pretrained_text_front_end_into_tts_training
+    role: refines
+    claim: When transferring a pretrained text front end into TTS training, partial fine-tuning of upper layers outperforms both freezing and full fine-tuning.
+    source: §5, Table 1
+    evidence: Without timbre at 10 min, WER is 53.4 frozen, 42.4 with the last seven blocks unfrozen, and 52.1 fully unfrozen; at 1 h the pattern is 13.7, 9.2 and 11.6.
+    confidence: high
+    relevance: low
+  - claim_id: speaker_conditioning_of_a_text_representation_can_harm_intelligibility_unless
+    role: complicates
+    claim: Speaker conditioning of a text representation can harm intelligibility unless the conditioned layers are adapted to the downstream speaker distribution.
+    source: §5, Table 1
+    evidence: Adding FaCodec timbre to a frozen SPARCLE raises 1 h WER from 13.7 to 18.0 and 10 min WER from 53.4 to 69.2, while with K=7 fine-tuning it lowers 1 h WER from 9.2 to 7.5.
+    confidence: high
+    relevance: low
+  - claim_id: improved_text_representations_alone_do_not_rescue_end_to_end
+    role: complicates
+    claim: Improved text representations alone do not rescue end-to-end TTS trained on extremely little multi-speaker data.
+    source: §5, Table 2
+    evidence: VITS with 1 h of VCTK produces WER above 100% with both character inputs (121.7) and SPARCLE inputs (117.34), although speaker EER improves from 5.6 to 3.9.
+    confidence: high
+    relevance: low
+  limitations:
+  - The benefit for modern large-scale grapheme-input systems such as flow-matching or codec-LM TTS, which the authors cite as motivation, is not measured.
+  - The paper states the SPARCLE pretraining checkpoint was chosen as "the best checkpoint on the test data" (§3.5), a further source of optimistic selection.
+  - 'Table 2''s ParrotTTS row at 1 h (24.8 / 1.9 versus 9.2 / 1.5) does not correspond exactly to any single Table 1 configuration: 9.2 WER appears for K=3 +T (EER 1.18) and K=7 -T (EER 1.56), and the baseline WER is 24.7 in Table 1 (checked against table-1.png and table-2.png). The text also quotes the VITS SPARCLE WER as 117.39 while Table 2 shows 117.34. These are minor, but the configuration behind Table 2 is unspecified.'
+  - EER values for ParrotTTS are all near or below 2% after the 10 min budget, so the speaker-consistency comparison operates near a floor and small differences may not be meaningful; the speaker set is identical between training and test, so unseen-speaker cloning is not evaluated.
+  caveats:
+  - Pretraining targets come from a frozen Wav2Vec2-Large model (layer -17, chosen empirically as the most phonetic of the layers tested).
+- id: '2412.17048'
+  published_date: '2026-05-03'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: ICASSP
+  task:
+  - SCA
+  architecture:
+  - autoregressive-LM
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  current_role: frontier_probe
+  method_family:
+  - autoregressive_ssl_conditioned_models
+  - hybrid_semantic_acoustic_ssl_systems
+  claims:
+  - claim_id: paralinguistic_variability_in_speech_tokens_is_the_dominant_obstacle_to
+    role: supports
+    claim: Paralinguistic variability in speech tokens is the dominant obstacle to lexical modeling in speech language models, causing near-random lexical discrimination accuracy even after training to convergence on 50k hours of audio.
+    source: §5.1, Table 4
+    evidence: The paper reports that paralinguistic variability in speech tokens is the dominant obstacle to lexical modeling in speech language models, causing near-random lexical discrimination accuracy even after training to convergence on 50k hours of audio.
+    confidence: high
+    relevance: low
+  - claim_id: extending_token_sequences_to_match_speech_frame_rates_significantly_degrades
+    role: complicates
+    claim: Extending token sequences to match speech frame rates significantly degrades syntactic and semantic modeling in autoregressive LMs, even when the underlying phonetic content remains unchanged.
+    source: §5.1, Table 3
+    evidence: The paper reports that extending token sequences to match speech frame rates significantly degrades syntactic and semantic modeling in autoregressive LMs, even when the underlying phonetic content remains unchanged.
+    confidence: high
+    relevance: medium
+  - claim_id: the_phonetic_versus_semantic_nature_of_tokens_has_negligible_impact
+    role: supports
+    claim: The phonetic versus semantic nature of tokens has negligible impact on lexical and syntactic modeling when comparing phone-based to text-based representations at equivalent vocabulary sizes.
+    source: §5.1, Table 3
+    evidence: The paper reports that the phonetic versus semantic nature of tokens has negligible impact on lexical and syntactic modeling when comparing phone-based to text-based representations at equivalent vocabulary sizes.
+    confidence: high
+    relevance: medium
+  - claim_id: speech_lms_trained_on_discrete_acoustic_tokens_show_near_zero
+    role: supports
+    claim: Speech LMs trained on discrete acoustic tokens show near-zero improvement on lexical tasks as compute scales, whereas all other token representations exhibit positive scaling behavior.
+    source: §5.2, Figure 1
+    evidence: The paper reports that speech LMs trained on discrete acoustic tokens show near-zero improvement on lexical tasks as compute scales, whereas all other token representations exhibit positive scaling behavior.
+    confidence: high
+    relevance: low
+  - claim_id: stable_lexical_grounding_in_early_transformer_layers_is_a_prerequisite
+    role: complicates
+    claim: Stable lexical grounding in early transformer layers is a prerequisite for higher-level syntactic and semantic modeling; speech tokens that create combinatorial explosion at the lexical level propagate failure upward through the layer stack.
+    source: §5.3, Figure 3
+    evidence: The paper reports that stable lexical grounding in early transformer layers is a prerequisite for higher-level syntactic and semantic modeling; speech tokens that create combinatorial explosion at the lexical level propagate failure upward through the layer stack.
+    confidence: high
+    relevance: low
+  limitations:
+  - Only HuBERT-based discrete speech tokens are tested as the speech modality; codec tokens with decoupled semantic/acoustic streams (e.g., EnCodec RVQ-1, Mimi) are not included, making it unclear whether more semantic-focused codec tokens change the Factor A/C balance.
+  - The study uses 50 k hours of audiobook speech (LibriHeavy); the results may differ for conversational or in-the-wild speech with more extreme paralinguistic variation.
+  - The proposed future directions (variable-length tokens, explicit semantic supervision) are stated but not experimentally validated.
+  - No correction for the fact that speech-modality LMs effectively train on more distinct tokens (Factor B creates longer sequences from the same audio), which could confound the scaling analysis.
+  caveats:
+  - Adds Factor A (phonetic).
+- id: '2601.03892'
+  published_date: '2026-05-03'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: ICASSP
+  task:
+  - VC
+  architecture:
+  - GAN
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  - infrastructure
+  current_role: frontier_probe
+  method_family:
+  - gan_decoders_for_ssl_units
+  claims:
+  - claim_id: a_gan_based_lightweight_streaming_voice_conversion_architecture_designed_for
+    role: supports
+    claim: A GAN-based lightweight streaming voice conversion architecture designed for healthy speaker-to-speaker conversion can be adapted to disordered, non-prosodic source speech (electro-laryngeal speech) by removing its pitch and energy conditioning modules and adding perceptually guided auxiliary losses during fine-tuning.
+    source: §5, Table 1, Table 2
+    evidence: Adapting StreamVC with pitch/energy modules removed and fine-tuning with a WavLM-feature perceptual loss plus a human-feedback (UTMOS-based) loss reduces CER from 88.2% (unconverted EL speech) to 41.9% and raises subjective naturalness MOS from 1.1 to 3.3, in a ~30M-parameter, 123MB model.
+    confidence: high
+    relevance: medium
+  - claim_id: adding_more_than_a_small_number_of_auxiliary_perceptual_and
+    role: complicates
+    claim: Adding more than a small number of auxiliary perceptual and intelligibility losses to a GAN-based voice conversion training objective does not reliably improve, and can degrade, both intelligibility and perceptual quality.
+    source: §5, Table 1, Table 2
+    evidence: Combining a single perceptual loss (WavLM or Whisper-encoder-output) with the human-feedback loss achieves the best results, while adding further terms (F0 contour, additional intelligibility losses) or using a more content-constrained bottleneck-feature intelligibility loss increases CER despite comparable or better naturalness and speaker-similarity scores.
+    confidence: high
+    relevance: medium
+  - claim_id: aligning_severely_acoustically_mismatched_parallel_speech_pairs_is_more_effective
+    role: supports
+    claim: Aligning severely acoustically mismatched parallel speech pairs is more effective using content-oriented ASR encoder features than low-level acoustic features, and expanding alignment beyond strict one-to-one utterance pairs meaningfully increases usable training data.
+    source: §3.2
+    evidence: A Whisper-encoder-output DTW alignment pipeline is used because standard mel-spectral or MFCC-based alignment proved suboptimal for the EL-HE acoustic mismatch, and aligning each EL utterance against all available HE realizations of the same content, rather than one-to-one, increased the training pair count from 3,298 to 19,592.
+    confidence: high
+    relevance: low
+  - claim_id: perceptually_guided_voice_conversion_of_disordered_source_speech_remains_substantially
+    role: complicates
+    claim: Perceptually guided voice conversion of disordered source speech remains substantially more vulnerable to background noise than clean-condition intelligibility gains would suggest, with converted speech becoming less intelligible than the unconverted source below a moderate noise threshold.
+    source: §5, Figure 5
+    evidence: CER for the best model configuration degrades as SNR decreases under both quasi-stationary and non-stationary noise, and below approximately 5dB SNR the converted speech shows lower intelligibility than the unconverted electro-laryngeal input.
+    confidence: high
+    relevance: medium
+  limitations:
+  - 'Prosody remains a stated open problem: the converted speech''s F0 contour approximates ground truth closely except for flattened pitch excursions at sentence endings, and log-F0 RMSE is one of only two metrics where the best model does not approach ground-truth performance.'
+  - Evaluation is limited to German (Austrian-German ELHE corpus, 8 pseudo-EL, 8 real-EL, 8 HE speakers, 2.75 hours each), so generalization to other languages or larger, more diverse EL speaker populations is untested.
+  - No standardized open-source EL-HE VC baseline exists, so the FreeVC and XVC comparisons are indirect (general-purpose VC models fine-tuned on the HE portion of the same corpus) rather than systems designed for this specific task.
+  - Below approximately 5dB SNR, the proposed system's converted output becomes less intelligible than leaving the electro-laryngeal input unconverted, a practical failure mode for real-world noisy-environment deployment that the authors flag but do not resolve.
+  caveats:
+  - 36.4% for +WavLM+HF).
+- id: '2601.13835'
+  published_date: '2026-05-03'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: ICASSP
+  task:
+  - SCA
+  architecture:
+  - hybrid
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  current_role: active_evidence
+  method_family:
+  - hybrid_semantic_acoustic_ssl_systems
+  claims:
+  - claim_id: self_supervised_speech_representations_encode_prosodic_and_lexical_cues_supporting
+    role: supports
+    claim: Self-supervised speech representations encode prosodic and lexical cues supporting a downstream prediction task largely independently, such that either cue alone can sustain prediction accuracy close to using both.
+    source: not specified
+    evidence: A VAP model trained and tested exclusively on prosody-matched unintelligible noise retains 87-91% of clean-speech balanced accuracy, and a model trained on prosody-flattened but lexically intact speech retains 89-96% (§4.3, Table 3, Figure 4).
+    confidence: medium
+    relevance: high
+  - claim_id: a_model_trained_only_on_clean_speech_can_flexibly_fall
+    role: supports
+    claim: A model trained only on clean speech can flexibly fall back on whichever cue (prosodic or lexical) remains available at test time, without any additional training on the degraded condition.
+    source: not specified
+    evidence: The clean-speech-trained VAP model still achieves 66% balanced accuracy on prosody-matched noise with WER above 100% at -10 dB SNR, versus 85% on clean speech and only 52% on generic background noise at comparably high WER (§4.2, Figure 2A, Figure 3).
+    confidence: medium
+    relevance: medium
+  - claim_id: interpretability_probes_for_self_supervised_speech_models_that_manipulate_only
+    role: complicates
+    claim: Interpretability probes for self-supervised speech models that manipulate only a single acoustic dimension (e.g., flattening pitch or intensity alone) can conflate prosodic and lexical contributions and understate cue independence.
+    source: not specified
+    evidence: Individually flattening pitch or intensity only partially degrades accuracy (68-71% S-Pred) because the untouched cue remains available, whereas the vocoder-based method that fully removes lexical content while preserving prosody produces a larger, cleaner drop (58-60%) (§4.1, Table 2).
+    confidence: medium
+    relevance: high
+  - claim_id: prosodic_structure_alone_stripped_of_all_lexical_or_intelligible_content
+    role: supports
+    claim: Prosodic structure alone, stripped of all lexical or intelligible content, can support a spoken-dialogue timing task at performance approaching that of full speech, suggesting privacy-preserving deployments are feasible.
+    source: not specified
+    evidence: A VAP model trained specifically on prosody-matched unintelligible noise reaches 91% of the balanced accuracy of the clean-speech model, despite the stimulus containing no recoverable lexical content (WER at or above 100%) (§4.3, §5).
+    confidence: medium
+    relevance: medium
+  - claim_id: findings_about_cue_independence_derived_from_one_self_supervised_encoder
+    role: complicates
+    claim: Findings about cue independence derived from one self-supervised encoder may not transfer cleanly to encoders with different temporal properties, since some encoders exhibit information leakage that inflates apparent robustness.
+    source: not specified
+    evidence: The wav2vec2.0-based VAP variant shows near-ceiling accuracy (93% vs. 92%) regardless of which cue is removed, which the authors attribute to wav2vec2.0 embeddings containing future-frame information rather than genuine causal robustness, unlike the causal CPC-based model (§4.4, Table 4).
+    confidence: medium
+    relevance: high
+  limitations: []
+  caveats:
+  - To assess whether findings are specific to one self-supervised encoder, a VAP variant with a wav2vec2.0 front-end (projected to 256 dimensions) is trained and evaluated under the same protocol as the CPC-based model.
+- id: '2602.05443'
+  published_date: '2026-05-03'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: ICASSP
+  task:
+  - TTS
+  architecture:
+  - diffusion
+  - GAN
+  - VAE
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  current_role: frontier_probe
+  method_family:
+  - gan_decoders_for_ssl_units
+  - vae_and_quantized_ssl_representations
+  - diffusion_with_ssl_conditioning
+  claims:
+  - claim_id: trainable_target_informed_noise_priors_can_substitute_for_hand_crafted
+    role: supports
+    claim: Trainable, target-informed noise priors can substitute for hand-crafted signal-processing priors in fixed-point iteration and diffusion-style vocoders when conditioning on features that are not derived from signal processing.
+    source: §4.2.1, Table 1
+    evidence: Replacing WaveFit's Gaussian initial noise with a VAE-based prior trained to approximate the posterior over the target waveform improved SpeechBERTScore, MCD, Log-F0-RMSE, and speaker-similarity across all three tested SSL feature types on LibriTTS-R test-clean.
+    confidence: high
+    relevance: medium
+  - claim_id: reference_aware_gain_adjustment_derived_from_a_learned_prior_can
+    role: supports
+    claim: Reference-aware gain adjustment derived from a learned prior can replace an implicit, self-inferred energy-normalization step in iterative vocoders.
+    source: §3.4, §4.2.2, Figure 3
+    evidence: The gain-adjustment operator computed from the prior's learned energy (Eq. 10) consistently improved reference-aware objective metrics over WaveFit's self-gain-adjustment operator across SSL feature types and iteration counts.
+    confidence: high
+    relevance: medium
+  - claim_id: improvements_in_reference_aware_objective_metrics_from_a_trainable_prior
+    role: complicates
+    claim: Improvements in reference-aware objective metrics from a trainable-prior vocoder do not guarantee consistent gains in naturalness MOS across different SSL feature types.
+    source: §4.2.1, Table 1
+    evidence: WaveTrainerFit's naturalness MOS (N-MOS) exceeded WaveFit's when conditioned on Whisper-encoder features (3.87 vs. 3.23) but fell below WaveFit's when conditioned on WavLM (3.50 vs. 3.76) or XLS-R (3.21 vs. 3.79) features, despite objective metric gains in all three cases.
+    confidence: high
+    relevance: high
+  - claim_id: the_benefit_of_a_learned_target_informed_initial_noise_prior
+    role: refines
+    claim: The benefit of a learned, target-informed initial noise prior over Gaussian sampling in iterative vocoders is more pronounced when the conditioning feature carries less acoustic detail.
+    source: §4.2.3, Table 2
+    evidence: On WavLM features from the 24th transformer layer (deep, low-acoustic-detail), WaveTrainerFit's gains over WaveFit were substantially larger (SpeechBERTScore +3.11, Log-F0-RMSE -0.1322) than on 2nd-layer features (SpeechBERTScore +0.18, Log-F0-RMSE +0.0002), where the two methods were nearly tied.
+    confidence: high
+    relevance: medium
+  limitations: []
+  caveats:
+  - 3.79) and WavLM features (3.50 vs.
+- id: '2604.06327'
+  published_date: '2026-05-03'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: ICASSP
+  task:
+  - TTS
+  - evaluation
+  architecture: []
+  relevance: low
+  evidence_role:
+  - core_evidence
+  - control_evidence
+  - infrastructure
+  current_role: minor
+  method_family: []
+  claims:
+  - claim_id: speaker_embedding_similarity_between_adjacent_segments_of_a_synthesized_utterance
+    role: supports
+    claim: Speaker-embedding similarity between adjacent segments of a synthesized utterance provides a usable reference-free signal for detecting within-utterance changes in speaker identity.
+    source: §3.2, §4.2, Table 2, Table 3
+    evidence: Adjacent-segment Wav2Vec2 cosine scores passed to GPT-4o reach 90.7% F1 on a balanced 128-sample benchmark covering abrupt speaker swaps and cross-faded morphs against same-speaker and hard-negative utterances.
+    confidence: high
+    relevance: medium
+  - claim_id: a_single_fixed_threshold_on_speaker_embedding_cosine_similarity_separates
+    role: complicates
+    claim: A single fixed threshold on speaker-embedding cosine similarity separates same-speaker from changed-speaker speech poorly, because the two classes' similarity ranges overlap.
+    source: §4.1, Table 2
+    evidence: A 0.90 minimum-similarity threshold scores only 61.7% F1. Non-drift samples (including speed-perturbed and noise-added hard negatives) fall as low as 0.77, while drift samples reach as low as 0.80.
+    confidence: high
+    relevance: low
+  - claim_id: for_automatic_speaker_consistency_judgments_explicit_relational_features_between_segments
+    role: refines
+    claim: For automatic speaker-consistency judgments, explicit relational features between segments are more informative than compressed per-segment embeddings.
+    source: §4.2, Table 3
+    evidence: For every LLM tested, pairwise cosine scores outperform 8- or 16-dimensional PCA-reduced embeddings. For GPT-4o, F1 rises from 73.6% (16-dim PCA) to 90.7% (cosine scores).
+    confidence: high
+    relevance: low
+  - claim_id: the_choice_of_acoustic_encoder_strongly_affects_automatic_speaker_consistency
+    role: complicates
+    claim: The choice of acoustic encoder strongly affects automatic speaker-consistency detection, and no single general-purpose encoder is best for every downstream judge.
+    source: §4.2, Table 2
+    evidence: 'MFCC-based similarities drop GPT-4o to 39.0% F1. Whisper embeddings match or beat Wav2Vec2 depending on the LLM: 90.6% vs. 80.0% F1 for DeepSeek-R1, but 89.41% vs. 90.70% for GPT-4o.'
+    confidence: high
+    relevance: low
+  limitations:
+  - Some Table 3 cells are misaligned in the source parse, and zero-shot vs. few-shot results are not broken out.
+  - 'Future work proposed by the authors: multilingual and cross-lingual extension, and fine-tuning LLMs for greater sensitivity to subtle identity cues.'
+  - The benchmark contains only 128 constructed utterances. Drift is simulated by concatenating or cross-fading segments from different speakers, not observed in TTS outputs, so the paper does not show that the method detects the gradual drift produced by diffusion TTS models that motivates it.
+  - The source TTS model, speaker set, and dataset release are not specified, and no code or data availability is stated, which limits reproducibility.
+  caveats:
+  - Zero-shot and few-shot results are not reported separately.
+- id: '2602.00594'
+  published_date: '2026-05-05'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - codec
+  - VC
+  - TTS
+  - SCA
+  architecture:
+  - VAE
+  - GAN
+  - transformer-enc-dec
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - architecture_variant
+  - acceleration_evidence
+  - control_evidence
+  - infrastructure
+  current_role: active_evidence
+  method_family:
+  - transformer_ssl_encoders_and_adapters
+  - hybrid_semantic_acoustic_ssl_systems
+  - gan_decoders_for_ssl_units
+  - vae_and_quantized_ssl_representations
+  claims:
+  - claim_id: a_narrow_information_bottleneck_on_the_content_stream_combined_with
+    role: supports
+    claim: A narrow information bottleneck on the content stream, combined with a separate pathway for time-invariant acoustic information, can achieve content/speaker disentanglement without adversarial, contrastive, invariance, or supervised auxiliary training objectives.
+    source: not specified
+    evidence: Kanade uses only a content-branch bottleneck plus a global branch, with no gradient reversal, contrastive, or invariance loss, and achieves the best speaker-discrimination separation among tested disentangled codecs (0.2-0.3% content-branch SID accuracy vs. up to 76.8% for FACodec) (§4.4.2, Table 3).
+    confidence: medium
+    relevance: medium
+  - claim_id: reconstructing_ssl_features_and_mel_spectrograms_jointly_during_training_extracts
+    role: supports
+    claim: Reconstructing SSL features and mel spectrograms jointly during training extracts more prosodic information in a content-focused tokenizer than a two-stage or SSL-only reconstruction objective.
+    source: not specified
+    evidence: Removing SSL feature reconstruction loss degrades reconstruction WER (3.5% to 8%) and downstream ASR WER (8.1% to 14.9%); a two-stage variant that decouples SSL and mel losses (similar to RepCodec) achieves slightly lower WER but visibly degrades prosody (F0Corr 0.84 to 0.76) (§4.5, Table 7).
+    confidence: medium
+    relevance: high
+  - claim_id: existing_disentangled_and_hybrid_speech_codecs_frequently_fail_to_achieve
+    role: complicates
+    claim: Existing disentangled and hybrid speech codecs frequently fail to achieve the separation they claim, even when using explicit disentanglement mechanisms.
+    source: not specified
+    evidence: In voice-conversion resynthesis, FACodec, BiCodec, and TiCodec show poor timbre transfer (EER under 20%, with subjectively noticeable gender mixing), while DualCodec, PAST, SpeechTokenizer, and Mimi show content degradation (WER above 20%, with Mimi nearly losing source content entirely) (§4.4.2, Table 2).
+    confidence: medium
+    relevance: low
+  - claim_id: codebook_free_quantization_methods_can_outperform_standard_vq_vae_style
+    role: refines
+    claim: Codebook-free quantization methods can outperform standard VQ-VAE-style codebooks for single-stream speech tokenization, particularly for preserving linguistic content.
+    source: not specified
+    evidence: Replacing FSQ with an EMA/k-means-initialized VQ codebook (with dead-code restart) causes reconstruction WER to rise from 3.5% to 25.8% and F0Corr to fall from 0.84 to 0.69 (§4.5, Table 7).
+    confidence: medium
+    relevance: medium
+  - claim_id: a_single_layer_low_token_rate_speech_tokenizer_can_match
+    role: supports
+    claim: A single-layer, low-token-rate speech tokenizer can match the lexical availability of self-supervised k-means tokens while approaching the reconstruction quality of multi-layer neural codecs.
+    source: not specified
+    evidence: Kanade 25Hz achieves 7.1%/18.6% WER on LibriSpeech/SwitchBoard ASR probing (near k-means tokens at 5.8%/15.0%) while reaching 75.0 MUSHRA and 4.16 UTMOS in reconstruction, comparable to multi-layer codecs using 4-20x more tokens per second (§4.4.1, §4.4.3, Tables 1 and 4).
+    confidence: medium
+    relevance: high
+  limitations:
+  - All experiments train on a single dataset family, LibriTTS (with Libri-Light for the pure-SLM probe), which is clean, read, English audiobook speech; the paper's robustness evaluation on noisy, spontaneous, emotional, accented, and unseen-language data is deferred to an appendix and not reflected in the headline results reported here.
+  caveats:
+  - Kanade is a dual-branch tokenizer built on top of a frozen WavLM Base+ SSL encoder.
+- id: '2605.06407'
+  published_date: '2026-05-07'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  - codec
+  architecture:
+  - flow-matching
+  - GAN
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  current_role: active_evidence
+  method_family:
+  - hybrid_semantic_acoustic_ssl_systems
+  - gan_decoders_for_ssl_units
+  - flow_matching_with_ssl_conditioning
+  claims:
+  - claim_id: semantically_structured_continuous_latents_are_easier_targets_for_diffusion_and
+    role: supports
+    claim: Semantically structured continuous latents are easier targets for diffusion and flow-matching TTS than purely reconstruction-trained acoustic latents, producing better intelligibility and speaker similarity and faster convergence at fixed model size.
+    source: §4.3.2, Table 3, Figure 2
+    evidence: With the same 337M F5-TTS DiT, the WavCube latent gives WER 1.86 / SIM-o 0.678 on LibriTTS, against 2.02 / 0.598 for Mel and 2.10 / 0.593 for a VAE latent. Convergence curves show both semantic latents (WavCube, Semantic-VAE) converging faster than Mel and VAE.
+    confidence: high
+    relevance: low
+  - claim_id: high_dimensional_raw_ssl_features_are_poor_direct_targets_for
+    role: supports
+    claim: High-dimensional raw SSL features are poor direct targets for diffusion-based speech generation, and compressing them through a learned low-dimensional bottleneck restores generative tractability.
+    source: §5, Table 6
+    evidence: A 338.7M DiT on 1024-dim WavLM-Large features collapses (WER 110.28%, SIM-o 0.09), and a 753.5M DiT only reaches WER 3.38% / SIM-o 0.27. A 128-dim Stage 1 bottleneck with a 335.9M DiT reaches WER 2.24% while reconstructing worse than raw WavLM.
+    confidence: high
+    relevance: high
+  - claim_id: for_ssl_derived_generative_latents_intelligibility_and_speaker_fidelity_depend
+    role: refines
+    claim: 'For SSL-derived generative latents, intelligibility and speaker fidelity depend on different properties: compression of the semantic space fixes intelligibility, while speaker similarity requires explicit acoustic-detail injection through end-to-end reconstruction.'
+    source: §5, Table 6
+    evidence: Stage 1 compression alone gives TTS SIM-o 0.32 and reconstruction SIM 0.54. Adding Stage 2 encoder fine-tuning with reconstruction loss and semantic anchoring raises these to 0.68 and 0.94 and lowers TTS WER from 2.24% to 1.86%.
+    confidence: high
+    relevance: high
+  - claim_id: injecting_acoustic_detail_into_an_ssl_derived_latent_trades_away
+    role: complicates
+    claim: Injecting acoustic detail into an SSL-derived latent trades away some content and semantic discriminability, so a single latent does not fully reach SSL-level understanding performance.
+    source: §4.2.2, Table 2; §4.4.2, Table 5
+    evidence: Compared with the Stage 1 latent, the final WavCube has worse SUPERB ASR WER (6.91 → 9.36), PR PER (8.68 → 9.91), and IC accuracy (91.58 → 90.41), and worse SUPERB-SG VC WER (11.0 → 24.9) and ASV (100 → 67). It remains far below WavLM-Large on SID (42.36 vs 93.78).
+    confidence: high
+    relevance: high
+  - claim_id: choosing_a_speech_latent_dimension_trades_intelligibility_against_speaker_similarity
+    role: complicates
+    claim: Choosing a speech-latent dimension trades intelligibility against speaker similarity in generation.
+    source: §Appendix B, Table 7
+    evidence: Reducing the WavCube latent from 128 to 64 dims lowers TTS WER (2.09 → 1.98) but reduces SIM-o (0.660 → 0.581), and halving the frame rate to 25Hz worsens both (2.36 / 0.638).
+    confidence: high
+    relevance: low
+  limitations:
+  - No human listening tests are reported anywhere, and generated TTS speech is scored only by WER and speaker similarity on one English test set (LibriSpeech-PC test-clean). There is no UTMOS or naturalness measure for synthesised speech. This leaves the "state-of-the-art zero-shot TTS" claim resting on two automatic metrics, with system-level baselines copied from the F5-TTS paper.
+  - Data exposure in the comparisons. The Table 3 "# Recon. Data" column (960h for WavCube vs 6,000h for VAEs) understates WavCube's data exposure, because WavCube starts from a pre-trained WavLM-Large whose own pre-training data is not counted. The Emilia comparison uses WavCube-Pro at 6,000h, which equalises the reconstruction data.
+  - Missing comparisons. None of the unified-latent competitors discussed in §2.1 (JMAS-VAE, DashengTokenizer, SemanticVocoder, Ming-UniAudio) appears in any table.
+  - Narrow language and rate coverage. Output is 16kHz only. Reconstruction and understanding are evaluated on English only, and although the large-scale TTS model trains on Chinese and English, Chinese output is never evaluated.
+  caveats:
+  - Zero-shot TTS (Table 3, LibriSpeech-PC test-clean).
+- id: '2605.11192'
+  published_date: '2026-05-11'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - codec
+  - VC
+  architecture: []
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  current_role: frontier_probe
+  method_family:
+  - vae_and_quantized_ssl_representations
+  claims:
+  - claim_id: compressing_a_speech_utterance_into_a_small_set_of_learned
+    role: supports
+    claim: Compressing a speech utterance into a small set of learned, non-temporally aligned discrete slots yields positions with factor-dependent roles, so global attributes such as background noise and speaker identity concentrate in identifiable subsets of slots.
+    source: §6.2, Table 2, Figure 2, §Appendix B, Figure 5
+    evidence: Partition-based importance profiles are non-uniform across the 250 LATTE slots, with noise profiles correlating at Spearman 0.735 across white and WHAM! noise and VCTK gender reaching Gini 0.70, whereas the same scoring applied to frame-level FocalCodec tokens gives profiles tied to time rather than fixed roles.
+    confidence: high
+    relevance: medium
+  - claim_id: swapping_importance_selected_discrete_codec_tokens_between_utterances_can_transfer
+    role: supports
+    claim: Swapping importance-selected discrete codec tokens between utterances can transfer speaker identity or remove background noise without training an editing model.
+    source: §6.3, Table 3, Table 4
+    evidence: On parallel VCTK, swapping 5 speaker-important slots gives target similarity 90.0 vs. 67.8 (random) and 68.1 (least-important) at the same budget; noise-slot swaps on VoiceBank lower dWER from 16.30 to as low as 9.54 and raise DNSMOS from 3.29 to up to 3.60.
+    confidence: high
+    relevance: medium
+  - claim_id: removing_temporal_alignment_from_a_low_bitrate_codec_bottleneck_trades
+    role: complicates
+    claim: Removing temporal alignment from a low-bitrate codec bottleneck trades word-level intelligibility for global structure, even when perceptual quality and speaker similarity are preserved.
+    source: §6.1, Table 1
+    evidence: At the same 0.65 kbps as FocalCodec, LATTE LARGE has dWER 5.82 vs. 2.18 on LibriSpeech test-clean, 16.30 vs. 8.08 on VoiceBank, and 39.07 vs. 27.89 on Libri1Mix, while matching or exceeding FocalCodec on UTMOS, DNSMOS, and similarity.
+    confidence: high
+    relevance: medium
+  - claim_id: slot_level_specialization_in_unsupervised_compact_codec_bottlenecks_is_partial
+    role: complicates
+    claim: 'Slot-level specialization in unsupervised compact codec bottlenecks is partial: correlated speaker attributes stay entangled and their slot assignments do not transfer stably across datasets.'
+    source: §6.2, Table 2, §Appendix B, Figure 3
+    evidence: LibriTTS and VCTK speaker profiles correlate at only Spearman 0.308, VCTK speaker importance overlaps with accent (Jaccard@5 0.667) and gender, and cumulative-mass curves never approach a step function.
+    confidence: high
+    relevance: medium
+  limitations:
+  - The voice-conversion evaluation is parallel only (source and target read the same sentence); non-parallel conversion is untested, and two codec baselines in the same table report higher speaker similarity than the swap results, with the baseline conversion procedure not described.
+  - The LATTE components are trained on LibriTTS only, far less data than baselines such as WavTokenizer, Stable Codec, and Mimi; the authors note this may affect both reconstruction and how reliably slots specialize (§Limitations).
+  - All quality judgments are automatic (UTMOS, DNSMOS, Whisper-based dWER, WavLM speaker verification); there is no human listening test.
+  - Slot importance requires labelled partitions of a dataset for each factor, and speaker profiles estimated on one dataset transfer poorly to another, so the editing procedure depends on the population used to score slots.
+  caveats:
+  - Parallel voice conversion by speaker-slot swap (Table 4, VCTK).
+- id: '2605.16964'
+  published_date: '2026-05-16'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  - codec
+  architecture:
+  - autoregressive-LM
+  - diffusion
+  - VAE
+  - GAN
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  current_role: frontier_probe
+  method_family:
+  - autoregressive_ssl_conditioned_models
+  - gan_decoders_for_ssl_units
+  - vae_and_quantized_ssl_representations
+  - diffusion_with_ssl_conditioning
+  claims:
+  - claim_id: aligning_a_reconstruction_trained_continuous_speech_latent_space_with_self
+    role: supports
+    claim: Aligning a reconstruction-trained continuous speech latent space with self-supervised speech representations improves the intelligibility of autoregressive generation from that space without measurably changing reconstruction quality.
+    source: §5.3, Table 3; §5.4, Table 4
+    evidence: At 15 Hz, WavLM-guided alignment of the σ-VAE lowers Seed-TTS English WER from 3.40% to 2.97% and raises SIM from 0.625 to 0.635, while LibriTTS PESQ (3.175 vs 3.179) and STOI (0.950 vs 0.949) are essentially unchanged.
+    confidence: high
+    relevance: high
+  - claim_id: the_benefit_of_semantic_structure_in_a_continuous_latent_space
+    role: refines
+    claim: The benefit of semantic structure in a continuous latent space grows with the sequence length the autoregressive model must handle, so high-frame-rate latents depend on it most.
+    source: §5.4, Table 4
+    evidence: Under a fixed information rate, the WER gap between unaligned and aligned latents widens from 0.43 points at 15 Hz (3.40 vs 2.97) to 1.96 at 30 Hz (5.20 vs 3.24) and 13.35 at 60 Hz (28.06 vs 14.71), even though reconstruction metrics stay comparable across all three settings.
+    confidence: high
+    relevance: low
+  - claim_id: reconstruction_quality_of_a_continuous_speech_latent_is_a_poor
+    role: complicates
+    claim: Reconstruction quality of a continuous speech latent is a poor predictor of its suitability for autoregressive generation.
+    source: §5.4, Table 4
+    evidence: The 15 Hz, 30 Hz and 60 Hz VAEs have similar PESQ (2.88 to 3.18), STOI (0.944 to 0.953) and UTMOS (3.97 to 4.07), yet aligned generation WER ranges from 2.97% to 14.71%.
+    confidence: high
+    relevance: low
+  - claim_id: in_patch_wise_continuous_autoregressive_tts_with_a_diffusion_head
+    role: supports
+    claim: In patch-wise continuous autoregressive TTS with a diffusion head, conditioning the head on the previously generated patch is critical for stable generation.
+    source: §5.3, Table 3
+    evidence: Removing previous-patch conditioning from LocDiT raises Seed-TTS English WER from 2.97% to 8.46% and lowers SIM from 0.635 to 0.587, a much larger drop than removing SFM alignment.
+    confidence: high
+    relevance: low
+  - claim_id: gains_in_intelligibility_from_continuous_autoregressive_tts_do_not_automatically
+    role: complicates
+    claim: Gains in intelligibility from continuous autoregressive TTS do not automatically carry over to speaker similarity or to hard, complex sentences.
+    source: §5.1, Table 1
+    evidence: SemaVoice has the lowest English WER on Seed-TTS (1.71%) but trails VoxCPM, MaskGCT and IndexTTS 2 on English SIM, and trails CosyVoice 2, IndexTTS 2 and Qwen2.5-Omni on Hard-subset CER (8.09% vs 6.83%, 7.12%, 7.97%).
+    confidence: high
+    relevance: low
+  limitations:
+  - Open question. Whether other self-supervised encoders, or alignment to text-derived targets, would serve better than WavLM-large is not explored.
+  - 'Thin evidence for the headline mechanism. The full-scale gain from SFM alignment is never isolated: the alignment ablation exists only at the Emilia-EN scale, where the 15 Hz improvement is modest (0.43 WER points, 0.010 SIM). The large effects appear only at 30 and 60 Hz, which are not the operating point of the final system.'
+  - Baseline fairness. Baseline numbers are drawn from official reports or implementations "under comparable evaluation settings", and the full system uses 50K hours of internal data, so the Table 1 comparisons are not strictly controlled.
+  - Small subjective test. The MOS study uses 12 raters on 20 utterances and two baselines; most differences overlap within the reported confidence intervals.
+  caveats:
+  - During VAE training, features from a frozen WavLM-large encoder (the "speech foundation model", SFM) are projected to the latent dimension and linearly interpolated to the latent frame rate.
+- id: '2605.23373'
+  published_date: '2026-05-22'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - codec
+  architecture:
+  - GAN
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  current_role: frontier_probe
+  method_family:
+  - hybrid_semantic_acoustic_ssl_systems
+  - gan_decoders_for_ssl_units
+  claims:
+  - claim_id: structurally_partitioning_a_residual_quantizer_so_that_attribute_specific_and
+    role: supports
+    claim: Structurally partitioning a residual quantizer so that attribute-specific and acoustic dimensions never mix preserves the protected attribute through compression better than leaving allocation to the reconstruction loss.
+    source: §4.3, Table 3
+    evidence: On IEMOCAP at 1.5 kbps, Macro EDR is 5.27% with block-diagonal RFSQ, 10.23% with the same factorized RFSQ using dense projections, and 14.44% with standard RVQ, with all other components unchanged.
+    confidence: high
+    relevance: low
+  - claim_id: concatenating_an_auxiliary_attribute_representation_with_the_acoustic_latent_before
+    role: supports
+    claim: Concatenating an auxiliary attribute representation with the acoustic latent before a densely projected quantizer lets reconstruction gradients repurpose the reserved dimensions for acoustic content.
+    source: Appendix C, Table 4
+    evidence: A linear probe recovers log-mel frames from the 24 binary emotion-partition codes with R² of 0.0985 for a dense-projection variant versus 0.0196 for the block-diagonal codec, against a near-zero permutation baseline.
+    confidence: high
+    relevance: medium
+  - claim_id: standard_reconstruction_oriented_neural_codecs_lose_emotion_relevant_information_mostly
+    role: supports
+    claim: Standard reconstruction-oriented neural codecs lose emotion-relevant information mostly at low bitrates, and the loss shrinks as bitrate grows.
+    source: §4.2, Table 1
+    evidence: DAC's Macro EDR on CREMA-D falls from 40.48% at 1.5 kbps to 17.52% at 3.0 kbps and 3.19% at 6.0 kbps, and EnCodec shows the same trend on all three datasets.
+    confidence: high
+    relevance: low
+  - claim_id: reserving_codec_capacity_for_paralinguistic_attributes_can_cost_intelligibility_relative
+    role: complicates
+    claim: Reserving codec capacity for paralinguistic attributes can cost intelligibility relative to codecs that target semantic content, especially at the lowest bitrates.
+    source: §4.2, Table 2
+    evidence: At 1.5 kbps the emotion-preserving codec has a higher WER than the semantic-concatenation X-Codec on IEMOCAP (15.39 vs. 9.54), CREMA-D (12.62 vs. 5.09) and ESD (6.04 vs. 3.46), even though it leads on ViSQOL and STOI.
+    confidence: high
+    relevance: medium
+  - claim_id: the_advantage_of_attribute_reserving_quantization_narrows_at_higher_bitrates
+    role: complicates
+    claim: The advantage of attribute-reserving quantization narrows at higher bitrates, where a strong reconstruction-only codec retains better acoustic fidelity.
+    source: §4.2, Tables 1 and 2
+    evidence: At 6.0 kbps DAC beats AffectCodec on ViSQOL, STOI and WER on all three datasets (e.g., IEMOCAP ViSQOL 4.37 vs. 4.18), while AffectCodec keeps a smaller emotion-preservation lead.
+    confidence: high
+    relevance: medium
+  limitations:
+  - Encoder cost. Encoding requires the frozen 164M-parameter emotion2vec plus a 26M-parameter adapter, which roughly doubles the loaded model size relative to the codec itself (Table 10).
+  - No downstream generation test. The paper argues that preserved emotion benefits speech LMs, but it never trains or evaluates a speech LM or TTS model on AffectCodec tokens. The authors list this as future work (§Limitations), so the downstream claim is untested.
+  - Evaluation relies on model-based proxies only. EDR and V/A/D MSE come from SER and regression models; there is no human perceptual test of emotion or quality.
+  - Possible training-evaluation overlap. IEMOCAP is in the training mix and is also an evaluation set; CREMA-D and ESD are the cleaner out-of-domain tests.
+  caveats:
+  - X-Codec 2.57, x10^-3).
+- id: '2604.07467'
+  published_date: '2026-05-26'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: Speech Prosody
+  task:
+  - TTS
+  - codec
+  architecture: []
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - infrastructure
+  current_role: active_evidence
+  method_family:
+  - vae_and_quantized_ssl_representations
+  claims:
+  - claim_id: quantising_self_supervised_speech_representations_into_a_small_discrete_vocabulary
+    role: supports
+    claim: Quantising self-supervised speech representations into a small discrete vocabulary preserves segmental (phonetic) information much better than suprasegmental information such as lexical tone.
+    source: §4.1, Table 1
+    evidence: At 500 K-means codes, Mandarin phone F1 stays at 0.99 while tone F1 falls from 0.94 (continuous HuBERT latents) to 0.70. Yorùbá tone falls from 0.92 to 0.77 while phone stays at 0.95.
+    confidence: high
+    relevance: high
+  - claim_id: enlarging_a_flat_discrete_unit_codebook_gives_quickly_diminishing_returns
+    role: complicates
+    claim: Enlarging a flat discrete-unit codebook gives quickly diminishing returns for recovering suprasegmental information and conflicts with keeping the token vocabulary small for language modelling.
+    source: §1.2, §4.1, Figure 1
+    evidence: Raising K from 1,000 to 5,000 lifts Mandarin tone F1 only from 0.80 to 0.87, and tone F1 plateaus below the latent baseline even at 10,000 clusters.
+    confidence: high
+    relevance: low
+  - claim_id: multi_level_residual_or_hierarchical_quantisation_of_speech_representations_preserves
+    role: supports
+    claim: Multi-level (residual or hierarchical) quantisation of speech representations preserves more suprasegmental information than single-codebook quantisation at the same total code budget.
+    source: §4.3, §4.5, Table 1, Figure 2
+    evidence: At 500 total codes, RVQ 125x4 raises Mandarin tone F1 to 0.82 (vs 0.70 for K-means and 0.78 for single-codebook VQ). Residual K-means on phone-centroid residuals reaches 0.83 on Yorùbá, and its second level carries most of the recovered tone information.
+    confidence: high
+    relevance: low
+  - claim_id: reconstruction_trained_neural_vector_quantisers_do_not_consistently_preserve_suprasegmental
+    role: complicates
+    claim: Reconstruction-trained neural vector quantisers do not consistently preserve suprasegmental information better than distance-based clustering of self-supervised features.
+    source: §4.2, Table 1
+    evidence: RepCodec-style single-codebook VQ improves Mandarin tone F1 over K-means (0.78 vs 0.70) but is worse on Yorùbá (0.66 vs 0.77) and also lowers Yorùbá phone F1 to 0.85.
+    confidence: high
+    relevance: high
+  - claim_id: which_discretisation_strategy_best_preserves_lexical_tone_depends_on_how
+    role: refines
+    claim: 'Which discretisation strategy best preserves lexical tone depends on how the tone system is realised: contour tones benefit from deeper residual quantisation, and vowel-aligned level tones benefit from segment-aware residual clustering.'
+    source: §4.4, §4.6, Table 1
+    evidence: The best quantised Mandarin (contour tone) result comes from RVQ 125x4 (0.82). The best Yorùbá (level tone) result comes from segmental residual K-means (0.83). Mean pooling alone hurts Mandarin tone badly (0.57).
+    confidence: high
+    relevance: medium
+  limitations:
+  - The best non-neural method (segmental residual K-means) needs forced phone alignments at quantisation time, which may be unavailable in low-resource settings. The authors suggest fixed-duration pooling, automatic unit discovery, or neural RVQ as alternatives (§5).
+  - Each language uses one SSL encoder (MandarinHuBERT, AfriHuBERT), and the Yorùbá data is single-speaker read Bible speech, so speaker and style variability in Yorùbá is barely tested.
+  - The paper asserts but does not test that the findings extend to prosody (phrasing, prominence, rhythm).
+  - All conclusions rest on linear and LSTM probes of codebook vectors. No TTS, resynthesis, or speech-LM experiment is run, so the claimed impact on synthesised tone accuracy or naturalness is untested.
+  caveats:
+  - 'The study is a controlled probing analysis in which the quantiser is the only experimental variable: data are fixed and the SSL encoders are frozen (§3).'
+- id: '2605.27258'
+  published_date: '2026-05-27'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - autoregressive-LM
+  - flow-matching
+  - GAN
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  current_role: frontier_probe
+  method_family:
+  - autoregressive_ssl_conditioned_models
+  - hybrid_semantic_acoustic_ssl_systems
+  - gan_decoders_for_ssl_units
+  - flow_matching_with_ssl_conditioning
+  claims:
+  - claim_id: curated_training_data_of_moderate_scale_can_bring_a_compact
+    role: supports
+    claim: Curated training data of moderate scale can bring a compact autoregressive zero-shot TTS model to intelligibility and speaker-similarity levels reported by systems trained on substantially larger corpora.
+    source: §2.3, §4.2, Table 1
+    evidence: Trained on ~200K hours filtered by an open-tool pipeline, the 0.6B-backbone system reports test-en WER 1.50% (lowest in the table) and test-zh CER 0.87% (second to MiniMax-Speech at 0.83%), with SIM above every baseline that reports it. Baseline values come from their papers and the SIM extractor is unspecified.
+    confidence: high
+    relevance: medium
+  - claim_id: compressing_a_reference_prompt_into_a_fixed_set_of_learned
+    role: refines
+    claim: Compressing a reference prompt into a fixed set of learned condition tokens, rather than prepending it as token continuation, can preserve content accuracy and speaker similarity in autoregressive TTS. The gains in content accuracy are largest on acoustically hard inputs.
+    source: §4.6, Table 6
+    evidence: Removing the CAMPPlus embedding and the Q-Former tokens together raises test-hc CER from 7.83% to 10.62% and test-en WER from 1.94% to 2.71%. Removing only the speaker embedding lowers SIM on all three sets but slightly lowers test-zh/test-en errors. No setting ablates the Q-Former alone.
+    confidence: high
+    relevance: low
+  - claim_id: in_a_cascaded_lm_plus_decoder_tts_system_speaker_similarity
+    role: complicates
+    claim: In a cascaded LM-plus-decoder TTS system, speaker similarity can be largely determined by the acoustic decoder's own reference conditioning, so ablations of LM-side speaker conditioning may show only small similarity changes.
+    source: §3.4, §4.6, Table 6
+    evidence: The variant with both LM conditioning paths removed (text only) still reaches SIM 0.8617 on test-zh against 0.8626 for the full model, while its content errors rise substantially. The CFM decoder independently receives the reference mel and speaker embedding.
+    confidence: high
+    relevance: low
+  - claim_id: explicit_emotion_control_trades_off_against_timbre_preservation_in_zero
+    role: complicates
+    claim: Explicit emotion control trades off against timbre preservation in zero-shot TTS, and the size of the trade-off varies widely across systems.
+    source: §4.3, Table 3
+    evidence: Speaker similarity falls from 0.8101 to 0.7329 for PilotTTS, 0.7963 to 0.6940 for CosyVoice 3, and 0.7680 to 0.4233 for IndexTTS when emotion control is applied; Fish-Speech S2 is unchanged but at a much lower level (0.573).
+    confidence: high
+    relevance: medium
+  - claim_id: pairing_pseudo_parallel_synthetic_prompt_target_data_with_mixed_language
+    role: supports
+    claim: Pairing pseudo-parallel synthetic prompt/target data with mixed-language prompt sampling enables dialect speech generation from prompts in a different variety when dialect data is scarce.
+    source: §3.3.5, §4.5, Table 5
+    evidence: Fine-tuning on 16,000 hours of dialectal ASR data with Mandarin or dialect prompts drawn at equal probability yields 86.46% dialect accuracy from Mandarin prompts and 85.38% cross-dialect, against 91.80% same-dialect. These come from human judgment with no baseline.
+    confidence: high
+    relevance: medium
+  limitations:
+  - 'The headline zero-shot comparison rests only on objective CER/WER/SIM: baseline numbers appear to be copied from other papers, the speaker-verification model behind SIM is not named, and two strong baselines report no SIM. No naturalness MOS or CMOS is reported for zero-shot synthesis.'
+  - 'Text/table mismatches: the §4.3 prose gives an all-category emotion average favouring CosyVoice 3 (81.4 vs 80.2) that contradicts Table 2 (82.5 vs 85.7). The Table 4 "Overall" paralinguistic score is not the unweighted mean of its category columns, and the aggregation is not explained.'
+  - 'Controllability tests: all three tests (emotion, paralinguistic, dialect) use in-house test sets with human judges. The number of raters, rater agreement, and confidence intervals are not reported, and dialect synthesis has no baseline.'
+  - 'Ablation design: there is no Q-Former-only ablation, and the ablation is on a 60K-hour subset at a fixed step budget. The authors note that the content-error advantage of removing the speaker embedding narrows with longer training, but do not show it.'
+  caveats:
+  - Zero-shot (Seed-TTS Eval, Table 1).
+- id: 2026.swisstext-1.7
+  published_date: '2026-06-01'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: SwissText 2026
+  task:
+  - TTS
+  architecture:
+  - transformer-enc-dec
+  - autoregressive-LM
+  relevance: low
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - infrastructure
+  current_role: minor
+  method_family:
+  - autoregressive_ssl_conditioned_models
+  - transformer_ssl_encoders_and_adapters
+  claims:
+  - claim_id: for_dialects_without_a_standardized_orthography_conditioning_tts_on_a
+    role: supports
+    claim: For dialects without a standardized orthography, conditioning TTS on a translated written-dialect intermediate can yield more natural output than conditioning directly on the standard-language text.
+    source: §4.2, Tables 4 and 5
+    evidence: CH-TTS has the highest synthesized MOS on both backbones (SpeechT5 4.00 vs. 3.53 for DE-TTS; Orpheus 4.67 vs. 3.80 with full data and 4.56 vs. 3.26 with half data).
+    confidence: high
+    relevance: low
+  - claim_id: closed_loop_asr_metrics_scored_against_a_reference_in_a
+    role: complicates
+    claim: Closed-loop ASR metrics scored against a reference in a different language variety can misrank TTS pipelines whose intermediate step legitimately changes wording.
+    source: §4.1, §5, Tables 2 to 4
+    evidence: With High German references, DE-TTS gets lower WER and higher SacreBLEU than CH-TTS for SpeechT5 (0.214 vs. 0.237 WER) and full-data Orpheus (0.254 vs. 0.284), the opposite of the MOS ranking; for SpeechT5, DE-TTS even beats the original recordings (0.235 WER).
+    confidence: high
+    relevance: low
+  - claim_id: phoneme_intermediates_derived_automatically_from_audio_phoneme_recognition_plus_fusion
+    role: complicates
+    claim: Phoneme intermediates derived automatically from audio (phoneme recognition plus fusion) can underperform text intermediates in low-resource dialect TTS, because recognition and fusion errors propagate into the conditioning signal.
+    source: §4, §5, Tables 1 to 5
+    evidence: PH-TTS is the weakest branch on every objective column and every MOS comparison across SpeechT5 and Orpheus, even though the selected LLM fusion scores 98.1 boundary accuracy on the gold set; the authors attribute the gap to noisy supervision and tokenizer mismatch.
+    confidence: high
+    relevance: medium
+  - claim_id: sensitivity_to_reduced_training_data_depends_on_how_close_the
+    role: refines
+    claim: Sensitivity to reduced training data depends on how close the conditioning representation is to the target dialect.
+    source: §4.2.2, Table 5
+    evidence: Halving Orpheus training data lowers MOS by 0.11 for CH-TTS but by 0.54 for DE-TTS (and 0.18 for PH-TTS), and leaves the half-data DE-TTS and PH-TTS MOS separated by only 0.01.
+    confidence: high
+    relevance: low
+  limitations:
+  - Results are not broken down by dialect, so it is unknown whether the ranking holds across all eight SwissDial dialects, and speaker identity is not analysed.
+  - Orpheus's model size, codec, and training settings are not reported; code and demo availability are not stated.
+  - The PH-TTS comparison conflates the phoneme representation with the quality of its automatic supervision; there is no oracle or lexicon-based phoneme condition to separate the two.
+  - The fusion gold set (100 examples) was used both to tune strategy parameters and prompts and to select the strategy, so the Table 1 scores are optimistic.
+  caveats:
+  - A wav2vec 2.0-based phoneme recognizer (Wav2Vec2Phoneme) transcribes the recordings into discrete, whitespace-separated phoneme sequences, which are then fused into compact word-like units ("continuous" phoneme strings).
+- id: '2604.15923'
+  published_date: '2026-06-03'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: CVPR
+  task:
+  - TTS
+  architecture:
+  - diffusion
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  current_role: frontier_probe
+  method_family:
+  - hybrid_semantic_acoustic_ssl_systems
+  - diffusion_with_ssl_conditioning
+  claims:
+  - claim_id: matching_conditioning_signals_to_the_speech_token_hierarchy_they_best
+    role: supports
+    claim: Matching conditioning signals to the speech-token hierarchy they best explain (content and timbre to coarse levels, prosody to fine levels) improves discrete-token speech generation from non-acoustic inputs.
+    source: §5.4, Table 5
+    evidence: Collapsing the low-level/high-level split and injecting all conditions across all tokens worsens WER (30.65 vs 29.41), DNSMOS, MCD, and EmoAcc on LRS3, with the same pattern on LRS2.
+    confidence: high
+    relevance: medium
+  - claim_id: the_coarse_to_fine_levels_of_an_rvq_codec_carry
+    role: supports
+    claim: The coarse-to-fine levels of an RVQ codec carry separable speech attributes, with semantics and timbre concentrated in early levels and prosody gains in later levels.
+    source: §1, Figure 2
+    evidence: Cumulative decoding across token levels shows semantic fidelity and timbre similarity improving in lower layers while prosody quality improves in higher layers (single analysis on one codec, no per-level numbers in the text).
+    confidence: high
+    relevance: medium
+  - claim_id: discrete_token_generation_from_silent_video_is_more_robust_than
+    role: complicates
+    claim: Discrete token generation from silent video is more robust than mel-based generation on intelligibility and sync, but does not uniformly beat continuous baselines on perceptual quality and speaker similarity.
+    source: §5.2, Table 1, Table 2
+    evidence: HiCoDiT trails FTV on UTMOS (3.84 vs 3.99) and SpkSim (0.5678 vs 0.5981) on LRS3 and on WER and UTMOS on LRS2 (39.99 vs 38.09; 3.68 vs 3.88), although it leads DNSMOS, LSE-C, and MCD on LRS3.
+    confidence: high
+    relevance: low
+  - claim_id: aligning_a_face_derived_identity_embedding_to_a_speaker_verification
+    role: supports
+    claim: Aligning a face-derived identity embedding to a speaker-verification embedding during training is necessary for preserving speaker identity in face-conditioned speech generation.
+    source: §5.4, Table 7
+    evidence: Removing the GE2E L1 alignment loss drops SpkSim from 56.78 to 34.10 on LRS3 with WER unchanged.
+    confidence: high
+    relevance: medium
+  - claim_id: facial_emotion_class_labels_are_a_coarse_proxy_for_speech
+    role: complicates
+    claim: Facial emotion class labels are a coarse proxy for speech prosody, and visual-to-acoustic conditioning quality depends on using privileged acoustic conditions during training.
+    source: §4.2, §4.4
+    evidence: Identity and emotion conditions are replaced by ground-truth acoustic features during training while only visual features are used at inference, and the emotion signal is a smoothed per-class sequence.
+    confidence: high
+    relevance: medium
+  limitations: []
+  caveats:
+  - We formulate video-to-speech generation as a hierarchical masked token prediction task.
+- id: '2606.04418'
+  published_date: '2026-06-03'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - codec
+  architecture:
+  - VAE
+  - GAN
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  current_role: frontier_probe
+  method_family:
+  - hybrid_semantic_acoustic_ssl_systems
+  - gan_decoders_for_ssl_units
+  - vae_and_quantized_ssl_representations
+  claims:
+  - claim_id: training_a_speech_codec_to_reconstruct_clean_speech_from_degraded
+    role: supports
+    claim: Training a speech codec to reconstruct clean speech from degraded input improves intelligibility and speaker similarity at very low token rates, because the bottleneck stops spending capacity on noise and recording artefacts.
+    source: §4.8, Table 6
+    evidence: Removing the degradation pipeline from CleanCodec@12.5 training raises WER from 2.7 to 3.4 and lowers SIM from 0.86 to 0.82, UTMOS from 4.32 to 4.24 and SI-SDR from 21.96 to 20.55, although Mel L1 improves slightly (0.44 to 0.41).
+    confidence: high
+    relevance: medium
+  - claim_id: explicitly_supervising_a_codec_s_utterance_level_embedding_with_a
+    role: supports
+    claim: Explicitly supervising a codec's utterance-level embedding with a pretrained speaker-verification model improves speaker preservation in reconstruction and supports cleaner content/speaker factorization than unsupervised global pooling.
+    source: §3.2.3, §4.5, §4.8, Tables 3, 4, 6
+    evidence: Removing the TitaNet cosine loss drops reconstruction SIM from 0.86 to 0.74, and replacing TitaNet with WavLM-SV gives 0.77. The global embedding alone reaches VoxCeleb1 EER 0.58 vs 3.38 for Kanade, and voice conversion by embedding swap reaches SIM 0.81 vs 0.52.
+    confidence: high
+    relevance: medium
+  - claim_id: semantic_distillation_from_a_self_supervised_speech_model_is_what
+    role: supports
+    claim: Semantic distillation from a self-supervised speech model is what keeps low-token-rate codecs intelligible, and the choice of SSL teacher matters little.
+    source: §4.8, Table 6
+    evidence: Dropping the WavLM-large regression branch roughly triples WER (2.7 to 8.1) and CER (1.4 to 4.3) while non-linguistic metrics change little or improve; swapping the teacher to HuBERT gives WER 2.9 and SIM 0.85.
+    confidence: high
+    relevance: high
+  - claim_id: in_global_local_disentangled_codecs_separation_of_speaker_identity_from
+    role: complicates
+    claim: In global/local disentangled codecs, separation of speaker identity from local tokens weakens as the local token rate increases, so higher-rate variants are worse for voice conversion even when reconstruction improves.
+    source: §4.6, Table 4, §Limitations
+    evidence: VCTK voice-conversion SIM falls from 0.81 (12.5 t/s) to 0.76 (31.25 t/s) and 0.70 (62.5 t/s), and UTMOS falls from 4.09 to 3.93, while LibriTTS reconstruction SIM rises from 0.86 to 0.90. BiCodec shows the same leakage more strongly.
+    confidence: high
+    relevance: medium
+  - claim_id: signal_fidelity_and_reference_free_quality_metrics_can_misrepresent_denoising
+    role: complicates
+    claim: Signal-fidelity and reference-free quality metrics can misrepresent denoising codecs, which score above ground truth on predicted quality while trailing on signal-level similarity.
+    source: §4.4, Table 1
+    evidence: CleanCodec@12.5 scores UTMOS 4.32 against ground-truth 4.20 on LibriTTS test-clean, yet ranks third of four low-rate codecs on SI-SDR (21.96 vs FocalCodec 25.19). CleanCodec@31.25 loses only SI-SDR to BiCodec and XCodec2.
+    confidence: high
+    relevance: low
+  limitations:
+  - All quality evidence is automatic (UTMOS, Squim SI-SDR, ReDimNet SIM, ASR-based WER). No human listening test is reported, and because the codec is trained to remove noise, reverberation and channel effects, it intentionally does not reproduce the recording conditions of its input.
+  - The authors acknowledge that disentanglement degrades as the token rate rises, and that how best to decode local and global information at high token rates is left open (§Limitations).
+  - Downstream TTS and ASR use a single 96M model trained for 10K steps on LibriTTS. The authors note that the gaps between codecs may shrink with larger compute budgets (§Limitations, Appendix A).
+  - Training data is English-heavy (LibriTTS-R plus an Emilia-YODAS subset). The multilingual CML-TTS WER of 12.1 is well above that of 50 t/s codecs, so generalisation beyond English is partial (Table 7).
+  caveats:
+  - Voice conversion on VCTK (Table 4).
+- id: '2606.09019'
+  published_date: '2026-06-08'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - autoregressive-LM
+  - flow-matching
+  relevance: low
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  current_role: minor
+  method_family:
+  - autoregressive_ssl_conditioned_models
+  - transformer_ssl_encoders_and_adapters
+  - hybrid_semantic_acoustic_ssl_systems
+  - flow_matching_with_ssl_conditioning
+  claims:
+  - claim_id: grouping_consecutive_discrete_speech_tokens_into_patches_lets_a_pretrained
+    role: supports
+    claim: Grouping consecutive discrete speech tokens into patches lets a pretrained AR-TTS backbone run at a lower global update rate, cutting latency and KV-cache memory with little loss in intelligibility.
+    source: §4.2, Table 1, Table 6, Figure 3
+    evidence: At k=4, TLDR's RTF is 0.336 against CosyVoice3's 0.605, and its global KV cache at 12 s is 0.26× the backbone's. SeedTTS-EN WER is 2.03 against 2.02.
+    confidence: high
+    relevance: low
+  - claim_id: patch_size_in_patch_level_speech_token_modeling_trades_content
+    role: complicates
+    claim: Patch size in patch-level speech-token modeling trades content accuracy against speed, while speaker similarity stays roughly constant.
+    source: §4.2, Table 1, Figure 2
+    evidence: Going from k=4 to k=8 lowers RTF from 0.336 to 0.248 and raises SeedTTS-EN WER from 2.03 to 2.49, while SIM stays at 0.684 to 0.688.
+    confidence: high
+    relevance: low
+  - claim_id: when_the_global_speech_token_sequence_is_shortened_decoding_the
+    role: refines
+    claim: When the global speech-token sequence is shortened, decoding the tokens inside each chunk autoregressively matters more for intelligibility and speaker similarity than parallel decoding inside the chunk.
+    source: §5.3, Table 6
+    evidence: Holding the KV ratio at 0.26×, the AR extractor reaches WER 2.03 and SIM 0.684. Three MTP heads give 4.85 and 0.631, and a NAR extractor gives 3.79 and 0.573.
+    confidence: high
+    relevance: low
+  - claim_id: a_frozen_token_level_speech_lm_can_be_adapted_to
+    role: supports
+    claim: A frozen token-level speech LM can be adapted to compressed input representations through low-rank adapters, but it does not transfer to such inputs without adaptation.
+    source: §5.1, Table 4
+    evidence: Removing LoRA and training only the compressor and extractor raises SeedTTS-EN WER from 2.03 to 7.66, with SIM essentially unchanged (0.687 against 0.684).
+    confidence: high
+    relevance: low
+  - claim_id: compressing_speech_tokens_for_global_modeling_weakens_speaker_identity_which
+    role: complicates
+    claim: Compressing speech tokens for global modeling weakens speaker identity, which then has to be restored by explicit speaker conditioning at the cost of some intelligibility.
+    source: §5.2, Table 5
+    evidence: Removing the speaker embedding from the extractor lowers SIM sharply (0.684 to 0.580) but improves WER (2.03 to 1.77).
+    confidence: high
+    relevance: medium
+  limitations:
+  - All results come from a single backbone (CosyVoice3), adapted on 585 h of English LibriTTS and evaluated only on English. There is no head-to-head comparison with speculative decoding or multi-token prediction applied to the same backbone, so the speedup is shown only against the unmodified backbone and against other systems' RTFs.
+  - The patch size k is fixed. The authors suggest adaptive patching to match speech's uneven information density as future work (§Limitations).
+  - On LibriSpeech-PC the quality gap to the backbone is wider (WER 2.15 against 1.95), which the headline SeedTTS-EN comparison does not show (Table 2).
+  - The subjective test (25 English raters) reports no confidence intervals or significance testing. Its SMOS advantage contrasts with a slightly lower objective SIM under both evaluators (Table 3, Table 10).
+  caveats:
+  - The main SIM metric uses the same WavLM-ECAPA model that conditions the extractor.
+- id: '2606.09048'
+  published_date: '2026-06-08'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - flow-matching
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  current_role: frontier_probe
+  method_family:
+  - flow_matching_with_ssl_conditioning
+  claims:
+  - claim_id: zero_shot_tts_can_reach_intelligibility_and_speaker_similarity_comparable
+    role: supports
+    claim: Zero-shot TTS can reach intelligibility and speaker similarity comparable to mel-space flow-matching systems while generating raw waveform directly, with no vocoder or other pretrained component at inference.
+    source: §4.2.1, Table 2
+    evidence: Trained on the same 19.4k-hour Emilia English subset, the 983.6M waveform-patch DiT reaches 1.75% WER and 0.602 SIM-o on Seed-TTS test-en against 2.09% and 0.573 for F5-TTS Base with Vocos, and 2.88% / 0.614 against 3.17% / 0.597 on LibriSpeech-PC, though E2-TTS Base has higher LibriSpeech-PC SIM-o (0.632).
+    confidence: high
+    relevance: medium
+  - claim_id: single_stage_waveform_generation_without_a_dedicated_vocoder_still_trails
+    role: complicates
+    claim: Single-stage waveform generation without a dedicated vocoder still trails vocoder-based pipelines on predicted naturalness and needs considerably more parameters.
+    source: §4.2.1, Table 2; §Limitations
+    evidence: UTMOS is 3.72 vs 3.83 (Seed-TTS test-en) and 4.01 vs 4.10 (LibriSpeech-PC) against F5-TTS Base, which the authors attribute to single-stage waveform rendering; the model has 983.6M parameters against 335.8M + 13.5M for F5-TTS Base plus Vocos.
+    confidence: high
+    relevance: low
+  - claim_id: aligning_a_generator_s_hidden_states_with_frozen_self_supervised
+    role: supports
+    claim: Aligning a generator's hidden states with frozen self-supervised speech features during training improves data efficiency and speaker similarity in raw-waveform TTS without adding inference cost.
+    source: §4.3.1, Table 3, Figure 4
+    evidence: Adding WavLM-base+ alignment to the base waveform model moves LibriSpeech-PC WER / SIM-o from 3.32 / 0.471 to 2.86 / 0.522 at a matched budget, and training curves show a SIM-o advantage throughout training; the teacher is discarded at inference.
+    confidence: high
+    relevance: high
+  - claim_id: in_x_prediction_flow_matching_models_trained_with_a_velocity
+    role: refines
+    claim: In x-prediction flow-matching models trained with a velocity-space loss, data-space perceptual losses need timestep-dependent upweighting near clean states to be effective.
+    source: §3.4.3, §4.3.3, Table 3
+    evidence: Applying a (1-t)^-1 weight to the same multi-resolution STFT distance raises LibriSpeech-PC SIM-o from 0.585 to 0.610 and UTMOS from 3.88 to 3.97 relative to the unweighted loss, while WER moves from 3.38 to 3.52.
+    confidence: high
+    relevance: low
+  - claim_id: training_choices_for_waveform_domain_flow_matching_tts_noise_level
+    role: complicates
+    claim: Training choices for waveform-domain flow-matching TTS (noise-level distribution, alignment target, guidance strength, perceptual losses) trade intelligibility against speaker similarity and naturalness rather than improving all metrics together.
+    source: §4.4.3 to §4.4.5, Figures 6 to 8; Table 3
+    evidence: Lower logit-normal means favour WER while higher means favour SIM-o and UTMOS; deeper WavLM target layers lower WER while layer 10 gives the strongest SIM-o; stronger CFG lowers WER but SIM-o peaks at 3.5; adding the spectral loss and VAPA raises SIM-o and UTMOS while WER climbs from 2.93 to 3.52.
+    confidence: high
+    relevance: medium
+  limitations:
+  - All results are objective (Whisper WER, WavLM-based SIM-o and the UTMOS predictor) with no human listening test, so the naturalness and speaker-similarity claims for vocoder-free waveform generation rest on automatic proxies only.
+  - The model is about three times larger than the mel-space baselines it is compared with, and the paper reports no inference speed or real-time factor, so the deployment simplicity of a single waveform model is not weighed against its compute cost (§Limitations).
+  - Training and evaluation are English only, on one 19.4k-hour dataset; larger-data scaling and other languages are untested.
+  - The ablation in Table 3 is at roughly 600k equivalent updates and the main results at 640k, so the two tables' final rows differ; each configuration appears to be a single run with no variance reported.
+  caveats:
+  - At inference the WavLM teacher and projection head are dropped and sampling uses a 50-step Heun solver, sway sampling (s = -1.0) and CFG scale 3.5 (§4.1.4).
+- id: '2606.28249'
+  published_date: '2026-06-26'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - autoregressive-LM
+  relevance: low
+  evidence_role:
+  - core_evidence
+  - architecture_variant
+  current_role: minor
+  method_family:
+  - autoregressive_ssl_conditioned_models
+  claims:
+  - claim_id: reward_optimization_for_emotional_tts_is_prone_to_intelligibility_collapse
+    role: supports
+    claim: Reward optimization for emotional TTS is prone to intelligibility collapse when lexical-content constraints are removed from the reward.
+    source: §III-D, Table III
+    evidence: Training without the content-related rewards (ASR loss and content-token alignment) raises WER from 4.02% to 13.61%, and also lowers wVAD-CCC and EMO-SIM.
+    confidence: high
+    relevance: low
+  - claim_id: in_multi_scale_reward_optimization_a_sentence_level_emotion_objective
+    role: complicates
+    claim: In multi-scale reward optimization, a sentence-level emotion objective improves global emotion similarity at a small cost to word-level prosodic tracking and intelligibility.
+    source: §III-C, Table II
+    evidence: Adding the sentence-level SER reward after the word-level stage raises EMO-SIM from 0.653 to 0.672 but lowers wVAD-CCC from 0.350 to 0.339 and moves WER from 3.99% to 4.02%.
+    confidence: high
+    relevance: low
+  - claim_id: dense_frame_level_reward_terms_help_stabilise_differentiable_reward_optimization
+    role: supports
+    claim: Dense frame-level reward terms help stabilise differentiable reward optimization of autoregressive speech-token LMs, compared with sparse utterance-level rewards alone.
+    source: §III-D, Table III
+    evidence: Dropping the frame-level rewards raises WER to 4.97% and lowers EMO-SIM to 0.608. A DiffRO-style configuration with only sentence-level and ASR rewards (no frame or wVAD terms) reaches WER 4.35% and wVAD-CCC 0.315, against 4.02% and 0.339 for full HPRO.
+    confidence: high
+    relevance: low
+  - claim_id: gains_in_emotional_expressiveness_from_preference_style_optimization_trade_off
+    role: complicates
+    claim: Gains in emotional expressiveness from preference-style optimization trade off against intelligibility, and removing emotion objectives gives the best WER.
+    source: §III-D, Table III
+    evidence: The variant without emotion rewards has the lowest WER (3.80%) and highest DNSMOS (3.78) in the reward ablation, but lower wVAD-CCC (0.295) and EMO-SIM (0.637) than full HPRO.
+    confidence: high
+    relevance: low
+  - claim_id: explicit_emotion_embedding_conditioning_can_raise_perceived_emotional_intensity_while
+    role: refines
+    claim: Explicit emotion-embedding conditioning can raise perceived emotional intensity while lowering naturalness and objective emotion alignment to the reference.
+    source: §III-B, Table I
+    evidence: IndexTTS2 has the highest MOS-E (3.692) but the lowest MOS-N (4.026), the lowest EMO-SIM (0.526), and a WER of 6.74%; the authors attribute this to stereotyped emotion from text-predicted emotion embeddings.
+    confidence: high
+    relevance: low
+  limitations:
+  - The content/style factorisation of the HD-Emo reward model, which the paper presents as its fix for information conflict, is never ablated against a single-stream reward model. The DiffRO comparison is a simulation inside HPRO's own framework, not the published system.
+  - The subjective study (18 raters, 90 utterances) reports standard deviations of about 0.2 to 0.4 MOS and no significance tests. HPRO's MOS-N lead (4.171 against 4.137 for CosyVoice 3) is well within that spread.
+  - 'HPRO does not have the highest DNSMOS in Table I: CosyVoice 2 and HD-PPT both score higher.'
+  - The reward ablation (Table III) is described as non-progressive, yet its HPRO row matches the progressive full model in Tables I and II, so the comparison settings are not fully clear.
+  caveats:
+  - HD-Emo codec (reward model).
 claim_clusters:
 - id: masked_and_contrastive_pretraining_learn_reusable_speech_features
-  claim: Masked and contrastive self-supervised objectives learn reusable contextual speech representations
-    without task labels.
+  claim: Masked and contrastive self-supervised objectives learn reusable contextual speech representations without task labels.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -13507,8 +15053,7 @@ claim_clusters:
   - Objective comparisons often change architecture, data, and augmentation together.
   last_reviewed: '2026-09-26'
 - id: ssl_features_encode_linguistic_content
-  claim: Self-supervised speech features encode phonetic, lexical, and semantic content useful across
-    downstream tasks.
+  claim: Self-supervised speech features encode phonetic, lexical, and semantic content useful across downstream tasks.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -13581,9 +15126,7 @@ claim_clusters:
   - '2511.21045'
   caveats:
   - Linguistic information varies substantially by model layer and pretraining corpus.
-  - Q1 extends the evidence to explicitly disentangled tokenizers, assigned semantic codebooks, decoder-side
-    representation reconstruction, and low-resource ASR; linguistic retention still depends on quantizer
-    and decoder design.
+  - Q1 extends the evidence to explicitly disentangled tokenizers, assigned semantic codebooks, decoder-side representation reconstruction, and low-resource ASR; linguistic retention still depends on quantizer and decoder design.
   last_reviewed: '2026-11-12'
 - id: ssl_layer_choice_controls_information_content
   claim: Different SSL layers specialize in acoustic, phonetic, semantic, speaker, and task-specific information.
@@ -13603,6 +15146,7 @@ claim_clusters:
   - '2602.06180'
   - '2603.09120'
   - '2602.23765'
+  - '2604.06356'
   contradicting_papers: []
   refining_papers:
   - '2509.22167'
@@ -13611,13 +15155,11 @@ claim_clusters:
   - '2602.23765'
   caveats:
   - Layer probes can reflect the probe model and do not guarantee causal usefulness downstream.
-  - Q1 shows that direct semantic-codebook assignment, sequence-stage emotion conditioning, and single-layer
-    semantic extraction expose different content–acoustic trade-offs; layer choice cannot be separated
-    from the downstream interface.
-  last_reviewed: '2026-11-12'
+  - Q1 shows that direct semantic-codebook assignment, sequence-stage emotion conditioning, and single-layer semantic extraction expose different content–acoustic trade-offs; layer choice cannot be separated from the downstream interface.
+  - Q2 2026 adds 1 concept-relevant claims across 1 papers; representation, task, language, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: speaker_and_prosody_leakage_persists_in_ssl_features
-  claim: SSL representations retain varying amounts of speaker, pitch, prosody, and paralinguistic information
-    despite content-oriented training.
+  claim: SSL representations retain varying amounts of speaker, pitch, prosody, and paralinguistic information despite content-oriented training.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -13660,6 +15202,10 @@ claim_clusters:
   - '2603.09120'
   - '2603.16280'
   - '2602.23765'
+  - iclr-2026-Tf4Lfw85lS
+  - '2601.03892'
+  - '2601.13835'
+  - '2604.15923'
   contradicting_papers: []
   refining_papers:
   - '2402.13236'
@@ -13682,15 +15228,16 @@ claim_clusters:
   - '2601.09239'
   - '2603.16280'
   - '2602.23765'
+  - '2601.13835'
+  - '2605.27258'
+  - '2604.15923'
   caveats:
   - Whether leakage is harmful depends on whether the downstream task needs invariance or expressive reconstruction.
-  - 'Q1 demonstrates both useful and harmful leakage: speaker embeddings improve timbre control, emotion
-    features improve conversion, and acoustic residuals aid reconstruction, but each can weaken abstraction
-    or independence.'
-  last_reviewed: '2026-11-12'
+  - 'Q1 demonstrates both useful and harmful leakage: speaker embeddings improve timbre control, emotion features improve conversion, and acoustic residuals aid reconstruction, but each can weaken abstraction or independence.'
+  - Q2 2026 adds 9 concept-relevant claims across 5 papers; representation, task, language, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: explicit_disentanglement_improves_controllable_generation
-  claim: Explicitly separating content from speaker and style information improves controllable speech
-    generation and conversion.
+  claim: Explicitly separating content from speaker and style information improves controllable speech generation and conversion.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -13727,6 +15274,8 @@ claim_clusters:
   - '2601.09239'
   - '2603.09120'
   - '2603.16280'
+  - iclr-2026-Tf4Lfw85lS
+  - '2605.23373'
   contradicting_papers: []
   refining_papers:
   - '2507.08012'
@@ -13745,14 +15294,16 @@ claim_clusters:
   - '2511.10112'
   - '2511.12074'
   - '2511.21045'
+  - iclr-2026-Tf4Lfw85lS
+  - '2605.11192'
+  - '2606.04418'
   caveats:
   - Hard separation may discard accent, timing, and expressive cues that carry both content and identity.
-  - Q1 adds dual-stream recombination, stage-specific emotion conditioning, and isolated speaker embeddings;
-    gains remain sensitive to decoder coupling and cross-utterance generalization.
-  last_reviewed: '2026-11-12'
+  - Q1 adds dual-stream recombination, stage-specific emotion conditioning, and isolated speaker embeddings; gains remain sensitive to decoder coupling and cross-utterance generalization.
+  - Q2 2026 adds 6 concept-relevant claims across 4 papers; representation, task, language, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: discrete_ssl_units_enable_language_modeling
-  claim: Discrete SSL-derived speech units make speech compatible with token language modeling and textless
-    generation.
+  claim: Discrete SSL-derived speech units make speech compatible with token language modeling and textless generation.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -13788,6 +15339,7 @@ claim_clusters:
   - '2601.23174'
   - '2602.06180'
   - '2603.09627'
+  - '2412.17048'
   contradicting_papers: []
   refining_papers:
   - '2402.13236'
@@ -13797,34 +15349,36 @@ claim_clusters:
   - 2025.acl-long.681
   - '2509.05359'
   - '2511.16639'
+  - '2604.06356'
+  - '2412.17048'
+  - '2606.09019'
   caveats:
   - Quantization introduces codebook, rate, and reconstruction trade-offs and may weaken speaker fidelity.
-  - Q1 broadens discrete or aligned units to masked-diffusion reasoning, character-aligned TTS, portable
-    speech adapters, and explicitly separated semantic-acoustic tokenizers.
-  last_reviewed: '2026-11-12'
+  - Q1 broadens discrete or aligned units to masked-diffusion reasoning, character-aligned TTS, portable speech adapters, and explicitly separated semantic-acoustic tokenizers.
+  - Q2 2026 adds 4 concept-relevant claims across 3 papers; representation, task, language, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: continuous_features_outperform_discrete_units_on_discrimination
-  claim: Continuous SSL features often retain more information than discrete units for discriminative
-    and speaker-sensitive tasks.
+  claim: Continuous SSL features often retain more information than discrete units for discriminative and speaker-sensitive tasks.
   status: emerging
   confidence: medium
   supporting_papers:
   - '2506.10274'
   - '2511.16639'
+  - '2604.07467'
   contradicting_papers: []
   refining_papers:
   - '2508.08399'
   - '2511.11124'
   - neurips-2025-7Z3wQSu3mH
   - '2602.23765'
+  - '2604.07467'
   caveats:
   - The comparison is emerging and depends on rate, layer, quantizer, and downstream model capacity.
-  - Q1 continuous-token evidence preserves strong reconstruction while showing that added acoustic detail
-    can reduce performance on tasks needing pure linguistic abstraction; one study does not satisfy the
-    matched multi-task reassessment trigger.
-  last_reviewed: '2026-11-12'
+  - Q1 continuous-token evidence preserves strong reconstruction while showing that added acoustic detail can reduce performance on tasks needing pure linguistic abstraction; one study does not satisfy the matched multi-task reassessment trigger.
+  - Q2 2026 adds 2 concept-relevant claims across 1 papers; representation, task, language, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: semantic_acoustic_hierarchies_balance_coherence_and_fidelity
-  claim: Combining SSL semantic representations with acoustic codec detail balances linguistic coherence
-    against waveform fidelity.
+  claim: Combining SSL semantic representations with acoustic codec detail balances linguistic coherence against waveform fidelity.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -13863,6 +15417,8 @@ claim_clusters:
   - '2602.23068'
   - '2603.05887'
   - '2602.23765'
+  - '2604.15923'
+  - '2606.04418'
   contradicting_papers: []
   refining_papers:
   - '2410.03751'
@@ -13879,12 +15435,13 @@ claim_clusters:
   - '2602.06180'
   - '2603.05887'
   - '2602.23765'
+  - '2604.12383'
+  - '2605.06407'
   caveats:
   - Semantic and acoustic information are not cleanly separable for prosody and non-verbal vocal events.
-  - Q1 compares parallel streams, assigned semantic codebooks, aligned continuous latents, decoder-side
-    reconstruction losses, and acoustic residual injection; every placement retains a different fidelity–abstraction
-    trade-off.
-  last_reviewed: '2026-11-12'
+  - Q1 compares parallel streams, assigned semantic codebooks, aligned continuous latents, decoder-side reconstruction losses, and acoustic residual injection; every placement retains a different fidelity–abstraction trade-off.
+  - Q2 2026 adds 7 concept-relevant claims across 4 papers; representation, task, language, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: ssl_pretraining_improves_low_resource_transfer
   claim: SSL pretraining improves data efficiency and transfer in low-resource or few-shot speech tasks.
   status: strongly_supported
@@ -13895,18 +15452,20 @@ claim_clusters:
   - '2505.17320'
   - neurips-2025-RTjr4DnS79
   - 2026.loreslm-1.54
+  - '2604.06356'
+  - '2607.01238'
+  - '2605.27258'
+  - '2606.09048'
   contradicting_papers: []
   refining_papers:
   - '2505.17320'
   caveats:
-  - Transfer gains remain sensitive to language coverage, adaptation budget, and whether pretraining matches
-    the downstream generation task.
-  - Q1 confirms that a large multilingual self-supervised encoder can be fine-tuned effectively with modest
-    paired data for a tonal low-resource language.
-  last_reviewed: '2026-11-12'
+  - Transfer gains remain sensitive to language coverage, adaptation budget, and whether pretraining matches the downstream generation task.
+  - Q1 confirms that a large multilingual self-supervised encoder can be fine-tuned effectively with modest paired data for a tonal low-resource language.
+  - Q2 2026 adds 4 concept-relevant claims across 4 papers; representation, task, language, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: multilingual_ssl_supports_cross_lingual_transfer
-  claim: Multilingual SSL representations support cross-lingual transfer, but performance remains sensitive
-    to pretraining-language coverage.
+  claim: Multilingual SSL representations support cross-lingual transfer, but performance remains sensitive to pretraining-language coverage.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -13925,6 +15484,9 @@ claim_clusters:
   - '2511.12690'
   - '2512.01865'
   - 2026.loreslm-1.54
+  - '2604.25476'
+  - '2605.00777'
+  - '2605.27258'
   contradicting_papers: []
   refining_papers:
   - 2025.findings-acl.75
@@ -13932,11 +15494,15 @@ claim_clusters:
   - '2510.09061'
   - '2512.01865'
   - 2026.loreslm-1.54
+  - '2604.25476'
+  - '2605.00777'
+  - '2607.01238'
+  - 2026.swisstext-1.7
   caveats:
   - High-resource languages dominate most pretraining mixtures and evaluation suites.
-  - Q1 adds French–Mooré evidence, but the result does not isolate pretraining-language coverage from
-    paired-data domain and downstream fine-tuning choices.
-  last_reviewed: '2026-11-12'
+  - Q1 adds French–Mooré evidence, but the result does not isolate pretraining-language coverage from paired-data domain and downstream fine-tuning choices.
+  - Q2 2026 adds 8 concept-relevant claims across 5 papers; representation, task, language, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: ssl_features_improve_noise_and_domain_robustness
   claim: Pretrained speech representations improve robustness to noise, channel, speaker, and domain mismatch.
   status: strongly_supported
@@ -13956,19 +15522,24 @@ claim_clusters:
   - 2026.loreslm-1.54
   - '2603.01467'
   - '2603.05887'
+  - '2601.13835'
+  - '2602.05443'
+  - '2605.11192'
+  - '2606.04418'
   contradicting_papers: []
   refining_papers:
   - interspeech-2025-0506
   - '2511.16639'
   - '2603.01467'
+  - '2601.03892'
+  - '2602.05443'
   caveats:
   - Robustness on simulated corruption may not transfer to spontaneous or atypical speech.
-  - Q1 shows improved noisy-codec intelligibility and synthetic-pretraining robustness, while conversational
-    naturalness prediction can reverse under channel-domain mismatch.
-  last_reviewed: '2026-11-12'
+  - Q1 shows improved noisy-codec intelligibility and synthetic-pretraining robustness, while conversational naturalness prediction can reverse under channel-domain mismatch.
+  - Q2 2026 adds 7 concept-relevant claims across 5 papers; representation, task, language, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: pretraining_scale_benefits_are_not_universal
-  claim: Larger SSL pretraining scale generally improves transfer, but simple scaling laws do not reliably
-    predict all speech-model regimes.
+  claim: Larger SSL pretraining scale generally improves transfer, but simple scaling laws do not reliably predict all speech-model regimes.
   status: contested
   confidence: medium
   supporting_papers: []
@@ -13977,14 +15548,11 @@ claim_clusters:
   refining_papers:
   - '2603.09627'
   caveats:
-  - Architecture, data quality, tokenization, and downstream adaptation can dominate parameter or compute
-    scale.
-  - Q1 portable-adapter results improve with backbone size inside one model family, but do not provide
-    an independent predictive scaling law across speech architectures.
+  - Architecture, data quality, tokenization, and downstream adaptation can dominate parameter or compute scale.
+  - Q1 portable-adapter results improve with backbone size inside one model family, but do not provide an independent predictive scaling law across speech architectures.
   last_reviewed: '2026-11-12'
 - id: task_adaptation_remains_necessary
-  claim: Task-specific fine-tuning, adapters, prompting, or layer weighting remain necessary to realize
-    SSL feature quality downstream.
+  claim: Task-specific fine-tuning, adapters, prompting, or layer weighting remain necessary to realize SSL feature quality downstream.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -14001,6 +15569,7 @@ claim_clusters:
   - '2603.09627'
   - '2603.16924'
   - '2604.08562'
+  - '2602.05443'
   contradicting_papers: []
   refining_papers:
   - neurips-2025-RTjr4DnS79
@@ -14008,12 +15577,11 @@ claim_clusters:
   - '2604.08562'
   caveats:
   - Adaptation results are difficult to compare because parameter budgets and supervision differ.
-  - Q1 spans full fine-tuning, small adapters, projection-only transfer, layer selection, and task-trained
-    evaluators; conditioning-regime and acoustic-domain shifts still break transfer.
-  last_reviewed: '2026-11-12'
+  - Q1 spans full fine-tuning, small adapters, projection-only transfer, layer selection, and task-trained evaluators; conditioning-regime and acoustic-domain shifts still break transfer.
+  - Q2 2026 adds 1 concept-relevant claims across 1 papers; representation, task, language, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: ssl_representations_enable_unified_speech_models
-  claim: SSL representations help unify speech understanding, generation, translation, and dialogue within
-    shared models.
+  claim: SSL representations help unify speech understanding, generation, translation, and dialogue within shared models.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -14028,19 +15596,18 @@ claim_clusters:
   - '2602.23068'
   - '2603.09627'
   - '2602.23765'
+  - '2604.12383'
   contradicting_papers: []
   refining_papers:
   - '2509.24773'
   - '2511.11124'
   caveats:
-  - Unified coverage can trade against specialized task performance and frequently relies on proprietary
-    data.
-  - Q1 extends unification to masked-diffusion reasoning, text-acoustic dual alignment, portable frozen-backbone
-    interfaces, and continuous semantic-acoustic tokenization.
-  last_reviewed: '2026-11-12'
+  - Unified coverage can trade against specialized task performance and frequently relies on proprietary data.
+  - Q1 extends unification to masked-diffusion reasoning, text-acoustic dual alignment, portable frozen-backbone interfaces, and continuous semantic-acoustic tokenization.
+  - Q2 2026 adds 1 concept-relevant claims across 1 papers; representation, task, language, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: ssl_conditioning_improves_speech_generation
-  claim: SSL content and semantic features provide effective conditioning for TTS, voice conversion, and
-    speech-to-speech generation.
+  claim: SSL content and semantic features provide effective conditioning for TTS, voice conversion, and speech-to-speech generation.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -14086,6 +15653,10 @@ claim_clusters:
   - '2602.23068'
   - '2603.09120'
   - '2603.16280'
+  - iclr-2026-Tf4Lfw85lS
+  - '2605.06407'
+  - '2605.16964'
+  - '2606.09048'
   contradicting_papers: []
   refining_papers:
   - '2507.08012'
@@ -14098,15 +15669,14 @@ claim_clusters:
   - '2505.17320'
   - '2602.11477'
   - '2603.09120'
+  - iclr-2026-uGai5lYHlV
   caveats:
   - Generation gains depend on the acoustic decoder and may not isolate the representation contribution.
-  - Q1 adds recombination-trained tokenizers, pretrained perceptual losses, aligned text-acoustic latents,
-    emotion features, and speaker-verification embeddings; benefits depend on where conditioning enters
-    the model.
-  last_reviewed: '2026-11-12'
+  - Q1 adds recombination-trained tokenizers, pretrained perceptual losses, aligned text-acoustic latents, emotion features, and speaker-verification embeddings; benefits depend on where conditioning enters the model.
+  - Q2 2026 adds 5 concept-relevant claims across 5 papers; representation, task, language, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: ssl_units_support_low_bitrate_neural_codecs
-  claim: SSL-derived discrete units support low-bitrate speech coding while retaining task-relevant linguistic
-    information.
+  claim: SSL-derived discrete units support low-bitrate speech coding while retaining task-relevant linguistic information.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -14139,6 +15709,8 @@ claim_clusters:
   - '2603.01476'
   - '2603.05887'
   - '2602.23765'
+  - '2602.00594'
+  - '2606.04418'
   contradicting_papers: []
   refining_papers:
   - '2402.13236'
@@ -14150,40 +15722,41 @@ claim_clusters:
   - '2512.20944'
   - '2603.01476'
   - '2603.05887'
+  - '2602.00594'
+  - '2605.23373'
+  - '2604.07467'
   caveats:
   - Content-oriented units can underrepresent speaker identity, prosody, and fine acoustic detail.
-  - Q1 adds variable-rate character units, semantic codebook assignment, entropy-guided grouping, decoder-side
-    SSL reconstruction, and continuous acoustic residuals; bitrate, intelligibility, and naturalness remain
-    non-monotonic.
-  last_reviewed: '2026-11-12'
+  - Q1 adds variable-rate character units, semantic codebook assignment, entropy-guided grouping, decoder-side SSL reconstruction, and continuous acoustic residuals; bitrate, intelligibility, and naturalness remain non-monotonic.
+  - Q2 2026 adds 6 concept-relevant claims across 4 papers; representation, task, language, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: automatic_judges_are_unreliable_for_fine_grained_prosody
-  claim: Task-trained predictors built on self-supervised audio features can support perceptual speech
-    evaluation within matched domains, but general-purpose judges and out-of-domain predictors remain
-    unreliable for fine-grained prosody and naturalness.
+  claim: Task-trained predictors built on self-supervised audio features can support perceptual speech evaluation within matched domains, but general-purpose judges and out-of-domain predictors remain unreliable for fine-grained prosody and naturalness.
   status: strongly_supported
   confidence: high
   supporting_papers:
   - '2507.16632'
   - '2603.01467'
   - '2604.08562'
+  - '2604.06327'
+  - '2602.00594'
   contradicting_papers:
   - '2509.19928'
   refining_papers:
   - '2507.16632'
+  - '2605.00777'
+  - '2601.03892'
+  - '2602.05443'
+  - '2606.09048'
   caveats:
-  - Capabilities may improve rapidly and reliability can differ between rubric-based and raw-acoustic
-    judgments.
-  - 'Q1 resolves the broad dispute by separating task-trained SSL predictors from general-purpose judges:
-    dedicated models can approach human agreement in matched domains, but transfer can become negatively
-    correlated and zero-shot multimodal LLMs remain unreliable.'
-  last_reviewed: '2026-11-12'
+  - Capabilities may improve rapidly and reliability can differ between rubric-based and raw-acoustic judgments.
+  - 'Q1 resolves the broad dispute by separating task-trained SSL predictors from general-purpose judges: dedicated models can approach human agreement in matched domains, but transfer can become negatively correlated and zero-shot multimodal LLMs remain unreliable.'
+  - Q2 2026 adds 7 concept-relevant claims across 6 papers; representation, task, language, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 method_families:
 - id: autoregressive_ssl_conditioned_models
   name: Autoregressive SSL-conditioned speech models
-  summary: Autoregressive language models consume continuous or discrete self-supervised speech representations
-    for generation, dialogue, and multimodal reasoning. Q1 adds streaming anonymization, aligned text-acoustic
-    latents, low-resource multilingual adaptation, emotion-aware conversion, and portable frozen-backbone
-    speech interfaces.
+  summary: Autoregressive language models consume continuous or discrete self-supervised speech representations for generation, dialogue, and multimodal reasoning. Q1 adds streaming anonymization, aligned text-acoustic latents, low-resource multilingual adaptation, emotion-aware conversion, and portable frozen-backbone speech interfaces.
   papers:
   - '2209.03143'
   - '2301.11325'
@@ -14245,14 +15818,19 @@ method_families:
   - 2026.loreslm-1.54
   - '2603.09120'
   - '2603.09627'
+  - '2604.06356'
+  - '2407.15828'
+  - '2412.17048'
+  - '2605.16964'
+  - '2605.27258'
+  - 2026.swisstext-1.7
+  - '2606.09019'
+  - '2606.28249'
   open_questions:
-  - Which SSL representation rate and layer best balance semantic reasoning, acoustic detail, and sequence
-    cost?
+  - Which SSL representation rate and layer best balance semantic reasoning, acoustic detail, and sequence cost?
 - id: transformer_ssl_encoders_and_adapters
   name: Transformer SSL encoders and adapters
-  summary: Transformer encoders learn contextual speech features through masked or contrastive pretraining
-    and feed task-specific decoders or adapters. Q1 adds conversational quality prediction and training-free
-    reuse of pretrained cross-attention for long-form simultaneous translation.
+  summary: Transformer encoders learn contextual speech features through masked or contrastive pretraining and feed task-specific decoders or adapters. Q1 adds conversational quality prediction and training-free reuse of pretrained cross-attention for long-form simultaneous translation.
   papers:
   - '2212.04356'
   - '2411.13577'
@@ -14291,15 +15869,15 @@ method_families:
   - '2512.07168'
   - '2603.01467'
   - '2603.16924'
+  - '2607.01238'
+  - '2602.00594'
+  - 2026.swisstext-1.7
+  - '2606.09019'
   open_questions:
-  - How much task adaptation is needed before pretrained features outperform purpose-built supervised
-    encoders?
+  - How much task adaptation is needed before pretrained features outperform purpose-built supervised encoders?
 - id: hybrid_semantic_acoustic_ssl_systems
   name: Hybrid semantic–acoustic SSL systems
-  summary: Hybrid systems combine SSL semantic features with acoustic, codec, speaker, or prosodic pathways
-    to retain complementary information. Q1 broadens hybrid placement through aligned latents, stage-specific
-    emotion features, learned evaluators, and continuous acoustic residuals; matched integration studies
-    remain insufficient for a family split.
+  summary: Hybrid systems combine SSL semantic features with acoustic, codec, speaker, or prosodic pathways to retain complementary information. Q1 broadens hybrid placement through aligned latents, stage-specific emotion features, learned evaluators, and continuous acoustic residuals; matched integration studies remain insufficient for a family split.
   papers:
   - '2409.03283'
   - '2409.06666'
@@ -14344,14 +15922,22 @@ method_families:
   - '2603.09120'
   - '2604.08562'
   - '2602.23765'
+  - '2604.12383'
+  - iclr-2026-Tf4Lfw85lS
+  - '2412.17048'
+  - '2601.13835'
+  - '2602.00594'
+  - '2605.06407'
+  - '2605.23373'
+  - '2605.27258'
+  - '2604.15923'
+  - '2606.04418'
+  - '2606.09019'
   open_questions:
-  - Can semantic and acoustic pathways be separated without losing timing, style, or speaker cues needed
-    downstream?
+  - Can semantic and acoustic pathways be separated without losing timing, style, or speaker cues needed downstream?
 - id: gan_decoders_for_ssl_units
   name: GAN decoders for SSL units
-  summary: Adversarial waveform decoders reconstruct or convert speech from discrete or continuous SSL-derived
-    content representations. Q1 adds character-aligned tokens, assigned semantic codebooks, entropy-guided
-    quantization, decoder-side SSL reconstruction, multilingual adaptation, and continuous residual injection.
+  summary: Adversarial waveform decoders reconstruct or convert speech from discrete or continuous SSL-derived content representations. Q1 adds character-aligned tokens, assigned semantic codebooks, entropy-guided quantization, decoder-side SSL reconstruction, multilingual adaptation, and continuous residual injection.
   papers:
   - '2104.00355'
   - '2305.02765'
@@ -14396,13 +15982,23 @@ method_families:
   - '2603.05887'
   - '2603.16924'
   - '2602.23765'
+  - '2604.12383'
+  - iclr-2026-Tf4Lfw85lS
+  - '2407.15828'
+  - '2607.01238'
+  - '2601.03892'
+  - '2602.05443'
+  - '2602.00594'
+  - '2605.06407'
+  - '2605.16964'
+  - '2605.23373'
+  - '2605.27258'
+  - '2606.04418'
   open_questions:
   - Which adversarial objectives preserve perceptual detail without reintroducing source-speaker leakage?
 - id: flow_matching_with_ssl_conditioning
   name: Flow matching with SSL conditioning
-  summary: Flow-matching generators synthesize acoustic representations or waveforms from compact SSL
-    content features with parallel decoding. Q1 adds disentangled token fusion, pretrained perceptual
-    losses, text-acoustic alignment, emotion features, portable speech adapters, and unified timbre conditioning.
+  summary: Flow-matching generators synthesize acoustic representations or waveforms from compact SSL content features with parallel decoding. Q1 adds disentangled token fusion, pretrained perceptual losses, text-acoustic alignment, emotion features, portable speech adapters, and unified timbre conditioning.
   papers:
   - '2409.03283'
   - '2412.04724'
@@ -14434,13 +16030,15 @@ method_families:
   - '2603.09120'
   - '2603.09627'
   - '2603.16280'
+  - '2605.06407'
+  - '2605.27258'
+  - '2606.09019'
+  - '2606.09048'
   open_questions:
   - Do flow-matching gains persist when SSL layer, decoder capacity, and inference budget are matched?
 - id: vae_and_quantized_ssl_representations
   name: VAE and quantized SSL representations
-  summary: VAE-derived systems compress, discretize, or factor contextual speech representations for generation
-    and conversion. Q1 adds aligned continuous latents, information-balanced grouped quantization, and
-    decoder-supervised semantic reconstruction.
+  summary: VAE-derived systems compress, discretize, or factor contextual speech representations for generation and conversion. Q1 adds aligned continuous latents, information-balanced grouped quantization, and decoder-supervised semantic reconstruction.
   papers:
   - '2104.00355'
   - '2305.02765'
@@ -14473,13 +16071,19 @@ method_families:
   - '2602.23068'
   - '2603.01476'
   - '2603.05887'
+  - '2604.12383'
+  - '2607.01238'
+  - '2602.05443'
+  - '2602.00594'
+  - '2605.11192'
+  - '2605.16964'
+  - '2604.07467'
+  - '2606.04418'
   open_questions:
   - When does quantization improve modelability enough to offset its loss of speaker and acoustic detail?
 - id: diffusion_with_ssl_conditioning
   name: Diffusion with SSL conditioning
-  summary: Diffusion systems denoise acoustic or latent speech representations conditioned on pretrained
-    semantic, speaker, or content features. Q1 adds masked-diffusion joint generation of internal text
-    reasoning and spoken answers from a unified speech-text model.
+  summary: Diffusion systems denoise acoustic or latent speech representations conditioned on pretrained semantic, speaker, or content features. Q1 adds masked-diffusion joint generation of internal text reasoning and spoken answers from a unified speech-text model.
   papers:
   - interspeech-2025-0816
   - interspeech-2025-0948
@@ -14493,14 +16097,16 @@ method_families:
   - '2511.06246'
   - neurips-2025-RTjr4DnS79
   - '2601.22889'
+  - '2602.05443'
+  - '2605.16964'
+  - '2604.15923'
   open_questions:
   - How few denoising steps can preserve the benefits of SSL conditioning in real-time settings?
 reassessment_queue:
 - id: continuous_features_outperform_discrete_units_on_discrimination
   type: claim_status
   reason: Only a small set of matched comparisons separates representation form from rate and model capacity.
-  trigger: Matched continuous-versus-discrete studies reproduce the result across discriminative and generative
-    tasks.
+  trigger: Matched continuous-versus-discrete studies reproduce the result across discriminative and generative tasks.
   due: 2026-10
   current_assessment: emerging
   watch_for:
@@ -14518,61 +16124,34 @@ reassessment_queue:
 - id: hybrid_semantic_acoustic_ssl_systems
   type: method_family
   reason: The family combines several placements of semantic and acoustic pathways.
-  trigger: Enough matched systems exist to split parallel streams, hierarchical tokens, and layer-conditioned
-    decoders.
+  trigger: Enough matched systems exist to split parallel streams, hierarchical tokens, and layer-conditioned decoders.
   due: 2026-10
   current_assessment: active_evidence
   watch_for:
   - Matched semantic-integration ablations
   - Layer-wise information probes
-- id: speaker_and_prosody_leakage_persists_in_ssl_features
-  type: claim_status
-  reason: The desired level of invariance differs across recognition, TTS, VC, and dialogue.
-  trigger: Task-conditioned studies quantify beneficial versus harmful leakage across applications.
-  due: 2026-10
-  current_assessment: strongly_supported
-  watch_for:
-  - Task-specific invariance studies
-  - Causal representation interventions
 open_questions:
-- Which SSL objective and model layer best balances linguistic abstraction with speaker, prosodic, and
-  acoustic information?
-- When should speech representations remain continuous, and when does quantization improve downstream
-  modelability enough to justify information loss?
-- How should multilingual pretraining data be allocated to avoid systematic degradation for low-resource
-  languages and accents?
-- Can one pretrained speech representation serve recognition, synthesis, conversion, dialogue, and evaluation
-  without task-specific compromises?
-- How much downstream performance comes from representation quality versus decoder capacity, prompting,
-  adapters, or supervised fine-tuning?
-- What evaluation protocol can measure semantic content, acoustic fidelity, speaker information, robustness,
-  and generative usefulness jointly?
-- Can discrete-token SSL match continuous-input representations under noisy and acoustically mismatched
-  conditions?
-- Where should semantic conditioning enter a codec or generator decoder to preserve content without sacrificing
-  acoustic detail?
-- How should task-trained SSL quality predictors be calibrated so that useful matched-domain accuracy
-  survives new speakers, channels, dialogue structures, and synthesis families?
-- Which placement of semantic supervision—encoder distillation, assigned codebooks, decoder reconstruction,
-  parallel streams, or residual injection—best transfers across both recognition and generation tasks?
+- Which SSL objective and model layer best balances linguistic abstraction with speaker, prosodic, and acoustic information?
+- When should speech representations remain continuous, and when does quantization improve downstream modelability enough to justify information loss?
+- How should multilingual pretraining data be allocated to avoid systematic degradation for low-resource languages and accents?
+- Can one pretrained speech representation serve recognition, synthesis, conversion, dialogue, and evaluation without task-specific compromises?
+- How much downstream performance comes from representation quality versus decoder capacity, prompting, adapters, or supervised fine-tuning?
+- What evaluation protocol can measure semantic content, acoustic fidelity, speaker information, robustness, and generative usefulness jointly?
+- Can discrete-token SSL match continuous-input representations under noisy and acoustically mismatched conditions?
+- Where should semantic conditioning enter a codec or generator decoder to preserve content without sacrificing acoustic detail?
+- How should task-trained SSL quality predictors be calibrated so that useful matched-domain accuracy survives new speakers, channels, dialogue structures, and synthesis families?
+- Which placement of semantic supervision—encoder distillation, assigned codebooks, decoder reconstruction, parallel streams, or residual injection—best transfers across both recognition and generation tasks?
+- Which matched representation study can separate continuous-versus-discrete form from token rate, dimension, model capacity, and downstream generator choice?
+- How should an SSL representation expose speaker, prosody, language, and semantic information differently for recognition, generation, privacy, and dialogue tasks?
 trend_notes:
-- SSL speech representations have shifted from recognition-oriented encoders toward core interfaces for
-  generative and conversational models.
+- SSL speech representations have shifted from recognition-oriented encoders toward core interfaces for generative and conversational models.
 - Discrete semantic units became increasingly common after 2022 as speech language modeling expanded.
-- Recent systems increasingly combine SSL semantic features with separate acoustic codec or generative-decoder
-  pathways.
-- Multilingual and multimodal pretraining expanded rapidly in 2024–2025, while balanced low-resource coverage
-  remains unresolved.
-- Evaluation is moving beyond linear probes toward generation quality, robustness, information leakage,
-  and task-specific adaptation behavior.
-- Q4 2025 work increasingly trains directly on discrete codec tokens or uses self-supervised objectives
-  to initialize low-rate tokenizers and general-purpose generation backbones.
-- Semantic representations are increasingly injected into acoustic decoders through explicit bridges,
-  projection layers, or feature-wise conditioning rather than treated as passive auxiliary targets.
-- Q1 2026 shifts semantic supervision deeper into codec and generator interfaces through assigned codebooks,
-  decoder-side reconstruction, explicit dual streams, aligned latents, and continuous residual injection.
-- 'Q1 separates dedicated SSL-based perceptual predictors from general-purpose audio-language judges:
-  matched-domain predictors can approach human agreement, while cross-domain and zero-shot judging remain
-  unreliable.'
-- Q1 expands frozen-representation reuse through lightweight adapters, projection-only transfer, pretrained
-  cross-attention policies, and task-specific feature placement rather than full backbone retraining.
+- Recent systems increasingly combine SSL semantic features with separate acoustic codec or generative-decoder pathways.
+- Multilingual and multimodal pretraining expanded rapidly in 2024–2025, while balanced low-resource coverage remains unresolved.
+- Evaluation is moving beyond linear probes toward generation quality, robustness, information leakage, and task-specific adaptation behavior.
+- Q4 2025 work increasingly trains directly on discrete codec tokens or uses self-supervised objectives to initialize low-rate tokenizers and general-purpose generation backbones.
+- Semantic representations are increasingly injected into acoustic decoders through explicit bridges, projection layers, or feature-wise conditioning rather than treated as passive auxiliary targets.
+- Q1 2026 shifts semantic supervision deeper into codec and generator interfaces through assigned codebooks, decoder-side reconstruction, explicit dual streams, aligned latents, and continuous residual injection.
+- 'Q1 separates dedicated SSL-based perceptual predictors from general-purpose audio-language judges: matched-domain predictors can approach human agreement, while cross-domain and zero-shot judging remain unreliable.'
+- Q1 expands frozen-representation reuse through lightweight adapters, projection-only transfer, pretrained cross-attention policies, and task-specific feature placement rather than full backbone retraining.
+- Q2 2026 increasingly uses SSL models as semantic teachers for compact continuous latents, low-rate codecs, waveform generators, and multimodal conditioning, while matched studies expose persistent trade-offs among linguistic accessibility, acoustic fidelity, speaker identity, prosody, privacy, and robustness.

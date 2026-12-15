@@ -1,6 +1,6 @@
 concept: streaming-tts
-last_updated: '2026-11-12'
-paper_count: 91
+last_updated: '2026-12-01'
+paper_count: 101
 papers:
 - id: '2402.08093'
   published_date: '2024-02-12'
@@ -6222,10 +6222,592 @@ papers:
   - Speaker drift in ultra-long English generation remains the primary bottleneck; the report explicitly identifies this as a failure mode rather than solving it. Japanese and Korean multilingual performance lags behind other languages, suggesting insufficient low-resource training coverage. The 8B MOSS-TTS backbone underperforms the 1.7B Local Transformer on speaker similarity, suggesting the architectural tradeoff is not purely a size effect. The report does not address latency or real-time factor, leaving streaming viability for the 8B model unclear. Objective metrics only — no subjective listening tests (MOS/MUSHRA) are reported, making absolute quality comparisons against perceptually evaluated baselines difficult. Whether the data pipeline scales further (e.g., to 100M+ hours) and whether model size beyond 8B continues to yield gains are left open.
   caveats:
   - For streaming TTS, this paper provides high-relevance evidence; claims primarily concerning dialogue policy, translation, privacy, or downstream applications remain included at lower relevance.
+- id: '2604.12438'
+  published_date: '2026-04-14'
+  entry_date: '2026-12-01'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - transformer-enc-dec
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - acceleration_evidence
+  - control_evidence
+  current_role: active_evidence
+  method_family:
+  - hybrid_modular_streaming_systems
+  claims:
+  - claim_id: replacing_continuous_mel_spectrogram_generation_with_discrete_neural_codec_decoding
+    role: supports
+    claim: Replacing continuous Mel-spectrogram generation with discrete neural codec decoding can eliminate the neural vocoder bottleneck and achieve sub-100 ms time-to-first-byte in non-autoregressive TTS.
+    source: §4.2.4
+    evidence: The paper reports that replacing continuous Mel-spectrogram generation with discrete neural codec decoding can eliminate the neural vocoder bottleneck and achieve sub-100 ms time-to-first-byte in non-autoregressive TTS.
+    confidence: high
+    relevance: high
+  - claim_id: naive_parallel_prediction_of_multi_layer_rvq_codes_in_non
+    role: complicates
+    claim: Naive parallel prediction of multi-layer RVQ codes in non-autoregressive TTS degrades intelligibility; sequential conditioning across quantizer depth within individual frames recovers acoustic quality without introducing temporal autoregressive delay.
+    source: §3.3.2, §4.4.2, Table 10
+    evidence: The paper reports that naive parallel prediction of multi-layer RVQ codes in non-autoregressive TTS degrades intelligibility; sequential conditioning across quantizer depth within individual frames recovers acoustic quality without introducing temporal autoregressive delay.
+    confidence: high
+    relevance: medium
+  - claim_id: the_quality_latency_trade_off_for_aggressive_low_frame_rate
+    role: complicates
+    claim: 'The quality-latency trade-off for aggressive low-frame-rate codec quantization (12.5 Hz) is language-dependent: phonetically transparent languages tolerate the compression better than deep-orthography languages with complex prosodic variation.'
+    source: §4.3, Table 8
+    evidence: 'The paper reports that the quality-latency trade-off for aggressive low-frame-rate codec quantization (12.5 Hz) is language-dependent: phonetically transparent languages tolerate the compression better than deep-orthography languages with complex prosodic variation.'
+    confidence: high
+    relevance: medium
+  - claim_id: ultra_low_frame_rate_codecs_reduce_quadratic_transformer_attention_cost
+    role: supports
+    claim: Ultra-low frame-rate codecs reduce quadratic transformer attention cost and are a practical enabler of lightweight non-autoregressive streaming architectures.
+    source: §3.1, §4.2.2
+    evidence: The paper reports that ultra-low frame-rate codecs reduce quadratic transformer attention cost and are a practical enabler of lightweight non-autoregressive streaming architectures.
+    confidence: high
+    relevance: high
+  - claim_id: subword_level_input_aggregation_is_incompatible_with_non_autoregressive_depth
+    role: supports
+    claim: Subword-level input aggregation is incompatible with non-autoregressive depth-wise codec decoding, as it breaks the one-to-one alignment required between linguistic units and codec frames.
+    source: §4.4.3
+    evidence: The paper reports that subword-level input aggregation is incompatible with non-autoregressive depth-wise codec decoding, as it breaks the one-to-one alignment required between linguistic units and codec frames.
+    confidence: high
+    relevance: medium
+  limitations:
+  - English MOS (2.51) falls below the continuous FS2+vocoder baseline (2.81), and the Malay evaluation uses only 11 listeners with no baseline system for comparison. The MOS gap and the disparate listener pools mean the naturalness claims should be treated cautiously.
+  caveats:
+  - Average time-to-first-byte is 48.99 ms, well below the 200 ms perceptual threshold for conversational systems.
+- id: '2604.15804'
+  published_date: '2026-04-21'
+  entry_date: '2026-12-01'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  - SCA
+  architecture:
+  - autoregressive-LM
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - acceleration_evidence
+  - control_evidence
+  current_role: frontier_probe
+  method_family:
+  - autoregressive_streaming_generation
+  - hybrid_modular_streaming_systems
+  - gan_causal_streaming_vocoders
+  claims:
+  - claim_id: constraining_the_cumulative_speech_to_text_token_ratio_over_every
+    role: supports
+    claim: Constraining the cumulative speech-to-text token ratio over every generated prefix allows text and speech tokens to be interleaved in a single autoregressive stream without forced alignment or a fixed interleaving rate.
+    source: §2.4, §2.5, Table 8
+    evidence: ARIA replaces Qwen3-Omni's dual-channel Talker input with a single interleaved stream in which the prefix speech-to-text ratio may not exceed the utterance-level ratio; the authors motivate it by skipped words and number errors under mismatched tokenization rates, and the resulting model improves Seed-TTS test-en WER from 1.39 (Qwen3-Omni-30B-A3B) to 1.26, though model scale and data also change.
+    confidence: high
+    relevance: medium
+  - claim_id: a_conversational_speech_lm_talker_trained_at_large_multilingual_scale
+    role: supports
+    claim: A conversational speech LM Talker trained at large multilingual scale can reach content accuracy and speaker similarity comparable to or better than dedicated commercial zero-shot TTS systems in many languages.
+    source: §5.2.2, §5.2.3, Tables 9 and 11
+    evidence: On the 20-language TTS multilingual test set, Qwen3.5-Omni-Plus has the lowest WER in 13 languages and highest speaker similarity in 15 against MiniMax and ElevenLabs, and the lowest cross-lingual error rate in 11 of 12 CV3-Eval directions.
+    confidence: high
+    relevance: medium
+  - claim_id: gains_in_multilingual_speech_generation_from_scale_are_uneven_across
+    role: complicates
+    claim: Gains in multilingual speech generation from scale are uneven across languages, with lower-resource or less-tokenization-efficient languages still trailing specialised systems.
+    source: §5.2.2, §5.2.4, Tables 9 and 12
+    evidence: Qwen3.5-Omni-Plus trails MiniMax or ElevenLabs on WER in Arabic, Vietnamese, Turkish, Polish, Hindi, Dutch, and Czech, and its custom-voice WER remains above 10 for Urdu, Icelandic, and Persian.
+    confidence: high
+    relevance: medium
+  - claim_id: streaming_speech_generation_with_a_multi_codebook_codec_a_lightweight
+    role: supports
+    claim: Streaming speech generation with a multi-codebook codec, a lightweight residual-codebook predictor, and a causal convolutional decoder keeps speech synthesis off the critical latency path in large omni models.
+    source: §2.5, Table 2
+    evidence: For audio input on the Plus variant, the Talker's time-to-first-chunk is 54-95 ms across one to eight concurrent streams and codec decoding takes 3-5 ms, with generation RTF between 0.178 and 0.334 across all settings, while first-packet latency is dominated by the Thinker's time-to-first-token (162-260 ms for audio input on Plus).
+    confidence: high
+    relevance: high
+  - claim_id: speaker_fine_tuning_on_monolingual_data_can_transfer_a_custom
+    role: complicates
+    claim: Speaker fine-tuning on monolingual data can transfer a custom voice across many languages, but intelligibility after transfer varies widely by language.
+    source: §5.2.4, Table 12
+    evidence: The speaker-fine-tuned model generates all 29 languages, achieving the best WER among five systems in 10 languages, yet is clearly behind commercial preset voices in Danish (7.183 vs. 2.604) and Czech (3.769 vs. 1.766).
+    confidence: high
+    relevance: low
+  limitations: []
+  caveats:
+  - Latency (Tables 1-2).
+- id: '2604.12456'
+  published_date: '2026-04-22'
+  entry_date: '2026-12-01'
+  year: 2026
+  venue: arXiv
+  task:
+  - VC
+  architecture:
+  - transformer-enc-dec
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - acceleration_evidence
+  - control_evidence
+  current_role: active_evidence
+  method_family:
+  - hybrid_modular_streaming_systems
+  claims:
+  - claim_id: one_step_conversion_in_the_latent_space_of_a_pretrained
+    role: supports
+    claim: One-step conversion in the latent space of a pretrained neural codec can give zero-shot voice conversion speaker similarity competitive with iterative diffusion and flow-based converters at a much lower real-time factor.
+    source: §5.2, Table 3
+    evidence: A 44M-parameter single-pass converter over frozen SAC latents reaches SIM 0.63/0.73 (en/zh) offline, matching or exceeding Seed-VC small/tiny and MeanVC, at RTF 0.014 vs 0.069 to 0.161 for the baselines on the same RTX 3090.
+    confidence: high
+    relevance: high
+  - claim_id: in_zero_shot_voice_conversion_frame_level_reference_acoustics_and
+    role: supports
+    claim: In zero-shot voice conversion, frame-level reference acoustics and an utterance-level speaker embedding carry complementary target information, and losing either one lowers speaker similarity.
+    source: §5.4, Table 5
+    evidence: On test-zh, removing the utterance-level ERes2Net embedding lowers SIM from 0.72 to 0.61, and keeping the mel condition stream fixed instead of updating it with joint attention lowers SIM to 0.66; both ablations also increase WER.
+    confidence: high
+    relevance: low
+  - claim_id: the_benefit_of_training_voice_conversion_on_generated_parallel_pairs
+    role: refines
+    claim: The benefit of training voice conversion on generated parallel pairs shows up mainly in content preservation rather than speaker similarity, and depends on how source and target roles are assigned.
+    source: §5.4, Table 5
+    evidence: Training on standard-only, reversed-only, or no-reconstruction role mixes leaves SIM at 0.71 to 0.72 but raises WER from 2.02 to 2.14 to 2.31 relative to the mixed (0.4/0.2/0.4) assignment.
+    confidence: high
+    relevance: low
+  - claim_id: chunkwise_streaming_of_a_non_causal_speech_codec_trades_extra
+    role: complicates
+    claim: Chunkwise streaming of a non-causal speech codec trades extra per-chunk compute for streaming quality, because each step has to reprocess a long context window.
+    source: §3.5, §5.1, Table 1
+    evidence: X-VC re-encodes a 2.4 s window per 120 ms emitted chunk to match the codec's training segment, giving 58.17 ms compute per chunk vs 32.12 ms for MeanVC, even though its algorithmic latency (240 ms) is lower.
+    confidence: high
+    relevance: high
+  - claim_id: gains_from_a_streaming_oriented_voice_conversion_design_do_not
+    role: complicates
+    claim: Gains from a streaming-oriented voice conversion design do not carry over evenly to offline intelligibility and naturalness.
+    source: §5.1, §5.2, Tables 1 and 3
+    evidence: X-VC has the best streaming WER on both languages, but offline its English WER (2.83) trails both Seed-VC variants and its UTMOS falls below Seed-VC tiny on both test-en and test-zh.
+    confidence: high
+    relevance: high
+  limitations:
+  - The streaming design relies on a 2.4 s window around each 120 ms chunk, so streaming is approximated over a non-causal codec rather than achieved with a causal model. Per-chunk compute is higher than the lightest baseline.
+  - The total system is 539M parameters, about 11 times the size of MeanVC (47M). Most of this is the frozen codec, but it still matters for deployment.
+  - The choice to convert after the SAC prenet rather than on a single codec stream is argued but not ablated, and the paper does not test whether other codecs would work as frontends.
+  - X-VC is trained on about 20,000 h of pairs generated by Seed-VC small and then evaluated mainly against Seed-VC variants and MeanVC. The comparison set is narrow, partly a teacher-student comparison, and on English it covers only Seed-VC, because MeanVC's content encoder supports Chinese only.
+  caveats:
+  - Streaming (Table 1, Seed-TTS-Eval).
+- id: iclr-2026-0oXyMbPMtP
+  published_date: '2026-04-27'
+  entry_date: '2026-12-01'
+  year: 2026
+  venue: ICLR
+  task:
+  - TTS
+  architecture:
+  - diffusion
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  current_role: frontier_probe
+  method_family: []
+  claims:
+  - claim_id: state_space_sequence_models_can_replace_attention_throughout_the_inference
+    role: supports
+    claim: State-space sequence models can replace attention throughout the inference-time conditioning path of non-autoregressive TTS without loss of naturalness or intelligibility.
+    source: §5.1, Table 1, Table 4; §A.1, Table 9
+    evidence: Under an identical StyleTTS2 diffusion decoder and vocoder, the SSM-only conditioner matches StyleTTS2 on LJSpeech WER (6.52% vs. 6.50%) and F0 RMSE and slightly exceeds it on MOS-N for unseen LibriTTS speakers (4.22 vs. 4.15), with a 21M-parameter encoder against 42M.
+    confidence: high
+    relevance: medium
+  - claim_id: efficiency_gains_in_the_text_and_prosody_conditioning_encoders_yield
+    role: complicates
+    claim: Efficiency gains in the text and prosody conditioning encoders yield only small end-to-end speed improvements when an iterative diffusion decoder remains in the pipeline.
+    source: §5, §D.4, Table 15, Table 4
+    evidence: The diffusion decoder accounts for 54.2% of per-utterance runtime against 31.4% for the Mamba encoder stack, so a 1.6× encoder throughput gain translates to an LJSpeech RTF change of only 0.0174 → 0.0169.
+    confidence: high
+    relevance: medium
+  - claim_id: simply_swapping_attention_for_a_bidirectional_ssm_is_not_enough
+    role: refines
+    claim: Simply swapping attention for a bidirectional SSM is not enough to sustain long-form prosody; how the two scan directions are fused and how style modulates the encoder matter more than removing attention.
+    source: §5.4, Table 8; §B.6, Table 12
+    evidence: On long-form LJSpeech, concat-only fusion reaches MOS-long 3.64 against 4.16 for gated fusion plus AdaLN, with pitch RMSE 2.89 vs. 1.92 Hz. Removing inference-time attention alone (Hybrid-Mamba → concat-only Bi-Mamba) gives much smaller changes.
+    confidence: high
+    relevance: low
+  - claim_id: linear_time_state_carrying_encoders_allow_chunked_streaming_synthesis_whose
+    role: supports
+    claim: Linear-time, state-carrying encoders allow chunked streaming synthesis whose quality approaches non-streaming quality once a short look-ahead is available.
+    source: §5.3, Table 5
+    evidence: With a causal Uni-Mamba carrying state across chunks on 2-6 minute passages, WER falls from 11.2% at 0.25 s look-ahead to 7.3% at 2.0 s, and MOS rises from 3.74 to 3.91. Boundary artifacts mostly disappear at L ≥ 0.5 s.
+    confidence: high
+    relevance: high
+  - claim_id: long_form_naturalness_separates_tts_conditioning_architectures_more_clearly_than
+    role: supports
+    claim: Long-form naturalness separates TTS conditioning architectures more clearly than short-utterance evaluation does.
+    source: §5.2, Table 3
+    evidence: The MOS gap between the SSM-only system and StyleTTS2 is 0.07 on segments of 10 s or less but 0.25 on segments over 60 s (4.16 vs. 3.91).
+    confidence: high
+    relevance: low
+  limitations:
+  - The diffusion decoder is the main latency source and is left unchanged. Whether SSM-only conditioning helps with flow-matching or single-step decoders is not tested.
+  - All baselines are re-trained inside the authors' own codebase and most subjective gains over StyleTTS2 fall within roughly 0.1 MOS. Zero-shot (VCTK) and cross-lingual (CSS10) tables compare only against VITS and StyleTTS2, not the protocol-matched Mamba controls. The improvements therefore rest on small margins under one implementation.
+  - The training data is small and English-only (LJSpeech plus LibriTTS, about 270 hours). Cross-lingual CSS10 results come from an English-trained model with language-tagged phonemization, not from multilingual training, and stress errors on long German compounds remain.
+  - AdaLN supplies a global style vector only. The paper states that MVC does not target fine-grained emotion or prosody control.
+  caveats:
+  - 42M for StyleTTS2, with 1.6× encoder throughput and 72% of StyleTTS2's peak encoder memory.
+- id: iclr-2026-Tf4Lfw85lS
+  published_date: '2026-04-27'
+  entry_date: '2026-12-01'
+  year: 2026
+  venue: ICLR
+  task:
+  - VC
+  architecture:
+  - GAN
+  - hybrid
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - acceleration_evidence
+  - control_evidence
+  current_role: active_evidence
+  method_family:
+  - hybrid_modular_streaming_systems
+  - gan_causal_streaming_vocoders
+  claims:
+  - claim_id: replacing_a_static_utterance_level_speaker_embedding_with_frame_synchronous
+    role: supports
+    claim: Replacing a static, utterance-level speaker embedding with frame-synchronous, content-driven timbre conditioning improves the naturalness of streaming voice conversion.
+    source: §5.3, Table 1, Table 2
+    evidence: Removing the TVT block drops NISQA-MOS from 3.91 to 3.42; within the block, removing the Global Timbre Memory drops it to 3.45 and removing the shared learnable priors to 3.62. In the human test, TVTSyn's MOS (3.82) is close to unmodified source speech (3.84).
+    confidence: high
+    relevance: high
+  - claim_id: in_bottleneck_based_voice_conversion_the_privacy_level_residual_source
+    role: refines
+    claim: In bottleneck-based voice conversion, the privacy level (residual source-speaker similarity) is set mainly by the content pathway, while the speaker-conditioning design mainly affects synthesis quality.
+    source: §5.3, Table 1, Figure 5
+    evidence: Src-SIM stays at 0.48 across all TVT ablations and changes little when TVT or VQ is removed, while NISQA-MOS varies from 3.45 to 3.91.
+    confidence: high
+    relevance: low
+  - claim_id: gains_in_intelligibility_and_naturalness_for_streaming_speaker_anonymization_do
+    role: complicates
+    claim: Gains in intelligibility and naturalness for streaming speaker anonymization do not necessarily come with stronger privacy against attackers who retrain verification on anonymized data.
+    source: §5.4, Table 3
+    evidence: TVTSyn has the best WER among streaming systems (5.35% vs. 10.80% for DarkStream) but a lower semi-informed EER (14.57%) than DarkStream (20.83%) and GenVC-small (15.94%), despite a lazy-informed EER near chance (47.55%).
+    confidence: high
+    relevance: low
+  - claim_id: a_discrete_low_dimensional_vq_bottleneck_on_self_supervised_unit
+    role: supports
+    claim: A discrete low-dimensional VQ bottleneck on self-supervised-unit content features reduces speaker information in the content stream.
+    source: §5.1, Figure 3
+    evidence: t-SNE of content embeddings shows tight per-speaker clusters for continuous encoder outputs that loosen markedly after the bottleneck and VQ bottleneck. Native and non-native accent clusters remain separable, which the authors attribute to accent being partly linguistic.
+    confidence: high
+    relevance: low
+  - claim_id: causal_attention_with_a_small_future_token_mask_and_a
+    role: supports
+    claim: Causal attention with a small future-token mask and a rolling KV cache can replace a separate look-ahead module in streaming voice conversion while keeping latency under 100 ms on GPU.
+    source: §3.1, §5.5, Table 4
+    evidence: With 60 ms chunks, TVTSyn's GPU latency is 78.51 ms (RTF 0.308), comparable to DarkStream's 76.12 ms, which additionally needs a 140 ms encoder look-ahead.
+    confidence: high
+    relevance: high
+  limitations:
+  - GenVC is excluded from the latency comparison because its encoder is non-causal, so the latency comparison covers only the authors' own prior systems (§5.5).
+  - Anonymization uses 28 fixed pseudo-speakers rather than generated pseudo-identities. The authors call this a simplification, and it limits how far the VPC results can be compared with challenge systems (§5.4).
+  - Under the semi-informed attacker, privacy is weaker than DarkStream and GenVC-small, so the overall privacy-utility improvement depends on how utility and privacy are weighted.
+  - Listening tests use 20 crowdsourced listeners per test, each rating 15 utterances per system, and the authors acknowledge that larger tests may be needed (§5.3, footnote 7). Objective quality relies on NISQA, a predicted MOS.
+  caveats:
+  - Latency.
+- id: '2601.20094'
+  published_date: '2026-05-03'
+  entry_date: '2026-12-01'
+  year: 2026
+  venue: ICASSP
+  task:
+  - TTS
+  - codec
+  architecture:
+  - GAN
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - acceleration_evidence
+  - infrastructure
+  current_role: frontier_probe
+  method_family:
+  - gan_causal_streaming_vocoders
+  claims:
+  - claim_id: replacing_the_deconvolution_based_upsampling_stage_of_a_hybrid_transformer
+    role: supports
+    claim: Replacing the deconvolution-based upsampling stage of a hybrid transformer-convolution neural audio codec decoder with additional transformer and linear layers, matched in total parameter count, can achieve comparable audio quality while dramatically improving on-device inference latency, since deconvolution layers are poorly optimized in mobile inference frameworks despite their parameter efficiency.
+    source: §4.2.1, §4.2.3, Tables 1, 3
+    evidence: T-Mimi-32-bit is statistically indistinguishable from a parameter-matched fine-tuned Mimi baseline in blind CMOS listening tests (95% CI crossing zero), while cutting measured on-device 80ms-chunk decoding latency on a Samsung Galaxy S22 from 42.1ms to 4.4ms, a 9.6x speedup.
+    confidence: high
+    relevance: medium
+  - claim_id: in_a_neural_audio_codec_decoder_sensitivity_to_quantization_increases
+    role: supports
+    claim: In a neural audio codec decoder, sensitivity to quantization increases specifically with proximity to the final waveform output, such that the last few layers require substantially higher numerical precision than earlier layers to preserve audio quality.
+    source: §4.2.2, Table 2
+    evidence: A systematic sweep of mixed-precision QAT configurations shows PESQ improving monotonically (2.32 → 3.04 at 50k steps) as more of the final layers are preserved at full precision while earlier layers stay at 8-bit, with the best quality/storage trade-off requiring full precision only in the final two transformer and two linear layers.
+    confidence: high
+    relevance: medium
+  - claim_id: applying_post_training_quantization_to_a_convolution_based_neural_codec
+    role: complicates
+    claim: Applying post-training quantization to a convolution-based neural codec decoder not specifically designed or trained for quantization is substantially more damaging than applying quantization-aware training to a comparably-sized transformer-based alternative, complicating direct latency comparisons between convolution- and transformer-based codec decoders under compressed deployment.
+    source: §4.2.3
+    evidence: The paper explicitly notes the deconvolution-based CNN-Mimi baseline was evaluated without quantization-aware training due to CNN-specific QAT library constraints, since quantizing a model not optimized for it is known to disproportionately degrade generative models, meaning the reported baseline latency reflects an unquantized model against T-Mimi's QAT-optimized one.
+    confidence: high
+    relevance: medium
+  - claim_id: increasing_depth_in_a_purely_transformer_based_codec_decoder_yields
+    role: supports
+    claim: Increasing depth in a purely transformer-based codec decoder yields more consistent quality improvements than increasing per-layer width, up to a point of diminishing returns.
+    source: §4.2.4, Table 4
+    evidence: Expanding the decoder from 8 to 12 transformer layers produces substantial gains across all reconstruction-quality metrics (PESQ, STOI, SI-SDR), while increasing linear-layer width from 2048 to 3072 at fixed depth yields only modest gains, and further deepening to 16 layers gives progressively smaller marginal improvement than the 8-to-12 jump.
+    confidence: high
+    relevance: medium
+  limitations: []
+  caveats:
+  - This sweep identifies that preserving only the final two transformer layers and two linear layers at full precision, while quantizing the rest of the decoder to 8-bit, is the best point on the quality/storage/latency trade-off curve, and this selective-precision scheme is then carried into a full QAT training run.
+- id: '2602.17157'
+  published_date: '2026-05-03'
+  entry_date: '2026-12-01'
+  year: 2026
+  venue: ICASSP
+  task:
+  - TTS
+  architecture:
+  - hybrid
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - infrastructure
+  current_role: active_evidence
+  method_family:
+  - hybrid_modular_streaming_systems
+  claims:
+  - claim_id: guaranteeing_a_minimum_amount_of_future_look_ahead_for_every
+    role: supports
+    claim: Guaranteeing a minimum amount of future look-ahead for every token in a chunk-aware streaming attention scheme, rather than allowing chunk-final tokens to have zero look-ahead, improves the consistency of chunk-boundary predictions in streaming sequence-labeling tasks.
+    source: §3.2, Table 1
+    evidence: Adding minimum look-ahead (M=1 or M=2) consistently improves CER and SER over the M=0 configuration at both tested chunk sizes (2 and 5), with CC-G2PnP-5-1 reaching 1.79% CER versus 2.01% for CC-G2PnP-5-0.
+    confidence: high
+    relevance: high
+  - claim_id: a_ctc_decoder_that_learns_grapheme_to_phoneme_and_prosody
+    role: supports
+    claim: A CTC decoder that learns grapheme-to-phoneme(-and-prosody) alignment during training can remove the dependence on explicit word-boundary information that limits prior streaming text-to-phoneme methods to segmented languages.
+    source: §1, §2.1
+    evidence: Unlike LLM2PnP, which applies a word-level restriction to the Transformer attention mask and cannot be directly applied to Japanese or Chinese, CC-G2PnP's CTC decoder learns the grapheme-phoneme alignment dynamically and is evaluated on Japanese, an unsegmented language with no explicit word boundaries.
+    confidence: high
+    relevance: high
+  - claim_id: streaming_grapheme_to_phoneme_and_prosody_conversion_feeding_a_downstream
+    role: supports
+    claim: Streaming grapheme-to-phoneme-and-prosody conversion feeding a downstream TTS system can approach the perceived naturalness of non-streaming conversion, despite processing input incrementally.
+    source: §3.4, Table 2
+    evidence: In a 15-rater MOS listening test on TTS speech synthesized from predicted PnP sequences, the best streaming configuration (CC-G2PnP-5-1) scores 4.02 MOS, matching the non-streaming CC-G2PnP-NS (4.02) and close to non-streaming Dict-DNN-NS (4.07) and ground-truth labels (4.16).
+    confidence: high
+    relevance: high
+  - claim_id: streaming_grapheme_to_phoneme_and_prosody_accuracy_gains_from_architectural
+    role: complicates
+    claim: Streaming grapheme-to-phoneme-and-prosody accuracy gains from architectural improvements depend on having a large amount of training data, since the model cannot fall back on an external pronunciation dictionary.
+    source: §3.5, Table 3; §4
+    evidence: A data-scaling ablation on CC-G2PnP-5-1 shows CER degrades from 1.79% at 100% of the 14.96M-transcription training set to 2.34% at 10% and 4.55% at 1%, and the authors state the CTC-only approach requires large training data specifically because it does not rely on external dictionaries.
+    confidence: high
+    relevance: high
+  limitations: []
+  caveats:
+  - Adding MLA consistently improves accuracy over MLA=0 at both tested chunk sizes (2 and 5), confirming its role in stabilizing chunk-boundary predictions.
+- id: '2605.10199'
+  published_date: '2026-05-11'
+  entry_date: '2026-12-01'
+  year: 2026
+  venue: arXiv
+  task:
+  - SCA
+  architecture:
+  - autoregressive-LM
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - acceleration_evidence
+  - infrastructure
+  current_role: active_evidence
+  method_family:
+  - autoregressive_streaming_generation
+  - hybrid_modular_streaming_systems
+  claims:
+  - claim_id: injecting_the_user_speech_stream_directly_into_the_llm_s
+    role: supports
+    claim: Injecting the user speech stream directly into the LLM's input context gives stronger semantic grounding for spoken question answering than exposing it through cross-attention memory.
+    source: §6.3.1, Table 1; §6.3.4, Table 4
+    evidence: Under the same Qwen3-1.7B backbone, curriculum and data, channel fusion beats cross-attention routing on all four spoken QA sets in speech and text responses (e.g., LLaMA Questions 50.7 | 57.3 vs. 38.3 | 40.3), and the gap is already present on S2TD/S2TSD at stage 2.
+    confidence: high
+    relevance: low
+  - claim_id: merging_user_speech_into_the_same_context_that_drives_the
+    role: complicates
+    claim: Merging user speech into the same context that drives the model's own generation leaves full-duplex speech LMs vulnerable to semantically corrupted continuations when an interruption is not acted on.
+    source: §6.3.3; §Appendix G, Figures 5-7
+    evidence: In missed-interruption cases, the channel-fusion model blends the user's interrupting content into its ongoing answer, while the cross-attention model continues coherently but still fails to yield; shown on three qualitative examples with no quantified rate.
+    confidence: high
+    relevance: high
+  - claim_id: structurally_separating_the_user_stream_from_the_generation_context_does
+    role: complicates
+    claim: Structurally separating the user stream from the generation context does not by itself improve full-duplex turn management, and can weaken interruption handling.
+    source: §6.3.2, Tables 2-3
+    evidence: The cross-attention variant has the best Smooth Turn Taking TOR (0.983) and latency (0.161 s) but responds to only 0.32 of v1.5 interruptions (vs. 0.72), resumes its old response in 0.41, scores 2.23 vs. 3.96 on v1.0 interruption response quality, and sometimes talks over the user.
+    confidence: high
+    relevance: high
+  - claim_id: interruption_handling_in_end_to_end_full_duplex_models_improves
+    role: refines
+    claim: Interruption handling in end-to-end full-duplex models improves with explicit interruption-token supervision and with randomised overlap timing during training.
+    source: §6.4, Table 5
+    evidence: Removing interruption tokens drops v1.5 Respond from 0.72 to 0.56 and raises stop latency from 0.74 s to 1.90 s; fixed overlaps of 2 or 3 steps give Respond 0.58 or 0.67 vs. 0.72 for the randomised 2 to 6 range.
+    confidence: high
+    relevance: high
+  - claim_id: adding_full_duplex_dialogue_training_to_a_unified_speech_llm
+    role: complicates
+    claim: Adding full-duplex dialogue training to a unified speech LLM degrades its base ASR and streaming TTS accuracy.
+    source: §6.3.4, Table 4
+    evidence: From stage 1 to stage 3, channel-fusion WER rises from 2.90 | 8.17 to 3.90 | 10.04 on LibriSpeech and TTS WER from 2.37 | 2.13 to 2.93 | 3.37 on seed-tts-eval EN | ZH; the cross-attention variant degrades similarly.
+    confidence: high
+    relevance: high
+  limitations:
+  - 'The variants are not parameter-matched: XA-Duplex has 469M of cross-attention adapters on top of a 27.3M fusion module (3.40B vs. 2.90B total), and its adapter placement was tuned on stage-1 ASR/TTS rather than dialogue.'
+  - All dialogue training data are synthetic (LLM-rewritten text QA voiced by IndexTTS2), with simulated interruptions and backchannels; behaviour on natural conversational overlap is untested.
+  - Only two routing strategies are compared, at a single model scale with one frozen backbone and one training recipe; the authors state that how the trade-off changes with scale is open (§Limitations).
+  - Interleaved routing, the third strategy discussed in the introduction, is not included in the experiments.
+  caveats:
+  - CF-Duplex 0.924 and 0.336 s).
+- id: '2606.06559'
+  published_date: '2026-06-04'
+  entry_date: '2026-12-01'
+  year: 2026
+  venue: arXiv
+  task:
+  - SCA
+  architecture:
+  - autoregressive-LM
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - acceleration_evidence
+  - control_evidence
+  current_role: active_evidence
+  method_family:
+  - autoregressive_streaming_generation
+  - hybrid_modular_streaming_systems
+  claims:
+  - claim_id: acoustic_interference_in_the_user_channel_degrades_not_only_response
+    role: supports
+    claim: Acoustic interference in the user channel degrades not only response content but also turn-taking reliability in end-to-end full-duplex speech LMs.
+    source: §4.3, Tables 1 and 2
+    evidence: A model trained on clean speech reaches RSR of 6.2% and BLEU 0.66 on MS MARCO with interfering speakers, and RSR 13.9% on InstructS2S-200K; augmentation-trained models still miss 30.8% of responses in multi-turn dialogue with interfering speakers.
+    confidence: high
+    relevance: high
+  - claim_id: frame_level_speaker_aware_gating_of_user_audio_before_llm
+    role: supports
+    claim: Frame-level, speaker-aware gating of user audio before LLM fusion improves the robustness of full-duplex dialogue models to interfering speakers beyond what interference augmentation alone achieves.
+    source: §2.2, §4.3, Tables 1 and 2
+    evidence: Against the same architecture trained with the same augmentation, the gate raises multi-turn BLEU from 9.64 to 13.76 and RSR from 69.2% to 91.0%, and lowers response latency from 0.97 s to 0.82 s; it also improves BLEU, sBERT and RSR in all six single-turn test conditions.
+    confidence: high
+    relevance: high
+  - claim_id: interference_robustness_gains_in_full_duplex_dialogue_are_larger_for
+    role: refines
+    claim: Interference robustness gains in full-duplex dialogue are larger for multi-turn interaction than for single-turn QA, and shrink when competing speech is combined with background noise.
+    source: §4.3, Tables 1 and 2
+    evidence: The RSR gain over augmentation is +2.6 points on single-turn MS MARCO (ALL, interfering speakers) but +21.8 points on multi-turn InstructS2S-200K; on InstructS2S-200K, adding background noise reduces the BLEU gain from +4.12 to +1.51 and the RSR gain from +21.8 to +13.2 points.
+    confidence: high
+    relevance: high
+  - claim_id: barge_in_stop_behaviour_in_simulated_full_duplex_training_can
+    role: complicates
+    claim: Barge-in stop behaviour in simulated full-duplex training can saturate under augmentation, leaving little headroom for input-robustness methods to show gains on interruption handling.
+    source: §4.3, Table 2
+    evidence: The augmentation-only baseline already reaches SSR of 99.0% and 99.6% with SL of 0.74 s, and the gate changes these by at most 0.8 points and 0.01 s.
+    confidence: high
+    relevance: high
+  limitations:
+  - No external baselines. The paper does not compare against other full-duplex systems or against a cascaded target-speaker extraction front-end, which is the most obvious alternative.
+  - Evaluation is fully automatic. Response quality is ASR-transcript BLEU and sBERT against references, and turn-taking timing comes from VAD; there is no human evaluation, no assessment of output speech quality, and no significance testing.
+  - Small backbone. Results use a 1.1B TinyLlama backbone; behaviour with larger duplex speech LMs is untested.
+  - All results come from simulated interference (MUSAN speech and noise mixed at controlled SNRs, synthetic CosyVoice 2 user speech for MS MARCO), compared only against ablations of the authors' own model, and no clean-condition test results are reported, so it is unknown whether the gate costs anything on clean input or holds up on real recorded multi-talker audio.
+  caveats:
+  - The module is causal and adds no lookahead.
+- id: '2606.30944'
+  published_date: '2026-06-29'
+  entry_date: '2026-12-01'
+  year: 2026
+  venue: arXiv
+  task:
+  - SCA
+  architecture:
+  - autoregressive-LM
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - acceleration_evidence
+  current_role: frontier_probe
+  method_family:
+  - autoregressive_streaming_generation
+  claims:
+  - claim_id: keeping_a_speech_to_text_llm_backbone_frozen_and_training
+    role: supports
+    claim: Keeping a speech-to-text LLM backbone frozen and training only a separate speech-output branch preserves its speech understanding and reasoning, whereas adapting the backbone for speech output degrades them.
+    source: §IV-B, §IV-C, Table II, Table III
+    evidence: PRIME-Speech's S2T scores match the frozen Phi-4-MM backbone within about one point across translation, spoken QA, and BigBench-Audio, while LoRA variants trained on the same data drop BigBench-Audio S2T from 66.3 to 53.75 and 52.96 and LLaMA-QA S2T from 79.00 to about 70.
+    confidence: high
+    relevance: low
+  - claim_id: a_speech_decoder_driven_by_an_llm_s_intermediate_hidden
+    role: supports
+    claim: A speech decoder driven by an LLM's intermediate hidden states in step-by-step synchronization with text decoding can render the LLM's responses with low word error, without forced alignment or waiting for completed text.
+    source: §II-C, §IV-B, Table II
+    evidence: With its post-decoder fed middle-layer states and the previous text and audio tokens at every update, PRIME-Speech reaches rendering WER 3.33 on UltraEval-Audio and 3.34 on the multi-turn set, the lowest among the compared systems, while its multi-turn S2S accuracy (79.33) stays close to its S2T accuracy (80.45).
+    confidence: high
+    relevance: low
+  - claim_id: in_multi_turn_spoken_dialogue_the_text_side_context_and
+    role: refines
+    claim: 'In multi-turn spoken dialogue, the text-side context and the acoustic-side context of a speech LM need different memory policies: dialogue semantics should persist across turns while acoustic generation state should be reset per response.'
+    source: §IV-C, Table IV
+    evidence: Accumulating text KV cache while resetting audio KV cache and positions per turn keeps WER below 4% in every turn bucket; carrying audio cache across turns raises WER to 65.57 at turn 3 and 143.27 at turn 5+, with S2S accuracy falling to 0.00.
+    confidence: high
+    relevance: medium
+  - claim_id: predicting_several_codec_tokens_per_autoregressive_step_can_cut_first
+    role: supports
+    claim: Predicting several codec tokens per autoregressive step can cut first-audio latency and real-time factor several-fold with little loss in spoken task quality.
+    source: §IV-D, Table III, Table V
+    evidence: Raising the MTP horizon from 1 to 4 lowers the effective codec rate from 25 Hz to 6.25 Hz, TTFA from 1.07 s to 0.39 s, and RTF from 1.088 to 0.296, with BigBench-Audio S2S 63.86 vs. 63.38 and multi-turn S2S unchanged at 79.33.
+    confidence: high
+    relevance: high
+  - claim_id: larger_multi_token_horizons_do_not_reduce_rendering_errors_uniformly
+    role: complicates
+    claim: Larger multi-token horizons do not reduce rendering errors uniformly across tasks, so the latency gain can come with task-specific intelligibility costs.
+    source: §IV-C, Table III
+    evidence: At k = 4 FLEURS rendering WER rises to 2.19 from 1.45 (k = 1) and 1.52 (k = 2), and multi-turn WER is 3.34 vs. 2.07 at k = 2, even though UltraEval-Audio WER is lower than at k = 1.
+    confidence: high
+    relevance: medium
+  limitations:
+  - The heavy 2B post-decoder makes the single-token configuration slower than real time (RTF 1.088 at k = 1); real-time operation depends on MTP, and lightweight-talker designs such as VocalNet remain faster in raw throughput.
+  - WER is computed against each system's own text response, so it measures self-consistency of rendering, not correctness; task scores carry the correctness signal.
+  - The comparison with public systems mixes different backbones, data, and sizes (Qwen3-Omni is 30B), which the authors acknowledge; the controlled evidence is the Backbone-LLM and LoRA comparisons.
+  - The multi-turn set is small and in-house (28 conversations, 179 turns), and the S2ST synthetic data (about 10k hours) is also in-house.
+  caveats:
+  - Multi-turn cache policy.
 claim_clusters:
 - id: incremental_generation_reduces_first_packet_latency
-  claim: Incremental acoustic or speech-token generation can substantially reduce first-packet and response
-    latency.
+  claim: Incremental acoustic or speech-token generation can substantially reduce first-packet and response latency.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -6262,6 +6844,8 @@ claim_clusters:
   - '2603.13518'
   - '2603.14877'
   - '2603.05413'
+  - '2604.12438'
+  - '2602.17157'
   contradicting_papers: []
   refining_papers:
   - '2410.17799'
@@ -6270,15 +6854,12 @@ claim_clusters:
   - '2602.00269'
   - '2603.05413'
   caveats:
-  - Reported latency depends on hardware, buffering policy, network assumptions, and whether upstream
-    processing is included.
-  - Q1 extends incremental generation to coordinated serving, partial hypotheses, discourse-first response
-    initiation, training-free translation policies, and plug-in state prediction; measurement boundaries
-    and hardware remain inconsistent.
-  last_reviewed: '2026-11-12'
+  - Reported latency depends on hardware, buffering policy, network assumptions, and whether upstream processing is included.
+  - Q1 extends incremental generation to coordinated serving, partial hypotheses, discourse-first response initiation, training-free translation policies, and plug-in state prediction; measurement boundaries and hardware remain inconsistent.
+  - Q2 2026 adds 2 concept-relevant claims across 2 papers; hardware, chunking, language, task, and evaluation differences still limit shared latency-quality estimates.
+  last_reviewed: '2026-12-01'
 - id: chunk_size_controls_latency_quality_tradeoff
-  claim: Chunk size and read–write policy create a direct trade-off among latency, alignment, and acoustic
-    quality.
+  claim: Chunk size and read–write policy create a direct trade-off among latency, alignment, and acoustic quality.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -6297,14 +6878,14 @@ claim_clusters:
   - '2512.00451'
   - '2603.09180'
   - '2603.14877'
+  - '2604.12456'
   caveats:
   - Optimal chunks are architecture-, language-, and metric-dependent.
-  - Q1 micro-turn, ASR-chunk, emission-delay, and long-form segment studies show that accuracy-optimal
-    granularity is often not latency-optimal and that language structure constrains minimum chunks.
-  last_reviewed: '2026-11-12'
+  - Q1 micro-turn, ASR-chunk, emission-delay, and long-form segment studies show that accuracy-optimal granularity is often not latency-optimal and that language structure constrains minimum chunks.
+  - Q2 2026 adds 1 concept-relevant claims across 1 papers; hardware, chunking, language, task, and evaluation differences still limit shared latency-quality estimates.
+  last_reviewed: '2026-12-01'
 - id: causality_and_lookahead_trade_latency_for_quality
-  claim: Causal constraints and limited lookahead reduce delay but can degrade quality unless the model
-    is adapted explicitly.
+  claim: Causal constraints and limited lookahead reduce delay but can degrade quality unless the model is adapted explicitly.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -6326,6 +6907,9 @@ claim_clusters:
   - '2601.13948'
   - '2603.05887'
   - '2603.16924'
+  - iclr-2026-0oXyMbPMtP
+  - iclr-2026-Tf4Lfw85lS
+  - '2602.17157'
   contradicting_papers: []
   refining_papers:
   - '2412.10117'
@@ -6336,12 +6920,11 @@ claim_clusters:
   - '2603.16924'
   caveats:
   - Pitch, phase, and boundary artifacts may respond differently to the same lookahead budget.
-  - Q1 adds variable emission delay, decoder-side SSL reconstruction, and cross-attention policies; smaller
-    delay can expose privacy, intelligibility, or segmentation failures.
-  last_reviewed: '2026-11-12'
+  - Q1 adds variable emission delay, decoder-side SSL reconstruction, and cross-attention policies; smaller delay can expose privacy, intelligibility, or segmentation failures.
+  - Q2 2026 adds 5 concept-relevant claims across 3 papers; hardware, chunking, language, task, and evaluation differences still limit shared latency-quality estimates.
+  last_reviewed: '2026-12-01'
 - id: distillation_recovers_causal_decoder_quality
-  claim: Teacher distillation can recover quality lost when codecs, acoustic decoders, or vocoders are
-    made causal.
+  claim: Teacher distillation can recover quality lost when codecs, acoustic decoders, or vocoders are made causal.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -6354,8 +6937,7 @@ claim_clusters:
   - The benefit may depend on access to a strong non-causal teacher and matched training data.
   last_reviewed: '2026-09-26'
 - id: interleaved_text_speech_generation_supports_streaming
-  claim: Interleaving or jointly generating text and speech tokens enables streaming output while retaining
-    semantic guidance.
+  claim: Interleaving or jointly generating text and speech tokens enables streaming output while retaining semantic guidance.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -6368,14 +6950,15 @@ claim_clusters:
   - '2601.11141'
   - '2601.17761'
   - '2602.11072'
+  - '2604.15804'
   contradicting_papers: []
   refining_papers:
   - neurips-2025-vhPy3NMsO5
   caveats:
   - Interleaved decoding can inherit exposure errors from both text and acoustic token streams.
-  - Q1 supports joint acoustic modules, unified multimodal tokens, and multistream source–target generation,
-    while stabilization and causality choices remain task-specific.
-  last_reviewed: '2026-11-12'
+  - Q1 supports joint acoustic modules, unified multimodal tokens, and multistream source–target generation, while stabilization and causality choices remain task-specific.
+  - Q2 2026 adds 1 concept-relevant claims across 1 papers; hardware, chunking, language, task, and evaluation differences still limit shared latency-quality estimates.
+  last_reviewed: '2026-12-01'
 - id: parallel_and_speculative_decoding_accelerate_streaming
   claim: Parallel, multi-token, and speculative decoding reduce serial speech-token generation cost.
   status: strongly_supported
@@ -6389,13 +6972,17 @@ claim_clusters:
   - '2506.15556'
   - '2510.16718'
   - 2025.emnlp-main.989
+  - '2606.30944'
   contradicting_papers: []
   refining_papers:
   - '2509.25131'
   - '2506.15556'
+  - '2604.12438'
+  - '2606.30944'
   caveats:
   - Speedups can shrink when verification, codec decoding, or small-batch deployment is included.
-  last_reviewed: '2026-09-26'
+  - Q2 2026 adds 3 concept-relevant claims across 2 papers; hardware, chunking, language, task, and evaluation differences still limit shared latency-quality estimates.
+  last_reviewed: '2026-12-01'
 - id: low_rate_tokenizers_reduce_streaming_sequence_cost
   claim: Low-frame-rate and compact speech tokenizers shorten sequences and improve streaming efficiency.
   status: strongly_supported
@@ -6412,18 +6999,18 @@ claim_clusters:
   - '2512.20156'
   - '2601.17761'
   - '2603.05887'
+  - '2604.12438'
   contradicting_papers: []
   refining_papers:
   - '2510.16718'
   - '2603.05887'
   caveats:
   - Aggressive token compression can discard speaker, prosodic, or transient detail.
-  - Q1 single-codebook generation and decoder-supervised codecs reduce sequence or convergence cost, but
-    RVQ depth can dominate intelligibility under difficult conditions.
-  last_reviewed: '2026-11-12'
+  - Q1 single-codebook generation and decoder-supervised codecs reduce sequence or convergence cost, but RVQ depth can dominate intelligibility under difficult conditions.
+  - Q2 2026 adds 2 concept-relevant claims across 1 papers; hardware, chunking, language, task, and evaluation differences still limit shared latency-quality estimates.
+  last_reviewed: '2026-12-01'
 - id: one_model_can_support_streaming_and_offline_modes
-  claim: Shared models can support both streaming and offline speech generation through masks, chunk schedules,
-    or mode conditioning.
+  claim: Shared models can support both streaming and offline speech generation through masks, chunk schedules, or mode conditioning.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -6456,18 +7043,20 @@ claim_clusters:
   - 2026.iwsds-1.10
   - '2603.09180'
   - '2603.14877'
+  - '2606.06559'
   contradicting_papers: []
   refining_papers:
   - '2603.09180'
   - '2603.14877'
+  - '2606.06559'
+  - '2606.30944'
   caveats:
   - Many systems demonstrate interruption handling rather than unrestricted simultaneous dialogue.
-  - Q1 systems implement duplex behavior through end-to-end audio streams, corpus-shaped turn timing,
-    micro-turn control, or streaming state prediction; capability levels remain inconsistently named.
-  last_reviewed: '2026-11-12'
+  - Q1 systems implement duplex behavior through end-to-end audio streams, corpus-shaped turn timing, micro-turn control, or streaming state prediction; capability levels remain inconsistently named.
+  - Q2 2026 adds 3 concept-relevant claims across 2 papers; hardware, chunking, language, task, and evaluation differences still limit shared latency-quality estimates.
+  last_reviewed: '2026-12-01'
 - id: turn_taking_and_barge_in_need_explicit_modeling
-  claim: Natural streaming dialogue requires explicit modeling of turn boundaries, interruptions, barge-in,
-    and response timing.
+  claim: Natural streaming dialogue requires explicit modeling of turn boundaries, interruptions, barge-in, and response timing.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -6495,11 +7084,13 @@ claim_clusters:
   - neurips-2025-AsRB5nmlOD
   - 2026.iwsds-1.10
   - '2603.09180'
+  - '2605.10199'
+  - '2606.06559'
   caveats:
   - Turn-taking benchmarks often use constrained speakers, prompts, or synthetic overlap.
-  - Q1 confirms that corpus timing, partial hypotheses, explicit micro-turn tokens, and state prediction
-    materially shape interruption and response behavior.
-  last_reviewed: '2026-11-12'
+  - Q1 confirms that corpus timing, partial hypotheses, explicit micro-turn tokens, and state prediction materially shape interruption and response behavior.
+  - Q2 2026 adds 3 concept-relevant claims across 2 papers; hardware, chunking, language, task, and evaluation differences still limit shared latency-quality estimates.
+  last_reviewed: '2026-12-01'
 - id: curricula_and_alignment_enable_full_duplex_training
   claim: Staged curricula, aligned duplex data, and joint component adaptation improve full-duplex training.
   status: strongly_supported
@@ -6513,18 +7104,19 @@ claim_clusters:
   - 2025.emnlp-demos.70
   - 2026.iwsds-1.10
   - '2603.09180'
+  - '2606.06559'
   contradicting_papers: []
   refining_papers:
   - neurips-2025-AsRB5nmlOD
   - 2026.iwsds-1.10
+  - '2605.10199'
   caveats:
   - Synthetic or weakly aligned interaction data may encode unrealistic timing patterns.
-  - Q1 shows that corpus mixtures and synthetic micro-turn data can teach duplex behavior, but stylistically
-    mismatched curricula can reduce coherence or spontaneity.
-  last_reviewed: '2026-11-12'
+  - Q1 shows that corpus mixtures and synthetic micro-turn data can teach duplex behavior, but stylistically mismatched curricula can reduce coherence or spontaneity.
+  - Q2 2026 adds 2 concept-relevant claims across 2 papers; hardware, chunking, language, task, and evaluation differences still limit shared latency-quality estimates.
+  last_reviewed: '2026-12-01'
 - id: modular_and_end_to_end_systems_have_distinct_tradeoffs
-  claim: Modular, cascaded, and end-to-end streaming systems make different trade-offs among latency,
-    semantics, controllability, and paralinguistic fidelity.
+  claim: Modular, cascaded, and end-to-end streaming systems make different trade-offs among latency, semantics, controllability, and paralinguistic fidelity.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -6558,14 +7150,15 @@ claim_clusters:
   - '2512.00451'
   - '2601.11141'
   - '2603.05413'
+  - '2604.12456'
+  - '2605.10199'
   caveats:
   - Comparisons frequently confound architecture with model scale, data, and proprietary components.
-  - Q1 adds coordinated serving, discourse-first cascades, VAD-free micro-turn control, training-free
-    cross-attention policies, and enterprise cascades; end-to-end voice fidelity can trade against reasoning.
-  last_reviewed: '2026-11-12'
+  - Q1 adds coordinated serving, discourse-first cascades, VAD-free micro-turn control, training-free cross-attention policies, and enterprise cascades; end-to-end voice fidelity can trade against reasoning.
+  - Q2 2026 adds 2 concept-relevant claims across 2 papers; hardware, chunking, language, task, and evaluation differences still limit shared latency-quality estimates.
+  last_reviewed: '2026-12-01'
 - id: speech_reasoning_lags_text_and_cascaded_systems
-  claim: End-to-end speech systems often lag text-mediated or cascaded systems in reasoning and semantic
-    reliability.
+  claim: End-to-end speech systems often lag text-mediated or cascaded systems in reasoning and semantic reliability.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -6583,12 +7176,10 @@ claim_clusters:
   - '2601.11141'
   caveats:
   - Reasoning results are sensitive to backbone scale and the amount of speech instruction data.
-  - Q1 end-to-end voice cloning preserves identity but loses reasoning relative to dialogue baselines,
-    while deployment tutorials show that modular cascades can remain faster and more controllable.
+  - Q1 end-to-end voice cloning preserves identity but loses reasoning relative to dialogue baselines, while deployment tutorials show that modular cascades can remain faster and more controllable.
   last_reviewed: '2026-11-12'
 - id: causal_codecs_and_vocoders_can_approach_offline_quality
-  claim: Causal codecs and vocoders can approach offline reconstruction quality with suitable architecture
-    and training.
+  claim: Causal codecs and vocoders can approach offline reconstruction quality with suitable architecture and training.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -6604,6 +7195,7 @@ claim_clusters:
   - neurips-2025-1cURNMriee
   - '2601.13948'
   - '2603.05887'
+  - '2604.15804'
   contradicting_papers: []
   refining_papers:
   - '2509.13667'
@@ -6612,12 +7204,11 @@ claim_clusters:
   - '2603.05887'
   caveats:
   - Near-offline averages can conceal boundary, pitch, and long-context failures.
-  - Q1 streaming anonymization and decoder-side SSL reconstruction improve intelligibility at low latency,
-    but privacy, naturalness, noisy-condition, and RVQ-depth gaps remain.
-  last_reviewed: '2026-11-12'
+  - Q1 streaming anonymization and decoder-side SSL reconstruction improve intelligibility at low latency, but privacy, naturalness, noisy-condition, and RVQ-depth gaps remain.
+  - Q2 2026 adds 1 concept-relevant claims across 1 papers; hardware, chunking, language, task, and evaluation differences still limit shared latency-quality estimates.
+  last_reviewed: '2026-12-01'
 - id: continuous_generators_trade_steps_for_streaming_quality
-  claim: Flow and diffusion streaming decoders trade integration steps, caching, and algorithmic delay
-    against generation quality.
+  claim: Flow and diffusion streaming decoders trade integration steps, caching, and algorithmic delay against generation quality.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -6662,6 +7253,7 @@ claim_clusters:
   - '2510.08392'
   - neurips-2025-1cURNMriee
   - '2512.20156'
+  - '2604.12456'
   contradicting_papers: []
   refining_papers:
   - '2410.17799'
@@ -6672,10 +7264,10 @@ claim_clusters:
   - 2025.emnlp-main.989
   caveats:
   - Nominal step counts do not directly determine end-to-end latency across implementations.
-  last_reviewed: '2026-09-26'
+  - Q2 2026 adds 1 concept-relevant claims across 1 papers; hardware, chunking, language, task, and evaluation differences still limit shared latency-quality estimates.
+  last_reviewed: '2026-12-01'
 - id: streaming_evaluation_requires_interaction_metrics
-  claim: Streaming evaluation should measure first-packet delay, interaction timing, chunk throughput,
-    and cache behavior in addition to batch real-time factor.
+  claim: Streaming evaluation should measure first-packet delay, interaction timing, chunk throughput, and cache behavior in addition to batch real-time factor.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -6697,8 +7289,7 @@ claim_clusters:
   - '2603.16924'
   caveats:
   - Latency definitions and measurement boundaries remain inconsistent across papers.
-  - Q1 adds per-chunk deadline satisfaction, corpus timing axes, long-form continuous input, streaming-ASR
-    errors, and component-attributed time-to-first-audio to the evaluation boundary.
+  - Q1 adds per-chunk deadline satisfaction, corpus timing axes, long-form continuous input, streaming-ASR errors, and component-attributed time-to-first-audio to the evaluation boundary.
   last_reviewed: '2026-11-12'
 - id: multilingual_and_cross_domain_streaming_remain_uneven
   claim: Multilingual, noisy, unseen-speaker, and cross-domain streaming performance remains uneven.
@@ -6719,6 +7310,7 @@ claim_clusters:
   - '2602.11072'
   - '2603.16924'
   - '2603.14877'
+  - '2604.15804'
   contradicting_papers: []
   refining_papers:
   - 2025.acl-demo.37
@@ -6728,14 +7320,16 @@ claim_clusters:
   - neurips-2025-4iehXI36QG
   - '2512.20156'
   - '2603.14877'
+  - '2604.12438'
+  - '2604.15804'
+  - '2602.17157'
   caveats:
   - Coverage is sparse outside high-resource languages and read or assistant-style speech.
-  - Q1 exposes adaptive privacy attacks, cross-lingual accent control gaps, long-form translation failures,
-    and chunk-boundary problems in languages whose words span chunks.
-  last_reviewed: '2026-11-12'
+  - Q1 exposes adaptive privacy attacks, cross-lingual accent control gaps, long-form translation failures, and chunk-boundary problems in languages whose words span chunks.
+  - Q2 2026 adds 4 concept-relevant claims across 3 papers; hardware, chunking, language, task, and evaluation differences still limit shared latency-quality estimates.
+  last_reviewed: '2026-12-01'
 - id: concurrent_reasoning_during_listening_improves_streaming_responses
-  claim: Streaming dialogue systems can improve reasoning quality without adding turn latency by performing
-    compact, preemptible reasoning during the listening window or in a concurrent reasoning process.
+  claim: Streaming dialogue systems can improve reasoning quality without adding turn latency by performing compact, preemptible reasoning during the listening window or in a concurrent reasoning process.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -6751,15 +7345,11 @@ claim_clusters:
   - '2510.09592'
   - '2602.23266'
   caveats:
-  - Benefits concentrate on multi-step reasoning tasks; block size, reasoning availability, and synchronization
-    with speech generation still affect coherence.
-  - Q1 partial-hypothesis triggering, discourse connectives, and micro-turn control reduce apparent delay,
-    but early commitments depend on domain frequency and segmentation granularity.
+  - Benefits concentrate on multi-step reasoning tasks; block size, reasoning availability, and synchronization with speech generation still affect coherence.
+  - Q1 partial-hypothesis triggering, discourse connectives, and micro-turn control reduce apparent delay, but early commitments depend on domain frequency and segmentation granularity.
   last_reviewed: '2026-11-12'
 - id: latency_bottlenecks_shift_across_pipeline_components
-  claim: The dominant latency bottleneck in an interactive speech system can shift among language-model
-    inference, ASR, acoustic decoding, vocoding, retrieval, and orchestration, so component-local speedups
-    do not guarantee end-to-end responsiveness.
+  claim: The dominant latency bottleneck in an interactive speech system can shift among language-model inference, ASR, acoustic decoding, vocoding, retrieval, and orchestration, so component-local speedups do not guarantee end-to-end responsiveness.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -6771,20 +7361,22 @@ claim_clusters:
   - '2602.23266'
   - '2603.16924'
   - '2603.05413'
+  - iclr-2026-0oXyMbPMtP
+  - '2601.20094'
   contradicting_papers: []
   refining_papers:
   - neurips-2025-4iehXI36QG
   - '2602.00269'
   - '2603.05413'
+  - iclr-2026-0oXyMbPMtP
+  - '2601.20094'
   caveats:
-  - Which component dominates depends on model scale, hardware, input duration, buffering, and whether
-    external tools or multimodal synchronization are included.
-  - Q1 coordinated serving and enterprise deployments show that detokenizer, backend, ASR, TTS, and orchestration
-    costs can dominate even when the core model is designed for streaming.
-  last_reviewed: '2026-11-12'
+  - Which component dominates depends on model scale, hardware, input duration, buffering, and whether external tools or multimodal synchronization are included.
+  - Q1 coordinated serving and enterprise deployments show that detokenizer, backend, ASR, TTS, and orchestration costs can dominate even when the core model is designed for streaming.
+  - Q2 2026 adds 6 concept-relevant claims across 2 papers; hardware, chunking, language, task, and evaluation differences still limit shared latency-quality estimates.
+  last_reviewed: '2026-12-01'
 - id: modular_policies_add_streaming_behavior_without_backbone_retraining
-  claim: Modular policies can add low-latency, simultaneous, or full-duplex behavior without retraining
-    the core speech-generation backbone.
+  claim: Modular policies can add low-latency, simultaneous, or full-duplex behavior without retraining the core speech-generation backbone.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -6795,18 +7387,13 @@ claim_clusters:
   contradicting_papers: []
   refining_papers: []
   caveats:
-  - The modules operate at different layers—partial transcripts, text micro-turns, cross-attention, and
-    dialogue state—so their latency and quality gains are not directly comparable.
-  - Backbone preservation does not remove upstream ASR errors, domain-dependent trigger frequency, or
-    chunk-size trade-offs.
+  - The modules operate at different layers—partial transcripts, text micro-turns, cross-attention, and dialogue state—so their latency and quality gains are not directly comparable.
+  - Backbone preservation does not remove upstream ASR errors, domain-dependent trigger frequency, or chunk-size trade-offs.
   last_reviewed: '2026-11-12'
 method_families:
 - id: autoregressive_streaming_generation
   name: Autoregressive streaming generation
-  summary: Autoregressive streaming systems emit codec or acoustic tokens incrementally, using interleaving,
-    delayed streams, or parallel heads to control response latency. Q1 adds personalized end-to-end dialogue,
-    unified multimodal tokens, variable emission delays, simultaneous translation, micro-turn control,
-    dynamic speaking rate, and plug-in state prediction.
+  summary: Autoregressive streaming systems emit codec or acoustic tokens incrementally, using interleaving, delayed streams, or parallel heads to control response latency. Q1 adds personalized end-to-end dialogue, unified multimodal tokens, variable emission delays, simultaneous translation, micro-turn control, dynamic speaking rate, and plug-in state prediction.
   papers:
   - '2402.08093'
   - '2408.02622'
@@ -6865,15 +7452,15 @@ method_families:
   - '2603.13518'
   - '2603.14877'
   - '2603.18090'
+  - '2604.15804'
+  - '2605.10199'
+  - '2606.06559'
+  - '2606.30944'
   open_questions:
-  - How can autoregressive speech generation reduce serial decoding cost without losing semantic or acoustic
-    coherence?
+  - How can autoregressive speech generation reduce serial decoding cost without losing semantic or acoustic coherence?
 - id: hybrid_modular_streaming_systems
   name: Hybrid and modular streaming systems
-  summary: Hybrid systems combine streaming ASR, language modeling, TTS, codecs, VAD, or turn-taking modules
-    to preserve controllability while reducing end-to-end delay. Q1 broadens modular streaming through
-    coordinated serving, discourse-first response tracks, VAD-free micro-turns, training-free cross-attention
-    policies, and fully hosted enterprise cascades.
+  summary: Hybrid systems combine streaming ASR, language modeling, TTS, codecs, VAD, or turn-taking modules to preserve controllability while reducing end-to-end delay. Q1 broadens modular streaming through coordinated serving, discourse-first response tracks, VAD-free micro-turns, training-free cross-attention policies, and fully hosted enterprise cascades.
   papers:
   - '2409.06666'
   - '2410.00037'
@@ -6920,13 +7507,18 @@ method_families:
   - '2603.14877'
   - '2603.05413'
   - '2603.18090'
+  - '2604.12438'
+  - '2604.15804'
+  - '2604.12456'
+  - iclr-2026-Tf4Lfw85lS
+  - '2602.17157'
+  - '2605.10199'
+  - '2606.06559'
   open_questions:
-  - When does a modular or semi-cascaded design outperform end-to-end generation under matched latency
-    and quality budgets?
+  - When does a modular or semi-cascaded design outperform end-to-end generation under matched latency and quality budgets?
 - id: flow_matching_streaming_decoders
   name: Flow-matching streaming decoders
-  summary: Flow-matching systems use causal masking, cached state, distillation, or few-step generation
-    to produce continuous speech chunks with bounded latency.
+  summary: Flow-matching systems use causal masking, cached state, distillation, or few-step generation to produce continuous speech chunks with bounded latency.
   papers:
   - '2412.02612'
   - '2412.10117'
@@ -6945,9 +7537,7 @@ method_families:
   - Can causal flow systems retain offline quality at one-step or very small-chunk streaming budgets?
 - id: gan_causal_streaming_vocoders
   name: GAN-based causal streaming vocoders
-  summary: Causal GAN vocoders and codec decoders generate waveform chunks with limited lookahead and
-    one-pass inference. Q1 adds decoder-supervised streaming codecs and GAN-backed technical-report or
-    simultaneous-translation systems.
+  summary: Causal GAN vocoders and codec decoders generate waveform chunks with limited lookahead and one-pass inference. Q1 adds decoder-supervised streaming codecs and GAN-backed technical-report or simultaneous-translation systems.
   papers:
   - '2411.18803'
   - '2507.12197'
@@ -6965,14 +7555,14 @@ method_families:
   - '2603.05887'
   - '2603.08823'
   - '2603.16924'
+  - '2604.15804'
+  - iclr-2026-Tf4Lfw85lS
+  - '2601.20094'
   open_questions:
-  - Which causalization and distillation techniques best preserve pitch, phase, and naturalness at low
-    lookahead?
+  - Which causalization and distillation techniques best preserve pitch, phase, and naturalness at low lookahead?
 - id: vae_compressed_streaming_latents
   name: VAE-based compressed streaming latents
-  summary: VAE and variational codec systems compress speech into short latent streams that support incremental
-    transmission or generation. Q1 adds a streaming codec whose decoded output reconstructs self-supervised
-    representations to improve intelligibility and convergence.
+  summary: VAE and variational codec systems compress speech into short latent streams that support incremental transmission or generation. Q1 adds a streaming codec whose decoded output reconstructs self-supervised representations to improve intelligibility and convergence.
   papers:
   - '2508.02849'
   - '2508.19098'
@@ -6985,10 +7575,8 @@ method_families:
 reassessment_queue:
 - id: incremental_generation_reduces_first_packet_latency
   type: benchmark_validity
-  reason: Incremental retrieval, reasoning, token generation, and modular streaming reinforce the latency
-    benefit, but reporting boundaries and hardware remain inconsistent.
-  trigger: Matched end-to-end studies report first packet, sustained throughput, and listener quality
-    on common hardware.
+  reason: Incremental retrieval, reasoning, token generation, and modular streaming reinforce the latency benefit, but reporting boundaries and hardware remain inconsistent.
+  trigger: Matched end-to-end studies report first packet, sustained throughput, and listener quality on common hardware.
   due: 2026-10
   current_assessment: strongly_supported
   watch_for:
@@ -6996,11 +7584,8 @@ reassessment_queue:
   - Hardware-normalized first-packet measurements
 - id: speech_reasoning_lags_text_and_cascaded_systems
   type: claim_status
-  reason: Q4 adds evidence that direct spoken output and end-to-end speech processing still lag text-mediated
-    or carefully modular alternatives on factuality, recognition, or component attribution, despite new
-    concurrent-reasoning mitigations.
-  trigger: End-to-end speech models match text-mediated systems on controlled reasoning and conversational
-    evaluations.
+  reason: Q4 adds evidence that direct spoken output and end-to-end speech processing still lag text-mediated or carefully modular alternatives on factuality, recognition, or component attribution, despite new concurrent-reasoning mitigations.
+  trigger: End-to-end speech models match text-mediated systems on controlled reasoning and conversational evaluations.
   due: 2026-10
   current_assessment: strongly_supported
   watch_for:
@@ -7017,8 +7602,7 @@ reassessment_queue:
   - Pitch-sensitive causal decoder tests
 - id: full_duplex_requires_simultaneous_listening_and_speaking
   type: definition_scope
-  reason: The term full duplex is applied both to interruption handling and unconstrained simultaneous
-    dialogue.
+  reason: The term full duplex is applied both to interruption handling and unconstrained simultaneous dialogue.
   trigger: Benchmarks standardize duplex capability levels and test semantic responses during overlap.
   due: 2026-10
   current_assessment: strongly_supported
@@ -7028,8 +7612,7 @@ reassessment_queue:
 - id: continuous_generators_trade_steps_for_streaming_quality
   type: claim_status
   reason: Distillation and solver improvements are changing the quality–step frontier quickly.
-  trigger: One-step causal flow or diffusion decoders match autoregressive and GAN systems under matched
-    latency.
+  trigger: One-step causal flow or diffusion decoders match autoregressive and GAN systems under matched latency.
   due: 2026-10
   current_assessment: strongly_supported
   watch_for:
@@ -7039,38 +7622,24 @@ open_questions:
 - Which latency definition and measurement boundary should be standard for streaming speech generation?
 - How small can chunks and lookahead become before intelligibility, prosody, or speaker identity fails?
 - Can native speech systems match text-mediated reasoning while preserving paralinguistic information?
-- What training data and objectives support genuine simultaneous listening, speaking, interruption, and
-  recovery?
+- What training data and objectives support genuine simultaneous listening, speaking, interruption, and recovery?
 - How should token rate, codebook structure, and parallel decoding be co-designed for interactive generation?
-- Which architectures provide the best quality–latency–energy trade-off across multilingual and noisy
-  deployment?
-- How should concurrent reasoning be synchronized with streaming speech generation so responses can begin
-  early without committing before decisive reasoning evidence arrives?
-- How can external retrieval and tool use be scheduled from partial speech without excessive speculative
-  compute or premature queries?
-- Which component-level and end-to-end measurements best reveal when latency bottlenecks migrate between
-  ASR, language modeling, acoustic decoding, vocoding, and orchestration?
-- Which modular streaming policies generalize across backbones and languages without inheriting ASR chunk
-  errors or domain-specific trigger assumptions?
-- How should serving benchmarks account jointly for per-chunk deadline misses, detokenizer cost, playback
-  continuity, first audio, and sustained concurrent throughput?
+- Which architectures provide the best quality–latency–energy trade-off across multilingual and noisy deployment?
+- How should concurrent reasoning be synchronized with streaming speech generation so responses can begin early without committing before decisive reasoning evidence arrives?
+- How can external retrieval and tool use be scheduled from partial speech without excessive speculative compute or premature queries?
+- Which component-level and end-to-end measurements best reveal when latency bottlenecks migrate between ASR, language modeling, acoustic decoding, vocoding, and orchestration?
+- Which modular streaming policies generalize across backbones and languages without inheriting ASR chunk errors or domain-specific trigger assumptions?
+- How should serving benchmarks account jointly for per-chunk deadline misses, detokenizer cost, playback continuity, first audio, and sustained concurrent throughput?
+- How should first-audio latency, sustained throughput, memory growth, and listener quality be measured under one hardware-normalized streaming protocol?
+- Can full-duplex models preserve base ASR and TTS accuracy while remaining robust to ignored interruptions, overlapping speech, and competing speakers?
 trend_notes:
-- Streaming research is moving beyond causal synthesis toward full speech-in/speech-out systems that reason,
-  retrieve tools, manage interruptions, and generate speech concurrently.
-- Q4 systems increasingly exploit the listening window for blockwise or parallel reasoning, reducing the
-  historical latency penalty of chain-of-thought processing while preserving preemption.
-- Autoregressive systems reduce serial cost through multi-token prediction, low-rate or grouped tokens,
-  interleaving, and input-time speculation, but decoder and vocoder latency can become the next bottleneck.
-- Causal flow, GAN, spectral-codec, and hybrid decoders increasingly approach offline quality, although
-  small chunks and one-step generation retain quality and stability trade-offs.
-- Modular streaming systems remain competitive when every component is incremental and paralinguistic
-  signals are preserved, weakening the assumption that low latency requires a monolithic end-to-end model.
-- Evaluation is shifting toward component-attributed first-packet delay, sustained throughput, reasoning
-  availability, barge-in timing, and matched end-to-end comparisons rather than batch real-time factor
-  alone.
-- Q1 2026 increasingly adds streaming behavior through plug-in state predictors, cross-attention policies,
-  micro-turn controllers, and early-response tracks rather than retraining the core speech model.
-- Q1 serving work treats the language model and audio detokenizer as one scheduled pipeline, making playback
-  deadlines and backend coordination first-class model-system concerns.
-- Q1 evaluation expands from utterance real-time factor toward long-form continuous input, per-chunk deadlines,
-  corpus-shaped turn timing, and language-sensitive chunk errors.
+- Streaming research is moving beyond causal synthesis toward full speech-in/speech-out systems that reason, retrieve tools, manage interruptions, and generate speech concurrently.
+- Q4 systems increasingly exploit the listening window for blockwise or parallel reasoning, reducing the historical latency penalty of chain-of-thought processing while preserving preemption.
+- Autoregressive systems reduce serial cost through multi-token prediction, low-rate or grouped tokens, interleaving, and input-time speculation, but decoder and vocoder latency can become the next bottleneck.
+- Causal flow, GAN, spectral-codec, and hybrid decoders increasingly approach offline quality, although small chunks and one-step generation retain quality and stability trade-offs.
+- Modular streaming systems remain competitive when every component is incremental and paralinguistic signals are preserved, weakening the assumption that low latency requires a monolithic end-to-end model.
+- Evaluation is shifting toward component-attributed first-packet delay, sustained throughput, reasoning availability, barge-in timing, and matched end-to-end comparisons rather than batch real-time factor alone.
+- Q1 2026 increasingly adds streaming behavior through plug-in state predictors, cross-attention policies, micro-turn controllers, and early-response tracks rather than retraining the core speech model.
+- Q1 serving work treats the language model and audio detokenizer as one scheduled pipeline, making playback deadlines and backend coordination first-class model-system concerns.
+- Q1 evaluation expands from utterance real-time factor toward long-form continuous input, per-chunk deadlines, corpus-shaped turn timing, and language-sensitive chunk errors.
+- Q2 2026 streaming evidence expands low-frame-rate non-autoregressive decoding, causal state-space conditioning, hardware-aware codec decoders, streaming text front ends, multi-token speech emission, and interference-robust full-duplex training. Latency gains remain coupled to lookahead, chunk recomputation, language coverage, task-specific intelligibility, and retained offline capabilities.
