@@ -6,6 +6,8 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 
 ## 2026-12-16
 
+- ingest | 2105.01051 | SUPERB: Speech processing Universal PERformance Benchmark | Interspeech 2021 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2110.01763 | DNSMOS P.835: A Non-Intrusive Perceptual Objective Speech Quality Metric to Evaluate Noise Suppressors | arXiv 2022 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2301.13662 | InstructTTS: Modelling Expressive TTS in Discrete Latent Space with Natural Language Style Prompt | arXiv 2024 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2305.13516 | Scaling Speech Technology to 1,000+ Languages | JMLR 2024 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2306.07691 | StyleTTS 2: Towards Human-Level Text-to-Speech through Style Diffusion and Adversarial Training with Large Speech Language Models | NeurIPS 2023 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
