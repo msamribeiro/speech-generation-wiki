@@ -1457,7 +1457,7 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2610.00658]] | [Balalaika-Longform: A Russian Speech Corpus for Continu](papers/2610.00658.md) | BitmanagerAI / lab260 / MTUCI | arXiv | 2026 | TTS | autoregressive-LM, flow-matching | 2026-12-14 |
 | [[2610.00662]] | [Silence-the-Mimic: Accelerating Imperceptible Perturbat](papers/2610.00662.md) | University of Chicago | arXiv | 2026 | VC, TTS |  | 2026-12-14 |
 | [[2610.00735]] | [Articulatory Source-Filter TTS: Physically Grounded Con](papers/2610.00735.md) | Indian Institute of Science / Carnegie Mellon University | arXiv | 2026 | TTS | flow-matching | 2026-12-14 |
-| [[2005.11129]] | [Glow-TTS: A Generative Flow for Text-to-Speech via Mono](papers/2005.11129.md) | Kakao Enterprise / Seoul National University | NeurIPS | 2020 | TTS |  | 2026-12-16 |
+| [[2005.11129]] | [Glow-TTS: A Generative Flow for Text-to-Speech via Mono](papers/2005.11129.md) | Kakao Enterprise / Seoul National University | NeurIPS | 2020 | TTS | transformer-enc-dec | 2026-12-16 |
 | [[2305.18975]] | [Voice Conversion With Just Nearest Neighbors](papers/2305.18975.md) | Stellenbosch University | Interspeech | 2023 | VC | GAN | 2026-12-16 |
 | [[2306.07691]] | [StyleTTS 2: Towards Human-Level Text-to-Speech through ](papers/2306.07691.md) | Columbia University | NeurIPS | 2023 | TTS | diffusion, GAN | 2026-12-16 |
 | [[2305.13516]] | [Scaling Speech Technology to 1,000+ Languages](papers/2305.13516.md) | Meta FAIR | JMLR | 2024 | TTS | VAE, GAN | 2026-12-16 |
