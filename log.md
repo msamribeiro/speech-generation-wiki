@@ -4,6 +4,10 @@ title: "Changelog"
 
 Append-only chronological log of changes to the wiki. Entry types: `ingest` (new paper page), `review` (quality review of existing paper page), `integrate` (concept YAML updated from paper pages), `reconcile` (cross-concept relationships reviewed), `snapshot` (bounded assessment frozen), `render` (current synthesis regenerated), `report` (snapshot-backed report generated), `query` (research question answered and filed back), `misc` (structural fixes, metadata corrections, and other changes that don't fit the above). Most recent entries are at the top.
 
+## 2026-12-16
+
+- misc | paper-date rule | Q3 quarter-close venue check: 14 paper pages re-dated Q3 -> Q4 to their verified proceedings (EMNLP 2026, 2026-10-24: 2605.29948, 2606.02739, 2606.10581, 2606.31247, 2607.19810, 2608.23791, 2608.27848, 2608.28970, 2609.01016, 2609.01246, 2609.08390, 2609.10765, 2609.23729; AACL-IJCNLP 2026 Findings, 2026-11-06: 2609.12563) and 2 re-dated within Q3 (ICME 2026-07-06: 2608.03021; IWAENC 2026-09-07: 2607.24323): venue, dates, url_peer_reviewed, abstract card, italic note and papers/index.md venue updated, stale acceptance sentences removed; page content otherwise unchanged | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+
 ## 2026-12-14
 
 - ingest | 2610.00735 | Articulatory Source-Filter TTS: Physically Grounded Control through Vocal Tract Kinematics | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
