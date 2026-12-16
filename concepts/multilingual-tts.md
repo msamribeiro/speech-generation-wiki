@@ -2,28 +2,30 @@
 slug: multilingual-tts
 aliases: [cross-lingual TTS, multilingual speech synthesis, low-resource TTS]
 status: established
-last_reviewed: 2026-11-28
+last_reviewed: 2026-12-16
 concept: multilingual-tts
 render_type: overview
 title: "Multilingual Text-to-Speech"
-source_digest_date: 2026-11-12
-paper_count: 129
+source_digest_date: 2026-11-30
+paper_count: 151
 generation:
   schema_version: 2
-  date: "2026-11-28"
+  date: "2026-12-16"
   stage: render
   mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
   model: "gpt-6.2-sol"
-  commit: "bcacb49"
+  commit: "275c3ba"
 ---
 
 > [!abstract]
 > Multilingual TTS shares linguistic and acoustic knowledge across languages to improve coverage and low-resource synthesis. Transfer is established, but corpus imbalance, text front ends, accent leakage, speaker identity, and per-language evaluation determine whether a shared model serves languages equitably.
 
 ## Current State
+
+**Q2 2026 update.** Q2 2026 multilingual TTS expands byte-level and subword front ends, language-conditioned flow models, continuous-latent and codec language models, pseudo-parallel dialect training, and parameter-efficient adaptation, while language imbalance, identity-pronunciation trade-offs, and per-language evaluation gaps remain persistent. Representative evidence includes [[2604.01760|T5Gemma-TTS Technical Report]], [[2605.05611|X-Voice: Enabling Everyone to Speak 30 Languages via Zero-Shot Cross-Lingual Voice Cloning]] and [[2604.13288|Giving Voice to the Constitution: Low-Resource Text-to-Speech for Quechua and Spanish Using a Bilingual Legal Corpus]].
 
 Shared training helps low-resource synthesis. Script, dialect, and timing still need local treatment and per-language evaluation ([[2026.abjadnlp-1.6]], [[2026.loreslm-1.54]]).
 
@@ -77,4 +79,4 @@ The review covers 129 papers through Q1 2026. The claim graph contains 20 cluste
 
 ---
 
-_This page is generated from `wiki/_claims/multilingual-tts.yaml` (digest date: 2026-09-26). For complete structured claims and paper-level provenance, use the source YAML._
+_This page is generated from `wiki/_claims/multilingual-tts.yaml` (digest date: 2026-11-30). For complete structured claims and paper-level provenance, use the source YAML._

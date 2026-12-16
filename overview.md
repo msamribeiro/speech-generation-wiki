@@ -1,25 +1,25 @@
 ---
 title: "Field Overview"
-source_digest_date: "2026-11-13"
-source_registry_date: "2026-11-28"
-source_registry_digest: "sha256:debdc33a28bf4c565c17574bea0b8daa6b3f21ce0502b7e10df712b730c358c5"
-evidence_cutoff: "2026-03-31"
-assessment_as_of: "2026-11-28"
-paper_count: 783
-concept_membership_count: 3345
-claim_cluster_count: 464
+source_digest_date: "2026-12-01"
+source_registry_date: "2026-12-15"
+source_registry_digest: "sha256:2a2ac7e48ecd53d505c1dbbefa412ceebef290b8fb880801a300831d9561164d"
+evidence_cutoff: "2026-06-30"
+assessment_as_of: "2026-12-15"
+paper_count: 942
+concept_membership_count: 3918
+claim_cluster_count: 470
 broader_claim_count: 11
 source_concepts: [autoregressive-codec-tts, diffusion-tts, disentanglement, emotion-synthesis, evaluation-metrics, fine-tuning, flow-matching, gan-vocoder, instruction-conditioned-tts, multilingual-tts, neural-codec, prosody-control, rlhf-speech, self-supervised-speech, singing, speaker-adaptation, speech-to-speech, spoken-language-model, streaming-tts, subjective-evaluation, transformer-enc-dec-tts, voice-conversion, zero-shot-tts]
 generation:
   schema_version: 2
-  date: "2026-11-28"
+  date: "2026-12-16"
   stage: render
   mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
-  model: "gpt-6.2-sol"
-  commit: "bcacb49"
+  model: "gpt-5"
+  commit: "275c3ba"
 ---
 
 > [!abstract]
@@ -29,7 +29,20 @@ generation:
 > another—and where they conflict.
 
 > [!warning]
-> **Current coverage.** This assessment includes evidence through March 31, 2026. The cross-concept review was finalized on November 28, 2026. The [[reports/quarterly/2025-Q4|Q4 2025 report]] provides the previous quarterly view.
+> **Current coverage.** This assessment includes evidence through June 30, 2026. The cross-concept review was finalized on December 15, 2026. The [[reports/quarterly/2026-Q2|Q2 2026 report]] provides the current quarterly view.
+
+## Q2 2026 Update
+
+The Q2 review added 159 papers and 573 concept memberships. Most additions reinforced the
+existing map rather than reorganizing it: six new local claims were introduced, while 16 existing
+claims changed status or confidence. The clearest shifts concern faster continuous and codec-based
+generation, causal context management for streaming conversion, explicit reasoning and dialogue
+state in spoken systems, and stricter separation of instruction following, voice diversity,
+identity, and perceptual quality during evaluation. Three cross-concept conclusions also moved
+from contested to strongly supported: disentangled control remains useful but incomplete, learned
+quality metrics remain domain-sensitive, and automatic judges require task-matched human
+validation. See [[reports/quarterly/2026-Q2|Speech Generation — Q2 2026]] for the fixed-period
+evidence and representative reading path.
 
 ## What Matters Across the Field
 

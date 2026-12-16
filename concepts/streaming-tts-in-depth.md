@@ -2,18 +2,18 @@
 concept: streaming-tts
 render_type: in-depth
 title: "Streaming Text-to-Speech: In Depth"
-source_digest_date: 2026-11-12
-paper_count: 91
+source_digest_date: 2026-12-01
+paper_count: 101
 generation:
   schema_version: 2
-  date: "2026-11-28"
+  date: "2026-12-16"
   stage: render
   mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
   model: "gpt-6.2-sol"
-  commit: "bcacb49"
+  commit: "275c3ba"
 ---
 
 For the concise view, see [[concepts/streaming-tts|Streaming Text-to-Speech]]. Complete provenance remains in `wiki/_claims/streaming-tts.yaml`.
@@ -113,6 +113,8 @@ Multi-dimensional streaming evaluation is strongly supported, but latency defini
 
 ## How the Field Is Changing
 
+**Q2 2026 update.** Q2 2026 streaming evidence expands low-frame-rate non-autoregressive decoding, causal state-space conditioning, hardware-aware codec decoders, streaming text front ends, multi-token speech emission, and interference-robust full-duplex training. Latency gains remain coupled to lookahead, chunk recomputation, language coverage, task-specific intelligibility, and retained offline capabilities. Representative evidence includes [[2604.12438|An Ultra-Low Latency, End-to-End Streaming Speech Synthesis Architecture via Block-Wise Generation and Depth-Wise Codec Decoding]], [[2604.15804|Qwen3.5-Omni Technical Report]] and [[2606.06559|IRAF: Interference-Resilient Adaptive Fusion for Noise-Robust End-to-End Full-Duplex Spoken Dialogue Systems]].
+
 First-packet latency measures only one part of responsiveness. Chunking, reasoning, interruption policy, and system orchestration can each determine perceived delay. The Q1 comparisons span modular and end-to-end streaming designs ([[2602.00269]], [[2603.05413]]). Small chunks can start earlier while producing less context for alignment and turn decisions ([[2603.09180]], [[2603.14877]]). Measure chunk throughput and user-perceived response timing across the whole stack.
 
 Streaming research is moving from component-level causal TTS toward full speech-in/speech-out interactive systems.
@@ -152,4 +154,4 @@ Complete structured claims and provenance are in [`wiki/_claims/streaming-tts.ya
 
 ---
 
-_This page is generated from `wiki/_claims/streaming-tts.yaml` (digest date: 2026-09-26)._
+_This page is generated from `wiki/_claims/streaming-tts.yaml` (digest date: 2026-12-01)._

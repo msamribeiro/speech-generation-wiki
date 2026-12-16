@@ -2,18 +2,18 @@
 concept: multilingual-tts
 render_type: in-depth
 title: "Multilingual Text-to-Speech: In Depth"
-source_digest_date: 2026-11-12
-paper_count: 129
+source_digest_date: 2026-11-30
+paper_count: 151
 generation:
   schema_version: 2
-  date: "2026-11-28"
+  date: "2026-12-16"
   stage: render
   mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
   model: "gpt-6.2-sol"
-  commit: "bcacb49"
+  commit: "275c3ba"
 ---
 
 For the concise view, see [[concepts/multilingual-tts|Multilingual Text-to-Speech]]. Complete provenance remains in `wiki/_claims/multilingual-tts.yaml`.
@@ -111,6 +111,8 @@ The graph contains no formally contested cluster, but several conclusions remain
 
 ## How the Field Is Changing
 
+**Q2 2026 update.** Q2 2026 multilingual TTS expands byte-level and subword front ends, language-conditioned flow models, continuous-latent and codec language models, pseudo-parallel dialect training, and parameter-efficient adaptation, while language imbalance, identity-pronunciation trade-offs, and per-language evaluation gaps remain persistent. Representative evidence includes [[2604.01760|T5Gemma-TTS Technical Report]], [[2605.05611|X-Voice: Enabling Everyone to Speak 30 Languages via Zero-Shot Cross-Lingual Voice Cloning]] and [[2604.13288|Giving Voice to the Constitution: Low-Resource Text-to-Speech for Quechua and Spanish Using a Bilingual Legal Corpus]].
+
 Shared training helps low-resource synthesis. Script, dialect, and timing still need local treatment and per-language evaluation. The low-resource studies distinguish gains from shared training from limitations of normalization and phonetic front ends ([[2026.abjadnlp-1.6]], [[2026.loreslm-1.54]]). [[2603.07550|Rule-based L2 accent synthesis]] shows that consonant substitutions and duration can make separate contributions to perceived accent. A pooled score can conceal which languages or dialects benefit.
 
 Multilingual TTS has shifted from language-specific models toward shared zero-shot and few-shot foundation systems.
@@ -150,4 +152,4 @@ Complete structured claims and provenance are in [`wiki/_claims/multilingual-tts
 
 ---
 
-_This page is generated from `wiki/_claims/multilingual-tts.yaml` (digest date: 2026-09-26)._
+_This page is generated from `wiki/_claims/multilingual-tts.yaml` (digest date: 2026-11-30)._

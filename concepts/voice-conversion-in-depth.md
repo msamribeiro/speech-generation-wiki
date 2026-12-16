@@ -2,18 +2,18 @@
 concept: voice-conversion
 render_type: in-depth
 title: "Voice Conversion: In Depth"
-source_digest_date: 2026-11-12
-paper_count: 132
+source_digest_date: 2026-11-30
+paper_count: 144
 generation:
   schema_version: 2
-  date: "2026-11-28"
+  date: "2026-12-16"
   stage: render
-  mode: light
+  mode: full
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
   model: "gpt-6.2-sol"
-  commit: "bcacb49"
+  commit: "275c3ba"
 ---
 
 For the short version, see [[concepts/voice-conversion|Voice Conversion]]. This page explains what
@@ -187,6 +187,8 @@ Lower similarity to the source can improve unlinkability under one verifier whil
 
 ## How the Field Is Changing
 
+**Q2 2026 update.** Q2 2026 voice conversion expands one-step codec-latent conversion, low-latency anonymization, factorized speech tokens, mean-flow training, token-slot editing, and unified speech-singing conversion. Synthetic parallel supervision now has enough independent support for a strong claim, while identity, intelligibility, accent, privacy, and prosody remain tightly coupled evaluation axes. The expanded graph now directly represents these claims: Streaming voice conversion requires explicit causal-context management to balance latency, quality, and robustness. Representative evidence includes [[2601.18094|OneVoice: One Model, Triple Scenarios-Towards Unified Zero-shot Voice Conversion]], [[2601.03892|Lightweight and perceptually-guided voice conversion for electro-laryngeal speech]] and [[2602.18104|MeanVoiceFlow: One-step Nonparallel Voice Conversion with Mean Flows]].
+
 Factorizing prosody and timbre improves targeted control in reviewed systems. Fidelity depends on what the converter preserves at each stage. [[2603.09120|Emotion-Aware Prefix]] locates much of its emotion-control gain in sequence modulation and reports a weaker transfer to an acoustically coupled model. [[2602.14686]] and [[2602.07803]] extend the evidence on factorization across settings. Measure content, target identity, and the transferred attribute together so improvement in one does not hide losses elsewhere.
 
 Voice conversion has moved from paired, speaker-specific mappings toward reference-conditioned any-to-any systems. SSL and codec representations increasingly replace hand-designed acoustic bottlenecks, and the target is now described through timbre, prosody, emotion, rhythm, accent, or generated identity rather than one speaker code.
@@ -220,4 +222,4 @@ This page selects citations for human readability. The complete claim graph, pap
 
 ---
 
-_This page is generated from `wiki/_claims/voice-conversion.yaml` (digest date: 2026-10-31)._
+_This page is generated from `wiki/_claims/voice-conversion.yaml` (digest date: 2026-11-30)._

@@ -1,6 +1,6 @@
 concept: singing
-last_updated: '2026-11-13'
-paper_count: 24
+last_updated: '2026-12-01'
+paper_count: 28
 papers:
 - id: '2304.09116'
   published_date: "2023-04-18"
@@ -1689,6 +1689,256 @@ papers:
   caveats:
   - For singing, this paper contributes high-relevance evidence bounded to the ingested version and reported evaluation
     setting.
+- id: '2605.12310'
+  published_date: '2026-05-03'
+  entry_date: '2026-12-01'
+  year: 2026
+  venue: ICASSP
+  task:
+  - singing
+  - VC
+  architecture:
+  - flow-matching
+  - GAN
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  current_role: active_evidence
+  method_family:
+  - flow_matching_singing_generation
+  - gan_singing_conversion_systems
+  claims:
+  - claim_id: polyphonic_pitch_representations_such_as_the_cqt_let_singing_voice
+    role: supports
+    claim: Polyphonic pitch representations such as the CQT let singing voice conversion preserve residual harmonies that monophonic F0 conditioning cannot represent.
+    source: §3.3, Table 1, Fig. 3
+    evidence: On polyphonic source clips the CQT-conditioned system reaches MOS 3.75 against 3.35 for an F0-based SeedVC baseline with the same U-DiT decoder, and a spectrogram example shows the baseline keeping only the lead line while the proposed system retains the harmony lines.
+    confidence: high
+    relevance: high
+  - claim_id: vocal_accompaniment_separation_leaves_residual_harmonies_that_sharply_degrade_f0
+    role: complicates
+    claim: Vocal-accompaniment separation leaves residual harmonies that sharply degrade F0-conditioned singing voice conversion, so results on clean solo vocals overstate real-world quality.
+    source: §3.3, Table 1
+    evidence: so-vits-svc drops from MOS 3.57 on single-melody input to 1.64 on harmony-rich separated vocals, and DDSP-SVC from 3.83 to 2.98, while ground truth falls only from 4.12 to 3.92.
+    confidence: high
+    relevance: high
+  - claim_id: supervising_a_rich_spectral_pitch_representation_with_a_small_amount
+    role: supports
+    claim: Supervising a rich spectral pitch representation with a small amount of symbolic score data reduces non-pitch leakage into the pitch conditioning of voice conversion.
+    source: §2.2, §3.3, Table 1
+    evidence: An L1 loss aligning the CQT encoder to a MIDI encoder on the M4Singer MIDI subset, combined through the Random Sampler, is removed in an ablation, and all four MOS/SIM-MOS scores fall (harmony MOS 3.75 to 3.62).
+    confidence: high
+    relevance: medium
+  - claim_id: perturbing_the_source_timbre_during_training_reduces_timbre_leakage_through
+    role: supports
+    claim: Perturbing the source timbre during training reduces timbre leakage through content features in prompt-based voice conversion.
+    source: §2, §3.3, Table 1
+    evidence: Removing the OpenVoice-based Timbre Shifter lowers SIM-MOS from 3.78 to 3.66 on single-melody and from 3.42 to 3.32 on harmony input, with smaller MOS changes.
+    confidence: high
+    relevance: medium
+  - claim_id: gains_in_naturalness_from_better_pitch_modelling_do_not_necessarily
+    role: complicates
+    claim: Gains in naturalness from better pitch modelling do not necessarily carry over to speaker similarity in singing voice conversion.
+    source: §3.3, Table 1
+    evidence: On harmony input the proposed system improves MOS over SeedVC by 0.40 but SIM-MOS by only 0.02 (3.42 vs 3.40), within the reported intervals.
+    confidence: high
+    relevance: high
+  limitations:
+  - 'The evaluation is small and subjective only: 20 source clips, two target singers, and 12 raters from a single linguistic background, with no objective metrics (for example pitch accuracy, intelligibility or speaker-embedding similarity) to corroborate the MOS results.'
+  - Single-melody improvements over SeedVC are within the reported confidence intervals, and the ablations show that removing the Timbre Shifter pushes harmony SIM-MOS below SeedVC.
+  - The authors list overlapping lyric content (several voices singing different words) as unsolved; the CQT handles overlapping pitch but the content path remains single-stream (§4).
+  - The target singers come from PopBuTFy, which is also in the training data ("the remaining recordings were used for training"), so the evaluation does not clearly test the zero-shot setting the paper claims.
+  caveats:
+  - The new component is the pitch extractor.
+- id: '2601.18094'
+  published_date: '2026-05-21'
+  entry_date: '2026-12-01'
+  year: 2026
+  venue: arXiv
+  task:
+  - VC
+  - singing
+  architecture:
+  - autoregressive-LM
+  - flow-matching
+  - hybrid
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  - infrastructure
+  current_role: frontier_probe
+  method_family:
+  - flow_matching_singing_generation
+  - hybrid_multimodal_singing_systems
+  claims:
+  - claim_id: a_single_voice_conversion_model_can_jointly_handle_linguistic_preserving
+    role: supports
+    claim: A single voice-conversion model can jointly handle linguistic-preserving, expressive, and singing conversion scenarios without dedicated per-scenario architectures, matching or exceeding specialized scenario-specific models.
+    source: §4.2, Tables 1, 2, 4
+    evidence: OneVoice's LVC/EVC/SVC modes match or exceed dedicated baselines (SeedVC, Metis-VC for LVC; Vevo, REF-VC for EVC; SeedVC-Sing, YINGSVC for SVC) on the majority of objective and subjective metrics reported.
+    confidence: high
+    relevance: high
+  - claim_id: explicitly_separating_shared_conversion_knowledge_from_scenario_specific_expressivity_via
+    role: supports
+    claim: Explicitly separating shared conversion knowledge from scenario-specific expressivity via dedicated shared-versus-domain expert specialization in a Mixture-of-Experts layer, combined with global scenario-prior and local dynamic-context routing signals, improves conversion quality over a single undifferentiated expert pool or a single routing signal alone.
+    source: §4.3, Table 3
+    evidence: Ablating either the global routing prior or the local dynamic router independently degrades EVC/SVC prosody-consistency metrics (F0 correlation, PSIM) relative to the full dual-path routing design.
+    confidence: high
+    relevance: medium
+  - claim_id: injecting_scenario_specific_prosodic_conditioning_directly_and_unregulated_into_every
+    role: complicates
+    claim: Injecting scenario-specific prosodic conditioning directly and unregulated into every layer of a language-model backbone degrades conversion quality rather than improving it, compared to an adaptively gated fusion mechanism.
+    source: §4.3, Table 3
+    evidence: Removing the gating units (unregulated per-layer prosody injection) increases CER and reduces SSIM/F0-correlation/PSIM across EVC and SVC relative to the gated-fusion design; restricting fusion to a single layer instead of every layer similarly degrades results.
+    confidence: high
+    relevance: medium
+  - claim_id: a_two_stage_training_paradigm_that_first_establishes_a_shared
+    role: supports
+    claim: A two-stage training paradigm that first establishes a shared foundation on abundant speech data, then fine-tunes lightweight domain-specific (LoRA) experts on scarce scenario data with balanced per-batch sampling, can close most of the performance gap against models trained on proportionally matched, task-specific data.
+    source: §4.1 Corpus; §4.2, Table 4
+    evidence: OneVoice is pretrained on ~100,000 hours of speech but only ~400 hours of singing data (roughly 250x imbalance), yet reaches SVC quality (A-CE 6.15) exceeding specialized singing-voice-conversion baselines (YINGSVC 5.96, SeedVC-Sing 5.79) trained specifically for that task.
+    confidence: high
+    relevance: medium
+  - claim_id: asr_derived_linguistic_features_conventionally_assumed_to_discard_non_linguistic
+    role: complicates
+    claim: ASR-derived linguistic features, conventionally assumed to discard non-linguistic acoustic information because they are trained under text-based supervision, can retain enough residual signal at sufficient training scale to reproduce non-verbal vocalizations during content-preserving conversion.
+    source: §4.2, EVC Evaluation discussion
+    evidence: OneVoice's LVC mode, conditioned only on ASR-based semantic features without additional prosody conditioning, is observed to successfully convert non-verbal sounds such as laughter and coughs, which the authors note challenges the standard assumption that ASR-driven, text-loss-trained features discard such non-linguistic information.
+    confidence: high
+    relevance: low
+  limitations: []
+  caveats:
+  - singing, provided manually or predicted automatically) with a local routing signal computed from the current hidden state fused with scenario-specific prosody.
+- id: '2606.05852'
+  published_date: '2026-06-04'
+  entry_date: '2026-12-01'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  - singing
+  architecture:
+  - flow-matching
+  - VAE
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  current_role: frontier_probe
+  method_family:
+  - flow_matching_singing_generation
+  - vae_singing_latent_systems
+  - hybrid_multimodal_singing_systems
+  claims:
+  - claim_id: separating_content_melody_and_timbre_conditions_reduces_cross_task_interference
+    role: supports
+    claim: Separating content, melody and timbre conditions reduces cross-task interference when one generator is trained jointly on speech and singing.
+    source: §5.3, Table 2
+    evidence: Removing factorized conditioning raises speech PER from 5.26% to 12.31% and singing PER from 16.22% to 23.45%, with speech N-MOS falling from 3.07 to 2.31, the largest degradation among the ablations.
+    confidence: high
+    relevance: medium
+  - claim_id: for_speech_in_a_unified_speech_singing_generator_a_learned
+    role: supports
+    claim: For speech in a unified speech-singing generator, a learned null melody embedding works better than a fixed zero vector for leaving prosody to be inferred from context.
+    source: §5.3, Table 2
+    evidence: Replacing the learned null melody token with a fixed zero vector raises speech PER from 5.26% to 7.86% and singing PER from 16.22% to 18.64%.
+    confidence: high
+    relevance: medium
+  - claim_id: explicit_symbolic_melody_conditioning_matters_for_singing_intelligibility_and_quality
+    role: supports
+    claim: Explicit symbolic melody conditioning matters for singing intelligibility and quality but contributes little to speech generation in a joint model.
+    source: §5.3, Table 2
+    evidence: Removing the MIDI melody encoder moves speech PER only from 5.26% to 6.27% but raises singing PER to 23.21% and lowers singing S-MOS from 3.19 to 2.03.
+    confidence: high
+    relevance: high
+  - claim_id: unified_speech_singing_models_can_match_dedicated_tts_on_intelligibility
+    role: complicates
+    claim: Unified speech-singing models can match dedicated TTS on intelligibility while still trailing on speaker similarity and naturalness.
+    source: §5.2, §6, Table 1
+    evidence: UniVoice's speech PER (5.26%) is within 0.1 points of F5-TTS and CosyVoice3, but its speech SIM (67.42) trails 72.73 and 74.94 and its speech N-MOS (3.07) trails 3.41 and 3.19. The authors attribute the gap to unified training and less speech data.
+    confidence: high
+    relevance: medium
+  - claim_id: gains_in_singing_intelligibility_from_unified_training_do_not_necessarily
+    role: complicates
+    claim: Gains in singing intelligibility from unified training do not necessarily come with gains in singer similarity.
+    source: §5.2, Table 1
+    evidence: UniVoice has the lowest singing PER (16.22% vs. 26.22% and 45.07%) but the lowest singing SIM of the three singing-capable systems (35.70 vs. 41.71 for Soul-X-Singer and 36.33 for Vevo1.5).
+    confidence: high
+    relevance: medium
+  limitations:
+  - The headline comparisons have reporting inconsistencies. The Vevo1.5/Vevo2 singing PER is 24.72% in the abstract and introduction but 45.07% in Table 1. The baseline is labeled Vevo1.5 while citing the Vevo2 paper. The text calls UniVoice's speech S-MOS (3.76) the highest, but Table 1 shows F5-TTS at 3.85. The full-model scores differ slightly between Table 1 and Table 2. Code, checkpoints and UniSinging-Eval are promised but not yet released, so the results cannot currently be reproduced.
+  - 'Speaker similarity is the clearest weakness: speech SIM trails both dedicated TTS baselines, and singing SIM trails both singing-capable baselines (§6, Table 1).'
+  - Evaluation covers only English and Chinese, with no per-language breakdown. The authors note that rap and spoken singing are not explicitly modeled. 32-step ODE sampling is slower than few-step generators (§6).
+  - 'The 35k-hour singing corpus is in-house: separated in-the-wild songs and dry recordings with automatically extracted MIDI. Its composition and licensing are not described in detail.'
+  caveats:
+  - Singing N-MOS is 3.25 vs.
+- id: '2606.17126'
+  published_date: '2026-06-19'
+  entry_date: '2026-12-01'
+  year: 2026
+  venue: IEEE TASLP
+  task:
+  - singing
+  - VC
+  architecture:
+  - diffusion
+  - GAN
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  current_role: active_evidence
+  method_family:
+  - diffusion_singing_generation
+  - gan_singing_conversion_systems
+  claims:
+  - claim_id: in_singing_voice_conversion_vibrato_style_information_persists_in_the
+    role: supports
+    claim: In singing voice conversion, vibrato style information persists in the energy contour as well as in F0, so converting only the pitch contour leaves residual source style in the output.
+    source: §V.A, Table I; §V.C
+    evidence: Adding an energy style converter to the DWT pitch converter raises Vibrato-to-Straight style accuracy from 0.636 (VibE-SVC) to 0.725 and average accuracy from 0.693 to 0.736, with average nMOS 4.000 vs. 3.924; scaling only the energy extent yields a volume vibrato that still raises style accuracy.
+    confidence: high
+    relevance: high
+  - claim_id: separately_controllable_vibrato_rate_and_extent_can_be_obtained_at
+    role: supports
+    claim: Separately controllable vibrato rate and extent can be obtained at inference time by time-stretching the input to a trained high-frequency F0 predictor, without vibrato-parameter supervision.
+    source: §III.D, §V.C, Figures 7 and 8
+    evidence: Upsampling the low-frequency F0 by β before the style encoder and downsampling its output changes vibrato rate while the extent factor α is varied independently; style accuracy holds up to β = 2.0 and drops sharply beyond it, while SECS stays stable across rate settings.
+    confidence: high
+    relevance: high
+  - claim_id: explicit_id_based_style_decoupling_in_singing_voice_conversion_improves
+    role: complicates
+    claim: Explicit, ID-based style decoupling in singing voice conversion improves style transfer accuracy but trails reference-conditioned zero-shot systems on naturalness and speaker similarity.
+    source: §V.B, Tables II and III; §V.F
+    evidence: VibE-SVC2-ZSC has the highest zero-shot pitch style accuracy (0.614 vs. 0.427 for the next best) but lower average nMOS, sMOS and SECS than NeuCoSVC2 (3.876/3.271/0.787 vs. 3.971/3.314/0.803), and the lowest nMOS and SECS on unseen glissando despite the highest F0 correlation.
+    confidence: high
+    relevance: high
+  - claim_id: pushing_explicit_f0_manipulation_to_strengthen_a_singing_style_trades
+    role: complicates
+    claim: Pushing explicit F0 manipulation to strengthen a singing style trades off against preservation of the target singer's identity.
+    source: §V.D, Table V; §V.F, Figure 8
+    evidence: Halving the source F0 to enforce vocal fry raises vocal fry accuracy from 0.778 to 0.976 but lowers SECS from 0.763 to 0.743, and increasing vibrato extent beyond about α = 3.0 reduces both SECS and style accuracy.
+    confidence: high
+    relevance: high
+  - claim_id: octave_errors_in_f0_extraction_on_subharmonic_phonations_such_as
+    role: refines
+    claim: Octave errors in F0 extraction on subharmonic phonations such as vocal fry degrade timbre style conversion, and correcting the F0 contour before conversion mitigates this.
+    source: §V.D, Table IV; §V.E, Tables VII and VIII
+    evidence: Adding the subharmonic correction to the timbre-conditioned model raises style accuracy for straight (0.675 to 0.715), belt (0.668 to 0.722) and breathy (0.787 to 0.858) targets, and to 0.794 vs. 0.672 in speaker-preserving conversion; mode-based re-anchoring outperforms mean-based (0.771 vs. 0.730 accuracy).
+    confidence: high
+    relevance: high
+  limitations: []
+  caveats:
+  - '- Vibrato rate scaling.'
 claim_clusters:
 - id: shared_speech_singing_training_enables_timbre_transfer
   claim: Joint speech–singing training enables cross-modal timbre transfer from speech references to singing generation.
@@ -1700,9 +1950,11 @@ claim_clusters:
   contradicting_papers: []
   refining_papers:
   - '2511.21045'
+  - '2606.05852'
   caveats:
   - Evidence is concentrated in prompt-based systems and does not establish parity with singing references.
-  last_reviewed: '2026-09-26'
+  - Q2 2026 adds 1 concept-relevant claims across 1 papers; singer, language, separation, melody, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-12-01'
 - id: singing_data_improves_high_pitch_codec_accuracy
   claim: Including singing data in codec training improves reconstruction of high-pitch vocal ranges.
   status: emerging
@@ -1715,8 +1967,7 @@ claim_clusters:
   - The effect may depend on singer, repertoire, and codec bandwidth.
   last_reviewed: '2026-08-02'
 - id: speech_to_singing_identity_transfer_needs_cross_modal_alignment
-  claim: Speech-to-singing identity transfer requires explicit cross-modal alignment because same-domain singer
-    conditioning generalizes poorly.
+  claim: Speech-to-singing identity transfer requires explicit cross-modal alignment because same-domain singer conditioning generalizes poorly.
   status: emerging
   confidence: medium
   supporting_papers:
@@ -1750,8 +2001,7 @@ claim_clusters:
   - Step-count comparisons depend on solver, model size, and evaluation domain.
   last_reviewed: '2026-08-02'
 - id: explicit_signal_conditioning_improves_controllability
-  claim: Explicit signal-derived conditioning provides stronger singing control than implicit auxiliary prediction
-    alone.
+  claim: Explicit signal-derived conditioning provides stronger singing control than implicit auxiliary prediction alone.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -1762,24 +2012,29 @@ claim_clusters:
   - '2512.04779'
   - '2512.04793'
   - '2602.07803'
+  - '2605.12310'
+  - '2606.05852'
   contradicting_papers: []
   refining_papers:
   - '2602.07803'
   caveats:
   - Ground-truth signal features may be unavailable or noisy in practical generation settings.
-  last_reviewed: '2026-11-13'
+  - Q2 2026 adds 2 concept-relevant claims across 2 papers; singer, language, separation, melody, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-12-01'
 - id: frequency_decomposition_enables_singing_style_control
   claim: Frequency-domain decomposition of F0 enables localized and continuously adjustable singing-style control.
   status: emerging
   confidence: medium
   supporting_papers:
   - interspeech-2025-1397
+  - '2606.17126'
   contradicting_papers: []
   refining_papers:
   - interspeech-2025-1397
   caveats:
   - The useful decomposition level is data- and style-dependent.
-  last_reviewed: '2026-08-02'
+  - Q2 2026 adds 2 concept-relevant claims across 1 papers; singer, language, separation, melody, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-12-01'
 - id: style_accuracy_trades_off_against_naturalness
   claim: Increasing singing-style conversion accuracy can reduce naturalness.
   status: strongly_supported
@@ -1795,9 +2050,12 @@ claim_clusters:
   - '2512.04793'
   - '2601.13910'
   - '2602.07803'
+  - '2605.12310'
+  - '2606.17126'
   caveats:
   - The trade-off may shift with disentanglement method and target style.
-  last_reviewed: '2026-11-13'
+  - Q2 2026 adds 2 concept-relevant claims across 2 papers; singer, language, separation, melody, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-12-01'
 - id: ssl_dimension_reduction_reduces_timbre_leakage
   claim: Reducing SSL embedding dimensionality can suppress timbre leakage while preserving phonetic content.
   status: emerging
@@ -1810,8 +2068,7 @@ claim_clusters:
   - Random subsampling does not identify which dimensions carry specific attributes.
   last_reviewed: '2026-08-02'
 - id: phoneme_level_aggregation_supports_practical_control
-  claim: Phoneme-level aggregation makes frame-derived singing controls easier to manipulate with limited precision
-    loss.
+  claim: Phoneme-level aggregation makes frame-derived singing controls easier to manipulate with limited precision loss.
   status: emerging
   confidence: medium
   supporting_papers:
@@ -1822,8 +2079,7 @@ claim_clusters:
   - Control precision and perceived quality do not vary monotonically with granularity.
   last_reviewed: '2026-08-02'
 - id: dynamic_singing_techniques_remain_hard_to_model
-  claim: Dynamic techniques such as vibrato, glissando, and breathiness remain harder to model than static vocal
-    attributes.
+  claim: Dynamic techniques such as vibrato, glissando, and breathiness remain harder to model than static vocal attributes.
   status: emerging
   confidence: medium
   supporting_papers:
@@ -1831,9 +2087,11 @@ claim_clusters:
   contradicting_papers: []
   refining_papers:
   - '2510.21685'
+  - '2606.17126'
   caveats:
   - Challenge results cover a limited set of techniques and recording conditions.
-  last_reviewed: '2026-09-26'
+  - Q2 2026 adds 1 concept-relevant claims across 1 papers; singer, language, separation, melody, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-12-01'
 - id: joint_identity_and_style_conversion_degrades_quality
   claim: Joint singer-identity and style conversion is harder than identity-only conversion and can reduce naturalness.
   status: emerging
@@ -1841,13 +2099,15 @@ claim_clusters:
   supporting_papers:
   - '2509.15629'
   contradicting_papers: []
-  refining_papers: []
+  refining_papers:
+  - '2606.05852'
+  - '2606.17126'
   caveats:
   - Identity and style definitions are not standardized across datasets.
-  last_reviewed: '2026-08-02'
+  - Q2 2026 adds 2 concept-relevant claims across 2 papers; singer, language, separation, melody, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-12-01'
 - id: singing_evaluation_metrics_have_scope_limits
-  claim: Automatic singing-quality and identity metrics capture useful trends but remain sensitive to evaluation
-    design.
+  claim: Automatic singing-quality and identity metrics capture useful trends but remain sensitive to evaluation design.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -1878,8 +2138,7 @@ claim_clusters:
   - Evidence is currently limited to prompt-based zero-shot synthesis.
   last_reviewed: '2026-08-02'
 - id: visual_cues_can_supply_singing_timing
-  claim: Synchronized mouth-region visual cues can provide timing information for singing synthesis without phoneme-duration
-    annotations.
+  claim: Synchronized mouth-region visual cues can provide timing information for singing synthesis without phoneme-duration annotations.
   status: emerging
   confidence: medium
   supporting_papers:
@@ -1891,8 +2150,7 @@ claim_clusters:
   - Visual alignment mechanisms developed for speech require substantial adaptation to singing rhythm.
   last_reviewed: '2026-08-02'
 - id: staged_multimodal_training_improves_stability
-  claim: Staged training improves multimodal singing synthesis relative to introducing all auxiliary modalities
-    jointly.
+  claim: Staged training improves multimodal singing synthesis relative to introducing all auxiliary modalities jointly.
   status: emerging
   confidence: medium
   supporting_papers:
@@ -1903,8 +2161,7 @@ claim_clusters:
   - The optimal staging schedule likely depends on auxiliary-signal reliability.
   last_reviewed: '2026-08-02'
 - id: speech_architectures_do_not_transfer_directly_to_singing
-  claim: Speech-generation and dubbing architectures do not transfer directly to singing because rhythmic and prosodic
-    structure differs.
+  claim: Speech-generation and dubbing architectures do not transfer directly to singing because rhythmic and prosodic structure differs.
   status: emerging
   confidence: medium
   supporting_papers:
@@ -1920,8 +2177,7 @@ claim_clusters:
   - The evidence does not imply that shared components are unusable, only that direct transfer is insufficient.
   last_reviewed: '2026-11-13'
 - id: weak_or_implicit_alignment_can_replace_detailed_singing_annotations
-  claim: Weak temporal supervision, constrained attention, or learned melody extraction can replace phoneme-duration
-    and MIDI-level annotation in singing synthesis.
+  claim: Weak temporal supervision, constrained attention, or learned melody extraction can replace phoneme-duration and MIDI-level annotation in singing synthesis.
   status: emerging
   confidence: medium
   supporting_papers:
@@ -1931,41 +2187,40 @@ claim_clusters:
   contradicting_papers: []
   refining_papers: []
   caveats:
-  - Evidence is currently Mandarin-centered and still depends on character spans, sentence timestamps, or a distilled
-    melody teacher.
+  - Evidence is currently Mandarin-centered and still depends on character spans, sentence timestamps, or a distilled melody teacher.
   last_reviewed: '2026-11-13'
 - id: factorized_representations_enable_low_resource_and_ood_timbre_transfer
-  claim: Factorizing content, pitch, style, and timbre supports low-resource zero-shot singing conversion and transfer
-    to acoustically distant target timbres.
+  claim: Factorizing content, pitch, style, and timbre supports low-resource zero-shot singing conversion and transfer to acoustically distant target timbres.
   status: emerging
   confidence: medium
   supporting_papers:
   - '2511.08496'
   - '2511.21045'
   - '2602.07803'
+  - '2606.05852'
   contradicting_papers: []
   refining_papers: []
   caveats:
-  - Unified and separate encoders trade intelligibility against identity, while non-human timbre transfer still
-    reduces intelligibility and quality.
-  last_reviewed: '2026-11-13'
+  - Unified and separate encoders trade intelligibility against identity, while non-human timbre transfer still reduces intelligibility and quality.
+  - Q2 2026 adds 2 concept-relevant claims across 1 papers; singer, language, separation, melody, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-12-01'
 - id: robust_training_improves_real_world_singing_conversion
-  claim: Pitch perturbation, artifact simulation, and source-timbre suppression improve singing conversion under
-    harmony bleed, reverberation, and separation errors.
+  claim: Pitch perturbation, artifact simulation, and source-timbre suppression improve singing conversion under harmony bleed, reverberation, and separation errors.
   status: emerging
   confidence: medium
   supporting_papers:
   - '2510.20677'
   - '2512.04793'
+  - '2605.12310'
   contradicting_papers: []
-  refining_papers: []
+  refining_papers:
+  - '2605.12310'
   caveats:
-  - Both studies rely heavily on internal training assets and difficulty-graded test sets, limiting independent
-    comparison.
-  last_reviewed: '2026-09-26'
+  - Both studies rely heavily on internal training assets and difficulty-graded test sets, limiting independent comparison.
+  - Q2 2026 adds 3 concept-relevant claims across 1 papers; singer, language, separation, melody, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-12-01'
 - id: multi_objective_rl_improves_singing_generation_and_conversion
-  claim: Multi-objective reinforcement-learning post-training can improve content, melody, or perceptual quality
-    in flow-based singing synthesis and conversion.
+  claim: Multi-objective reinforcement-learning post-training can improve content, melody, or perceptual quality in flow-based singing synthesis and conversion.
   status: emerging
   confidence: medium
   supporting_papers:
@@ -1974,12 +2229,10 @@ claim_clusters:
   contradicting_papers: []
   refining_papers: []
   caveats:
-  - The evidence comes from related systems and internal or single-language evaluations; gains depend on proxy reward
-    quality and balancing.
+  - The evidence comes from related systems and internal or single-language evaluations; gains depend on proxy reward quality and balancing.
   last_reviewed: '2026-09-26'
 - id: harmonic_aware_discrimination_improves_singing_vocoding
-  claim: Frequency analysis aligned to integer harmonic structure improves GAN vocoder fidelity for singing more
-    than fixed-resolution discrimination alone.
+  claim: Frequency analysis aligned to integer harmonic structure improves GAN vocoder fidelity for singing more than fixed-resolution discrimination alone.
   status: emerging
   confidence: medium
   supporting_papers:
@@ -1990,8 +2243,7 @@ claim_clusters:
   - The result is demonstrated with two GAN generators and small listening panels, not diffusion or flow vocoders.
   last_reviewed: '2026-09-26'
 - id: singing_data_scale_and_annotation_quality_remain_bottlenecks
-  claim: Singing generation remains constrained by limited, unevenly annotated corpora, motivating synthetic expansion
-    and weakly supervised conditioning.
+  claim: Singing generation remains constrained by limited, unevenly annotated corpora, motivating synthetic expansion and weakly supervised conditioning.
   status: emerging
   confidence: medium
   supporting_papers:
@@ -2002,12 +2254,10 @@ claim_clusters:
   refining_papers:
   - '2602.07803'
   caveats:
-  - Synthetic expansion has a non-monotonic quality regime and large private corpora make public scale comparisons
-    difficult.
+  - Synthetic expansion has a non-monotonic quality regime and large private corpora make public scale comparisons difficult.
   last_reviewed: '2026-11-13'
 - id: uncertainty_aware_adversarial_training_improves_singing_synthesis
-  claim: Uncertainty-aware objectives and differentiable discriminator-feature augmentation can improve singing-synthesis
-    fidelity and naturalness, although gains may trade pitch accuracy against spectral fidelity across corpora.
+  claim: Uncertainty-aware objectives and differentiable discriminator-feature augmentation can improve singing-synthesis fidelity and naturalness, although gains may trade pitch accuracy against spectral fidelity across corpora.
   status: emerging
   confidence: medium
   supporting_papers:
@@ -2015,14 +2265,11 @@ claim_clusters:
   contradicting_papers: []
   refining_papers: []
   caveats:
-  - Evidence comes from two single-singer corpora and one VISinger2-based system; multi-singer, multilingual, and
-    architecture-level transfer remain untested.
-  - The smaller Japanese corpus improves several pitch and duration measures while slightly degrading MCD, so the
-    benefit is not uniform across quality dimensions.
+  - Evidence comes from two single-singer corpora and one VISinger2-based system; multi-singer, multilingual, and architecture-level transfer remain untested.
+  - The smaller Japanese corpus improves several pitch and duration measures while slightly degrading MCD, so the benefit is not uniform across quality dimensions.
   last_reviewed: '2026-10-31'
 - id: latent_distribution_alignment_improves_singing_naturalness
-  claim: Explicitly transporting condition-derived latents toward posterior singing latents can reduce cVAE train–inference
-    mismatch and improve expressive naturalness without changing the decoder.
+  claim: Explicitly transporting condition-derived latents toward posterior singing latents can reduce cVAE train–inference mismatch and improve expressive naturalness without changing the decoder.
   status: emerging
   confidence: medium
   supporting_papers:
@@ -2031,14 +2278,25 @@ claim_clusters:
   refining_papers:
   - '2601.00217'
   caveats:
-  - Evidence comes from one flow-matching refinement study on Korean and Mandarin singing datasets, with limited
-    cross-system comparability.
+  - Evidence comes from one flow-matching refinement study on Korean and Mandarin singing datasets, with limited cross-system comparability.
   last_reviewed: '2026-11-13'
+- id: scenario_specific_experts_enable_unified_speech_and_singing_conversion
+  claim: Scenario-specific experts and routing can let one conversion backbone cover speech, expressive speech, and singing without fully separate architectures.
+  status: emerging
+  confidence: medium
+  supporting_papers:
+  - '2601.18094'
+  contradicting_papers: []
+  refining_papers:
+  - '2601.18094'
+  caveats:
+  - Q2 2026 evidence comes from one conversion backbone and needs replication across singers, languages, and generator families.
+  - Q2 2026 adds 4 concept-relevant claims across 1 papers; singer, language, separation, melody, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-12-01'
 method_families:
 - id: diffusion_singing_generation
   name: Diffusion singing generation and conversion
-  summary: Diffusion and consistency systems generate or convert singing while conditioning on singer, style, spatial
-    context, or explicit signal attributes.
+  summary: Diffusion and consistency systems generate or convert singing while conditioning on singer, style, spatial context, or explicit signal attributes.
   papers:
   - '2304.09116'
   - interspeech-2025-0816
@@ -2047,25 +2305,24 @@ method_families:
   - '2509.07038'
   - '2510.09016'
   - '2511.08496'
+  - '2606.17126'
   open_questions:
   - Can few-step singing diffusion retain the quality and dynamic detail of multi-step generation?
 - id: vae_singing_latent_systems
   name: VAE singing latent systems
-  summary: Variational systems encode timbre, content, pitch, or style in latent spaces used for singing synthesis,
-    conversion, and codec reconstruction.
+  summary: Variational systems encode timbre, content, pitch, or style in latent spaces used for singing synthesis, conversion, and codec reconstruction.
   papers:
   - '2512.14653'
   - '2304.09116'
   - interspeech-2025-0347
   - interspeech-2025-1531
   - '2601.00217'
+  - '2606.05852'
   open_questions:
-  - How can singing latents separate timbre, content, and expressive pitch dynamics without losing reconstruction
-    quality?
+  - How can singing latents separate timbre, content, and expressive pitch dynamics without losing reconstruction quality?
 - id: gan_singing_conversion_systems
   name: GAN-based singing conversion systems
-  summary: Adversarial singing systems regularize pitch, timbre, spectral detail, or style-transfer objectives during
-    conversion and reconstruction.
+  summary: Adversarial singing systems regularize pitch, timbre, spectral detail, or style-transfer objectives during conversion and reconstruction.
   papers:
   - '2512.14653'
   - interspeech-2025-0347
@@ -2073,23 +2330,25 @@ method_families:
   - '2511.21045'
   - '2512.03486'
   - '2601.00217'
+  - '2605.12310'
+  - '2606.17126'
   open_questions:
   - Which adversarial objectives improve singing style accuracy without amplifying naturalness trade-offs?
 - id: hybrid_multimodal_singing_systems
   name: Hybrid multimodal singing systems
-  summary: Hybrid systems combine acoustic models with prompts, melody, transcription, visual timing, or other external
-    control pathways.
+  summary: Hybrid systems combine acoustic models with prompts, melody, transcription, visual timing, or other external control pathways.
   papers:
   - '2509.19883'
   - '2509.22718'
   - '2511.21045'
   - '2602.04683'
+  - '2601.18094'
+  - '2606.05852'
   open_questions:
   - Which external signals add controllability without leaking attributes or destabilizing acoustic training?
 - id: flow_matching_singing_generation
   name: Flow-matching singing generation and conversion
-  summary: Diffusion-transformer and rectified-flow systems generate singing acoustics, convert timbre, or infill
-    expressive pitch trajectories with fewer solver steps and flexible conditioning.
+  summary: Diffusion-transformer and rectified-flow systems generate singing acoustics, convert timbre, or infill expressive pitch trajectories with fewer solver steps and flexible conditioning.
   papers:
   - '2510.20677'
   - '2510.21685'
@@ -2098,6 +2357,9 @@ method_families:
   - '2602.04683'
   - '2601.00217'
   - '2602.07803'
+  - '2605.12310'
+  - '2601.18094'
+  - '2606.05852'
   open_questions:
   - Can one flow backbone retain melody, lyrics, timbre, style, and robustness without task-specific post-training?
 reassessment_queue:
@@ -2153,34 +2415,23 @@ open_questions:
 - How few diffusion or flow steps can singing generation use without losing dynamic detail?
 - Which objective and subjective metrics reliably evaluate singer identity, style, and naturalness?
 - How should melody, lyrics, visual timing, and acoustic prompts be fused without attribute leakage?
-- Can annotation-light singing systems generalize beyond Mandarin and Western pitch conventions without task-specific
-  alignment tools?
-- How should robust singing conversion be evaluated on public mixtures with controlled harmony, reverberation, and
-  source-separation errors?
-- Can reinforcement-learning rewards improve expressive singing without optimizing ASR, pitch, or aesthetic proxies
-  at the expense of listener preference?
-- Does latent transport for singing generalize across languages, score conditions, singers, and non-VAE backbones
-  under matched listener tests?
+- Can annotation-light singing systems generalize beyond Mandarin and Western pitch conventions without task-specific alignment tools?
+- How should robust singing conversion be evaluated on public mixtures with controlled harmony, reverberation, and source-separation errors?
+- Can reinforcement-learning rewards improve expressive singing without optimizing ASR, pitch, or aesthetic proxies at the expense of listener preference?
+- Does latent transport for singing generalize across languages, score conditions, singers, and non-VAE backbones under matched listener tests?
 - How should zero-shot singing benchmarks separate gains from data scale, factorized conditioning, and decoder architecture?
+- Can scenario-specific experts unify speech and singing conversion across languages and singers without losing the advantages of dedicated models?
+- How should polyphonic pitch, energy, vibrato, timbre identity, and residual accompaniment be evaluated separately in real-world singing conversion?
 trend_notes:
-- Singing generation is moving from same-domain singer conditioning toward speech-prompted and cross-modal identity
-  transfer.
+- Singing generation is moving from same-domain singer conditioning toward speech-prompted and cross-modal identity transfer.
 - Explicit signal-derived controls increasingly replace opaque style embeddings for pitch and technique manipulation.
-- Diffusion remains common, while consistency and one-step methods target lower inference cost with visible quality
-  trade-offs.
-- Multimodal singing systems increasingly incorporate visual timing, scene acoustics, transcription, and melody
-  controls.
-- Evaluation is expanding beyond naturalness toward identity, style accuracy, controllability, and dynamic-technique
-  fidelity.
-- Q4 2025 singing systems increasingly adapt pretrained speech diffusion and flow backbones while adding singing-specific
-  pitch, alignment, and harmonic structure.
-- Annotation-light melody conditioning, zero-shot timbre transfer, and robustness to separated real-song vocals
-  became central development targets in Q4 2025.
-- Multi-objective reinforcement learning entered both singing synthesis and conversion, but evidence remains limited
-  to two related flow-based systems.
-- Q1 2026 singing systems increasingly use flow matching both as a primary generator and as a latent-refinement
-  stage for correcting train–inference mismatch.
-- Large-scale zero-shot singing now combines score, melody, language, and timbre factorization, exposing distinct
-  controllability and lyric-editing trade-offs between symbolic and acoustic conditioning.
-- Unified audio-language models are beginning to include song generation inside shared reasoning and reconstruction
-  token pipelines, but singing-specific evidence remains thinner than speech evidence.
+- Diffusion remains common, while consistency and one-step methods target lower inference cost with visible quality trade-offs.
+- Multimodal singing systems increasingly incorporate visual timing, scene acoustics, transcription, and melody controls.
+- Evaluation is expanding beyond naturalness toward identity, style accuracy, controllability, and dynamic-technique fidelity.
+- Q4 2025 singing systems increasingly adapt pretrained speech diffusion and flow backbones while adding singing-specific pitch, alignment, and harmonic structure.
+- Annotation-light melody conditioning, zero-shot timbre transfer, and robustness to separated real-song vocals became central development targets in Q4 2025.
+- Multi-objective reinforcement learning entered both singing synthesis and conversion, but evidence remains limited to two related flow-based systems.
+- Q1 2026 singing systems increasingly use flow matching both as a primary generator and as a latent-refinement stage for correcting train–inference mismatch.
+- Large-scale zero-shot singing now combines score, melody, language, and timbre factorization, exposing distinct controllability and lyric-editing trade-offs between symbolic and acoustic conditioning.
+- Unified audio-language models are beginning to include song generation inside shared reasoning and reconstruction token pipelines, but singing-specific evidence remains thinner than speech evidence.
+- Q2 2026 singing evidence expands polyphonic pitch conditioning, scenario-routed unified conversion, factorized speech–singing generation, and independently adjustable vibrato control. Real-world separation artifacts, residual source timbre, octave errors, and identity–style trade-offs remain central limitations.

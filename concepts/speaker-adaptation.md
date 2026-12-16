@@ -2,28 +2,30 @@
 slug: speaker-adaptation
 aliases: [voice adaptation, speaker personalization, voice cloning adaptation]
 status: established
-last_reviewed: 2026-11-28
+last_reviewed: 2026-12-16
 concept: speaker-adaptation
 render_type: overview
 title: "Speaker Adaptation"
-source_digest_date: 2026-11-13
-paper_count: 111
+source_digest_date: 2026-12-01
+paper_count: 116
 generation:
   schema_version: 2
-  date: "2026-11-28"
+  date: "2026-12-16"
   stage: render
   mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
   model: "gpt-6.2-sol"
-  commit: "bcacb49"
+  commit: "275c3ba"
 ---
 
 > [!abstract]
 > Speaker adaptation personalizes synthesis or conversion from reference speech, prompts, or speaker-specific updates. Zero- and few-shot conditioning, parameter-efficient tuning, and continuous generators are effective, while prompt quality, cross-lingual coverage, expressive identity, atypical speech, and privacy determine whether adaptation is genuinely useful.
 
 ## Current State
+
+**Q2 2026 update.** Q2 2026 speaker-adaptation evidence adds sequence-level prompt representations, extreme low-resource architecture comparisons, continual speaker unlearning, and short fine-tuning of multilingual flow-matching backbones. Identity gains remain coupled to alignment stability, language-specific pronunciation, retained-speaker quality, and metric disagreement. Representative evidence includes [[2602.04160|PFluxTTS: Hybrid Flow-Matching TTS with Robust Cross-Lingual Voice Cloning and Inference-Time Model Fusion]], [[2608.26146|Vagdhenu: A Vrutta (Meter) Aware Shloka-to-Chant (TTS) System for Sanskrit]] and [[2605.25962|Continual Speaker Identity Unlearning with Minimal Interference]].
 
 Reference conditioning preserves identity in many settings, with prompt quality and identity–style separation remaining central to adaptation ([[2601.12966]], [[2601.15596]]).
 
@@ -74,4 +76,4 @@ The review covers 111 papers through Q1 2026. The claim graph contains 19 cluste
 
 ---
 
-_This page is generated from `wiki/_claims/speaker-adaptation.yaml` (digest date: 2026-09-26). For complete structured claims and paper-level provenance, use the source YAML._
+_This page is generated from `wiki/_claims/speaker-adaptation.yaml` (digest date: 2026-12-01). For complete structured claims and paper-level provenance, use the source YAML._

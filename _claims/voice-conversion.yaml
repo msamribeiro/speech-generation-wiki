@@ -1,6 +1,6 @@
 concept: voice-conversion
-last_updated: '2026-11-12'
-paper_count: 132
+last_updated: '2026-11-30'
+paper_count: 144
 papers:
 - id: '2104.00355'
   published_date: "2021-04-01"
@@ -9044,6 +9044,712 @@ papers:
   - Beyond the cross-corpus intelligibility gap, the evaluation is limited to two held-out target speakers within a single corpus (ESD, English subset only) and a modest 30-participant listening test. The method does not yet support zero-shot style transfer to unseen speakers; the authors state this, along with cross-lingual scalability of MPCL and self-augmentation, as future work rather than a demonstrated capability. The paper also does not report model parameter counts or inference latency, and speaker/emotion conditioning at test time uses centroid prototypes from the training style space rather than arbitrary reference audio, so behavior with freely chosen reference clips is untested.
   caveats:
   - For voice conversion, this paper provides high-relevance evidence; claims primarily concerning tokenization, synthesis, evaluation, or adjacent attribute control remain included at lower relevance.
+- id: '2604.12456'
+  published_date: '2026-04-22'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - VC
+  architecture:
+  - transformer-enc-dec
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - acceleration_evidence
+  - control_evidence
+  current_role: active_evidence
+  method_family:
+  - transformer_encoder_decoder_voice_conversion
+  - hybrid_semantic_acoustic_voice_conversion
+  claims:
+  - claim_id: one_step_conversion_in_the_latent_space_of_a_pretrained
+    role: supports
+    claim: One-step conversion in the latent space of a pretrained neural codec can give zero-shot voice conversion speaker similarity competitive with iterative diffusion and flow-based converters at a much lower real-time factor.
+    source: §5.2, Table 3
+    evidence: A 44M-parameter single-pass converter over frozen SAC latents reaches SIM 0.63/0.73 (en/zh) offline, matching or exceeding Seed-VC small/tiny and MeanVC, at RTF 0.014 vs 0.069 to 0.161 for the baselines on the same RTX 3090.
+    confidence: high
+    relevance: high
+  - claim_id: in_zero_shot_voice_conversion_frame_level_reference_acoustics_and
+    role: supports
+    claim: In zero-shot voice conversion, frame-level reference acoustics and an utterance-level speaker embedding carry complementary target information, and losing either one lowers speaker similarity.
+    source: §5.4, Table 5
+    evidence: On test-zh, removing the utterance-level ERes2Net embedding lowers SIM from 0.72 to 0.61, and keeping the mel condition stream fixed instead of updating it with joint attention lowers SIM to 0.66; both ablations also increase WER.
+    confidence: high
+    relevance: high
+  - claim_id: the_benefit_of_training_voice_conversion_on_generated_parallel_pairs
+    role: refines
+    claim: The benefit of training voice conversion on generated parallel pairs shows up mainly in content preservation rather than speaker similarity, and depends on how source and target roles are assigned.
+    source: §5.4, Table 5
+    evidence: Training on standard-only, reversed-only, or no-reconstruction role mixes leaves SIM at 0.71 to 0.72 but raises WER from 2.02 to 2.14 to 2.31 relative to the mixed (0.4/0.2/0.4) assignment.
+    confidence: high
+    relevance: high
+  - claim_id: chunkwise_streaming_of_a_non_causal_speech_codec_trades_extra
+    role: complicates
+    claim: Chunkwise streaming of a non-causal speech codec trades extra per-chunk compute for streaming quality, because each step has to reprocess a long context window.
+    source: §3.5, §5.1, Table 1
+    evidence: X-VC re-encodes a 2.4 s window per 120 ms emitted chunk to match the codec's training segment, giving 58.17 ms compute per chunk vs 32.12 ms for MeanVC, even though its algorithmic latency (240 ms) is lower.
+    confidence: high
+    relevance: medium
+  - claim_id: gains_from_a_streaming_oriented_voice_conversion_design_do_not
+    role: complicates
+    claim: Gains from a streaming-oriented voice conversion design do not carry over evenly to offline intelligibility and naturalness.
+    source: §5.1, §5.2, Tables 1 and 3
+    evidence: X-VC has the best streaming WER on both languages, but offline its English WER (2.83) trails both Seed-VC variants and its UTMOS falls below Seed-VC tiny on both test-en and test-zh.
+    confidence: high
+    relevance: high
+  limitations:
+  - Naturalness is assessed only with UTMOS. The single listening test (15 listeners) covers speaker similarity only, and the number of rated samples is not reported.
+  - The streaming design relies on a 2.4 s window around each 120 ms chunk, so streaming is approximated over a non-causal codec rather than achieved with a causal model. Per-chunk compute is higher than the lightest baseline.
+  - The total system is 539M parameters, about 11 times the size of MeanVC (47M). Most of this is the frozen codec, but it still matters for deployment.
+  - The choice to convert after the SAC prenet rather than on a single codec stream is argued but not ablated, and the paper does not test whether other codecs would work as frontends.
+  caveats:
+  - Subjective speaker similarity (Table 2).
+- id: iclr-2026-Tf4Lfw85lS
+  published_date: '2026-04-27'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: ICLR
+  task:
+  - VC
+  architecture:
+  - GAN
+  - hybrid
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - acceleration_evidence
+  - control_evidence
+  current_role: active_evidence
+  method_family:
+  - gan_adversarial_voice_conversion
+  - hybrid_semantic_acoustic_voice_conversion
+  claims:
+  - claim_id: replacing_a_static_utterance_level_speaker_embedding_with_frame_synchronous
+    role: supports
+    claim: Replacing a static, utterance-level speaker embedding with frame-synchronous, content-driven timbre conditioning improves the naturalness of streaming voice conversion.
+    source: §5.3, Table 1, Table 2
+    evidence: Removing the TVT block drops NISQA-MOS from 3.91 to 3.42; within the block, removing the Global Timbre Memory drops it to 3.45 and removing the shared learnable priors to 3.62. In the human test, TVTSyn's MOS (3.82) is close to unmodified source speech (3.84).
+    confidence: high
+    relevance: high
+  - claim_id: in_bottleneck_based_voice_conversion_the_privacy_level_residual_source
+    role: refines
+    claim: In bottleneck-based voice conversion, the privacy level (residual source-speaker similarity) is set mainly by the content pathway, while the speaker-conditioning design mainly affects synthesis quality.
+    source: §5.3, Table 1, Figure 5
+    evidence: Src-SIM stays at 0.48 across all TVT ablations and changes little when TVT or VQ is removed, while NISQA-MOS varies from 3.45 to 3.91.
+    confidence: high
+    relevance: high
+  - claim_id: gains_in_intelligibility_and_naturalness_for_streaming_speaker_anonymization_do
+    role: complicates
+    claim: Gains in intelligibility and naturalness for streaming speaker anonymization do not necessarily come with stronger privacy against attackers who retrain verification on anonymized data.
+    source: §5.4, Table 3
+    evidence: TVTSyn has the best WER among streaming systems (5.35% vs. 10.80% for DarkStream) but a lower semi-informed EER (14.57%) than DarkStream (20.83%) and GenVC-small (15.94%), despite a lazy-informed EER near chance (47.55%).
+    confidence: high
+    relevance: high
+  - claim_id: a_discrete_low_dimensional_vq_bottleneck_on_self_supervised_unit
+    role: supports
+    claim: A discrete low-dimensional VQ bottleneck on self-supervised-unit content features reduces speaker information in the content stream.
+    source: §5.1, Figure 3
+    evidence: t-SNE of content embeddings shows tight per-speaker clusters for continuous encoder outputs that loosen markedly after the bottleneck and VQ bottleneck. Native and non-native accent clusters remain separable, which the authors attribute to accent being partly linguistic.
+    confidence: high
+    relevance: medium
+  - claim_id: causal_attention_with_a_small_future_token_mask_and_a
+    role: supports
+    claim: Causal attention with a small future-token mask and a rolling KV cache can replace a separate look-ahead module in streaming voice conversion while keeping latency under 100 ms on GPU.
+    source: §3.1, §5.5, Table 4
+    evidence: With 60 ms chunks, TVTSyn's GPU latency is 78.51 ms (RTF 0.308), comparable to DarkStream's 76.12 ms, which additionally needs a 140 ms encoder look-ahead.
+    confidence: high
+    relevance: high
+  limitations:
+  - The claim that time-varying timbre preserves expressivity and accent is supported qualitatively (Figure 4) but not with a measured prosody or accent metric. The low emotion UAR (37.32%) shows that, in the anonymization setting, emotional cues are suppressed rather than preserved.
+  - Anonymization uses 28 fixed pseudo-speakers rather than generated pseudo-identities. The authors call this a simplification, and it limits how far the VPC results can be compared with challenge systems (§5.4).
+  - Under the semi-informed attacker, privacy is weaker than DarkStream and GenVC-small, so the overall privacy-utility improvement depends on how utility and privacy are weighted.
+  - Listening tests use 20 crowdsourced listeners per test, each rating 15 utterances per system, and the authors acknowledge that larger tests may be needed (§5.3, footnote 7). Objective quality relies on NISQA, a predicted MOS.
+  caveats:
+  - Time-varying timbre.
+- id: 2026.dialres-1.18
+  published_date: '2026-05-01'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: workshop
+  task:
+  - VC
+  architecture: []
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  - infrastructure
+  current_role: active_evidence
+  method_family: []
+  claims:
+  - claim_id: any_to_one_voice_conversion_can_change_a_speaker_s
+    role: supports
+    claim: Any-to-one voice conversion can change a speaker's timbre while preserving the regional-dialect cues that human listeners use to classify accent.
+    source: §2.3.2, §3.1.1, Figure 3
+    evidence: Fifty lay listeners classified RVC-converted 10-second segments from nine German dialect areas at 31.38% vs. 31.66% for fifty listeners on originals (t(98) = 0.10, p = .919; TOST equivalence at ±5 points, p = .044), with confusion matrices correlated at r = 0.96 and low item-level Jensen-Shannon divergence (M = .091).
+    confidence: high
+    relevance: high
+  - claim_id: retrieval_based_voice_conversion_to_a_same_sex_target_voice
+    role: refines
+    claim: Retrieval-based voice conversion to a same-sex target voice mainly alters the spectral envelope and leaves source pitch and timing largely intact, so it normalizes timbre more than prosody.
+    source: §2.2, Figure 2
+    evidence: Mean F0 moved from 118.55 to 118.10 Hz and articulation rate from 4.39 to 4.42 syl/s, while long-term average F1 rose from 536.20 to 625.22 Hz and F3's across-segment SD fell from 92.17 to 41.75 Hz; source and target were both adult males.
+    confidence: high
+    relevance: high
+  - claim_id: voice_converted_copies_of_training_speech_can_improve_speaker_independent
+    role: supports
+    claim: Voice-converted copies of training speech can improve speaker-independent paralinguistic classifiers in low-speaker-count settings, beyond what generic spectral augmentation provides.
+    source: §2.3.1, §3.2
+    evidence: RVC augmentation raised a TRILLsson + MLP dialect classifier from 52.7% to 57.2% over 250 speaker-disjoint runs (d = 0.65), with gains in every dialect class, and beat size-matched frequency masking (55.6%) by 1.6 points (p = .023, d = 0.20).
+    confidence: high
+    relevance: low
+  - claim_id: preservation_of_perceptual_category_judgments_after_voice_conversion_does_not
+    role: complicates
+    claim: Preservation of perceptual category judgments after voice conversion does not show that the conversion removed speaker identity or kept the speech natural; both need their own measurements.
+    source: §2.2, §4, §6 Limitations
+    evidence: The study uses no speaker-similarity, speaker-verification, naturalness, or intelligibility measure on the converted audio, uses only older male speakers, and its acoustic check shows a roughly 90 Hz F1 shift that the authors leave as an open question for dialect vowel contrasts.
+    confidence: high
+    relevance: high
+  limitations:
+  - Speaker removal is assumed, not measured. The paper calls RVC a speaker-normalization step but never checks how much source identity remains (no speaker-verification or similarity score, no listener speaker-discrimination test). Since F0 and articulation rate are carried over from the source, some speaker information plausibly remains.
+  - Asymmetric human and machine conditions. Humans hear converted test speech; the classifier sees converted speech only as added training data. The "dissociation" compares a test-time manipulation with a training-time augmentation, and the paper reports no classifier result on converted test audio, which would be the matched comparison.
+  - Narrow speaker and voice coverage. Only older male speakers, one male target voice, and one conversion configuration are tested (§6), so nothing is shown about cross-sex conversion, where larger F0 and formant changes would be needed.
+  - No quality evaluation of the converted speech. No MOS, intelligibility, or artifact analysis is reported, so the result cannot tell whether conversion artifacts were simply below the level that affects dialect judgments.
+  caveats:
+  - Voice conversion (§2.2).
+- id: '2601.03892'
+  published_date: '2026-05-03'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: ICASSP
+  task:
+  - VC
+  architecture:
+  - GAN
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  - infrastructure
+  current_role: active_evidence
+  method_family:
+  - gan_adversarial_voice_conversion
+  claims:
+  - claim_id: a_gan_based_lightweight_streaming_voice_conversion_architecture_designed_for
+    role: supports
+    claim: A GAN-based lightweight streaming voice conversion architecture designed for healthy speaker-to-speaker conversion can be adapted to disordered, non-prosodic source speech (electro-laryngeal speech) by removing its pitch and energy conditioning modules and adding perceptually guided auxiliary losses during fine-tuning.
+    source: §5, Table 1, Table 2
+    evidence: Adapting StreamVC with pitch/energy modules removed and fine-tuning with a WavLM-feature perceptual loss plus a human-feedback (UTMOS-based) loss reduces CER from 88.2% (unconverted EL speech) to 41.9% and raises subjective naturalness MOS from 1.1 to 3.3, in a ~30M-parameter, 123MB model.
+    confidence: high
+    relevance: high
+  - claim_id: adding_more_than_a_small_number_of_auxiliary_perceptual_and
+    role: complicates
+    claim: Adding more than a small number of auxiliary perceptual and intelligibility losses to a GAN-based voice conversion training objective does not reliably improve, and can degrade, both intelligibility and perceptual quality.
+    source: §5, Table 1, Table 2
+    evidence: Combining a single perceptual loss (WavLM or Whisper-encoder-output) with the human-feedback loss achieves the best results, while adding further terms (F0 contour, additional intelligibility losses) or using a more content-constrained bottleneck-feature intelligibility loss increases CER despite comparable or better naturalness and speaker-similarity scores.
+    confidence: high
+    relevance: high
+  - claim_id: aligning_severely_acoustically_mismatched_parallel_speech_pairs_is_more_effective
+    role: supports
+    claim: Aligning severely acoustically mismatched parallel speech pairs is more effective using content-oriented ASR encoder features than low-level acoustic features, and expanding alignment beyond strict one-to-one utterance pairs meaningfully increases usable training data.
+    source: §3.2
+    evidence: A Whisper-encoder-output DTW alignment pipeline is used because standard mel-spectral or MFCC-based alignment proved suboptimal for the EL-HE acoustic mismatch, and aligning each EL utterance against all available HE realizations of the same content, rather than one-to-one, increased the training pair count from 3,298 to 19,592.
+    confidence: high
+    relevance: high
+  - claim_id: perceptually_guided_voice_conversion_of_disordered_source_speech_remains_substantially
+    role: complicates
+    claim: Perceptually guided voice conversion of disordered source speech remains substantially more vulnerable to background noise than clean-condition intelligibility gains would suggest, with converted speech becoming less intelligible than the unconverted source below a moderate noise threshold.
+    source: §5, Figure 5
+    evidence: CER for the best model configuration degrades as SNR decreases under both quasi-stationary and non-stationary noise, and below approximately 5dB SNR the converted speech shows lower intelligibility than the unconverted electro-laryngeal input.
+    confidence: high
+    relevance: high
+  limitations:
+  - 'Prosody remains a stated open problem: the converted speech''s F0 contour approximates ground truth closely except for flattened pitch excursions at sentence endings, and log-F0 RMSE is one of only two metrics where the best model does not approach ground-truth performance.'
+  - Evaluation is limited to German (Austrian-German ELHE corpus, 8 pseudo-EL, 8 real-EL, 8 HE speakers, 2.75 hours each), so generalization to other languages or larger, more diverse EL speaker populations is untested.
+  - No standardized open-source EL-HE VC baseline exists, so the FreeVC and XVC comparisons are indirect (general-purpose VC models fine-tuned on the HE portion of the same corpus) rather than systems designed for this specific task.
+  - Below approximately 5dB SNR, the proposed system's converted output becomes less intelligible than leaving the electro-laryngeal input unconverted, a practical failure mode for real-world noisy-environment deployment that the authors flag but do not resolve.
+  caveats:
+  - Aligning each EL utterance against all available HE realizations of the same linguistic content, rather than one-to-one pairs, expanded the training set from 3,298 to 19,592 EL-HE combinations.
+- id: '2601.19781'
+  published_date: '2026-05-03'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: ICASSP
+  task:
+  - codec
+  - TTS
+  architecture:
+  - GAN
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  - infrastructure
+  current_role: frontier_probe
+  method_family:
+  - gan_adversarial_voice_conversion
+  - hybrid_semantic_acoustic_voice_conversion
+  claims:
+  - claim_id: fine_tuning_phonetic_ssl_derived_discrete_tokens_with_a_joint
+    role: supports
+    claim: Fine-tuning phonetic (SSL-derived) discrete tokens with a joint ASR-and-resynthesis multi-task objective via differentiable k-means produces a single-codebook token representation that retains both linguistic and prosodic information while suppressing speaker identity, occupying an intermediate space between conventional phonetic and acoustic tokens.
+    source: §4.2, Table 2
+    evidence: The multi-objective tokenizer (α=0.1) achieves the best emotion-recognition accuracy of all tested tokens (51.7%) while keeping speaker-identification accuracy low (29.5%, comparable to phonetic-token baselines) and ASR WER only slightly above ASR-only tuning (4.6/8.5 vs. 4.0/7.0).
+    confidence: high
+    relevance: medium
+  - claim_id: optimizing_a_discrete_speech_token_purely_for_waveform_reconstruction_does
+    role: complicates
+    claim: Optimizing a discrete speech token purely for waveform reconstruction does not, by itself, guarantee that speaker identity is well disentangled from prosody, since reconstruction alone conflates all acoustic detail including speaker timbre.
+    source: §4.2, Table 2
+    evidence: The Voc-only variant (α=1, tuned solely for resynthesis with SSL initialization and speaker-embedding conditioning) shows lower speaker-identification accuracy (49.0%) than a conventional multi-codebook acoustic-token baseline (WavTokenizer, 82.7%) but substantially higher than the proposed multi-task tokenizer (29.5%), indicating SSL initialization and speaker conditioning alone provide only partial disentanglement without the joint ASR objective.
+    confidence: high
+    relevance: medium
+  - claim_id: a_single_codebook_token_representation_that_jointly_encodes_prosody_and
+    role: supports
+    claim: A single-codebook token representation that jointly encodes prosody and linguistic content while discarding speaker identity transfers this disentanglement to downstream generative tasks, enabling voice conversion where source speaking style is preserved while only speaker timbre changes.
+    source: §4.3, Table 3
+    evidence: On out-of-domain voice conversion from expressive (Expresso) and neutral (TIMIT) source speech into the LJSpeech target voice, the tokenizer achieves the best or near-best F0 correlation and UTMOS among all baselines, preserving expressive speaking style even though neither the tokenizer nor its vocoder was trained on emotional speech.
+    confidence: high
+    relevance: high
+  - claim_id: balancing_a_discrete_token_s_linguistic_prosodic_and_speaker_disentanglement
+    role: complicates
+    claim: Balancing a discrete token's linguistic, prosodic, and speaker-disentanglement properties via a single scalar loss-weighting hyperparameter produces non-monotonic, task-dependent trade-offs, so no single weighting value is uniformly optimal across downstream tasks.
+    source: §4.5, Figure 2
+    evidence: An ablation over the vocoder-loss weight α shows ASR performance degrades monotonically as α increases while speaker-identification accuracy improves, but emotion-recognition accuracy peaks at an intermediate value (α=0.3) rather than at either extreme, and generative-task UTMOS is lowest at both α=0 and α=1.
+    confidence: high
+    relevance: medium
+  - claim_id: a_versatile_prosody_aware_speaker_disentangled_speech_tokenizer_can_be
+    role: supports
+    claim: A versatile, prosody-aware, speaker-disentangled speech tokenizer can be obtained by fine-tuning a large pretrained self-supervised model with a modest amount of additional data, rather than requiring the large-scale training corpora used by competing hybrid or acoustic tokenizers.
+    source: §3.2, Table 1; §4.2-4.3
+    evidence: The Phonological Tokenizer is fine-tuned with only 44 hours of additional VCTK data atop a 30-hour phonetic-token initialization, versus 960 hours (LibriSpeech) for SpeechTokenizer and 585 hours (LibriTTS) for WavTokenizer, while matching or exceeding both on ASR, emotion recognition, and most generative-task metrics.
+    confidence: high
+    relevance: low
+  limitations: []
+  caveats:
+  - 'Training proceeds in two stages, following the differentiable k-means recipe: first, the SSL model and cluster centroids are frozen while only the ASR and vocoder heads train; second, the entire module (excluding the speaker encoder) is fine-tuned end-to-end at a lower learning rate, with adversarial vocoder training (a HiFi-GAN discriminator) active throughout both stages.'
+- id: '2602.18104'
+  published_date: '2026-05-03'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: ICASSP
+  task:
+  - VC
+  architecture:
+  - flow-matching
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - architecture_variant
+  current_role: frontier_probe
+  method_family:
+  - flow_matching_voice_conversion
+  claims:
+  - claim_id: average_velocity_mean_flow_training_can_replace_instantaneous_velocity_flow
+    role: supports
+    claim: Average-velocity (mean flow) training can replace instantaneous-velocity flow matching to enable stable one-step nonparallel voice conversion trained entirely from scratch, without a distillation teacher or adversarial loss.
+    source: §4.3, Table 2
+    evidence: MeanVoiceFlow (nMOS 3.87, SECS 0.886) matches or exceeds distillation- and adversarial-training-based one-step baselines FastVoiceGrad (nMOS 3.73) and FastVoiceGrad+ (nMOS 3.81) while requiring neither a pretrained teacher nor adversarial training.
+    confidence: high
+    relevance: high
+  - claim_id: regularizing_average_velocity_training_with_a_direct_element_wise_reconstruction
+    role: complicates
+    claim: Regularizing average-velocity training with a direct element-wise reconstruction loss trades off one quality dimension for another rather than improving quality uniformly.
+    source: §4.2, Table 1
+    evidence: Adding an L1 or L2 zero-input reconstruction loss to the base mean-flow objective raised pMOS_s (3.72 to 3.81 / 3.80) but degraded pMOS_n (3.73 to 3.65 / 3.66) and pMOS_v (4.00 to 3.96 / 3.98) due to over-smoothing, whereas the proposed SSIM-based margin loss improved all three metrics together.
+    confidence: high
+    relevance: medium
+  - claim_id: matching_the_input_distribution_seen_during_training_to_the_distribution
+    role: supports
+    claim: Matching the input distribution seen during training to the distribution encountered at inference improves one-step conditional generation, beyond simply using a good input distribution at inference alone.
+    source: §4.2, Figure 3
+    evidence: Conditional diffused-input training, which exposes the model to diffused source data during training (not only at inference as in prior work), improved robustness to the inference-time mixing ratio and peak pMOS_s/SECS scores relative to a model trained only on pure noise.
+    confidence: high
+    relevance: medium
+  - claim_id: the_apparent_quality_gap_between_one_step_and_multi_step
+    role: refines
+    claim: The apparent quality gap between one-step and multi-step generative VC narrows substantially once the one-step model's training procedure, not only its architecture, is specifically designed for one-step inference.
+    source: §4.3, Table 2
+    evidence: One-step VoiceGrad-DM/FM variants trained with standard flow matching or diffusion objectives lag their 30-step counterparts by roughly 0.6-1.0 nMOS points, while MeanVoiceFlow trained with the mean-flow objective for one-step inference closes most of this gap (nMOS 3.87 vs. 3.79 for the 30-step versions) on the same VCTK evaluation protocol.
+    confidence: high
+    relevance: medium
+  limitations: []
+  caveats:
+  - Prior diffusion-based VC feeds a mixture of noise and diffused source data as input only at inference (to help preserve linguistic content), creating a training-inference mismatch since training only ever sees pure noise.
+- id: '2605.12310'
+  published_date: '2026-05-03'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: ICASSP
+  task:
+  - singing
+  - VC
+  architecture:
+  - flow-matching
+  - GAN
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  current_role: active_evidence
+  method_family:
+  - flow_matching_voice_conversion
+  - gan_adversarial_voice_conversion
+  - hybrid_semantic_acoustic_voice_conversion
+  claims:
+  - claim_id: polyphonic_pitch_representations_such_as_the_cqt_let_singing_voice
+    role: supports
+    claim: Polyphonic pitch representations such as the CQT let singing voice conversion preserve residual harmonies that monophonic F0 conditioning cannot represent.
+    source: §3.3, Table 1, Fig. 3
+    evidence: On polyphonic source clips the CQT-conditioned system reaches MOS 3.75 against 3.35 for an F0-based SeedVC baseline with the same U-DiT decoder, and a spectrogram example shows the baseline keeping only the lead line while the proposed system retains the harmony lines.
+    confidence: high
+    relevance: high
+  - claim_id: vocal_accompaniment_separation_leaves_residual_harmonies_that_sharply_degrade_f0
+    role: complicates
+    claim: Vocal-accompaniment separation leaves residual harmonies that sharply degrade F0-conditioned singing voice conversion, so results on clean solo vocals overstate real-world quality.
+    source: §3.3, Table 1
+    evidence: so-vits-svc drops from MOS 3.57 on single-melody input to 1.64 on harmony-rich separated vocals, and DDSP-SVC from 3.83 to 2.98, while ground truth falls only from 4.12 to 3.92.
+    confidence: high
+    relevance: high
+  - claim_id: supervising_a_rich_spectral_pitch_representation_with_a_small_amount
+    role: supports
+    claim: Supervising a rich spectral pitch representation with a small amount of symbolic score data reduces non-pitch leakage into the pitch conditioning of voice conversion.
+    source: §2.2, §3.3, Table 1
+    evidence: An L1 loss aligning the CQT encoder to a MIDI encoder on the M4Singer MIDI subset, combined through the Random Sampler, is removed in an ablation, and all four MOS/SIM-MOS scores fall (harmony MOS 3.75 to 3.62).
+    confidence: high
+    relevance: high
+  - claim_id: perturbing_the_source_timbre_during_training_reduces_timbre_leakage_through
+    role: supports
+    claim: Perturbing the source timbre during training reduces timbre leakage through content features in prompt-based voice conversion.
+    source: §2, §3.3, Table 1
+    evidence: Removing the OpenVoice-based Timbre Shifter lowers SIM-MOS from 3.78 to 3.66 on single-melody and from 3.42 to 3.32 on harmony input, with smaller MOS changes.
+    confidence: high
+    relevance: high
+  - claim_id: gains_in_naturalness_from_better_pitch_modelling_do_not_necessarily
+    role: complicates
+    claim: Gains in naturalness from better pitch modelling do not necessarily carry over to speaker similarity in singing voice conversion.
+    source: §3.3, Table 1
+    evidence: On harmony input the proposed system improves MOS over SeedVC by 0.40 but SIM-MOS by only 0.02 (3.42 vs 3.40), within the reported intervals.
+    confidence: high
+    relevance: high
+  limitations:
+  - 'The evaluation is small and subjective only: 20 source clips, two target singers, and 12 raters from a single linguistic background, with no objective metrics (for example pitch accuracy, intelligibility or speaker-embedding similarity) to corroborate the MOS results.'
+  - Single-melody improvements over SeedVC are within the reported confidence intervals, and the ablations show that removing the Timbre Shifter pushes harmony SIM-MOS below SeedVC.
+  - The authors list overlapping lyric content (several voices singing different words) as unsolved; the CQT handles overlapping pitch but the content path remains single-stream (§4).
+  - The target singers come from PopBuTFy, which is also in the training data ("the remaining recordings were used for training"), so the evaluation does not clearly test the zero-shot setting the paper claims.
+  caveats:
+  - The new component is the pitch extractor.
+- id: '2602.00594'
+  published_date: '2026-05-05'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - codec
+  - VC
+  - TTS
+  - SCA
+  architecture:
+  - VAE
+  - GAN
+  - transformer-enc-dec
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - acceleration_evidence
+  - control_evidence
+  - infrastructure
+  current_role: frontier_probe
+  method_family:
+  - vae_latent_voice_conversion
+  - gan_adversarial_voice_conversion
+  - transformer_encoder_decoder_voice_conversion
+  - hybrid_semantic_acoustic_voice_conversion
+  claims:
+  - claim_id: a_narrow_information_bottleneck_on_the_content_stream_combined_with
+    role: supports
+    claim: A narrow information bottleneck on the content stream, combined with a separate pathway for time-invariant acoustic information, can achieve content/speaker disentanglement without adversarial, contrastive, invariance, or supervised auxiliary training objectives.
+    source: §4.4.2, Table 3
+    evidence: Kanade uses only a content-branch bottleneck plus a global branch, with no gradient reversal, contrastive, or invariance loss, and achieves the best speaker-discrimination separation among tested disentangled codecs (0.2-0.3% content-branch SID accuracy vs. up to 76.8% for FACodec) (§4.4.2, Table 3).
+    confidence: high
+    relevance: high
+  - claim_id: reconstructing_ssl_features_and_mel_spectrograms_jointly_during_training_extracts
+    role: supports
+    claim: Reconstructing SSL features and mel spectrograms jointly during training extracts more prosodic information in a content-focused tokenizer than a two-stage or SSL-only reconstruction objective.
+    source: §4.5, Table 7
+    evidence: Removing SSL feature reconstruction loss degrades reconstruction WER (3.5% to 8%) and downstream ASR WER (8.1% to 14.9%); a two-stage variant that decouples SSL and mel losses (similar to RepCodec) achieves slightly lower WER but visibly degrades prosody (F0Corr 0.84 to 0.76) (§4.5, Table 7).
+    confidence: high
+    relevance: medium
+  - claim_id: existing_disentangled_and_hybrid_speech_codecs_frequently_fail_to_achieve
+    role: complicates
+    claim: Existing disentangled and hybrid speech codecs frequently fail to achieve the separation they claim, even when using explicit disentanglement mechanisms.
+    source: §4.4.2, Table 2
+    evidence: In voice-conversion resynthesis, FACodec, BiCodec, and TiCodec show poor timbre transfer (EER under 20%, with subjectively noticeable gender mixing), while DualCodec, PAST, SpeechTokenizer, and Mimi show content degradation (WER above 20%, with Mimi nearly losing source content entirely) (§4.4.2, Table 2).
+    confidence: high
+    relevance: high
+  - claim_id: codebook_free_quantization_methods_can_outperform_standard_vq_vae_style
+    role: refines
+    claim: Codebook-free quantization methods can outperform standard VQ-VAE-style codebooks for single-stream speech tokenization, particularly for preserving linguistic content.
+    source: §4.5, Table 7
+    evidence: Replacing FSQ with an EMA/k-means-initialized VQ codebook (with dead-code restart) causes reconstruction WER to rise from 3.5% to 25.8% and F0Corr to fall from 0.84 to 0.69 (§4.5, Table 7).
+    confidence: high
+    relevance: medium
+  - claim_id: a_single_layer_low_token_rate_speech_tokenizer_can_match
+    role: supports
+    claim: A single-layer, low-token-rate speech tokenizer can match the lexical availability of self-supervised k-means tokens while approaching the reconstruction quality of multi-layer neural codecs.
+    source: §4.4.1, §4.4.3, Tables 1 and 4
+    evidence: Kanade 25Hz achieves 7.1%/18.6% WER on LibriSpeech/SwitchBoard ASR probing (near k-means tokens at 5.8%/15.0%) while reaching 75.0 MUSHRA and 4.16 UTMOS in reconstruction, comparable to multi-layer codecs using 4-20x more tokens per second (§4.4.1, §4.4.3, Tables 1 and 4).
+    confidence: high
+    relevance: low
+  limitations:
+  - All experiments train on a single dataset family, LibriTTS (with Libri-Light for the pure-SLM probe), which is clean, read, English audiobook speech; the paper's robustness evaluation on noisy, spontaneous, emotional, accented, and unseen-language data is deferred to an appendix and not reflected in the headline results reported here.
+  caveats:
+  - The narrow content bottleneck, combined with the presence of a separate global branch that already gives non-linguistic information somewhere to go, is what drives disentanglement, without any adversarial or invariance-learning objective aimed specifically at removing speaker information from the content stream.
+- id: '2605.11192'
+  published_date: '2026-05-11'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - codec
+  - VC
+  architecture: []
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  current_role: frontier_probe
+  method_family:
+  - hybrid_semantic_acoustic_voice_conversion
+  claims:
+  - claim_id: compressing_a_speech_utterance_into_a_small_set_of_learned
+    role: supports
+    claim: Compressing a speech utterance into a small set of learned, non-temporally aligned discrete slots yields positions with factor-dependent roles, so global attributes such as background noise and speaker identity concentrate in identifiable subsets of slots.
+    source: §6.2, Table 2, Figure 2, §Appendix B, Figure 5
+    evidence: Partition-based importance profiles are non-uniform across the 250 LATTE slots, with noise profiles correlating at Spearman 0.735 across white and WHAM! noise and VCTK gender reaching Gini 0.70, whereas the same scoring applied to frame-level FocalCodec tokens gives profiles tied to time rather than fixed roles.
+    confidence: high
+    relevance: medium
+  - claim_id: swapping_importance_selected_discrete_codec_tokens_between_utterances_can_transfer
+    role: supports
+    claim: Swapping importance-selected discrete codec tokens between utterances can transfer speaker identity or remove background noise without training an editing model.
+    source: §6.3, Table 3, Table 4
+    evidence: On parallel VCTK, swapping 5 speaker-important slots gives target similarity 90.0 vs. 67.8 (random) and 68.1 (least-important) at the same budget; noise-slot swaps on VoiceBank lower dWER from 16.30 to as low as 9.54 and raise DNSMOS from 3.29 to up to 3.60.
+    confidence: high
+    relevance: medium
+  - claim_id: removing_temporal_alignment_from_a_low_bitrate_codec_bottleneck_trades
+    role: complicates
+    claim: Removing temporal alignment from a low-bitrate codec bottleneck trades word-level intelligibility for global structure, even when perceptual quality and speaker similarity are preserved.
+    source: §6.1, Table 1
+    evidence: At the same 0.65 kbps as FocalCodec, LATTE LARGE has dWER 5.82 vs. 2.18 on LibriSpeech test-clean, 16.30 vs. 8.08 on VoiceBank, and 39.07 vs. 27.89 on Libri1Mix, while matching or exceeding FocalCodec on UTMOS, DNSMOS, and similarity.
+    confidence: high
+    relevance: medium
+  - claim_id: slot_level_specialization_in_unsupervised_compact_codec_bottlenecks_is_partial
+    role: complicates
+    claim: 'Slot-level specialization in unsupervised compact codec bottlenecks is partial: correlated speaker attributes stay entangled and their slot assignments do not transfer stably across datasets.'
+    source: §6.2, Table 2, §Appendix B, Figure 3
+    evidence: LibriTTS and VCTK speaker profiles correlate at only Spearman 0.308, VCTK speaker importance overlaps with accent (Jaccard@5 0.667) and gender, and cumulative-mass curves never approach a step function.
+    confidence: high
+    relevance: medium
+  limitations:
+  - The voice-conversion evaluation is parallel only (source and target read the same sentence); non-parallel conversion is untested, and two codec baselines in the same table report higher speaker similarity than the swap results, with the baseline conversion procedure not described.
+  - The LATTE components are trained on LibriTTS only, far less data than baselines such as WavTokenizer, Stable Codec, and Mimi; the authors note this may affect both reconstruction and how reliably slots specialize (§Limitations).
+  - Denoising is compared only against no-swap resynthesis, not against speech enhancement systems, and every noise swap lowers speaker similarity.
+  - Slot importance requires labelled partitions of a dataset for each factor, and speaker profiles estimated on one dataset transfer poorly to another, so the editing procedure depends on the population used to score slots.
+  caveats:
+  - Speaker similarity drops in every swapped setting (e.g.
+- id: '2606.01905'
+  published_date: '2026-05-19'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: IEEE TBME
+  task:
+  - VC
+  architecture:
+  - transformer-enc-dec
+  - GAN
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  current_role: active_evidence
+  method_family:
+  - transformer_encoder_decoder_voice_conversion
+  - gan_adversarial_voice_conversion
+  claims:
+  - claim_id: text_transcripts_used_only_during_training_can_improve_speech_only
+    role: supports
+    claim: Text transcripts used only during training can improve speech-only sequence-to-sequence voice conversion under severe source-target acoustic mismatch, without adding inference inputs or parameters.
+    source: §IV-A, Tables II–VI; §IV-B, Fig. 5
+    evidence: After training with joint speech-text fusion and transferring to a speech-only encoder, the strongest final 30.4M-parameter EL2SP model (P-HF-3) beats the two-stage synthetic-data baseline of the same size on MCD and CER across all five datasets (Patient-1 CER 18.4 vs 23.3; Patient-3 CER 27.0 vs 37.0). In the listening test, which covered the "-2" systems, P-HF-2 also gets higher naturalness MOS than that baseline on both rated patient datasets (3.54 vs 2.90, 3.34 vs 2.98).
+    confidence: high
+    relevance: high
+  - claim_id: where_auxiliary_text_is_fused_relative_to_the_speech_encoder
+    role: refines
+    claim: 'Where auxiliary text is fused relative to the speech encoder matters: early fusion that lets the encoder internalise text-aligned cues transfers better to a speech-only model than fusing at the encoder output.'
+    source: §IV-A2, Tables II–VI; §IV-B, Fig. 5
+    evidence: Within matched data and loss settings, input-level fusion generally beats middle-level fusion and hybrid fusion beats both on MCD and CER. Naturalness MOS rises from P-MF-2 (3.07) to P-IF-2 (3.43) to P-HF-2 (3.54) on Patient-1.
+    confidence: high
+    relevance: medium
+  - claim_id: in_data_starved_voice_conversion_extra_synthetic_parallel_data_contributes
+    role: complicates
+    claim: In data-starved voice conversion, extra synthetic parallel data contributes more to quality than a better training-time representation does.
+    source: §IV-A1, §IV-A2, Tables II–VI
+    evidence: Without synthetic data, the text-integrated "-1" systems usually trail Baseline 2 (speech-only plus synthetic data) on CER, for example Patient-3 CER 40.8 to 46.5 vs 37.0. Adding synthetic data ("-2") gives large gains, significant in 19 of 24 comparisons on Patient-1/2.
+    confidence: high
+    relevance: high
+  - claim_id: adding_linguistic_supervision_to_conversion_models_can_improve_intelligibility_and
+    role: complicates
+    claim: Adding linguistic supervision to conversion models can improve intelligibility and spectral fidelity while leaving pitch-contour reconstruction unchanged or slightly worse.
+    source: §IV-A2, Tables III, V, VI
+    evidence: The best-overall system leads on MCD and CER on every dataset but trails other systems on log-F0 correlation for Patient-2, Pseudo-Patient-1 and Pseudo-Patient-2. The authors report that significance is clearer for MCD and CER than for pitch metrics.
+    confidence: high
+    relevance: medium
+  limitations:
+  - Target speech is a healthy stand-in speaker for Patient-1 but the patient's own preoperative voice for Patient-2/3, so speaker identity preservation is not evaluated (no speaker-similarity metric).
+  - CER relies on a single pretrained ASR model that is not specified in detail. Pitch metrics move little, and the gains there are often not significant.
+  - The listening tests cover only the "-2" systems on two datasets. The best objective system (P-HF-3) has no subjective scores, and intelligibility MOS was not collected for the baselines.
+  - Training needs transcripts of the patient's EL recordings and a target-normal TTS model per dataset. That burden is small for read speech but matters for real clinical recording.
+  caveats:
+  - '- Pitch metrics are mixed.'
+- id: '2601.18094'
+  published_date: '2026-05-21'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - VC
+  - singing
+  architecture:
+  - autoregressive-LM
+  - flow-matching
+  - hybrid
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  - infrastructure
+  current_role: frontier_probe
+  method_family:
+  - autoregressive_token_voice_conversion
+  - flow_matching_voice_conversion
+  - hybrid_semantic_acoustic_voice_conversion
+  claims:
+  - claim_id: a_single_voice_conversion_model_can_jointly_handle_linguistic_preserving
+    role: supports
+    claim: A single voice-conversion model can jointly handle linguistic-preserving, expressive, and singing conversion scenarios without dedicated per-scenario architectures, matching or exceeding specialized scenario-specific models.
+    source: §4.2, Tables 1, 2, 4
+    evidence: OneVoice's LVC/EVC/SVC modes match or exceed dedicated baselines (SeedVC, Metis-VC for LVC; Vevo, REF-VC for EVC; SeedVC-Sing, YINGSVC for SVC) on the majority of objective and subjective metrics reported.
+    confidence: high
+    relevance: high
+  - claim_id: explicitly_separating_shared_conversion_knowledge_from_scenario_specific_expressivity_via
+    role: supports
+    claim: Explicitly separating shared conversion knowledge from scenario-specific expressivity via dedicated shared-versus-domain expert specialization in a Mixture-of-Experts layer, combined with global scenario-prior and local dynamic-context routing signals, improves conversion quality over a single undifferentiated expert pool or a single routing signal alone.
+    source: §4.3, Table 3
+    evidence: Ablating either the global routing prior or the local dynamic router independently degrades EVC/SVC prosody-consistency metrics (F0 correlation, PSIM) relative to the full dual-path routing design.
+    confidence: high
+    relevance: high
+  - claim_id: injecting_scenario_specific_prosodic_conditioning_directly_and_unregulated_into_every
+    role: complicates
+    claim: Injecting scenario-specific prosodic conditioning directly and unregulated into every layer of a language-model backbone degrades conversion quality rather than improving it, compared to an adaptively gated fusion mechanism.
+    source: §4.3, Table 3
+    evidence: Removing the gating units (unregulated per-layer prosody injection) increases CER and reduces SSIM/F0-correlation/PSIM across EVC and SVC relative to the gated-fusion design; restricting fusion to a single layer instead of every layer similarly degrades results.
+    confidence: high
+    relevance: high
+  - claim_id: a_two_stage_training_paradigm_that_first_establishes_a_shared
+    role: supports
+    claim: A two-stage training paradigm that first establishes a shared foundation on abundant speech data, then fine-tunes lightweight domain-specific (LoRA) experts on scarce scenario data with balanced per-batch sampling, can close most of the performance gap against models trained on proportionally matched, task-specific data.
+    source: §4.1 Corpus; §4.2, Table 4
+    evidence: OneVoice is pretrained on ~100,000 hours of speech but only ~400 hours of singing data (roughly 250x imbalance), yet reaches SVC quality (A-CE 6.15) exceeding specialized singing-voice-conversion baselines (YINGSVC 5.96, SeedVC-Sing 5.79) trained specifically for that task.
+    confidence: high
+    relevance: medium
+  - claim_id: asr_derived_linguistic_features_conventionally_assumed_to_discard_non_linguistic
+    role: complicates
+    claim: ASR-derived linguistic features, conventionally assumed to discard non-linguistic acoustic information because they are trained under text-based supervision, can retain enough residual signal at sufficient training scale to reproduce non-verbal vocalizations during content-preserving conversion.
+    source: §4.2, EVC Evaluation discussion
+    evidence: OneVoice's LVC mode, conditioned only on ASR-based semantic features without additional prosody conditioning, is observed to successfully convert non-verbal sounds such as laughter and coughs, which the authors note challenges the standard assumption that ASR-driven, text-loss-trained features discard such non-linguistic information.
+    confidence: high
+    relevance: medium
+  limitations: []
+  caveats:
+  - In LVC mode, it beats SeedVC and Metis-VC on Content Enjoyment (A-CE 5.11) and CER (0.88) while reaching speaker similarity (SSIM 0.729) close to SeedVC's 0.733.
+- id: '2606.17126'
+  published_date: '2026-06-19'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: IEEE TASLP
+  task:
+  - singing
+  - VC
+  architecture:
+  - diffusion
+  - GAN
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  current_role: active_evidence
+  method_family:
+  - diffusion_voice_conversion
+  - gan_adversarial_voice_conversion
+  claims:
+  - claim_id: in_singing_voice_conversion_vibrato_style_information_persists_in_the
+    role: supports
+    claim: In singing voice conversion, vibrato style information persists in the energy contour as well as in F0, so converting only the pitch contour leaves residual source style in the output.
+    source: §V.A, Table I; §V.C
+    evidence: Adding an energy style converter to the DWT pitch converter raises Vibrato-to-Straight style accuracy from 0.636 (VibE-SVC) to 0.725 and average accuracy from 0.693 to 0.736, with average nMOS 4.000 vs. 3.924; scaling only the energy extent yields a volume vibrato that still raises style accuracy.
+    confidence: high
+    relevance: high
+  - claim_id: separately_controllable_vibrato_rate_and_extent_can_be_obtained_at
+    role: supports
+    claim: Separately controllable vibrato rate and extent can be obtained at inference time by time-stretching the input to a trained high-frequency F0 predictor, without vibrato-parameter supervision.
+    source: §III.D, §V.C, Figures 7 and 8
+    evidence: Upsampling the low-frequency F0 by β before the style encoder and downsampling its output changes vibrato rate while the extent factor α is varied independently; style accuracy holds up to β = 2.0 and drops sharply beyond it, while SECS stays stable across rate settings.
+    confidence: high
+    relevance: medium
+  - claim_id: explicit_id_based_style_decoupling_in_singing_voice_conversion_improves
+    role: complicates
+    claim: Explicit, ID-based style decoupling in singing voice conversion improves style transfer accuracy but trails reference-conditioned zero-shot systems on naturalness and speaker similarity.
+    source: §V.B, Tables II and III; §V.F
+    evidence: VibE-SVC2-ZSC has the highest zero-shot pitch style accuracy (0.614 vs. 0.427 for the next best) but lower average nMOS, sMOS and SECS than NeuCoSVC2 (3.876/3.271/0.787 vs. 3.971/3.314/0.803), and the lowest nMOS and SECS on unseen glissando despite the highest F0 correlation.
+    confidence: high
+    relevance: high
+  - claim_id: pushing_explicit_f0_manipulation_to_strengthen_a_singing_style_trades
+    role: complicates
+    claim: Pushing explicit F0 manipulation to strengthen a singing style trades off against preservation of the target singer's identity.
+    source: §V.D, Table V; §V.F, Figure 8
+    evidence: Halving the source F0 to enforce vocal fry raises vocal fry accuracy from 0.778 to 0.976 but lowers SECS from 0.763 to 0.743, and increasing vibrato extent beyond about α = 3.0 reduces both SECS and style accuracy.
+    confidence: high
+    relevance: medium
+  - claim_id: octave_errors_in_f0_extraction_on_subharmonic_phonations_such_as
+    role: refines
+    claim: Octave errors in F0 extraction on subharmonic phonations such as vocal fry degrade timbre style conversion, and correcting the F0 contour before conversion mitigates this.
+    source: §V.D, Table IV; §V.E, Tables VII and VIII
+    evidence: Adding the subharmonic correction to the timbre-conditioned model raises style accuracy for straight (0.675 to 0.715), belt (0.668 to 0.722) and breathy (0.787 to 0.858) targets, and to 0.794 vs. 0.672 in speaker-preserving conversion; mode-based re-anchoring outperforms mean-based (0.771 vs. 0.730 accuracy).
+    confidence: high
+    relevance: medium
+  limitations: []
+  caveats:
+  - '- Vibrato rate scaling.'
 claim_clusters:
 - id: content_speaker_disentanglement_enables_conversion
   claim: Separating linguistic content from speaker identity is central to robust voice conversion.
@@ -9105,6 +9811,8 @@ claim_clusters:
   - '2601.19786'
   - '2603.09120'
   - '2603.22252'
+  - '2602.18104'
+  - '2602.00594'
   contradicting_papers: []
   refining_papers:
   - '2507.09070'
@@ -9126,15 +9834,16 @@ claim_clusters:
   - '2602.14686'
   - '2601.19786'
   - '2603.22252'
+  - '2602.18104'
+  - '2606.01905'
+  - '2601.18094'
   caveats:
-  - Perfect separation is neither demonstrated nor always desirable because prosody and accent carry both
-    linguistic and speaker information.
-  - Q1 strengthens data-driven, stage-wise, activation, token-layer, and adversarial separation, while
-    showing that correlated attributes and corpus conditions keep identity leakage measurable.
-  last_reviewed: '2026-11-12'
+  - Perfect separation is neither demonstrated nor always desirable because prosody and accent carry both linguistic and speaker information.
+  - Q1 strengthens data-driven, stage-wise, activation, token-layer, and adversarial separation, while showing that correlated attributes and corpus conditions keep identity leakage measurable.
+  - Q2 2026 adds 5 concept-relevant claims across 4 papers; source-target pairing, representation, language, domain, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: ssl_units_improve_content_representation
-  claim: Self-supervised speech representations provide speaker-reduced content units that improve conversion
-    intelligibility and transfer.
+  claim: Self-supervised speech representations provide speaker-reduced content units that improve conversion intelligibility and transfer.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -9166,6 +9875,7 @@ claim_clusters:
   - '2602.04683'
   - '2601.19786'
   - '2602.07803'
+  - '2601.03892'
   contradicting_papers: []
   refining_papers:
   - '2507.02176'
@@ -9180,15 +9890,14 @@ claim_clusters:
   - '2511.21045'
   - '2601.19786'
   - '2602.07803'
+  - '2606.01905'
   caveats:
-  - SSL layers retain different amounts of pitch, style, and identity, so the choice of layer and discretization
-    remains consequential.
-  - Q1 factorized audio tokens and ASR features support modular conversion, but ASR supervision can remove
-    accent information and melody-conditioned singing remains sensitive to lyric edits.
-  last_reviewed: '2026-11-12'
+  - SSL layers retain different amounts of pitch, style, and identity, so the choice of layer and discretization remains consequential.
+  - Q1 factorized audio tokens and ASR features support modular conversion, but ASR supervision can remove accent information and melody-conditioned singing remains sensitive to lyric edits.
+  - Q2 2026 adds 2 concept-relevant claims across 2 papers; source-target pairing, representation, language, domain, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: speaker_similarity_intelligibility_tradeoff
-  claim: Voice conversion systems face a persistent trade-off between target-speaker similarity and linguistic
-    intelligibility.
+  claim: Voice conversion systems face a persistent trade-off between target-speaker similarity and linguistic intelligibility.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -9266,14 +9975,11 @@ claim_clusters:
   - '2603.17231'
   - '2603.22252'
   caveats:
-  - Reported trade-offs are sensitive to speaker-verification models, ASR models, languages, and reference
-    conditions.
-  - Q1 reproduces the trade-off across selective editing, anonymization, emotion and accent control, singing
-    conversion, whisper synthesis, neuron interventions, and cross-corpus style transfer.
+  - Reported trade-offs are sensitive to speaker-verification models, ASR models, languages, and reference conditions.
+  - Q1 reproduces the trade-off across selective editing, anonymization, emotion and accent control, singing conversion, whisper synthesis, neuron interventions, and cross-corpus style transfer.
   last_reviewed: '2026-11-12'
 - id: reference_conditioning_controls_zero_shot_fidelity
-  claim: The amount and representation of target-speaker reference audio strongly controls zero-shot conversion
-    fidelity.
+  claim: The amount and representation of target-speaker reference audio strongly controls zero-shot conversion fidelity.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -9301,6 +10007,8 @@ claim_clusters:
   - '2601.12480'
   - '2603.05977'
   - '2602.07803'
+  - '2604.12456'
+  - '2605.12310'
   contradicting_papers: []
   refining_papers:
   - 2025.naacl-short.65
@@ -9315,9 +10023,9 @@ claim_clusters:
   - '2603.05977'
   caveats:
   - Reference duration and recording conditions vary substantially across studies, limiting direct comparison.
-  - Q1 extends reference control to joint audio-video cloning, selective editing, activation steering,
-    and singing, but target style and speaker identity remain coupled.
-  last_reviewed: '2026-11-12'
+  - Q1 extends reference control to joint audio-video cloning, selective editing, activation steering, and singing, but target style and speaker identity remain coupled.
+  - Q2 2026 adds 2 concept-relevant claims across 2 papers; source-target pairing, representation, language, domain, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: zero_shot_any_to_any_conversion_is_feasible
   claim: Zero-shot and any-to-any conversion can generalize to unseen speakers without per-speaker retraining.
   status: strongly_supported
@@ -9361,6 +10069,7 @@ claim_clusters:
   - '2603.09120'
   - '2602.07803'
   - '2603.22252'
+  - '2604.12456'
   contradicting_papers: []
   refining_papers:
   - '2411.09943'
@@ -9372,14 +10081,12 @@ claim_clusters:
   - 2025.findings-emnlp.1077
   - '2511.07135'
   caveats:
-  - Unseen-speaker success often degrades for accents, expressive styles, atypical speech, and out-of-domain
-    channels.
-  - Q1 expands zero-shot transfer across anonymization, emotion, accent, singing, and cross-speaker style,
-    while unseen-speaker and cross-corpus behavior remains uneven.
-  last_reviewed: '2026-11-12'
+  - Unseen-speaker success often degrades for accents, expressive styles, atypical speech, and out-of-domain channels.
+  - Q1 expands zero-shot transfer across anonymization, emotion, accent, singing, and cross-speaker style, while unseen-speaker and cross-corpus behavior remains uneven.
+  - Q2 2026 adds 1 concept-relevant claims across 1 papers; source-target pairing, representation, language, domain, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: prosody_timbre_factorization_improves_control
-  claim: Factoring prosody, style, pitch, and timbre enables more controllable conversion than a single
-    speaker bottleneck.
+  claim: Factoring prosody, style, pitch, and timbre enables more controllable conversion than a single speaker bottleneck.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -9437,6 +10144,7 @@ claim_clusters:
   - '2603.14853'
   - '2603.17231'
   - '2603.22252'
+  - '2601.18094'
   contradicting_papers: []
   refining_papers:
   - 2025.naacl-short.65
@@ -9463,14 +10171,15 @@ claim_clusters:
   - '2601.19786'
   - '2603.09120'
   - '2603.22252'
+  - 2026.dialres-1.18
+  - '2601.18094'
   caveats:
   - Fine-grained factorization can reduce naturalness when the factors interact or are estimated unreliably.
-  - Q1 explicitly separates pitch, creak, accent, emotion, melody, register, and timbre, but stronger
-    or decorrelated control can weaken identity, intelligibility, or attribute sensitivity.
-  last_reviewed: '2026-11-12'
+  - Q1 explicitly separates pitch, creak, accent, emotion, melody, register, and timbre, but stronger or decorrelated control can weaken identity, intelligibility, or attribute sensitivity.
+  - Q2 2026 adds 3 concept-relevant claims across 2 papers; source-target pairing, representation, language, domain, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: flow_matching_improves_parallel_conversion
-  claim: Flow matching enables high-quality voice conversion with fewer sequential generation steps than
-    diffusion or autoregressive alternatives.
+  claim: Flow matching enables high-quality voice conversion with fewer sequential generation steps than diffusion or autoregressive alternatives.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -9500,6 +10209,7 @@ claim_clusters:
   - '2603.09120'
   - '2602.07803'
   - '2603.14853'
+  - '2602.18104'
   contradicting_papers: []
   refining_papers:
   - '2509.08379'
@@ -9507,11 +10217,12 @@ claim_clusters:
   - '2510.21685'
   - '2512.04793'
   - '2603.09120'
+  - '2602.18104'
   caveats:
   - Speed comparisons depend on solver steps, hardware, decoder implementation, and latent dimensionality.
-  - Q1 adds multimodal cloning, factorized audio tokens, pitch–creak control, emotion prefixes, singing,
-    and pitch-free whisper generation; matched latency comparisons remain absent.
-  last_reviewed: '2026-11-12'
+  - Q1 adds multimodal cloning, factorized audio tokens, pitch–creak control, emotion prefixes, singing, and pitch-free whisper generation; matched latency comparisons remain absent.
+  - Q2 2026 adds 2 concept-relevant claims across 1 papers; source-target pairing, representation, language, domain, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: diffusion_supports_flexible_voice_conversion
   claim: Diffusion models support high-fidelity voice conversion under speaker, pitch, and style conditioning.
   status: strongly_supported
@@ -9541,14 +10252,11 @@ claim_clusters:
   - '2510.10785'
   - '2512.12129'
   caveats:
-  - Iterative sampling remains a latency constraint and evaluations often use different baselines or step
-    budgets.
-  - Q1 low-resource anonymization uses diffusion-backed conversion but exposes language-identity leakage
-    and severe transfer-quality losses in unseen languages.
+  - Iterative sampling remains a latency constraint and evaluations often use different baselines or step budgets.
+  - Q1 low-resource anonymization uses diffusion-backed conversion but exposes language-identity leakage and severe transfer-quality losses in unseen languages.
   last_reviewed: '2026-11-12'
 - id: adversarial_training_reduces_identity_leakage
-  claim: Adversarial objectives can suppress source-speaker leakage and improve perceptual conversion
-    quality.
+  claim: Adversarial objectives can suppress source-speaker leakage and improve perceptual conversion quality.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -9576,15 +10284,14 @@ claim_clusters:
   - '2507.04817'
   - interspeech-2025-1763
   - '2510.12964'
+  - '2601.03892'
   caveats:
-  - Adversarial training may destabilize optimization and does not guarantee preservation of linguistic
-    content.
-  - Q1 direct adversarial constraints between speaker and emotion embeddings reduce leakage more effectively
-    than label-based constraints, with architecture compatibility remaining important.
-  last_reviewed: '2026-11-12'
+  - Adversarial training may destabilize optimization and does not guarantee preservation of linguistic content.
+  - Q1 direct adversarial constraints between speaker and emotion embeddings reduce leakage more effectively than label-based constraints, with architecture compatibility remaining important.
+  - Q2 2026 adds 1 concept-relevant claims across 1 papers; source-target pairing, representation, language, domain, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: codec_and_discrete_tokens_enable_modular_vc
-  claim: Codec and discrete speech tokens provide modular interfaces for content-preserving conversion
-    and waveform resynthesis.
+  claim: Codec and discrete speech tokens provide modular interfaces for content-preserving conversion and waveform resynthesis.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -9615,6 +10322,9 @@ claim_clusters:
   - '2601.13948'
   - '2602.04683'
   - '2601.19786'
+  - iclr-2026-Tf4Lfw85lS
+  - '2601.19781'
+  - '2602.00594'
   contradicting_papers: []
   refining_papers:
   - interspeech-2025-1106
@@ -9626,15 +10336,16 @@ claim_clusters:
   - '2512.13251'
   - '2601.23174'
   - '2601.19786'
+  - '2601.19781'
+  - '2602.00594'
+  - '2605.11192'
   caveats:
-  - Quantization can discard pitch, timing, and identity cues or leak them into nominally content-only
-    tokens.
-  - Q1 adds selective codec editing, character-aligned tokens, streaming anonymization, factorized audio
-    streams, and measured layer selection for accent control.
-  last_reviewed: '2026-11-12'
+  - Quantization can discard pitch, timing, and identity cues or leak them into nominally content-only tokens.
+  - Q1 adds selective codec editing, character-aligned tokens, streaming anonymization, factorized audio streams, and measured layer selection for accent control.
+  - Q2 2026 adds 8 concept-relevant claims across 4 papers; source-target pairing, representation, language, domain, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: cross_lingual_conversion_requires_accent_control
-  claim: Cross-lingual voice conversion requires separating speaker identity from language and accent
-    while preserving intelligibility.
+  claim: Cross-lingual voice conversion requires separating speaker identity from language and accent while preserving intelligibility.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -9655,6 +10366,7 @@ claim_clusters:
   - '2603.05977'
   - '2601.19786'
   - '2602.07803'
+  - 2026.dialres-1.18
   contradicting_papers: []
   refining_papers:
   - '2409.09098'
@@ -9664,14 +10376,12 @@ claim_clusters:
   - 2026.eacl-short.16
   - '2601.19786'
   caveats:
-  - Evidence is concentrated in a limited set of high-resource languages and accent labels can conflate
-    speaker and geography.
-  - Q1 confirms that explicit language identity, accent-aware token selection, correlated-attribute steering,
-    and language-independent timbre paths matter; balanced multilingual coverage is still missing.
-  last_reviewed: '2026-11-12'
+  - Evidence is concentrated in a limited set of high-resource languages and accent labels can conflate speaker and geography.
+  - Q1 confirms that explicit language identity, accent-aware token selection, correlated-attribute steering, and language-independent timbre paths matter; balanced multilingual coverage is still missing.
+  - Q2 2026 adds 1 concept-relevant claims across 1 papers; source-target pairing, representation, language, domain, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: nonparallel_training_reduces_data_requirements
-  claim: Non-parallel and unpaired training make voice conversion feasible without matched source–target
-    utterances.
+  claim: Non-parallel and unpaired training make voice conversion feasible without matched source–target utterances.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -9682,12 +10392,10 @@ claim_clusters:
   refining_papers:
   - '2510.12964'
   caveats:
-  - Non-parallel training reduces alignment requirements but can remain speaker-pair-specific or difficult
-    to evaluate without matched references.
+  - Non-parallel training reduces alignment requirements but can remain speaker-pair-specific or difficult to evaluate without matched references.
   last_reviewed: '2026-09-26'
 - id: robust_conversion_requires_domain_invariance
-  claim: Robust voice conversion requires content and speaker representations that tolerate noise, channel,
-    and domain mismatch.
+  claim: Robust voice conversion requires content and speaker representations that tolerate noise, channel, and domain mismatch.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -9721,6 +10429,8 @@ claim_clusters:
   - 2026.eacl-short.16
   - '2603.05977'
   - '2603.22252'
+  - '2605.11192'
+  - '2606.01905'
   contradicting_papers: []
   refining_papers:
   - 2025.acl-long.87
@@ -9734,14 +10444,14 @@ claim_clusters:
   - '2512.06304'
   - '2602.00443'
   - '2603.22252'
+  - '2601.03892'
   caveats:
   - Robustness improvements on simulated corruption may not transfer to spontaneous or pathological speech.
-  - Q1 robustness benchmarks, adaptive attacks, unseen-language transfer, and cross-corpus style tests
-    show that clean in-domain conversion does not predict deployment behavior.
-  last_reviewed: '2026-11-12'
+  - Q1 robustness benchmarks, adaptive attacks, unseen-language transfer, and cross-corpus style tests show that clean in-domain conversion does not predict deployment behavior.
+  - Q2 2026 adds 4 concept-relevant claims across 3 papers; source-target pairing, representation, language, domain, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: singing_conversion_requires_pitch_preservation
-  claim: Singing voice conversion requires explicit pitch handling to preserve melody while transferring
-    singer identity.
+  claim: Singing voice conversion requires explicit pitch handling to preserve melody while transferring singer identity.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -9758,6 +10468,9 @@ claim_clusters:
   - '2511.21045'
   - '2512.04793'
   - '2602.07803'
+  - '2605.12310'
+  - '2601.18094'
+  - '2606.17126'
   contradicting_papers: []
   refining_papers:
   - interspeech-2025-0305
@@ -9769,15 +10482,15 @@ claim_clusters:
   - '2511.21045'
   - '2512.04793'
   - '2602.07803'
+  - '2605.12310'
+  - '2606.17126'
   caveats:
-  - Speech-derived content and speaker encoders may not cover sustained phonation, wide pitch ranges,
-    and vocal techniques.
-  - Q1 shows complementary score and melody paths, with annotation-free ASR conditioning trading some
-    intelligibility for flexibility.
-  last_reviewed: '2026-11-12'
+  - Speech-derived content and speaker encoders may not cover sustained phonation, wide pitch ranges, and vocal techniques.
+  - Q1 shows complementary score and melody paths, with annotation-free ASR conditioning trading some intelligibility for flexibility.
+  - Q2 2026 adds 10 concept-relevant claims across 3 papers; source-target pairing, representation, language, domain, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: privacy_conversion_trades_utility_for_unlinkability
-  claim: Speaker anonymization and privacy-oriented conversion trade identity unlinkability against intelligibility
-    and naturalness.
+  claim: Speaker anonymization and privacy-oriented conversion trade identity unlinkability against intelligibility and naturalness.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -9792,15 +10505,14 @@ claim_clusters:
   - '2511.06246'
   - '2602.00443'
   - '2601.13948'
+  - iclr-2026-Tf4Lfw85lS
   caveats:
-  - Privacy depends on attacker strength and embedding-space diversity; deterministic uniqueness does
-    not guarantee indefinite acoustic separation at scale.
-  - Q1 adaptive-attacker and low-resource cross-lingual studies confirm that privacy conclusions vary
-    with attacker strength, language, and quality metric.
-  last_reviewed: '2026-11-12'
+  - Privacy depends on attacker strength and embedding-space diversity; deterministic uniqueness does not guarantee indefinite acoustic separation at scale.
+  - Q1 adaptive-attacker and low-resource cross-lingual studies confirm that privacy conclusions vary with attacker strength, language, and quality metric.
+  - Q2 2026 adds 2 concept-relevant claims across 1 papers; source-target pairing, representation, language, domain, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: automatic_metrics_do_not_fully_capture_vc_quality
-  claim: Automatic intelligibility, signal, and speaker metrics do not fully capture listener-perceived
-    voice-conversion quality.
+  claim: Automatic intelligibility, signal, and speaker metrics do not fully capture listener-perceived voice-conversion quality.
   status: contested
   confidence: medium
   supporting_papers:
@@ -9875,17 +10587,15 @@ claim_clusters:
   - 2026.eacl-short.16
   - '2601.19786'
   - '2603.14853'
+  - 2026.dialres-1.18
   caveats:
-  - Metrics measure different properties; WER can remain useful for intelligibility even when it is insufficient
-    as a global quality measure.
-  - The late PACC study strengthens the protocol warning but is weak evidence because its baseline, data,
-    conversion mechanism, and score scales are underspecified.
-  - Q1 shows disagreement across speaker, accent, whisper, privacy, and self-consistency metrics; the
-    evidence broadens the concern but does not yet provide one listener-calibrated shared benchmark.
-  last_reviewed: '2026-11-12'
+  - Metrics measure different properties; WER can remain useful for intelligibility even when it is insufficient as a global quality measure.
+  - The late PACC study strengthens the protocol warning but is weak evidence because its baseline, data, conversion mechanism, and score scales are underspecified.
+  - Q1 shows disagreement across speaker, accent, whisper, privacy, and self-consistency metrics; the evidence broadens the concern but does not yet provide one listener-calibrated shared benchmark.
+  - Q2 2026 adds 1 concept-relevant claims across 1 papers; source-target pairing, representation, language, domain, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: data_diversity_drives_unseen_speaker_generalization
-  claim: Training-speaker and acoustic diversity is a major determinant of unseen-speaker voice-conversion
-    generalization.
+  claim: Training-speaker and acoustic diversity is a major determinant of unseen-speaker voice-conversion generalization.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -9904,6 +10614,7 @@ claim_clusters:
   - neurips-2025-RTjr4DnS79
   - '2602.14686'
   - '2603.22252'
+  - '2601.18094'
   contradicting_papers: []
   refining_papers:
   - '2509.24570'
@@ -9914,12 +10625,11 @@ claim_clusters:
   - '2603.22252'
   caveats:
   - Scale effects are frequently confounded with model capacity, pretraining, and data quality.
-  - Q1 targeted decorrelation and cross-corpus transfer evidence show that attribute balance and recording
-    diversity matter as much as speaker count.
-  last_reviewed: '2026-11-12'
+  - Q1 targeted decorrelation and cross-corpus transfer evidence show that attribute balance and recording diversity matter as much as speaker count.
+  - Q2 2026 adds 1 concept-relevant claims across 1 papers; source-target pairing, representation, language, domain, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: generated_speaker_embeddings_enable_reference_free_conversion
-  claim: Learned speaker-embedding generators and multimodal adapters can condition voice conversion on
-    novel identities without target-reference speech.
+  claim: Learned speaker-embedding generators and multimodal adapters can condition voice conversion on novel identities without target-reference speech.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -9929,12 +10639,10 @@ claim_clusters:
   contradicting_papers: []
   refining_papers: []
   caveats:
-  - Generated identities remain bounded by the training embedding space, while face and text descriptions
-    provide coarser control than reference audio.
+  - Generated identities remain bounded by the training embedding space, while face and text descriptions provide coarser control than reference audio.
   last_reviewed: '2026-09-26'
 - id: synthetic_parallel_data_can_supervise_voice_conversion
-  claim: Synthetic aligned or converted speech pairs can supervise efficient voice conversion when natural
-    parallel source-target data is unavailable.
+  claim: Synthetic aligned or converted speech pairs can supervise efficient voice conversion when natural parallel source-target data is unavailable.
   status: emerging
   confidence: medium
   supporting_papers:
@@ -9947,15 +10655,15 @@ claim_clusters:
   - '2510.09061'
   - '2510.09245'
   - '2603.22252'
+  - '2604.12456'
+  - '2606.01905'
   caveats:
-  - Teacher artifacts and limited synthetic speaker coverage can transfer into the student, and unseen-speaker
-    performance may still require real-data adaptation.
-  - Q1 synthetic whisper data and post-hoc self-augmentation improve downstream quality, while direct
-    synthetic targets or noisy real recordings can be worse.
-  last_reviewed: '2026-11-12'
+  - Teacher artifacts and limited synthetic speaker coverage can transfer into the student, and unseen-speaker performance may still require real-data adaptation.
+  - Q1 synthetic whisper data and post-hoc self-augmentation improve downstream quality, while direct synthetic targets or noisy real recordings can be worse.
+  - Q2 2026 adds 2 concept-relevant claims across 2 papers; source-target pairing, representation, language, domain, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: correlated_attributes_limit_independent_voice_control
-  claim: Correlations among speaker identity, accent, pitch, voice quality, and emotion limit independent
-    voice conversion unless data or representations explicitly separate them.
+  claim: Correlations among speaker identity, accent, pitch, voice quality, and emotion limit independent voice conversion unless data or representations explicitly separate them.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -9966,19 +10674,32 @@ claim_clusters:
   - '2603.09120'
   - '2603.22252'
   contradicting_papers: []
-  refining_papers: []
+  refining_papers:
+  - '2601.19781'
+  - '2605.11192'
   caveats:
-  - The remedies—mismatched pairs, data decorrelation, correlated-attribute perturbation, stage separation,
-    and adversarial embedding constraints—are evaluated on different attributes and backbones.
-  - Stronger independence can weaken attribute sensitivity, speaker similarity, intelligibility, or naturalness,
-    so complete invariance is not always desirable.
-  last_reviewed: '2026-11-12'
+  - The remedies—mismatched pairs, data decorrelation, correlated-attribute perturbation, stage separation, and adversarial embedding constraints—are evaluated on different attributes and backbones.
+  - Stronger independence can weaken attribute sensitivity, speaker similarity, intelligibility, or naturalness, so complete invariance is not always desirable.
+  - Q2 2026 adds 2 concept-relevant claims across 2 papers; source-target pairing, representation, language, domain, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
+- id: streaming_voice_conversion_requires_causal_context_management
+  claim: Streaming voice conversion requires explicit causal-context management to balance latency, quality, and robustness.
+  status: emerging
+  confidence: medium
+  supporting_papers:
+  - iclr-2026-Tf4Lfw85lS
+  - '2601.03892'
+  contradicting_papers: []
+  refining_papers:
+  - '2604.12456'
+  caveats:
+  - Q2 2026 provides direct evidence from codec-latent, causal-attention, and lightweight GAN systems, but matched latency-quality evaluation across architectures is still limited.
+  - Q2 2026 adds 5 concept-relevant claims across 3 papers; source-target pairing, representation, language, domain, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 method_families:
 - id: gan_adversarial_voice_conversion
   name: GAN and adversarial voice conversion
-  summary: Adversarial encoders and waveform decoders learn speaker transfer while discriminators enforce
-    realism or suppress source identity. Q1 adds character-aligned token resynthesis, low-resource cross-lingual
-    anonymization, accent-token evaluation, and specialized whisper generation.
+  summary: Adversarial encoders and waveform decoders learn speaker transfer while discriminators enforce realism or suppress source identity. Q1 adds character-aligned token resynthesis, low-resource cross-lingual anonymization, accent-token evaluation, and specialized whisper generation.
   papers:
   - '2605.18001'
   - '2104.00355'
@@ -10019,13 +10740,18 @@ method_families:
   - 2026.eacl-short.16
   - '2601.19786'
   - '2603.14853'
+  - iclr-2026-Tf4Lfw85lS
+  - '2601.03892'
+  - '2601.19781'
+  - '2605.12310'
+  - '2602.00594'
+  - '2606.01905'
+  - '2606.17126'
   open_questions:
   - How can adversarial VC remain stable under large prosodic, accent, or domain shifts?
 - id: vae_latent_voice_conversion
   name: VAE latent voice conversion
-  summary: VAE-derived systems factor speech into latent content, speaker, and style variables for reconstruction
-    and conversion. Q1 adds attribute-conditioned latent manipulation with targeted training-data decorrelation
-    for identity-preserving creak control.
+  summary: VAE-derived systems factor speech into latent content, speaker, and style variables for reconstruction and conversion. Q1 adds attribute-conditioned latent manipulation with targeted training-data decorrelation for identity-preserving creak control.
   papers:
   - '2104.00355'
   - '2312.01479'
@@ -10052,14 +10778,12 @@ method_families:
   - neurips-2025-7Z3wQSu3mH
   - '2512.12129'
   - '2602.14686'
+  - '2602.00594'
   open_questions:
-  - Which latent constraints separate speaker identity without over-smoothing linguistic and prosodic
-    detail?
+  - Which latent constraints separate speaker identity without over-smoothing linguistic and prosodic detail?
 - id: autoregressive_token_voice_conversion
   name: Autoregressive token voice conversion
-  summary: Autoregressive models cast conversion or resynthesis as conditional prediction over discrete
-    speech or codec tokens. Q1 adds selective codec editing, streaming anonymization, factorized audio
-    tokens, accent steering, emotion prefixes, and neuron-level control.
+  summary: Autoregressive models cast conversion or resynthesis as conditional prediction over discrete speech or codec tokens. Q1 adds selective codec editing, streaming anonymization, factorized audio tokens, accent steering, emotion prefixes, and neuron-level control.
   papers:
   - '2310.00704'
   - '2406.02430'
@@ -10087,13 +10811,12 @@ method_families:
   - '2603.05977'
   - '2603.09120'
   - '2603.17231'
+  - '2601.18094'
   open_questions:
   - Can autoregressive token VC avoid long-form errors and latency without losing in-context speaker fidelity?
 - id: flow_matching_voice_conversion
   name: Flow-matching voice conversion
-  summary: Flow-matching systems transform continuous acoustic or latent representations with parallel
-    generation and low-step inference. Q1 adds multimodal cloning, factorized token rendering, pitch–creak
-    decorrelation, emotion control, singing conversion, and pitch-free whisper synthesis.
+  summary: Flow-matching systems transform continuous acoustic or latent representations with parallel generation and low-step inference. Q1 adds multimodal cloning, factorized token rendering, pitch–creak decorrelation, emotion control, singing conversion, and pitch-free whisper synthesis.
   papers:
   - '2412.04724'
   - '2502.07243'
@@ -10127,13 +10850,14 @@ method_families:
   - '2603.09120'
   - '2602.07803'
   - '2603.14853'
+  - '2602.18104'
+  - '2605.12310'
+  - '2601.18094'
   open_questions:
   - Do flow-matching speed and quality gains persist under matched data, decoder, and reference conditions?
 - id: diffusion_voice_conversion
   name: Diffusion voice conversion
-  summary: Diffusion models denoise acoustic or compressed latents under content, pitch, style, and target-speaker
-    conditioning. Q1 adds low-resource cross-lingual anonymization and exposes language-identity leakage
-    under unseen-language transfer.
+  summary: Diffusion models denoise acoustic or compressed latents under content, pitch, style, and target-speaker conditioning. Q1 adds low-resource cross-lingual anonymization and exposes language-identity leakage under unseen-language transfer.
   papers:
   - '2403.03100'
   - '2406.02430'
@@ -10158,13 +10882,12 @@ method_families:
   - neurips-2025-RTjr4DnS79
   - '2512.12129'
   - 2026.eacl-short.16
+  - '2606.17126'
   open_questions:
   - How few denoising steps can preserve identity, pitch, and naturalness for real-time conversion?
 - id: hybrid_semantic_acoustic_voice_conversion
   name: Hybrid semantic–acoustic voice conversion
-  summary: Hybrid systems combine semantic content encoders with acoustic, prosodic, or speaker pathways
-    to control what is preserved and replaced. Q1 broadens hybrid systems with selective editing, streaming
-    anonymization, factorized tokens, emotion prefixes, whisper generation, and cross-speaker self-augmentation.
+  summary: Hybrid systems combine semantic content encoders with acoustic, prosodic, or speaker pathways to control what is preserved and replaced. Q1 broadens hybrid systems with selective editing, streaming anonymization, factorized tokens, emotion prefixes, whisper generation, and cross-speaker self-augmentation.
   papers:
   - '2310.00704'
   - '2403.03100'
@@ -10200,13 +10923,18 @@ method_families:
   - '2603.09120'
   - '2603.14853'
   - '2603.22252'
+  - '2604.12456'
+  - iclr-2026-Tf4Lfw85lS
+  - '2601.19781'
+  - '2605.12310'
+  - '2602.00594'
+  - '2605.11192'
+  - '2601.18094'
   open_questions:
   - Where should semantic, speaker, and prosodic information be separated to minimize leakage?
 - id: transformer_encoder_decoder_voice_conversion
   name: Transformer encoder–decoder voice conversion
-  summary: Transformer encoder–decoder models convert contextual content representations under explicit
-    target-speaker and style conditioning. Q1 adds explicit language-identity conditioning for low-resource
-    cross-lingual anonymization.
+  summary: Transformer encoder–decoder models convert contextual content representations under explicit target-speaker and style conditioning. Q1 adds explicit language-identity conditioning for low-resource cross-lingual anonymization.
   papers:
   - '2411.09943'
   - '2409.09098'
@@ -10222,15 +10950,16 @@ method_families:
   - '2511.10112'
   - '2511.21045'
   - 2026.eacl-short.16
+  - '2604.12456'
+  - '2602.00594'
+  - '2606.01905'
   open_questions:
-  - Do contextual encoders improve unseen-speaker transfer after controlling for pretraining scale and
-    reference duration?
+  - Do contextual encoders improve unseen-speaker transfer after controlling for pretraining scale and reference duration?
 reassessment_queue:
 - id: speaker_similarity_intelligibility_tradeoff
   type: claim_status
   reason: The apparent trade-off depends on the speaker and ASR evaluators.
-  trigger: Matched human and automatic evaluations show the trade-off under controlled reference and language
-    conditions.
+  trigger: Matched human and automatic evaluations show the trade-off under controlled reference and language conditions.
   due: 2026-10
   current_assessment: strongly_supported
   watch_for:
@@ -10248,8 +10977,7 @@ reassessment_queue:
 - id: hybrid_semantic_acoustic_voice_conversion
   type: method_family
   reason: The family groups several different placements of semantic, speaker, and acoustic pathways.
-  trigger: Enough matched systems exist to split parallel streams, layer-wise factorization, and semantic-token
-    conditioning.
+  trigger: Enough matched systems exist to split parallel streams, layer-wise factorization, and semantic-token conditioning.
   due: 2026-10
   current_assessment: active_evidence
   watch_for:
@@ -10258,8 +10986,7 @@ reassessment_queue:
 - id: cross_lingual_conversion_requires_accent_control
   type: claim_status
   reason: Language and accent coverage remains narrow and speaker-confounded.
-  trigger: Independent multilingual studies evaluate unseen speakers and accents with balanced language
-    coverage.
+  trigger: Independent multilingual studies evaluate unseen speakers and accents with balanced language coverage.
   due: 2026-10
   current_assessment: strongly_supported
   watch_for:
@@ -10275,45 +11002,28 @@ reassessment_queue:
   - Adaptive speaker-recognition attacks
   - Cross-domain anonymization tests
 open_questions:
-- What representation best removes source identity while preserving linguistic content, prosody, accent,
-  and non-verbal vocal events?
-- How should zero-shot VC evaluations control target-reference duration, recording channel, and speaker
-  familiarity?
-- Can one conversion model generalize across speech, singing, whispered speech, atypical speech, accents,
-  and cross-lingual conditions?
-- Which automatic metrics jointly predict intelligibility, target identity, naturalness, style fidelity,
-  and privacy?
-- When do flow-matching or diffusion backends outperform simpler feed-forward or adversarial converters
-  under matched compute?
-- How can privacy-oriented conversion state guarantees against adaptive speaker-recognition attacks without
-  obscuring utility losses?
-- Can generated-speaker embeddings remain diverse, controllable, and unlinkable at million-identity scale
-  without target-reference speech?
-- How should one conversion model jointly handle environmental noise, whispered input, source-separation
-  artifacts, and atypical phonation rather than optimizing one domain shift at a time?
-- How should conversion systems distinguish harmful spurious attribute correlation from speaker-specific
-  expressive traits that listeners expect to remain coupled?
-- Which shared listener-calibrated benchmark can compare identity, accent, intelligibility, privacy, style,
-  and robustness across conversion families and languages?
+- What representation best removes source identity while preserving linguistic content, prosody, accent, and non-verbal vocal events?
+- How should zero-shot VC evaluations control target-reference duration, recording channel, and speaker familiarity?
+- Can one conversion model generalize across speech, singing, whispered speech, atypical speech, accents, and cross-lingual conditions?
+- Which automatic metrics jointly predict intelligibility, target identity, naturalness, style fidelity, and privacy?
+- When do flow-matching or diffusion backends outperform simpler feed-forward or adversarial converters under matched compute?
+- How can privacy-oriented conversion state guarantees against adaptive speaker-recognition attacks without obscuring utility losses?
+- Can generated-speaker embeddings remain diverse, controllable, and unlinkable at million-identity scale without target-reference speech?
+- How should one conversion model jointly handle environmental noise, whispered input, source-separation artifacts, and atypical phonation rather than optimizing one domain shift at a time?
+- How should conversion systems distinguish harmful spurious attribute correlation from speaker-specific expressive traits that listeners expect to remain coupled?
+- Which shared listener-calibrated benchmark can compare identity, accent, intelligibility, privacy, style, and robustness across conversion families and languages?
+- Which matched protocol can measure source-content preservation, target identity, accent, prosody, privacy, and naturalness without letting one automatic proxy dominate the conclusion?
+- How well do streaming, one-step, token-editing, and multi-scenario conversion methods retain their advantages across unseen languages, noisy domains, disordered speech, and singing?
 trend_notes:
 - Voice conversion has shifted from paired speaker-specific mappings toward zero-shot any-to-any systems.
-- Self-supervised and codec representations increasingly replace hand-designed acoustic bottlenecks for
-  content extraction.
-- Flow-matching and diffusion became prominent conversion backends in 2024–2025, especially for zero-shot
-  and singing settings.
-- Recent systems increasingly factor timbre, prosody, emotion, accent, and linguistic content rather than
-  treating speaker identity as one embedding.
-- Evaluation is broadening from MOS and speaker similarity toward intelligibility, accent fidelity, robustness,
-  privacy, and downstream-task behavior.
-- Q4 2025 systems increasingly use synthetic aligned or teacher-converted speech to train lighter, streaming,
-  or more directly supervised converters.
-- Reference-free speaker generation is emerging through learned embedding distributions and multimodal
-  adapters, although real reference audio still carries richer identity information.
-- Singing voice conversion is shifting toward explicit real-world robustness, pitch-aware timbre conditioning,
-  and reinforcement post-training rather than clean-vocal conversion alone.
-- Q1 2026 treats attribute correlation in data and representations as a primary conversion failure mode,
-  addressed through decorrelation, perturbation, stage separation, and adversarial constraints.
-- Q1 expands training-free internal interventions from accent directions to emotion-relevant neurons,
-  while showing non-uniform transfer across speakers and backbones.
-- Q1 robustness evidence moves voice conversion beyond clean speech toward adaptive privacy attacks, low-resource
-  languages, whisper, singing, multimodal output, and cross-corpus style transfer.
+- Self-supervised and codec representations increasingly replace hand-designed acoustic bottlenecks for content extraction.
+- Flow-matching and diffusion became prominent conversion backends in 2024–2025, especially for zero-shot and singing settings.
+- Recent systems increasingly factor timbre, prosody, emotion, accent, and linguistic content rather than treating speaker identity as one embedding.
+- Evaluation is broadening from MOS and speaker similarity toward intelligibility, accent fidelity, robustness, privacy, and downstream-task behavior.
+- Q4 2025 systems increasingly use synthetic aligned or teacher-converted speech to train lighter, streaming, or more directly supervised converters.
+- Reference-free speaker generation is emerging through learned embedding distributions and multimodal adapters, although real reference audio still carries richer identity information.
+- Singing voice conversion is shifting toward explicit real-world robustness, pitch-aware timbre conditioning, and reinforcement post-training rather than clean-vocal conversion alone.
+- Q1 2026 treats attribute correlation in data and representations as a primary conversion failure mode, addressed through decorrelation, perturbation, stage separation, and adversarial constraints.
+- Q1 expands training-free internal interventions from accent directions to emotion-relevant neurons, while showing non-uniform transfer across speakers and backbones.
+- Q1 robustness evidence moves voice conversion beyond clean speech toward adaptive privacy attacks, low-resource languages, whisper, singing, multimodal output, and cross-corpus style transfer.
+- Q2 2026 voice conversion expands one-step codec-latent conversion, low-latency anonymization, factorized speech tokens, mean-flow training, token-slot editing, and unified speech-singing conversion. Synthetic parallel supervision now has enough independent support for a strong claim, while identity, intelligibility, accent, privacy, and prosody remain tightly coupled evaluation axes.

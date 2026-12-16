@@ -1,6 +1,6 @@
 concept: speaker-adaptation
-last_updated: '2026-11-13'
-paper_count: 111
+last_updated: '2026-12-01'
+paper_count: 116
 papers:
 - id: '1609.03499'
   published_date: "2016-09-12"
@@ -7604,10 +7604,284 @@ papers:
   - 'Duration prediction at inference relies on external heuristics rather than a jointly learned component: a character-count ratio estimate (derived from Whisper-large-v3 transcriptions) for speech prompts, and CapSpeech''s separately pretrained duration predictor for text prompts, so CAST-TTS''s own contribution does not extend to duration modeling. The shared timbre embedding space is bounded by two frozen upstream encoders (a WavLM-based ECAPA-TDNN speaker encoder and a Flan-T5 text encoder), so the quality of the alignment is partly inherited from encoders CAST-TTS does not train. Subjective evaluation is conducted with 10 raters scoring 10 random samples per test set, a comparatively small listening-test scale that may limit the statistical power of the reported MOS differences.'
   caveats:
   - For speaker adaptation, this paper provides high-relevance evidence on cloning, fine-tuning, timbre control, anonymization, or low-resource and cross-domain speaker transfer.
+- id: '2603.24116'
+  published_date: '2026-04-01'
+  entry_date: '2026-12-01'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  - evaluation
+  architecture:
+  - transformer-enc-dec
+  - VAE
+  - GAN
+  - diffusion
+  - flow-matching
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  - infrastructure
+  current_role: frontier_probe
+  method_family: []
+  claims:
+  - claim_id: objective_automatic_naturalness_predictors_e_g_utmos_style_mos_estimators
+    role: supports
+    claim: Objective automatic naturalness predictors (e.g. UTMOS-style MOS estimators) can rank systems differently than human listeners in direct listening tests.
+    source: §4.3, §5
+    evidence: Matcha-TTS scored highest on automatic UTMOS naturalness but was ranked only third by the 31-listener subjective panel for both naturalness and speaker similarity.
+    confidence: high
+    relevance: low
+  - claim_id: word_error_rate_computed_via_automatic_speech_recognition_transcription_can
+    role: complicates
+    claim: Word Error Rate computed via automatic speech recognition transcription can misrepresent the intelligibility of TTS systems whose output contains recognizer-unfriendly artifacts.
+    source: §4.2.1, §5
+    evidence: VITS and Grad-TTS produced Whisper-transcription WERs frequently above 10%, yet none of the 31 listeners spontaneously reported intelligibility problems with these systems' audio.
+    confidence: high
+    relevance: low
+  - claim_id: under_extreme_low_resource_speaker_adaptation_tens_of_seconds_of
+    role: refines
+    claim: Under extreme low-resource speaker adaptation (tens of seconds of target-speaker audio), architecture choice matters more than further increasing adaptation data or training iterations.
+    source: §4.2.6
+    evidence: With only 10 adaptation samples and 120 finetuning steps, FastPitch (WER 0.03, SPK-SIM 0.72, UTMOS 2.94) and Matcha-TTS (WER 0.05, SPK-SIM 0.87, UTMOS 2.98) already matched or exceeded their own higher-data baselines, while VITS and Grad-TTS required substantially more data and iterations to reach comparable quality.
+    confidence: high
+    relevance: high
+  - claim_id: reported_ease_of_use_and_community_support_for_open_source
+    role: complicates
+    claim: Reported ease-of-use and community support for open-source TTS toolkits do not necessarily track their measured synthesis quality.
+    source: §4.1, Table 2, §4.3
+    evidence: Grad-TTS required manual patching of an incomplete monotonic-alignment module and unmerged multi-speaker fixes before it could be trained for a new language, and it ranked last in both objective and subjective quality among the four systems.
+    confidence: high
+    relevance: low
+  limitations: []
+  caveats:
+  - For speaker similarity, VITS led overall (SPK-SIM peaking at 0.92) and preserved identity even with minimal adaptation data, while Grad-TTS scored lowest (§4.2.3, Figure 3).
+- id: '2602.04160'
+  published_date: '2026-05-03'
+  entry_date: '2026-12-01'
+  year: 2026
+  venue: ICASSP
+  task:
+  - TTS
+  architecture:
+  - flow-matching
+  - hybrid
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  current_role: active_evidence
+  method_family:
+  - flow_matching_speaker_adaptation
+  - hybrid_semantic_acoustic_adaptation
+  claims:
+  - claim_id: fusing_the_vector_fields_of_two_independently_trained_flow_matching
+    role: supports
+    claim: Fusing the vector fields of two independently trained flow-matching decoders during ODE integration can combine the stability of duration-guided alignment with the fluency of alignment-free decoding, without joint training.
+    source: §3.2, Fig. 2
+    evidence: On VoxLingua-dev paired with ELLA-V-hard text, CER falls from 14.1% (alignment-free only, α=0) and 10.6% (duration-guided only, α=1) to 8.6% under the fused schedule (α=0.75).
+    confidence: high
+    relevance: low
+  - claim_id: conditioning_zero_shot_voice_cloning_on_a_sequence_of_pooled
+    role: supports
+    claim: Conditioning zero-shot voice cloning on a sequence of pooled prompt embeddings, rather than a single fixed speaker vector, improves cross-lingual speaker-similarity preservation.
+    source: §3.2
+    evidence: Replacing a fixed prompt embedding with query-pooled sequence conditioning (K=16) raises objective SPK-SIM from 0.47 to 0.57 and wins a CMOS listening test by ΔCMOS=1.19 (p<0.05).
+    confidence: high
+    relevance: high
+  - claim_id: sequence_level_prompt_conditioning_that_stabilizes_voice_cloning_in_a
+    role: complicates
+    claim: Sequence-level prompt conditioning that stabilizes voice cloning in a duration-guided decoder can destabilize an alignment-free decoder's implicit alignment.
+    source: §2.2
+    evidence: Applying sequence-level prompt conditioning to the alignment-free path caused frequent word skipping, which the authors mitigate by retaining a fixed prompt embedding for that path instead.
+    confidence: high
+    relevance: high
+  - claim_id: a_flow_matching_vocoder_can_be_adapted_to_reconstruct_full
+    role: supports
+    claim: A flow-matching vocoder can be adapted to reconstruct full-band audio from a lower mel frame rate than it was originally designed for by adding resampling blocks and prompt-aware speaker conditioning, without introducing a new vocoder architecture.
+    source: §3.2, Table 3
+    evidence: The modified PeriodWave+SR vocoder achieves the best log-spectral distance on VCTK-test (0.66) and mTEDx (1.01), outperforming NVSR (0.70 / 1.63) and BigVGAN+AudioSR (0.99 / 1.39), with the largest margin on the out-of-domain mTEDx set.
+    confidence: high
+    relevance: medium
+  limitations: []
+  caveats:
+  - For voice cloning, each path has its own SpeechPromptEncoder.
+- id: '2602.18104'
+  published_date: '2026-05-03'
+  entry_date: '2026-12-01'
+  year: 2026
+  venue: ICASSP
+  task:
+  - VC
+  architecture:
+  - flow-matching
+  relevance: low
+  evidence_role:
+  - core_evidence
+  - architecture_variant
+  current_role: minor
+  method_family: []
+  claims:
+  - claim_id: average_velocity_mean_flow_training_can_replace_instantaneous_velocity_flow
+    role: supports
+    claim: Average-velocity (mean flow) training can replace instantaneous-velocity flow matching to enable stable one-step nonparallel voice conversion trained entirely from scratch, without a distillation teacher or adversarial loss.
+    source: §4.3, Table 2
+    evidence: MeanVoiceFlow (nMOS 3.87, SECS 0.886) matches or exceeds distillation- and adversarial-training-based one-step baselines FastVoiceGrad (nMOS 3.73) and FastVoiceGrad+ (nMOS 3.81) while requiring neither a pretrained teacher nor adversarial training.
+    confidence: high
+    relevance: low
+  - claim_id: regularizing_average_velocity_training_with_a_direct_element_wise_reconstruction
+    role: complicates
+    claim: Regularizing average-velocity training with a direct element-wise reconstruction loss trades off one quality dimension for another rather than improving quality uniformly.
+    source: §4.2, Table 1
+    evidence: Adding an L1 or L2 zero-input reconstruction loss to the base mean-flow objective raised pMOS_s (3.72 to 3.81 / 3.80) but degraded pMOS_n (3.73 to 3.65 / 3.66) and pMOS_v (4.00 to 3.96 / 3.98) due to over-smoothing, whereas the proposed SSIM-based margin loss improved all three metrics together.
+    confidence: high
+    relevance: low
+  - claim_id: matching_the_input_distribution_seen_during_training_to_the_distribution
+    role: supports
+    claim: Matching the input distribution seen during training to the distribution encountered at inference improves one-step conditional generation, beyond simply using a good input distribution at inference alone.
+    source: §4.2, Figure 3
+    evidence: Conditional diffused-input training, which exposes the model to diffused source data during training (not only at inference as in prior work), improved robustness to the inference-time mixing ratio and peak pMOS_s/SECS scores relative to a model trained only on pure noise.
+    confidence: high
+    relevance: low
+  - claim_id: the_apparent_quality_gap_between_one_step_and_multi_step
+    role: refines
+    claim: The apparent quality gap between one-step and multi-step generative VC narrows substantially once the one-step model's training procedure, not only its architecture, is specifically designed for one-step inference.
+    source: §4.3, Table 2
+    evidence: One-step VoiceGrad-DM/FM variants trained with standard flow matching or diffusion objectives lag their 30-step counterparts by roughly 0.6-1.0 nMOS points, while MeanVoiceFlow trained with the mean-flow objective for one-step inference closes most of this gap (nMOS 3.87 vs. 3.79 for the 30-step versions) on the same VCTK evaluation protocol.
+    confidence: high
+    relevance: low
+  limitations: []
+  caveats:
+  - MeanVoiceFlow instead synthesizes a diffused source input during training as well, using the model's own current average-velocity estimate (with a stop-gradient) to approximate it from a shuffled-speaker version of the target utterance, since nonparallel VC has no true paired source-target data.
+- id: '2605.25962'
+  published_date: '2026-05-25'
+  entry_date: '2026-12-01'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - flow-matching
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  current_role: frontier_probe
+  method_family:
+  - flow_matching_speaker_adaptation
+  claims:
+  - claim_id: speaker_identity_unlearning_in_zero_shot_tts_that_succeeds_for
+    role: complicates
+    claim: Speaker identity unlearning in zero-shot TTS that succeeds for a fixed forget set does not stay effective when removal requests are processed sequentially; erased voices recover once later unlearning runs no longer apply a forget loss to them.
+    source: §5.4, Table 1
+    evidence: Sequential TGU forgets the first speaker at request 1 (speaker similarity 0.164) but that speaker returns to 0.612 after request 2 and 0.603 after request 3, close to the original 0.721; the second speaker similarly returns to 0.546.
+    confidence: high
+    relevance: high
+  - claim_id: regularizers_that_limit_parameter_drift_preserve_zero_shot_cloning_quality
+    role: complicates
+    claim: Regularizers that limit parameter drift preserve zero-shot cloning quality on retained speakers but do not protect previously unlearned speaker identities.
+    source: §5.4, Table 1
+    evidence: Update-norm and selective fine-tuning baselines hold remain similarity at 0.580 and 0.548 after request 3, yet the first forgotten speaker rises to 0.638 and 0.553; SGU avoids reversion only by collapsing remain similarity to 0.315.
+    confidence: high
+    relevance: medium
+  - claim_id: constraining_unlearning_updates_to_be_orthogonal_to_the_gradient_subspace
+    role: supports
+    claim: Constraining unlearning updates to be orthogonal to the gradient subspace used for earlier removals keeps previously erased speaker identities suppressed without retaining their audio.
+    source: §5.5, Table 2; §5.4, Figure 3, Table 7
+    evidence: With projection, prior-speaker similarities after request 3 are 0.172 and 0.148; with masking alone they revert to 0.334 and 0.397. Over five requests no forgotten speaker exceeds 0.198.
+    confidence: high
+    relevance: medium
+  - claim_id: durable_continual_speaker_unlearning_in_zero_shot_tts_carries_a
+    role: complicates
+    claim: Durable continual speaker unlearning in zero-shot TTS carries a measurable cost in cloning quality and intelligibility for retained speakers.
+    source: §5.4, Table 1, Table 7
+    evidence: CORTIS lowers remain-set speaker similarity from 0.649 to 0.557 after three requests and 0.527 after five, and raises remain WER from 2.1 to 2.8; its remain WER is the highest of all unlearning methods at requests 1 and 2.
+    confidence: high
+    relevance: medium
+  - claim_id: restricting_speaker_unlearning_to_parameters_selected_by_contrastive_fisher_saliency
+    role: refines
+    claim: Restricting speaker unlearning to parameters selected by contrastive Fisher saliency yields largely disjoint per-speaker update regions, but the size of that region trades retained-speaker quality against update locality.
+    source: §Appendix G, Figure 6; §5.5, Table 3
+    evidence: Pairwise Jaccard overlap between per-speaker masks is 0.049 to 0.197; shrinking the mask from 30% to 20% of parameters keeps forget similarity comparable but lowers remain similarity after request 3 from 0.557 to 0.523.
+    confidence: high
+    relevance: medium
+  limitations:
+  - Adversarial robustness is out of scope. The threat model assumes an honest provider; recovery of forgotten identities via fine-tuning or activation attacks on released weights is not studied (§6).
+  - Retained per-speaker artifacts. The saliency ratio needs the Fisher diagonals of every previously forgotten speaker, and projection needs their gradient bases. These are derived from forget data and kept across requests; the paper argues that retaining per-speaker checkpoints violates non-retention for the merging baseline, but does not analyze whether these smaller artifacts carry recoverable identity information.
+  - Unequal training budgets. Later CORTIS requests run 1K steps at a lower learning rate, while baselines run 10K to 11K steps, which complicates attributing differences purely to the mechanisms.
+  - Hyperparameter sensitivity. Rank R and mask size k shift the forgetting/retention trade-off noticeably (R = 30 drops S-R to 0.476 after request 3), and selection was made on the same sequence used for reporting.
+  caveats:
+  - Parameters important for retain quality or for any earlier forget speaker are thus pushed out of the trainable set.
+- id: '2608.26146'
+  published_date: '2026-06-28'
+  entry_date: '2026-12-01'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - flow-matching
+  - GAN
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  current_role: frontier_probe
+  method_family:
+  - flow_matching_speaker_adaptation
+  claims:
+  - claim_id: adding_a_text_side_prosody_embedding_to_a_self_infilling
+    role: contradicts
+    claim: Adding a text-side prosody embedding to a self-infilling flow-matching TTS model gives explicit control over the melodic contour.
+    source: §7, Appendix C
+    evidence: A swara or syllable-weight conditioner on the IndicF5 backbone had a gradient norm near 0.02. Outputs with it on and off could not be told apart, and the effect at high guidance was about zero semitones. An implicit meter-conditioning ablation changed results by +0.00 percent. The paper attributes this to the context mel already revealing pitch during infilling.
+    confidence: high
+    relevance: low
+  - claim_id: in_prompt_based_flow_matching_tts_without_explicit_duration_or
+    role: supports
+    claim: In prompt-based flow-matching TTS without explicit duration or pitch predictors, the choice and construction of the audio reference is the main lever over pace and melodic contour.
+    source: §5.2, §7, Appendix C
+    evidence: Meter-matched reference selection sets the prosodic template. A clean half-verse reference repeated to about 20 seconds improves the contour more than a full verse, which swallows the first syllable. The reference alone caused a 1.6 times swing in duration (E35). Different references with the same verse gave pitch correlations of about 0.40 to 0.54.
+    confidence: high
+    relevance: medium
+  - claim_id: in_multilingual_indic_tts_backbones_the_input_script_can_change
+    role: complicates
+    claim: In multilingual Indic TTS backbones, the input script can change pronunciation rules, so a language written in a shared script may need to be routed through another orthography.
+    source: §3.1, §4, Appendix C
+    evidence: Devanagari input made the Indic backbone apply Hindi-style schwa deletion to Sanskrit. Transliterating to Kannada avoided this, and a Kannada-versus-transliteration fine-tune ablation favored Kannada.
+    confidence: high
+    relevance: medium
+  - claim_id: a_short_single_speaker_fine_tune_of_a_large_pretrained
+    role: supports
+    claim: A short single-speaker fine-tune of a large pretrained flow-matching backbone can overcome phonetic failures that smaller TTS models trained on the same low-resource data could not fix.
+    source: §4, Table 1
+    evidence: StyleTTS2, VITS2 and Matcha-TTS trained on the same Sanskrit data all left conjuncts muffled or prosody missing. A five-hour fine-tune of the 337M IndicF5 backbone rendered all conjuncts, including retroflex aspirates, at an expert single-listener MOS of about 4.6. The paper notes that these MOS values are not comparable across rows.
+    confidence: high
+    relevance: medium
+  - claim_id: classifier_free_guidance_strength_in_flow_matching_tts_trades_prosodic
+    role: complicates
+    claim: Classifier-free guidance strength in flow-matching TTS trades prosodic expressiveness against pitch tremor.
+    source: §7, Appendix A
+    evidence: A low guidance value gave expressive but tremulous output, and a high value gave clean but flatter output, because both ride the same stochastic pitch and jitter. Batch rendering used guidance of about 3.0 to suppress tremor.
+    confidence: high
+    relevance: low
+  limitations:
+  - The released weights are single-speaker. Chanting zero-shot in an arbitrary voice would need a multi-reciter chant fine-tune.
+  - Earlier eras used a different (pilot) reciter from the production voice, which further limits the lineage comparison.
+  - Verse-independent, designable prosody is out of reach on this backbone. It would need an explicit duration predictor and length regulator, which was designed but not built.
+  - Synthesis on the held-out meters (rucira, malini) is planned in the corpus design but not reported.
+  caveats:
+  - Four families were trained on the same single-speaker data.
 claim_clusters:
 - id: multi_speaker_training_learns_shared_voice_structure
-  claim: Multi-speaker training learns shared acoustic structure that improves synthesis and generalization
-    across speakers.
+  claim: Multi-speaker training learns shared acoustic structure that improves synthesis and generalization across speakers.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -7627,13 +7901,10 @@ claim_clusters:
   - '2509.00675'
   caveats:
   - Dataset balance, recording quality, and speaker coverage often vary together.
-  - Q1 broadens this finding across tokenizer design, personalized dialogue, style transfer, low-resource
-    cloning, streaming anonymization, cross-lingual adaptation, poisoning, mixed-speaker fine-tuning,
-    and unified timbre control.
+  - Q1 broadens this finding across tokenizer design, personalized dialogue, style transfer, low-resource cloning, streaming anonymization, cross-lingual adaptation, poisoning, mixed-speaker fine-tuning, and unified timbre control.
   last_reviewed: '2026-11-13'
 - id: reference_conditioning_enables_unseen_speaker_adaptation
-  claim: Reference-audio conditioning enables synthesis or conversion for unseen speakers without full
-    speaker-specific retraining.
+  claim: Reference-audio conditioning enables synthesis or conversion for unseen speakers without full speaker-specific retraining.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -7672,13 +7943,10 @@ claim_clusters:
   - '2512.05126'
   caveats:
   - Performance depends on reference duration, cleanliness, content, and match to the training domain.
-  - Q1 broadens this finding across tokenizer design, personalized dialogue, style transfer, low-resource
-    cloning, streaming anonymization, cross-lingual adaptation, poisoning, mixed-speaker fine-tuning,
-    and unified timbre control.
+  - Q1 broadens this finding across tokenizer design, personalized dialogue, style transfer, low-resource cloning, streaming anonymization, cross-lingual adaptation, poisoning, mixed-speaker fine-tuning, and unified timbre control.
   last_reviewed: '2026-11-13'
 - id: learned_speaker_encoders_outperform_fixed_global_embeddings
-  claim: Task-trained or locally conditioned speaker representations can preserve identity better than
-    fixed global verification embeddings.
+  claim: Task-trained or locally conditioned speaker representations can preserve identity better than fixed global verification embeddings.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -7696,21 +7964,21 @@ claim_clusters:
   - '2506.12537'
   - '2601.11141'
   - '2603.16280'
+  - '2602.04160'
   contradicting_papers: []
   refining_papers:
   - 2025.acl-long.87
   - interspeech-2025-1538
   - '2511.08496'
   - '2511.09995'
+  - '2602.04160'
   caveats:
   - Dedicated encoders may improve synthesis while becoming less comparable to verification embeddings.
-  - Q1 broadens this finding across tokenizer design, personalized dialogue, style transfer, low-resource
-    cloning, streaming anonymization, cross-lingual adaptation, poisoning, mixed-speaker fine-tuning,
-    and unified timbre control.
-  last_reviewed: '2026-11-13'
+  - Q1 broadens this finding across tokenizer design, personalized dialogue, style transfer, low-resource cloning, streaming anonymization, cross-lingual adaptation, poisoning, mixed-speaker fine-tuning, and unified timbre control.
+  - Q2 2026 adds 2 concept-relevant claims across 1 papers; architecture, language, prompt, data, and evaluation differences still limit shared adaptation effects.
+  last_reviewed: '2026-12-01'
 - id: prompt_length_and_quality_control_cloning_quality
-  claim: Speaker-cloning quality is sensitive to prompt duration, acoustic quality, and where the prompt
-    enters the generation pipeline.
+  claim: Speaker-cloning quality is sensitive to prompt duration, acoustic quality, and where the prompt enters the generation pipeline.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -7724,20 +7992,18 @@ claim_clusters:
   - '2601.12966'
   - '2601.15596'
   - '2603.16280'
+  - '2608.26146'
   contradicting_papers: []
   refining_papers:
   - 2025.naacl-short.65
   - '2505.07916'
   caveats:
-  - Longer references do not uniformly help across architectures, and enhancement can damage already-clean
-    prompts.
-  - Q1 broadens this finding across tokenizer design, personalized dialogue, style transfer, low-resource
-    cloning, streaming anonymization, cross-lingual adaptation, poisoning, mixed-speaker fine-tuning,
-    and unified timbre control.
-  last_reviewed: '2026-11-13'
+  - Longer references do not uniformly help across architectures, and enhancement can damage already-clean prompts.
+  - Q1 broadens this finding across tokenizer design, personalized dialogue, style transfer, low-resource cloning, streaming anonymization, cross-lingual adaptation, poisoning, mixed-speaker fine-tuning, and unified timbre control.
+  - Q2 2026 adds 1 concept-relevant claims across 1 papers; architecture, language, prompt, data, and evaluation differences still limit shared adaptation effects.
+  last_reviewed: '2026-12-01'
 - id: few_shot_fine_tuning_improves_distinctive_voice_matching
-  claim: Few-shot speaker-specific fine-tuning generally improves identity and naturalness for distinctive,
-    low-resource, or out-of-domain voices.
+  claim: Few-shot speaker-specific fine-tuning generally improves identity and naturalness for distinctive, low-resource, or out-of-domain voices.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -7758,6 +8024,7 @@ claim_clusters:
   - '2505.17320'
   - '2601.18694'
   - '2603.10904'
+  - '2608.26146'
   contradicting_papers: []
   refining_papers:
   - 2025.findings-naacl.279
@@ -7765,15 +8032,14 @@ claim_clusters:
   - '2509.16010'
   - '2510.09061'
   - '2505.17320'
+  - '2603.24116'
   caveats:
   - Benefits depend on data quality and can trade against the base model's generalization.
-  - Q1 broadens this finding across tokenizer design, personalized dialogue, style transfer, low-resource
-    cloning, streaming anonymization, cross-lingual adaptation, poisoning, mixed-speaker fine-tuning,
-    and unified timbre control.
-  last_reviewed: '2026-11-13'
+  - Q1 broadens this finding across tokenizer design, personalized dialogue, style transfer, low-resource cloning, streaming anonymization, cross-lingual adaptation, poisoning, mixed-speaker fine-tuning, and unified timbre control.
+  - Q2 2026 adds 2 concept-relevant claims across 2 papers; architecture, language, prompt, data, and evaluation differences still limit shared adaptation effects.
+  last_reviewed: '2026-12-01'
 - id: parameter_efficient_adaptation_limits_forgetting
-  claim: Adapters, LoRA, speaker vectors, and other parameter-efficient updates can personalize voices
-    while limiting catastrophic forgetting.
+  claim: Adapters, LoRA, speaker vectors, and other parameter-efficient updates can personalize voices while limiting catastrophic forgetting.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -7789,9 +8055,7 @@ claim_clusters:
   refining_papers: []
   caveats:
   - Lightweight updates may underfit highly expressive voices or new linguistic coverage.
-  - Q1 broadens this finding across tokenizer design, personalized dialogue, style transfer, low-resource
-    cloning, streaming anonymization, cross-lingual adaptation, poisoning, mixed-speaker fine-tuning,
-    and unified timbre control.
+  - Q1 broadens this finding across tokenizer design, personalized dialogue, style transfer, low-resource cloning, streaming anonymization, cross-lingual adaptation, poisoning, mixed-speaker fine-tuning, and unified timbre control.
   last_reviewed: '2026-11-13'
 - id: disentangling_identity_and_style_improves_control
   claim: Separating speaker identity from style, emotion, content, and prosody improves controllable personalization.
@@ -7814,15 +8078,11 @@ claim_clusters:
   - 2025.vlsp-1.13
   - 2025.findings-emnlp.1381
   caveats:
-  - Identity and expressive behavior overlap, so hard separation can erase speaker-specific phrasing and
-    timing.
-  - Q1 broadens this finding across tokenizer design, personalized dialogue, style transfer, low-resource
-    cloning, streaming anonymization, cross-lingual adaptation, poisoning, mixed-speaker fine-tuning,
-    and unified timbre control.
+  - Identity and expressive behavior overlap, so hard separation can erase speaker-specific phrasing and timing.
+  - Q1 broadens this finding across tokenizer design, personalized dialogue, style transfer, low-resource cloning, streaming anonymization, cross-lingual adaptation, poisoning, mixed-speaker fine-tuning, and unified timbre control.
   last_reviewed: '2026-11-13'
 - id: identity_and_expressiveness_trade_off_during_adaptation
-  claim: Speaker identity, naturalness, intelligibility, and expressive-style transfer frequently trade
-    off during adaptation.
+  claim: Speaker identity, naturalness, intelligibility, and expressive-style transfer frequently trade off during adaptation.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -7856,13 +8116,10 @@ claim_clusters:
   - '2510.12964'
   caveats:
   - The apparent trade-off changes with listener task and automatic metric choice.
-  - Q1 broadens this finding across tokenizer design, personalized dialogue, style transfer, low-resource
-    cloning, streaming anonymization, cross-lingual adaptation, poisoning, mixed-speaker fine-tuning,
-    and unified timbre control.
+  - Q1 broadens this finding across tokenizer design, personalized dialogue, style transfer, low-resource cloning, streaming anonymization, cross-lingual adaptation, poisoning, mixed-speaker fine-tuning, and unified timbre control.
   last_reviewed: '2026-11-13'
 - id: cross_lingual_adaptation_remains_language_sensitive
-  claim: Cross-lingual and multilingual adaptation can preserve speaker identity, but language coverage
-    and duration modeling create persistent variability.
+  claim: Cross-lingual and multilingual adaptation can preserve speaker identity, but language coverage and duration modeling create persistent variability.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -7889,15 +8146,14 @@ claim_clusters:
   - '2510.09061'
   - '2511.12347'
   - '2512.05126'
+  - '2608.26146'
   caveats:
   - Language, accent, phonetic coverage, and training-data scale are rarely controlled independently.
-  - Q1 broadens this finding across tokenizer design, personalized dialogue, style transfer, low-resource
-    cloning, streaming anonymization, cross-lingual adaptation, poisoning, mixed-speaker fine-tuning,
-    and unified timbre control.
-  last_reviewed: '2026-11-13'
+  - Q1 broadens this finding across tokenizer design, personalized dialogue, style transfer, low-resource cloning, streaming anonymization, cross-lingual adaptation, poisoning, mixed-speaker fine-tuning, and unified timbre control.
+  - Q2 2026 adds 1 concept-relevant claims across 1 papers; architecture, language, prompt, data, and evaluation differences still limit shared adaptation effects.
+  last_reviewed: '2026-12-01'
 - id: continuous_representations_preserve_speaker_detail
-  claim: Continuous acoustic representations often preserve speaker detail better than discrete content-oriented
-    units in adaptation systems.
+  claim: Continuous acoustic representations often preserve speaker detail better than discrete content-oriented units in adaptation systems.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -7912,15 +8168,11 @@ claim_clusters:
   refining_papers:
   - '2511.08496'
   caveats:
-  - Representation comparisons depend on token rate, decoder capacity, and whether semantic invariance
-    is desirable.
-  - Q1 broadens this finding across tokenizer design, personalized dialogue, style transfer, low-resource
-    cloning, streaming anonymization, cross-lingual adaptation, poisoning, mixed-speaker fine-tuning,
-    and unified timbre control.
+  - Representation comparisons depend on token rate, decoder capacity, and whether semantic invariance is desirable.
+  - Q1 broadens this finding across tokenizer design, personalized dialogue, style transfer, low-resource cloning, streaming anonymization, cross-lingual adaptation, poisoning, mixed-speaker fine-tuning, and unified timbre control.
   last_reviewed: '2026-11-13'
 - id: codec_prompting_supports_in_context_voice_cloning
-  claim: Codec-token language modeling supports in-context voice cloning through acoustic prompts without
-    explicit speaker-specific training.
+  claim: Codec-token language modeling supports in-context voice cloning through acoustic prompts without explicit speaker-specific training.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -7934,15 +8186,11 @@ claim_clusters:
   contradicting_papers: []
   refining_papers: []
   caveats:
-  - Speaker identity transfers more reliably than pronunciation across languages, and prompt layout and
-    data coverage still constrain intelligibility.
-  - Q1 broadens this finding across tokenizer design, personalized dialogue, style transfer, low-resource
-    cloning, streaming anonymization, cross-lingual adaptation, poisoning, mixed-speaker fine-tuning,
-    and unified timbre control.
+  - Speaker identity transfers more reliably than pronunciation across languages, and prompt layout and data coverage still constrain intelligibility.
+  - Q1 broadens this finding across tokenizer design, personalized dialogue, style transfer, low-resource cloning, streaming anonymization, cross-lingual adaptation, poisoning, mixed-speaker fine-tuning, and unified timbre control.
   last_reviewed: '2026-11-13'
 - id: flow_and_diffusion_support_scalable_adaptation
-  claim: Flow-matching and diffusion generators support high-quality speaker adaptation with parallel
-    generation and effective distillation.
+  claim: Flow-matching and diffusion generators support high-quality speaker adaptation with parallel generation and effective distillation.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -7973,19 +8221,17 @@ claim_clusters:
   - '2603.07551'
   - '2602.09823'
   - '2603.16280'
+  - '2602.04160'
   contradicting_papers: []
   refining_papers:
   - '2507.15272'
   caveats:
-  - Matched comparisons against autoregressive systems remain limited across data scale and inference
-    budgets.
-  - Q1 broadens this finding across tokenizer design, personalized dialogue, style transfer, low-resource
-    cloning, streaming anonymization, cross-lingual adaptation, poisoning, mixed-speaker fine-tuning,
-    and unified timbre control.
-  last_reviewed: '2026-11-13'
+  - Matched comparisons against autoregressive systems remain limited across data scale and inference budgets.
+  - Q1 broadens this finding across tokenizer design, personalized dialogue, style transfer, low-resource cloning, streaming anonymization, cross-lingual adaptation, poisoning, mixed-speaker fine-tuning, and unified timbre control.
+  - Q2 2026 adds 1 concept-relevant claims across 1 papers; architecture, language, prompt, data, and evaluation differences still limit shared adaptation effects.
+  last_reviewed: '2026-12-01'
 - id: data_scale_and_diversity_drive_unseen_speaker_generalization
-  claim: Training-data scale and speaker diversity are major drivers of unseen-speaker similarity and
-    robustness.
+  claim: Training-data scale and speaker diversity are major drivers of unseen-speaker similarity and robustness.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -8011,13 +8257,10 @@ claim_clusters:
   - '2511.00256'
   caveats:
   - Scale effects are confounded by filtering, transcription quality, architecture, and proprietary data.
-  - Q1 broadens this finding across tokenizer design, personalized dialogue, style transfer, low-resource
-    cloning, streaming anonymization, cross-lingual adaptation, poisoning, mixed-speaker fine-tuning,
-    and unified timbre control.
+  - Q1 broadens this finding across tokenizer design, personalized dialogue, style transfer, low-resource cloning, streaming anonymization, cross-lingual adaptation, poisoning, mixed-speaker fine-tuning, and unified timbre control.
   last_reviewed: '2026-11-13'
 - id: automatic_similarity_metrics_do_not_replace_listener_judgments
-  claim: Automatic speaker-similarity metrics can diverge from perceptual identity and adaptation suitability
-    judgments.
+  claim: Automatic speaker-similarity metrics can diverge from perceptual identity and adaptation suitability judgments.
   status: emerging
   confidence: medium
   supporting_papers:
@@ -8040,15 +8283,11 @@ claim_clusters:
   - '2511.08496'
   - '2505.17320'
   caveats:
-  - Embedding metrics reward consistency in their own representation space and may miss identity, style,
-    or assistive suitability.
-  - Q1 broadens this finding across tokenizer design, personalized dialogue, style transfer, low-resource
-    cloning, streaming anonymization, cross-lingual adaptation, poisoning, mixed-speaker fine-tuning,
-    and unified timbre control.
+  - Embedding metrics reward consistency in their own representation space and may miss identity, style, or assistive suitability.
+  - Q1 broadens this finding across tokenizer design, personalized dialogue, style transfer, low-resource cloning, streaming anonymization, cross-lingual adaptation, poisoning, mixed-speaker fine-tuning, and unified timbre control.
   last_reviewed: '2026-11-13'
 - id: noise_and_domain_mismatch_degrade_reference_adaptation
-  claim: Noise, channel, domain, and atypical-speech mismatch degrade reference-conditioned speaker adaptation
-    unless explicitly addressed.
+  claim: Noise, channel, domain, and atypical-speech mismatch degrade reference-conditioned speaker adaptation unless explicitly addressed.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -8080,9 +8319,7 @@ claim_clusters:
   - '2512.00451'
   caveats:
   - Robustness interventions can alter timbre or normalize speaker-specific characteristics.
-  - Q1 broadens this finding across tokenizer design, personalized dialogue, style transfer, low-resource
-    cloning, streaming anonymization, cross-lingual adaptation, poisoning, mixed-speaker fine-tuning,
-    and unified timbre control.
+  - Q1 broadens this finding across tokenizer design, personalized dialogue, style transfer, low-resource cloning, streaming anonymization, cross-lingual adaptation, poisoning, mixed-speaker fine-tuning, and unified timbre control.
   last_reviewed: '2026-11-13'
 - id: speaker_adaptation_supports_personalized_assistive_voices
   claim: Speaker adaptation enables personalized assistive voices from limited or atypical reference speech.
@@ -8103,8 +8340,7 @@ claim_clusters:
   - Perceived communicative suitability may matter more than strict timbre matching in assistive settings.
   last_reviewed: '2026-07-29'
 - id: speaker_privacy_conflicts_with_identity_preservation
-  claim: Speaker anonymization removes identity cues that adaptation systems otherwise seek to preserve,
-    exposing a privacy–personalization tension.
+  claim: Speaker anonymization removes identity cues that adaptation systems otherwise seek to preserve, exposing a privacy–personalization tension.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -8116,20 +8352,20 @@ claim_clusters:
   - '2601.13948'
   - 2026.eacl-short.16
   - '2603.07551'
+  - '2605.25962'
   contradicting_papers: []
   refining_papers:
   - '2507.20140'
   - '2511.06246'
   - '2511.07135'
+  - '2605.25962'
   caveats:
   - Privacy gains can collapse under adaptive attacks and may not transfer across speaker extractors.
-  - Q1 broadens this finding across tokenizer design, personalized dialogue, style transfer, low-resource
-    cloning, streaming anonymization, cross-lingual adaptation, poisoning, mixed-speaker fine-tuning,
-    and unified timbre control.
-  last_reviewed: '2026-11-13'
+  - Q1 broadens this finding across tokenizer design, personalized dialogue, style transfer, low-resource cloning, streaming anonymization, cross-lingual adaptation, poisoning, mixed-speaker fine-tuning, and unified timbre control.
+  - Q2 2026 adds 5 concept-relevant claims across 1 papers; architecture, language, prompt, data, and evaluation differences still limit shared adaptation effects.
+  last_reviewed: '2026-12-01'
 - id: generated_speaker_representations_enable_reference_free_voice_creation
-  claim: Generated or cross-modally inferred speaker representations enable controllable voice creation
-    without a conventional target-speaker recording.
+  claim: Generated or cross-modally inferred speaker representations enable controllable voice creation without a conventional target-speaker recording.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -8140,15 +8376,11 @@ claim_clusters:
   contradicting_papers: []
   refining_papers: []
   caveats:
-  - Reference-free identities remain coarser than audio-prompt cloning, and embedding diversity does not
-    guarantee perceptual distinctiveness or out-of-domain generalization.
-  - Q1 broadens this finding across tokenizer design, personalized dialogue, style transfer, low-resource
-    cloning, streaming anonymization, cross-lingual adaptation, poisoning, mixed-speaker fine-tuning,
-    and unified timbre control.
+  - Reference-free identities remain coarser than audio-prompt cloning, and embedding diversity does not guarantee perceptual distinctiveness or out-of-domain generalization.
+  - Q1 broadens this finding across tokenizer design, personalized dialogue, style transfer, low-resource cloning, streaming anonymization, cross-lingual adaptation, poisoning, mixed-speaker fine-tuning, and unified timbre control.
   last_reviewed: '2026-11-13'
 - id: speaker_information_is_nonuniform_across_generation_trajectories
-  claim: Speaker information is distributed unevenly across network depth and generative timesteps, so
-    adaptation benefits from location-aware supervision.
+  claim: Speaker information is distributed unevenly across network depth and generative timesteps, so adaptation benefits from location-aware supervision.
   status: emerging
   confidence: medium
   supporting_papers:
@@ -8160,16 +8392,12 @@ claim_clusters:
   refining_papers: []
   caveats:
   - The finding currently depends on one external speaker encoder and two flow-matching decoder families.
-  - Q1 broadens this finding across tokenizer design, personalized dialogue, style transfer, low-resource
-    cloning, streaming anonymization, cross-lingual adaptation, poisoning, mixed-speaker fine-tuning,
-    and unified timbre control.
+  - Q1 broadens this finding across tokenizer design, personalized dialogue, style transfer, low-resource cloning, streaming anonymization, cross-lingual adaptation, poisoning, mixed-speaker fine-tuning, and unified timbre control.
   last_reviewed: '2026-11-13'
 method_families:
 - id: autoregressive_prompt_conditioned_adaptation
   name: Autoregressive prompt-conditioned adaptation
-  summary: Autoregressive speech language models adapt to unseen speakers through acoustic prompts, speaker
-    embeddings, or in-context codec-token conditioning. Q1 adds adaptation evidence spanning personalized
-    cloning, low-resource transfer, mixed-speaker fine-tuning, privacy, and representation placement.
+  summary: Autoregressive speech language models adapt to unseen speakers through acoustic prompts, speaker embeddings, or in-context codec-token conditioning. Q1 adds adaptation evidence spanning personalized cloning, low-resource transfer, mixed-speaker fine-tuning, privacy, and representation placement.
   papers:
   - '1609.03499'
   - '2301.02111'
@@ -8209,13 +8437,10 @@ method_families:
   - '2603.10904'
   - '2602.09823'
   open_questions:
-  - How can prompt-conditioned autoregressive models preserve identity without inheriting prompt noise,
-    content, or prosody?
+  - How can prompt-conditioned autoregressive models preserve identity without inheriting prompt noise, content, or prosody?
 - id: flow_matching_speaker_adaptation
   name: Flow-matching speaker adaptation
-  summary: Flow-matching systems condition parallel acoustic generation on speaker references, learned
-    embeddings, or adapted latent representations. Q1 adds adaptation evidence spanning personalized cloning,
-    low-resource transfer, mixed-speaker fine-tuning, privacy, and representation placement.
+  summary: Flow-matching systems condition parallel acoustic generation on speaker references, learned embeddings, or adapted latent representations. Q1 adds adaptation evidence spanning personalized cloning, low-resource transfer, mixed-speaker fine-tuning, privacy, and representation placement.
   papers:
   - '2406.18009'
   - '2409.03283'
@@ -8249,15 +8474,14 @@ method_families:
   - '2603.07513'
   - '2602.09823'
   - '2603.16280'
+  - '2602.04160'
+  - '2605.25962'
+  - '2608.26146'
   open_questions:
-  - Which conditioning placement best preserves speaker identity at low inference cost across languages
-    and recording domains?
+  - Which conditioning placement best preserves speaker identity at low inference cost across languages and recording domains?
 - id: gan_based_speaker_transfer
   name: GAN-based speaker transfer and adaptation
-  summary: Adversarial generators and vocoders transfer target-speaker characteristics through speaker
-    encoders, reference features, or speaker-specific fine-tuning. Q1 adds adaptation evidence spanning
-    personalized cloning, low-resource transfer, mixed-speaker fine-tuning, privacy, and representation
-    placement.
+  summary: Adversarial generators and vocoders transfer target-speaker characteristics through speaker encoders, reference features, or speaker-specific fine-tuning. Q1 adds adaptation evidence spanning personalized cloning, low-resource transfer, mixed-speaker fine-tuning, privacy, and representation placement.
   papers:
   - '2406.04904'
   - 2025.findings-naacl.130
@@ -8285,13 +8509,10 @@ method_families:
   - '2603.07551'
   - '2602.09823'
   open_questions:
-  - How can adversarial training suppress source-speaker leakage while maintaining stable reconstruction
-    and naturalness?
+  - How can adversarial training suppress source-speaker leakage while maintaining stable reconstruction and naturalness?
 - id: transformer_encoder_decoder_adaptation
   name: Transformer encoder–decoder adaptation
-  summary: Encoder–decoder systems use reference encoders, adapters, retrieval, or cross-attention to
-    inject speaker information into acoustic generation. Q1 adds adaptation evidence spanning personalized
-    cloning, low-resource transfer, mixed-speaker fine-tuning, privacy, and representation placement.
+  summary: Encoder–decoder systems use reference encoders, adapters, retrieval, or cross-attention to inject speaker information into acoustic generation. Q1 adds adaptation evidence spanning personalized cloning, low-resource transfer, mixed-speaker fine-tuning, privacy, and representation placement.
   papers:
   - 2025.findings-naacl.130
   - 2025.americasnlp-1.1
@@ -8313,9 +8534,7 @@ method_families:
   - When do local reference features outperform global speaker embeddings for identity and prosody preservation?
 - id: vae_latent_speaker_adaptation
   name: VAE latent speaker adaptation
-  summary: VAE-based systems represent speaker identity in continuous latent spaces that support sampling,
-    disentanglement, and lightweight adaptation. Q1 adds adaptation evidence spanning personalized cloning,
-    low-resource transfer, mixed-speaker fine-tuning, privacy, and representation placement.
+  summary: VAE-based systems represent speaker identity in continuous latent spaces that support sampling, disentanglement, and lightweight adaptation. Q1 adds adaptation evidence spanning personalized cloning, low-resource transfer, mixed-speaker fine-tuning, privacy, and representation placement.
   papers:
   - '2305.07243'
   - '2502.18924'
@@ -8333,13 +8552,10 @@ method_families:
   - '2505.17320'
   - '2602.23068'
   open_questions:
-  - How should latent regularization balance reconstruction fidelity, speaker separability, and downstream
-    modelability?
+  - How should latent regularization balance reconstruction fidelity, speaker separability, and downstream modelability?
 - id: hybrid_semantic_acoustic_adaptation
   name: Hybrid semantic–acoustic adaptation
-  summary: Hybrid systems combine semantic, acoustic, speaker, style, visual, or codec pathways to preserve
-    complementary aspects of a target voice. Q1 adds adaptation evidence spanning personalized cloning,
-    low-resource transfer, mixed-speaker fine-tuning, privacy, and representation placement.
+  summary: Hybrid systems combine semantic, acoustic, speaker, style, visual, or codec pathways to preserve complementary aspects of a target voice. Q1 adds adaptation evidence spanning personalized cloning, low-resource transfer, mixed-speaker fine-tuning, privacy, and representation placement.
   papers:
   - '2409.03283'
   - 2025.findings-naacl.279
@@ -8359,14 +8575,12 @@ method_families:
   - '2601.13948'
   - '2602.23068'
   - '2602.09823'
+  - '2602.04160'
   open_questions:
-  - Can identity, style, prosody, and content be separated without discarding speaker-specific timing
-    and expression?
+  - Can identity, style, prosody, and content be separated without discarding speaker-specific timing and expression?
 - id: diffusion_based_speaker_adaptation
   name: Diffusion-based speaker adaptation
-  summary: Diffusion systems condition iterative or distilled acoustic generation on reference speech,
-    speaker embeddings, or adapted latent targets. Q1 adds adaptation evidence spanning personalized cloning,
-    low-resource transfer, mixed-speaker fine-tuning, privacy, and representation placement.
+  summary: Diffusion systems condition iterative or distilled acoustic generation on reference speech, speaker embeddings, or adapted latent targets. Q1 adds adaptation evidence spanning personalized cloning, low-resource transfer, mixed-speaker fine-tuning, privacy, and representation placement.
   papers:
   - '2305.07243'
   - '2502.18924'
@@ -8383,8 +8597,7 @@ method_families:
   - 2026.eacl-short.16
   - '2603.07551'
   open_questions:
-  - Can distilled diffusion retain speaker fidelity and robustness under the inference budgets required
-    for interactive use?
+  - Can distilled diffusion retain speaker fidelity and robustness under the inference budgets required for interactive use?
 reassessment_queue:
 - id: prompt_length_and_quality_control_cloning_quality
   type: claim_status
@@ -8432,46 +8645,28 @@ reassessment_queue:
   - Adaptive privacy attacks
   - Perceptual identity leakage studies
 open_questions:
-- What reference duration, content, and acoustic quality are sufficient for robust adaptation across architectures
-  and languages?
-- Which speaker representation best preserves perceptual identity without importing prompt noise, prosody,
-  or linguistic content?
-- When should personalization use in-context prompting, parameter-efficient adaptation, or full speaker-specific
-  fine-tuning?
-- How can identity and expressive style be separated without erasing speaker-specific phrasing, timing,
-  and accent?
-- What listener-calibrated metric can compare speaker identity across TTS, voice conversion, atypical
-  speech, and assistive use?
-- How should speaker adaptation systems balance personalization with consent, privacy, misuse resistance,
-  and revocation?
-- Can reference-free generated speaker representations remain perceptually distinct, controllable, and
-  privacy-preserving as the identity pool scales?
-- Does time- and layer-adaptive speaker supervision transfer across languages, acoustic representations,
-  and non-flow generative architectures?
-- How should adaptation data diversity be measured so mixed-speaker gains can be separated from hours,
-  recording quality, and tokenizer choice?
-- Which privacy tests capture both adaptive machine attackers and perceptual identity leakage without
-  penalizing legitimate personalization?
+- What reference duration, content, and acoustic quality are sufficient for robust adaptation across architectures and languages?
+- Which speaker representation best preserves perceptual identity without importing prompt noise, prosody, or linguistic content?
+- When should personalization use in-context prompting, parameter-efficient adaptation, or full speaker-specific fine-tuning?
+- How can identity and expressive style be separated without erasing speaker-specific phrasing, timing, and accent?
+- What listener-calibrated metric can compare speaker identity across TTS, voice conversion, atypical speech, and assistive use?
+- How should speaker adaptation systems balance personalization with consent, privacy, misuse resistance, and revocation?
+- Can reference-free generated speaker representations remain perceptually distinct, controllable, and privacy-preserving as the identity pool scales?
+- Does time- and layer-adaptive speaker supervision transfer across languages, acoustic representations, and non-flow generative architectures?
+- How should adaptation data diversity be measured so mixed-speaker gains can be separated from hours, recording quality, and tokenizer choice?
+- Which privacy tests capture both adaptive machine attackers and perceptual identity leakage without penalizing legitimate personalization?
+- How can continual speaker unlearning remain durable across sequential removal requests without degrading retained-speaker cloning quality or intelligibility?
+- Which matched low-resource study can separate architecture choice, adaptation duration, prompt representation, and target-speaker data quality?
 trend_notes:
-- Speaker adaptation has shifted from speaker-ID lookup and fixed embeddings toward reference-conditioned
-  zero-shot and few-shot generation.
-- Codec language models, flow matching, and diffusion increasingly support adaptation without a dedicated
-  per-speaker acoustic model.
-- Recent work increasingly combines global identity embeddings with local, semantic, prosodic, or style-specific
-  conditioning.
-- Parameter-efficient personalization is expanding through adapters, LoRA, speaker vectors, and federated
-  style modules.
-- Evaluation is moving beyond verification embeddings toward perceptual identity, robustness, expressive
-  suitability, fairness, and privacy.
-- Q4 2025 work increasingly treats speaker adaptation as representation alignment inside the generator,
-  including dynamic supervision across layers, timesteps, pitch, and modality.
-- Q4 2025 expands speaker control beyond recorded target prompts through synthetic speaker identities,
-  deterministic pseudo-speakers, and face- or text-conditioned voice descriptions.
-- Robust speaker adaptation is broadening from clean read speech to whispered, spontaneous, cross-lingual,
-  and singing inputs, with persistent identity-intelligibility and metric-perception trade-offs.
-- Q1 2026 shifts speaker adaptation toward mixed-speaker data diversity, task-trained speaker representations,
-  and conditioning placement rather than fixed global embeddings alone.
-- Q1 expands adaptation into personalized dialogue, Lombard and ASMR styles, low-resource scripts, streaming
-  anonymization, and multimodal conversational systems.
-- Q1 privacy work increasingly treats cloning fidelity, poisoning resistance, anonymization strength,
-  and listener-perceived identity as separate axes.
+- Speaker adaptation has shifted from speaker-ID lookup and fixed embeddings toward reference-conditioned zero-shot and few-shot generation.
+- Codec language models, flow matching, and diffusion increasingly support adaptation without a dedicated per-speaker acoustic model.
+- Recent work increasingly combines global identity embeddings with local, semantic, prosodic, or style-specific conditioning.
+- Parameter-efficient personalization is expanding through adapters, LoRA, speaker vectors, and federated style modules.
+- Evaluation is moving beyond verification embeddings toward perceptual identity, robustness, expressive suitability, fairness, and privacy.
+- Q4 2025 work increasingly treats speaker adaptation as representation alignment inside the generator, including dynamic supervision across layers, timesteps, pitch, and modality.
+- Q4 2025 expands speaker control beyond recorded target prompts through synthetic speaker identities, deterministic pseudo-speakers, and face- or text-conditioned voice descriptions.
+- Robust speaker adaptation is broadening from clean read speech to whispered, spontaneous, cross-lingual, and singing inputs, with persistent identity-intelligibility and metric-perception trade-offs.
+- Q1 2026 shifts speaker adaptation toward mixed-speaker data diversity, task-trained speaker representations, and conditioning placement rather than fixed global embeddings alone.
+- Q1 expands adaptation into personalized dialogue, Lombard and ASMR styles, low-resource scripts, streaming anonymization, and multimodal conversational systems.
+- Q1 privacy work increasingly treats cloning fidelity, poisoning resistance, anonymization strength, and listener-perceived identity as separate axes.
+- Q2 2026 speaker-adaptation evidence adds sequence-level prompt representations, extreme low-resource architecture comparisons, continual speaker unlearning, and short fine-tuning of multilingual flow-matching backbones. Identity gains remain coupled to alignment stability, language-specific pronunciation, retained-speaker quality, and metric disagreement.

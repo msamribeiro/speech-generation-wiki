@@ -5,19 +5,19 @@ render_type: overview
 title: Neural Audio Codecs
 aliases: [neural speech codec, speech tokenizer, audio tokenizer, codec tokens]
 status: mature-infrastructure
-last_reviewed: 2026-11-28
-source_digest_date: 2026-11-11
-paper_count: 276
+last_reviewed: 2026-12-16
+source_digest_date: 2026-11-29
+paper_count: 310
 generation:
   schema_version: 2
-  date: "2026-11-28"
+  date: "2026-12-16"
   stage: render
   mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
   model: "gpt-6.2-sol"
-  commit: "bcacb49"
+  commit: "275c3ba"
 ---
 
 > [!abstract]
@@ -27,6 +27,8 @@ generation:
 > perceptual fidelity remain coupled design choices rather than a single quality ladder.
 
 ## Current State
+
+**Q2 2026 update.** Q2 2026 neural-codec work broadens continuous and codebook-free bottlenecks, adaptive token rates, attribute-aware quantization, denoising objectives, and generative refinement, while downstream utility and listener-perceived quality remain poorly predicted by reconstruction metrics alone. Representative evidence includes [[2605.16964|SemaVoice: Semantic-Aware Continuous Autoregressive Speech Synthesis]], [[2605.17085|Taming Audio VAEs via Target-KL Regularization]] and [[iclr-2026-llMfmDtWka|Scaling Speech Tokenizers with Diffusion Autoencoders]].
 
 Codecs increasingly serve as interfaces for several speech tasks. Token rate and hierarchy affect downstream sequence cost as well as reconstruction ([[2601.17761]], [[2602.04683]]).
 
@@ -129,5 +131,5 @@ semantic supervision, adversarial decoding, and continuous generation.
 
 ---
 
-_This page is generated from `wiki/_claims/neural-codec.yaml` (digest date: 2026-10-31).
+_This page is generated from `wiki/_claims/neural-codec.yaml` (digest date: 2026-11-29).
 For complete structured claims and paper-level provenance, use the source YAML._

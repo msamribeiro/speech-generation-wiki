@@ -1,6 +1,6 @@
 concept: emotion-synthesis
-last_updated: '2026-11-12'
-paper_count: 119
+last_updated: '2026-11-30'
+paper_count: 139
 papers:
 - id: '2312.01479'
   published_date: "2023-12-03"
@@ -8072,10 +8072,1193 @@ papers:
   - Beyond the cross-corpus intelligibility gap, the evaluation is limited to two held-out target speakers within a single corpus (ESD, English subset only) and a modest 30-participant listening test. The method does not yet support zero-shot style transfer to unseen speakers; the authors state this, along with cross-lingual scalability of MPCL and self-augmentation, as future work rather than a demonstrated capability. The paper also does not report model parameter counts or inference latency, and speaker/emotion conditioning at test time uses centroid prototypes from the training style space rather than arbitrary reference audio, so behavior with freely chosen reference clips is untested.
   caveats:
   - For emotion synthesis, this paper provides high-relevance evidence on disentangled emotional transfer, self-augmentation, and cross-corpus limits.
+- id: '2409.18512'
+  published_date: '2026-04-03'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - autoregressive-LM
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  current_role: active_evidence
+  method_family:
+  - autoregressive_emotion_language_models
+  claims:
+  - claim_id: in_prompt_conditioned_zero_shot_tts_the_choice_of_reference
+    role: supports
+    claim: In prompt-conditioned zero-shot TTS, the choice of reference prompt alone can produce large differences in intelligibility, speaker similarity, and emotional fidelity of the output, with the model held fixed.
+    source: §IV.B, Table III
+    evidence: With CosyVoice and the same speaker and emotion, the top-ranked prompt yields CER 1.55%, Resemblyzer similarity 93.66, and emotion similarity 98.37, versus 2.63%, 89.65, and 43.36 for the bottom-ranked prompt.
+    confidence: high
+    relevance: high
+  - claim_id: the_usefulness_of_a_given_reference_prompt_is_model_dependent
+    role: supports
+    claim: The usefulness of a given reference prompt is model-dependent, so prompt quality for zero-shot TTS cannot be judged from the recording alone.
+    source: §IV.B, Table III
+    evidence: Ranking identical happy-emotion candidates by weighted CER, speaker similarity, and emotion similarity produces different top-3 and bottom-2 prompts for CosyVoice and GPT-SoVITS.
+    confidence: high
+    relevance: high
+  - claim_id: curating_reference_prompts_for_acoustic_emotional_salience_and_transcript_emotion
+    role: supports
+    claim: Curating reference prompts for acoustic emotional salience and transcript-emotion coherence increases perceived emotional intensity in zero-shot emotional TTS without any model training.
+    source: §IV.A, Table II; §IV.D, Table V
+    evidence: On HE2D, ExpPro selection raises CosyVoice SP over random selection for all five emotions (e.g. Angry 0.733 to 0.867), and inverting the prompt-speech-quality stage lowers SP for every emotion (e.g. Happy 0.782 to 0.633).
+    confidence: high
+    relevance: high
+  - claim_id: gains_from_better_prompt_selection_shrink_when_the_available_prompt
+    role: complicates
+    claim: Gains from better prompt selection shrink when the available prompt pool is only mildly expressive.
+    source: §IV.A, Table II
+    evidence: On ESD the MOS gains over random selection are 0.02 to 0.18 across both models, often with overlapping 95% confidence intervals, much smaller than on the more expressive HE2D, which the authors attribute to weaker emotional expressiveness in the prompt speech.
+    confidence: high
+    relevance: high
+  limitations:
+  - Evaluation covers only Chinese speech from eight speakers across two datasets, one of them (HE2D) the authors' own dataset described in prior work, with two TTS systems. No significance tests are reported, and many ESD and ablation differences fall within the reported confidence intervals.
+  - The weights of the combined scores, the direction of pitch-cluster selection per emotion, and the exact ChatGPT version are not fully specified, which limits reproducibility. The reliability of the ChatGPT coherence score is backed only by informal manual inspection.
+  - The static stage requires a sizable per-speaker, per-emotion candidate pool (200 utterances per emotion in HE2D) and many synthesis runs per candidate, which may not be available in typical zero-shot use with a single short reference clip.
+  - Emotion MOS mixes quality and emotional expression into one score, so it does not separate naturalness from expressiveness.
+  caveats:
+  - On HE2D, ExpPro gives the highest MOS and SP for every emotion with both models.
+- id: '2603.19798'
+  published_date: '2026-04-03'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - autoregressive-LM
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  current_role: active_evidence
+  method_family:
+  - autoregressive_emotion_language_models
+  claims:
+  - claim_id: preserving_acoustically_messy_naturalistic_speech_interruptions_overlapping_speech_background_sound
+    role: supports
+    claim: Preserving acoustically "messy" naturalistic speech (interruptions, overlapping speech, background sound) through rich descriptive annotation, rather than discarding it via quality-based filtering, can increase both data utilization and the diversity of expressive training signal available to a speech synthesis model.
+    source: §2.1
+    evidence: The paper's "label, don't filter" strategy retains and annotates data that conventional DNSMOS/WER/single-speaker filtering pipelines would discard (reported to leave only 10-30% of a corpus per cited prior work), reaching over 90% data utilization, and the authors report that models trained only on clean, simple data were more prone to hallucination at inference.
+    confidence: high
+    relevance: high
+  - claim_id: decomposing_text_to_speech_generation_into_an_explicit_reasoning_stage
+    role: supports
+    claim: Decomposing text-to-speech generation into an explicit reasoning stage over context and prosody dimensions before audio synthesis can make the mapping from context to expressive delivery more inspectable and controllable than an implicit single-pass mapping.
+    source: §3.1
+    evidence: The Instruct/Think chain-of-thought decomposition has the model generate global atmosphere, per-sentence tone/intonation/pace/intent, and phoneme-level realization as explicit output before synthesizing audio, described as yielding better precision and global coherence in complex conditioning scenarios.
+    confidence: high
+    relevance: high
+  - claim_id: conditioning_a_synthesis_model_on_many_simultaneous_descriptive_dimensions_scene
+    role: complicates
+    claim: Conditioning a synthesis model on many simultaneous descriptive dimensions (scene, speaker, prosody, background state) risks brittle over-reliance on all dimensions being present at inference, which explicit training-time dimension masking can mitigate.
+    source: §3.2
+    evidence: Dimension Dropout randomly masks a subset of Think-stream dimensions during training without requiring reconstruction, intended to let the model follow remaining instructions faithfully when some conditioning dimensions are missing at inference.
+    confidence: high
+    relevance: medium
+  - claim_id: expressive_long_form_multi_speaker_speech_synthesis_currently_lacks_any
+    role: complicates
+    claim: Expressive, long-form, multi-speaker speech synthesis currently lacks any automated evaluation metric capable of jointly capturing emotional-arc coherence, multi-speaker interaction naturalness, acoustic-scene fidelity, and instruction-following accuracy.
+    source: §5
+    evidence: The paper tests CLAP-based audio-text alignment, audio-captioning-based consistency checks, and signal-level metrics (DNSMOS, PESQ, POLQA) against its target phenomena and finds each insufficient, leaving the system's own capabilities unquantified in the paper.
+    confidence: high
+    relevance: high
+  - claim_id: a_hierarchical_natural_language_annotation_schema_spanning_session_level_utterance
+    role: refines
+    claim: A hierarchical, natural-language annotation schema spanning session-level, utterance-level, and phoneme-level descriptions can function as a wider-bandwidth control interface between an upstream instruction source and a downstream synthesis engine than a plain-text-plus-speaker-ID interface.
+    source: §4, §4.1
+    evidence: The Global-Sentence-Token schema's three layers are mapped onto a session/transport/physical-layer control-protocol-stack analogy, argued to let scene, speaker, emotion, and acoustic understanding travel alongside the text rather than being compressed to lexical content alone.
+    confidence: high
+    relevance: medium
+  limitations: []
+  caveats:
+  - The system is built as a unified capability set (VoiceDesigner, multi-speaker synthesis, Instruct TTS, and long-form synthesis) rather than a single narrow task, and rests on three components.
+- id: '2604.08363'
+  published_date: '2026-04-09'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - autoregressive-LM
+  - VAE
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  current_role: active_evidence
+  method_family:
+  - autoregressive_emotion_language_models
+  - vae_emotion_style_latents
+  claims:
+  - claim_id: splitting_stable_speaker_description_from_per_turn_expressive_control_using
+    role: supports
+    claim: Splitting stable speaker description from per-turn expressive control, using a persistent speaker-level caption plus an explicit per-turn attribute plan, improves the context coherence of synthesized dialogue turns.
+    source: §5.1.2, Table 4
+    evidence: Removing the five-attribute CoT sequence (emotion, tone, pitch, energy, speed) lowered human pairwise preference for context coherence from 65.5% to 34.5% over 15 dialogues with 20 annotators, and Gemini preference from 72% to 28%.
+    confidence: high
+    relevance: high
+  - claim_id: in_caption_conditioned_voice_design_per_sample_human_timbre_ratings
+    role: complicates
+    claim: In caption-conditioned voice design, per-sample human timbre ratings confound one-to-many caption sampling with a model's ability to keep a designed voice consistent, so voice design evaluation needs separate measures for diversity and for reuse consistency.
+    source: §5.1.1, Table 2; Appendix C, Table 10
+    evidence: CapTalk had the lowest human timbre-consistency score among the top systems (3.59 vs. 4.15), yet fixing the caption-predicted speaker embedding gave 0.92 cross-utterance WavLM similarity against 0.42 when the embedding was re-predicted per utterance, which is the setting raters saw.
+    confidence: high
+    relevance: medium
+  - claim_id: for_description_driven_voice_design_training_data_style_composition_matters
+    role: refines
+    claim: 'For description-driven voice design, training-data style composition matters as much as hours: large natural conversational corpora give broad coverage, but small amounts of acted speech remain necessary for strongly expressive and role-play descriptions.'
+    source: §5.2.1, Table 5
+    evidence: 300 h of acted data outperformed 1500 h of conversational data on InstructTTSEval-ZH (67.76 vs. 56.4 AVG); 5000 h conversational reached 67.5, and adding the 300 h acted set raised the AVG to 73.73 and the Role-Play score from 55.1 to 61.7.
+    confidence: high
+    relevance: high
+  - claim_id: llm_judged_instruction_following_benchmarks_for_voice_design_only_partly
+    role: complicates
+    claim: LLM-judged instruction-following benchmarks for voice design only partly agree with human listening tests, especially on natural, less exaggerated conversational speech.
+    source: §4.3, Table 1, Table 2
+    evidence: Qwen3TTS-12Hz-1.7B-VD led on the automatic APS and DSD splits of InstructTTSEval-ZH, while CapTalk ranked first on the human overall-consistency and MOS scores; the authors motivate their human protocol by the benchmark's reliance on automatic judges and its single-utterance, acted-style focus.
+    confidence: high
+    relevance: medium
+  - claim_id: adding_an_explicit_caption_reconstruction_objective_to_a_caption_conditioned
+    role: complicates
+    claim: Adding an explicit caption reconstruction objective to a caption-conditioned codec language model does not necessarily improve instruction following.
+    source: §5.3, Table 8
+    evidence: Adding a caption_loss term lowered the InstructTTSEval-ZH AVG from 67.5 to 66.9 (APS 79.1 to 77.2, RP 55.1 to 54.4), with only DSD improving slightly (68.3 to 69.1), so it was disabled in the final model.
+    confidence: high
+    relevance: medium
+  limitations:
+  - Captions and emotion and tone labels all come from Qwen3-Omni, and the authors acknowledge that caption quality limits conditioning accuracy (Appendix A).
+  - Training data are dominated by casual conversational speech, which the authors note limits expressive range (Appendix A).
+  - All training data except 300 h of public speech are internal, the tokenizer is unnamed, and code is not released; the authors plan to release only caption annotations and a data subset.
+  - Dialogue evaluation relies mainly on Gemini judgments; the human CoT check uses 30 samples and the with/without-CoT human test uses 15 dialogues.
+  caveats:
+  - The prior on z₂ is a Gaussian whose mean is a projection of e_spk, so the KL term pulls segment-level latents toward the utterance-level speaker representation, retaining stable timbre and attenuating segment-local affect; z₁ uses a standard normal prior (§3.3, Eq.
+- id: '2604.08709'
+  published_date: '2026-04-09'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - autoregressive-LM
+  - diffusion
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  current_role: frontier_probe
+  method_family:
+  - autoregressive_emotion_language_models
+  - diffusion_based_emotional_generation
+  claims:
+  - claim_id: curated_reference_prompts_used_as_in_context_conditioning_can_substantially
+    role: supports
+    claim: Curated reference prompts used as in-context conditioning can substantially improve perceived expressivity and naturalness of prompt-conditioned TTS without training on additional annotated emotional speech.
+    source: §4.1, Table 1
+    evidence: Cascaded prompting with one human-selected prompt per fine-grained style beats a no-prompt zero-shot baseline by +7.5% naturalness CMOS and +79.6% CVAD expressivity CMOS, and beats the GPT-4o API by +5.6% CVAD CMOS.
+    confidence: high
+    relevance: high
+  - claim_id: optimizing_an_autoregressive_speech_token_tts_model_against_an_automatic
+    role: complicates
+    claim: Optimizing an autoregressive speech-token TTS model against an automatic perceptual quality reward alone leads to reward hacking in the form of text hallucination, so an alignment or intelligibility constraint is needed.
+    source: §3.3, §4.2, Figure 3
+    evidence: Using AES-CE alone as reward produces severe text hallucinations; adding a CTC loss against the transcript keeps CTC loss controlled while AES-CE rises, whereas CTC loss grows when the term is disabled.
+    confidence: high
+    relevance: medium
+  - claim_id: online_reinforcement_learning_with_a_kl_anchor_to_the_supervised
+    role: supports
+    claim: Online reinforcement learning with a KL anchor to the supervised model improves human-rated quality of autoregressive TTS over supervised fine-tuning alone.
+    source: §4.2, Table 2
+    evidence: The RL-AES-CTC model trained after SFT achieves a +7.1% average CMOS win rate over the SFT-only model (95% CI 3.97% to 10.23%).
+    confidence: high
+    relevance: medium
+  - claim_id: in_two_stage_tts_with_a_token_level_ar_model
+    role: refines
+    claim: In two-stage TTS with a token-level AR model and an acoustic model, prosody is governed mainly by the AR stage and timbre mainly by the acoustic stage, so their reference prompts can be chosen independently.
+    source: §3.1.2
+    evidence: The AR prompt speaker need not match the acoustic prompt speaker; voice timbre is predominantly set by the acoustic model while the AR model primarily controls prosody.
+    confidence: high
+    relevance: medium
+  - claim_id: varying_reference_prompts_across_turns_at_fine_style_granularity_causes
+    role: complicates
+    claim: Varying reference prompts across turns at fine style granularity causes speaker drift in multi-turn synthesis, even when prompts come from the same speaker.
+    source: §3.1.2, Figure 2
+    evidence: Prompts from one speaker vary in volume, spatial characteristics, and timbre across sessions; grouping fine-grained styles into coarser acoustic-prompt categories reduces speaker drift as measured by ECAPA-TDNN similarity.
+    confidence: high
+    relevance: medium
+  limitations:
+  - The expressivity gains depend heavily on human-in-the-loop prompt selection, which the authors themselves credit for most of the improvement; the cost and scalability of that curation as the number of styles grows are not quantified.
+  - The AES-CE reward measures content enjoyment and acoustic quality, not style appropriateness; whether RL preserves the prompted style is not separately evaluated.
+  - All models, prompt data, and evaluation sets are in-house and no code is released; evaluations use internal protocols rather than a standardized benchmark, so results cannot be reproduced or compared with other systems.
+  - No objective intelligibility (WER/CER) or speaker similarity numbers are tabulated; the hallucination suppression is shown only through CTC loss curves.
+  caveats:
+  - '- On CVAD expressivity CMOS (50 samples from an emotional wellness set, five expert raters per sample), it gains +79.6% over the zero-shot baseline and +5.6% over the GPT-4o API.'
+- id: '2604.11424'
+  published_date: '2026-04-13'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - SCA
+  - TTS
+  architecture:
+  - autoregressive-LM
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  current_role: active_evidence
+  method_family:
+  - autoregressive_emotion_language_models
+  claims:
+  - claim_id: in_thinker_talker_speech_lms_injecting_raw_llm_hidden_states
+    role: supports
+    claim: In thinker-talker speech LMs, injecting raw LLM hidden states into the speech generator degrades intelligibility while yielding little expressive benefit, because those states vary at the token rate rather than the utterance rate.
+    source: §5.1, Table 3; §Appendix B.2, Table 6
+    evidence: Element-wise addition of hidden states to token embeddings raises WER from 3.61% to 8.29% for an overall judge gain of 4.17 to 4.20, and plain AdaLN gives 6.50% WER; a VIB latent with an Ornstein-Uhlenbeck prior gives 4.74% WER and the best overall score (4.31).
+    confidence: high
+    relevance: high
+  - claim_id: a_temporally_smoothed_information_bottleneck_on_language_model_states_can
+    role: supports
+    claim: A temporally smoothed information bottleneck on language-model states can extract emotion information that is more linearly separable than either token embeddings or the raw hidden states.
+    source: §5.3, Figure 4
+    evidence: Linear-probe emotion accuracy rises from 18.1% (token embeddings) to 41.4% (LLM hidden states) to 64.5% (VIB latent), with matching t-SNE clustering.
+    confidence: high
+    relevance: high
+  - claim_id: expressive_spoken_reply_generation_benefits_from_conditioning_the_speech_decoder
+    role: supports
+    claim: Expressive spoken reply generation benefits from conditioning the speech decoder on acoustic features of the user's speech rather than on semantic features routed through the language model.
+    source: §5.1, Table 3; §Appendix B.2, Table 6
+    evidence: Across all fusion strategies, replacing the acoustic generation encoder with perception-pathway semantic features raises WER to 9.62% to 15.40%, while removing context entirely lowers expressiveness (VIB+AdaLN overall 4.21 versus 4.31).
+    confidence: high
+    relevance: high
+  - claim_id: self_generated_rubric_rewards_from_a_speech_lm_can_improve
+    role: complicates
+    claim: Self-generated rubric rewards from a speech LM can improve its own expressive delivery without labels, but the gain is small and bounded by the critic's capacity.
+    source: §5.2, Table 4, Figure 3
+    evidence: 3B self-reward UAPO raises the LLM-judge overall score from 4.31 to 4.33 and lowers WER from 4.74% to 4.56%, while a 30B reward model reaches 4.38 and 4.21% and converges faster with lower variance.
+    confidence: high
+    relevance: high
+  - claim_id: expressiveness_gains_in_end_to_end_speech_lms_often_come
+    role: complicates
+    claim: Expressiveness gains in end-to-end speech LMs often come with an intelligibility cost relative to the best general-purpose systems, and label-driven TTS can still produce better text-speech emotion agreement.
+    source: §4.3, Table 2
+    evidence: SA-SLM's WER (4.56%) exceeds Qwen3-Omni-30B (2.76%) and a CosyVoice2 baseline (3.8%), and that CosyVoice2 baseline with oracle emotion labels attains higher EmoAlign (39.07% versus 35.61%).
+    confidence: high
+    relevance: high
+  limitations:
+  - The Stage 3 reward is produced by the model being trained, and the evaluation judge is a different LLM scoring similar dimensions (emotion, prosody, naturalness), so improvements may partly reflect alignment with LLM-judge preferences rather than human perception.
+  - Evaluation is limited to one empathy-oriented benchmark (EchoMind) for expressiveness; the Stage 2 user questions are synthesized text voiced by CosyVoice2, and the Genshin Dataset is game voice acting, so behaviour on natural conversational speech is untested.
+  - The 30B "oracle" reward model's identity is not specified, and code availability is not stated (a project page with demos is linked).
+  - All conversation-level "subjective" scores, including the headline comparison with GPT-4o-Audio, come from a single LLM judge (Gemini-2.5-Flash); there is no human listening test, and the key margins (0.02 to 0.08 on a 1-5 scale) are reported without variance or significance testing.
+  caveats:
+  - A linear probe for emotion category reaches 18.1% on token embeddings, 41.4% on hidden states, and 64.5% on the VIB latent (Figure 4).
+- id: '2604.20842'
+  published_date: '2026-04-22'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - SCA
+  - evaluation
+  architecture: []
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  - infrastructure
+  current_role: active_evidence
+  method_family: []
+  claims:
+  - claim_id: fine_grained_paralinguistic_control_in_end_to_end_spoken_assistants
+    role: complicates
+    claim: 'Fine-grained paralinguistic control in end-to-end spoken assistants is uneven across feature types and languages: no current system controls expressive, prosodic and acoustic dimensions equally well.'
+    source: §4.1, Table 3, Figure 5
+    evidence: On Chinese Paralanguage Control, Doubao is stronger on expressive and acoustic features but weaker on prosodic ones, while GPT and Gemini lead on pause and stress but trail on expressive dimensions. Model rankings flip between the Chinese and English subsets (Doubao 71.86 vs. 28.05 control score).
+    confidence: high
+    relevance: high
+  - claim_id: changing_paralinguistic_features_within_a_single_utterance_is_harder_for
+    role: supports
+    claim: Changing paralinguistic features within a single utterance is harder for speech-generating language models than holding one style across an utterance.
+    source: §4.1, Table 3, Table 4
+    evidence: Averaged across five evaluated LALMs, the judge's initial scores are lowest for Dynamic Variation (56.51/100), compared with 66.01 for Paralanguage Control and 68.64 for Situational Adaptation. The Qwen3-Omni models often fail to turn variation instructions into acoustic change (5.00 to 7.92 on English Dynamic Variation).
+    confidence: high
+    relevance: high
+  - claim_id: spoken_dialogue_models_often_fail_to_respond_appropriately_to_paralinguistic
+    role: complicates
+    claim: Spoken dialogue models often fail to respond appropriately to paralinguistic cues in user speech, such as sarcasm or laughter, even when the lexical content is understood.
+    source: §4.3, Figure 6, Table 5
+    evidence: Manual analysis of Gemini Audio on Chinese Situational Adaptation finds 67 failures out of 190 samples. 43.3% of these come from ignoring paralinguistic information, e.g. reading a sarcastic "truly 'perfect'" literally as praise.
+    confidence: high
+    relevance: high
+  - claim_id: pairwise_comparison_against_a_fixed_baseline_judged_by_an_audio
+    role: supports
+    claim: Pairwise comparison against a fixed baseline, judged by an audio-capable LLM, can produce system rankings for paralinguistic speech quality that closely match human pairwise preferences.
+    source: §4.2
+    evidence: Human raters judged 416 response pairs (5% of each task). Spearman correlation between judge-derived and human-derived model rankings is 0.90 on Chinese and 1.00 on English, both statistically significant.
+    confidence: high
+    relevance: high
+  - claim_id: in_speech_generating_language_models_following_explicit_style_instructions_and
+    role: complicates
+    claim: In speech-generating language models, following explicit style instructions and producing context-appropriate empathetic replies are separable abilities, so one cannot stand in for the other.
+    source: §4.1, Table 3
+    evidence: Qwen3-Omni-Realtime scores 4.72 (ZH) and 6.75 (EN) on Paralanguage Control yet places in the top three on Situational Adaptation in both languages (49.29 ZH, 48.57 EN).
+    confidence: high
+    relevance: high
+  limitations:
+  - Queries are synthesised by a single TTS system (IndexTTS2), and Control and Variation items use one fixed male reference voice. Robustness to natural human speech, other speakers and recording conditions is untested.
+  - All scores come from one proprietary judge, Gemini 3 Pro, and the English baseline is Gemini Audio, from the same model family. Gemini 2.5 Flash also wrote all benchmark instructions. The human validation is a rank correlation over five systems, so it does not rule out item-level or same-family judge bias.
+  - Scores are relative to a per-language baseline, so absolute numbers are not comparable across the Chinese and English subsets, and the baseline's score depends on the candidate pool (Eq. 3).
+  - Only five API-accessed systems are evaluated, with default decoding. No open research checkpoints are included beyond the Qwen3-Omni product variants.
+  caveats:
+  - Ignoring the user's paralinguistic cues accounts for 43.3% of them.
+- id: iclr-2026-CcmDDh070o
+  published_date: '2026-04-27'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: ICLR
+  task:
+  - SCA
+  - evaluation
+  architecture:
+  - autoregressive-LM
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  - infrastructure
+  current_role: active_evidence
+  method_family:
+  - autoregressive_emotion_language_models
+  claims:
+  - claim_id: end_to_end_speech_to_speech_dialogue_models_largely_fail
+    role: supports
+    claim: End-to-end speech-to-speech dialogue models largely fail to adapt response content and speaking style to the user's paralinguistic state when the lexical content is neutral.
+    source: §5.2, Table 4
+    evidence: On ParaS2SBench most open and closed S2S models score close to a Whisper-GPT-TTS cascade that ignores input style (3.176), and Kimi-Audio scores 2.35 overall and below 1.4 on real IEMOCAP and MELD speech.
+    confidence: high
+    relevance: high
+  - claim_id: end_to_end_audio_llms_used_as_judges_of_spoken
+    role: complicates
+    claim: End-to-end audio LLMs used as judges of spoken dialogue tend to infer paralinguistic cues from the spoken words, making them less reliable than pipelines that score style separately from content.
+    source: §5.1, Table 2
+    evidence: A multi-stage judge projecting transcripts, classifier labels and tone descriptions into text for an LLM reaches 0.776 average Pearson correlation with expert scores versus 0.618 for an end-to-end gpt-audio judge; analysis of the audio LLM's reasoning shows it hallucinates cues from content.
+    confidence: high
+    relevance: high
+  - claim_id: training_paralinguistic_classifiers_on_utterances_that_share_linguistic_content_across
+    role: supports
+    claim: Training paralinguistic classifiers on utterances that share linguistic content across styles improves their usefulness for judging emotion and attitude in dialogue.
+    source: §5.1, Table 2
+    evidence: PolyTone-trained captioners (O5) give higher judge-human correlation than captioners trained on unique-content data (O6), with the clearest gains on emotion (0.684 vs. 0.645) and sarcasm (0.703 vs. 0.669) and minor gains on age and gender.
+    confidence: high
+    relevance: high
+  - claim_id: reinforcement_learning_against_a_learned_ai_feedback_reward_can_improve
+    role: supports
+    claim: Reinforcement learning against a learned AI-feedback reward can improve expressive, context-appropriate speech generation in speech LMs beyond supervised fine-tuning while reducing the amount of paired demonstrations needed.
+    source: §5.2, Table 4, Table 7, Figure 2a
+    evidence: GRPO with a reward model distilled from the judge raises Kimi-Audio from 3.955 (SFT) to 4.382 on ParaS2SBench, with a 7.6% relative gain under crowd-sourced human MOS; a 20-hour warm-up plus RL exceeds pure SFT on 100 hours.
+    confidence: high
+    relevance: high
+  - claim_id: post_training_speech_lms_for_a_narrow_conversational_behaviour_risks
+    role: complicates
+    claim: Post-training speech LMs for a narrow conversational behaviour risks degrading general dialogue ability unless the update is regularized.
+    source: §5.2, §A.5, Figure 3c
+    evidence: Without a KL penalty, GRPO causes catastrophic forgetting on VoiceBench; pure SFT for more than 10 epochs shortens responses and degrades general capability, while a 2-epoch warm-up with KL weight 0.2 preserves it.
+    confidence: high
+    relevance: low
+  limitations:
+  - The reward used for RL and the benchmark judge share the same transcription model, classifiers, LLM and rubric, so automatic-score gains partly measure agreement with the training signal. The crowd-sourced human evaluation corroborates the ordering but covers only 30 prompts per category, and crowd raters were noticeably more lenient than experts (§A.6).
+  - Synthetic queries come from commercial and open TTS systems, and the training data is fully synthetic and not human-verified. The real-speech split covers only emotion (IEMOCAP, MELD); age, gender and sarcasm are evaluated on synthetic speech only, because suitable real queries could not be sourced.
+  - The scoring rubric encodes specific normative choices (e.g., gender-personalized recommendations, sharing the user's emotion) that may not match all users' expectations; crowd raters were more tolerant of tone-deaf replies than the rubric implies.
+  - The benchmark judge uses ground-truth input style labels (O2), so it applies only to labeled test sets; the label-free variant used for RL correlates less well with humans (0.723), and no judge reaches 0.9 correlation.
+  caveats:
+  - Free-form tone descriptions of the response beat discrete emotion tags (O2 0.776 vs.
+- id: '2604.27393'
+  published_date: '2026-04-30'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - SCA
+  - TTS
+  architecture:
+  - autoregressive-LM
+  - flow-matching
+  - hybrid
+  relevance: low
+  evidence_role:
+  - core_evidence
+  - architecture_variant
+  - control_evidence
+  current_role: minor
+  method_family:
+  - autoregressive_emotion_language_models
+  - flow_matching_emotional_synthesis
+  - hybrid_semantic_acoustic_emotion_systems
+  claims:
+  - claim_id: delegating_speech_token_generation_to_a_small_decoder_conditioned_on
+    role: supports
+    claim: Delegating speech-token generation to a small decoder conditioned on LLM hidden states lets an omni-modal model reach dedicated-TTS-level intelligibility and speaker similarity while the backbone only emits text tokens.
+    source: §2, §6.3, Table 5
+    evidence: A ~0.3B speech token decoder fed with projected Qwen3-8B hidden states reaches 0.86 CER / 2.38 WER on SeedTTS test-zh/en against 1.45 / 2.57 for CosyVoice 2, with SIM-o on par (74.5 vs. 74.8, 64.9 vs. 65.2); the backbone needs only 3-4 decoding steps per second.
+    confidence: high
+    relevance: low
+  - claim_id: aligning_streamed_speech_output_to_wall_clock_time_for_full
+    role: complicates
+    claim: Aligning streamed speech output to wall-clock time for full-duplex interaction costs intelligibility relative to fixed-ratio text/speech interleaving.
+    source: §6.6, Table 10, Table 5
+    evidence: On SeedTTS test sets, time-aligned interleaving (TAIL) gives 1.04 CER / 3.93 WER versus 0.86 / 2.38 for fixed-ratio interleaving, with SIM-o essentially unchanged; the English WER in full-duplex mode is worse than the CosyVoice 2 and Qwen3-Omni baselines.
+    confidence: high
+    relevance: low
+  - claim_id: generating_speech_in_chunks_interleaved_with_text_improves_pronunciation_accuracy
+    role: supports
+    claim: Generating speech in chunks interleaved with text improves pronunciation accuracy over synthesising speech only after the full text response is complete.
+    source: §6.6, Table 10
+    evidence: Fixed-ratio interleaving lowers CER from 1.44 to 0.86 and WER from 2.70 to 2.38 compared with non-interleaved generation, with SIM-o unchanged or slightly higher.
+    confidence: high
+    relevance: low
+  - claim_id: in_time_chunked_full_duplex_serialisation_chunk_granularity_trades_responsiveness
+    role: refines
+    claim: In time-chunked full-duplex serialisation, chunk granularity trades responsiveness against output quality, and too-short chunks break stable listen/speak decisions.
+    source: §3.3, Table 1
+    evidence: With explicit boundaries and a separate listen/speak control token, 1.0 s chunks give MMLU 0.65 and AlpacaEval 3.56, while 0.2 s chunks drop to 0.45 and 1.22 and 0.1 s chunks to 0.32 and 2.40; explicit boundaries and a decoupled control token both beat their alternatives at 1.0 s.
+    confidence: high
+    relevance: low
+  limitations:
+  - All speech generation results are automatic (CER/WER, SIM-o, an undefined emotion/style control score); there is no MOS or other human listening test, and naturalness of the streamed speech is unmeasured.
+  - 'The full-duplex speech capability is not quantitatively evaluated: the only full-duplex benchmark (LiveSports-3K-CC) is audio-free, and there are no turn-taking, interruption, backchannel or speech response-latency measurements. The SeedTTS headline numbers come from the fixed-ratio mode, not the TAIL mode used in full-duplex interaction.'
+  - TAIL is meant to reduce the lag between perception and speech playback, but no lag or staleness metric is reported, so the benefit is asserted rather than shown.
+  - Speech baselines are limited to CosyVoice 2 and Qwen3-Omni for generation and Kimi-Audio and Qwen3-Omni for understanding; no dedicated full-duplex speech LM is compared.
+  caveats:
+  - The paper does not define the emotion/style control metric.
+- id: '2601.22873'
+  published_date: '2026-05-03'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: ICASSP
+  task:
+  - TTS
+  architecture:
+  - autoregressive-LM
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  - infrastructure
+  current_role: active_evidence
+  method_family:
+  - autoregressive_emotion_language_models
+  claims:
+  - claim_id: a_small_dedicated_activation_steering_layer_that_learns_an_explicit
+    role: supports
+    claim: A small, dedicated activation-steering layer that learns an explicit per-emotion offset vector in an LLM-based TTS model's output embedding space can match or exceed the emotional-expressiveness gains of full-parameter fine-tuning, using roughly 30x fewer trainable parameters.
+    source: §4.3, Table 1
+    evidence: With only 10M trainable parameters (vs. 311M for full fine-tuning), EmoShift achieves higher overall emotion classification accuracy (74.26%) than the fully fine-tuned CosyVoice-SFT baseline (69.74%) and outperforms it on 4 of 5 individual emotion categories.
+    confidence: high
+    relevance: high
+  - claim_id: explicit_learned_per_category_steering_vectors_for_emotional_control_in
+    role: supports
+    claim: Explicit, learned per-category steering vectors for emotional control in TTS improve subjective naturalness alongside emotional expressiveness, rather than trading one for the other.
+    source: §4.3, Table 2
+    evidence: In a 10-listener subjective evaluation, EmoShift achieves both the highest MOS (4.14±0.09) and the highest Emo-MOS (3.96±0.12) among all evaluated systems, exceeding both the unmodified backbone and the fully fine-tuned baseline on both dimensions simultaneously.
+    confidence: high
+    relevance: high
+  - claim_id: the_benefit_of_an_emotion_specific_activation_steering_layer_generalizes
+    role: supports
+    claim: The benefit of an emotion-specific activation-steering layer generalizes across different base-model states, improving perceived naturalness and emotional expressiveness whether added to a zero-shot backbone or layered on top of an already fully fine-tuned model.
+    source: §5.1, Table 3
+    evidence: In pairwise preference tests, the version with the EmoSteer layer wins against its corresponding base model in the large majority of comparisons for both the zero-shot CosyVoice backbone (71.95% MOS win rate, 80.65% Emo-MOS win rate) and the fully fine-tuned CosyVoice-SFT backbone (72.00% MOS win rate, 80.30% Emo-MOS win rate).
+    confidence: high
+    relevance: high
+  - claim_id: scaling_an_emotion_specific_steering_vector_s_magnitude_at_inference
+    role: complicates
+    claim: Scaling an emotion-specific steering vector's magnitude at inference time to increase perceived emotional intensity has a non-monotonic effect on downstream emotion-recognition accuracy, improving performance only up to a moderate scaling factor before degrading sharply beyond it.
+    source: §5.2, Figure 3
+    evidence: Sweeping the inference-time steering gain α from its training value of 1 up to 4 shows emotion-recognition accuracy increasing steadily and peaking around α=3 before dropping sharply at α=4, indicating an optimal operating range beyond which the steering vector's magnitude distorts rather than strengthens the intended emotional signal.
+    confidence: high
+    relevance: high
+  limitations: []
+  caveats:
+  - With only 10M trainable parameters, less than 1/30 of full fine-tuning, EmoShift outperforms the fully fine-tuned CosyVoice-SFT baseline on overall emotion classification accuracy (74.26% vs.
+- id: '2601.03170'
+  published_date: '2026-05-17'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - autoregressive-LM
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  - infrastructure
+  current_role: frontier_probe
+  method_family:
+  - autoregressive_emotion_language_models
+  claims:
+  - claim_id: segment_level_conditioning_can_be_applied_within_a_single_autoregressive
+    role: supports
+    claim: Segment-level conditioning can be applied within a single autoregressive TTS decoding pass, without any model retraining, by restricting attention between tokens and their corresponding segment condition embeddings while preserving standard causal attention over semantic content.
+    source: §3.2, §5.2, Table 3
+    evidence: The 2D causal attention mask that isolates each segment's condition embedding while preserving global causal semantic context achieves smoother transitions (higher DNSMOS-Pro and speaker similarity) than ablated variants restricting text access or removing alignment tracking, without any parameter updates to the underlying pretrained TTS model.
+    confidence: high
+    relevance: medium
+  - claim_id: tracking_token_level_text_to_semantic_alignment_online_via_a
+    role: supports
+    claim: Tracking token-level text-to-semantic alignment online via a Bayesian-style monotonic belief-propagation filter over multi-head attention observations is more reliable for driving segment-boundary transitions in autoregressive TTS than using raw attention maps directly.
+    source: §5.2, Figure 5
+    evidence: Adding a monotonic-stream constraint reduces segment-boundary mean absolute error from an unstable raw-attention baseline to 0.216, and further incorporating top-k (k=3) reliable-head selection as the attention observation reduces it to 0.157.
+    confidence: high
+    relevance: medium
+  - claim_id: local_per_step_duration_correction_combined_with_a_separate_global
+    role: supports
+    claim: Local, per-step duration correction combined with a separate global end-of-sequence bias term achieves more accurate segment-level duration control in autoregressive TTS than either mechanism alone.
+    source: §5.2, Table 4
+    evidence: Ablating local duration embedding steering causes the largest duration-accuracy degradation across scaling factors (semantic token number error rising from 3.211% to 11.594% at 1.25x scaling), while ablating global EOS steering causes a smaller but consistent degradation, and the combined method achieves the lowest error at every tested scaling factor.
+    confidence: high
+    relevance: medium
+  - claim_id: training_free_inference_time_control_methods_for_autoregressive_tts_incur
+    role: complicates
+    claim: Training-free, inference-time control methods for autoregressive TTS incur measurable computational overhead that scales with the number of composed control mechanisms.
+    source: §5.2, Figure 6
+    evidence: Adding segment-aware emotion conditioning increases real-time factor by 22.7%/24.5% (English/Chinese) over baseline, and further adding duration steering raises the total increase to 40.2%/42.2%, though real-time factor remains below 1.0 throughout.
+    confidence: high
+    relevance: medium
+  limitations:
+  - The authors state the framework does not explicitly model gradual emotion transitions between adjacent segments; emotional variation is controlled segment-wise rather than as a continuous trajectory, which may limit representation of intermediate emotional states.
+  - Duration control precision is bounded by the duration representation already learned by the pretrained baseline TTS model, since no parameter updates are made; the authors note this may not support strictly linear or fine-grained timing control under highly expressive or out-of-domain conditions.
+  - The MED-TTS dataset used to fine-tune the prompt-construction LLM is itself synthetically generated by GPT-4o and DeepSeek-Chat, so any systematic biases or stylistic artifacts of those models could propagate into the segmentation and emotion-description supervision, despite the manual verification step.
+  - The method's generality beyond IndexTTS2 is argued conceptually (restructuring conditioning during standard autoregressive decoding, no architectural modification needed) but not empirically demonstrated on a second autoregressive TTS backbone in this paper.
+  caveats:
+  - WER/CER and automatic emotion-recognition scores are not always best but remain comparable to the IndexTTS2 baseline, which the authors frame as expected given the method adds no new training signal.
+- id: '2601.18094'
+  published_date: '2026-05-21'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - VC
+  - singing
+  architecture:
+  - autoregressive-LM
+  - flow-matching
+  - hybrid
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  - infrastructure
+  current_role: active_evidence
+  method_family:
+  - autoregressive_emotion_language_models
+  - flow_matching_emotional_synthesis
+  - hybrid_semantic_acoustic_emotion_systems
+  claims:
+  - claim_id: a_single_voice_conversion_model_can_jointly_handle_linguistic_preserving
+    role: supports
+    claim: A single voice-conversion model can jointly handle linguistic-preserving, expressive, and singing conversion scenarios without dedicated per-scenario architectures, matching or exceeding specialized scenario-specific models.
+    source: §4.2, Tables 1, 2, 4
+    evidence: OneVoice's LVC/EVC/SVC modes match or exceed dedicated baselines (SeedVC, Metis-VC for LVC; Vevo, REF-VC for EVC; SeedVC-Sing, YINGSVC for SVC) on the majority of objective and subjective metrics reported.
+    confidence: high
+    relevance: high
+  - claim_id: explicitly_separating_shared_conversion_knowledge_from_scenario_specific_expressivity_via
+    role: supports
+    claim: Explicitly separating shared conversion knowledge from scenario-specific expressivity via dedicated shared-versus-domain expert specialization in a Mixture-of-Experts layer, combined with global scenario-prior and local dynamic-context routing signals, improves conversion quality over a single undifferentiated expert pool or a single routing signal alone.
+    source: §4.3, Table 3
+    evidence: Ablating either the global routing prior or the local dynamic router independently degrades EVC/SVC prosody-consistency metrics (F0 correlation, PSIM) relative to the full dual-path routing design.
+    confidence: high
+    relevance: high
+  - claim_id: injecting_scenario_specific_prosodic_conditioning_directly_and_unregulated_into_every
+    role: complicates
+    claim: Injecting scenario-specific prosodic conditioning directly and unregulated into every layer of a language-model backbone degrades conversion quality rather than improving it, compared to an adaptively gated fusion mechanism.
+    source: §4.3, Table 3
+    evidence: Removing the gating units (unregulated per-layer prosody injection) increases CER and reduces SSIM/F0-correlation/PSIM across EVC and SVC relative to the gated-fusion design; restricting fusion to a single layer instead of every layer similarly degrades results.
+    confidence: high
+    relevance: medium
+  - claim_id: a_two_stage_training_paradigm_that_first_establishes_a_shared
+    role: supports
+    claim: A two-stage training paradigm that first establishes a shared foundation on abundant speech data, then fine-tunes lightweight domain-specific (LoRA) experts on scarce scenario data with balanced per-batch sampling, can close most of the performance gap against models trained on proportionally matched, task-specific data.
+    source: §4.1 Corpus; §4.2, Table 4
+    evidence: OneVoice is pretrained on ~100,000 hours of speech but only ~400 hours of singing data (roughly 250x imbalance), yet reaches SVC quality (A-CE 6.15) exceeding specialized singing-voice-conversion baselines (YINGSVC 5.96, SeedVC-Sing 5.79) trained specifically for that task.
+    confidence: high
+    relevance: low
+  - claim_id: asr_derived_linguistic_features_conventionally_assumed_to_discard_non_linguistic
+    role: complicates
+    claim: ASR-derived linguistic features, conventionally assumed to discard non-linguistic acoustic information because they are trained under text-based supervision, can retain enough residual signal at sufficient training scale to reproduce non-verbal vocalizations during content-preserving conversion.
+    source: §4.2, EVC Evaluation discussion
+    evidence: OneVoice's LVC mode, conditioned only on ASR-based semantic features without additional prosody conditioning, is observed to successfully convert non-verbal sounds such as laughter and coughs, which the authors note challenges the standard assumption that ASR-driven, text-loss-trained features discard such non-linguistic information.
+    confidence: high
+    relevance: medium
+  limitations: []
+  caveats:
+  - singing, provided manually or predicted automatically) with a local routing signal computed from the current hidden state fused with scenario-specific prosody.
+- id: '2605.23373'
+  published_date: '2026-05-22'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - codec
+  architecture:
+  - GAN
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  current_role: active_evidence
+  method_family:
+  - gan_based_expressive_transfer
+  claims:
+  - claim_id: structurally_partitioning_a_residual_quantizer_so_that_attribute_specific_and
+    role: supports
+    claim: Structurally partitioning a residual quantizer so that attribute-specific and acoustic dimensions never mix preserves the protected attribute through compression better than leaving allocation to the reconstruction loss.
+    source: §4.3, Table 3
+    evidence: On IEMOCAP at 1.5 kbps, Macro EDR is 5.27% with block-diagonal RFSQ, 10.23% with the same factorized RFSQ using dense projections, and 14.44% with standard RVQ, with all other components unchanged.
+    confidence: high
+    relevance: low
+  - claim_id: concatenating_an_auxiliary_attribute_representation_with_the_acoustic_latent_before
+    role: supports
+    claim: Concatenating an auxiliary attribute representation with the acoustic latent before a densely projected quantizer lets reconstruction gradients repurpose the reserved dimensions for acoustic content.
+    source: Appendix C, Table 4
+    evidence: A linear probe recovers log-mel frames from the 24 binary emotion-partition codes with R² of 0.0985 for a dense-projection variant versus 0.0196 for the block-diagonal codec, against a near-zero permutation baseline.
+    confidence: high
+    relevance: medium
+  - claim_id: standard_reconstruction_oriented_neural_codecs_lose_emotion_relevant_information_mostly
+    role: supports
+    claim: Standard reconstruction-oriented neural codecs lose emotion-relevant information mostly at low bitrates, and the loss shrinks as bitrate grows.
+    source: §4.2, Table 1
+    evidence: DAC's Macro EDR on CREMA-D falls from 40.48% at 1.5 kbps to 17.52% at 3.0 kbps and 3.19% at 6.0 kbps, and EnCodec shows the same trend on all three datasets.
+    confidence: high
+    relevance: high
+  - claim_id: reserving_codec_capacity_for_paralinguistic_attributes_can_cost_intelligibility_relative
+    role: complicates
+    claim: Reserving codec capacity for paralinguistic attributes can cost intelligibility relative to codecs that target semantic content, especially at the lowest bitrates.
+    source: §4.2, Table 2
+    evidence: At 1.5 kbps the emotion-preserving codec has a higher WER than the semantic-concatenation X-Codec on IEMOCAP (15.39 vs. 9.54), CREMA-D (12.62 vs. 5.09) and ESD (6.04 vs. 3.46), even though it leads on ViSQOL and STOI.
+    confidence: high
+    relevance: high
+  - claim_id: the_advantage_of_attribute_reserving_quantization_narrows_at_higher_bitrates
+    role: complicates
+    claim: The advantage of attribute-reserving quantization narrows at higher bitrates, where a strong reconstruction-only codec retains better acoustic fidelity.
+    source: §4.2, Tables 1 and 2
+    evidence: At 6.0 kbps DAC beats AffectCodec on ViSQOL, STOI and WER on all three datasets (e.g., IEMOCAP ViSQOL 4.37 vs. 4.18), while AffectCodec keeps a smaller emotion-preservation lead.
+    confidence: high
+    relevance: medium
+  limitations:
+  - No downstream generation test. The paper argues that preserved emotion benefits speech LMs, but it never trains or evaluates a speech LM or TTS model on AffectCodec tokens. The authors list this as future work (§Limitations), so the downstream claim is untested.
+  - Evaluation relies on model-based proxies only. EDR and V/A/D MSE come from SER and regression models; there is no human perceptual test of emotion or quality.
+  - Narrow operating range. Only 16 kHz English speech, three emotion corpora, and up to 6.0 kbps are covered. Partition sizes and multi-rate targets are hand-chosen (emotion partition from a rate-distortion search in Appendix D), and the emotion2vec teacher's biases carry into the reserved partition.
+  - Possible training-evaluation overlap. IEMOCAP is in the training mix and is also an evaluation set; CREMA-D and ESD are the cleaner out-of-domain tests.
+  caveats:
+  - Emotion preservation (Table 1).
+- id: '2605.27258'
+  published_date: '2026-05-27'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - autoregressive-LM
+  - flow-matching
+  - GAN
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  current_role: frontier_probe
+  method_family:
+  - autoregressive_emotion_language_models
+  - flow_matching_emotional_synthesis
+  - gan_based_expressive_transfer
+  - hybrid_semantic_acoustic_emotion_systems
+  claims:
+  - claim_id: curated_training_data_of_moderate_scale_can_bring_a_compact
+    role: supports
+    claim: Curated training data of moderate scale can bring a compact autoregressive zero-shot TTS model to intelligibility and speaker-similarity levels reported by systems trained on substantially larger corpora.
+    source: §2.3, §4.2, Table 1
+    evidence: Trained on ~200K hours filtered by an open-tool pipeline, the 0.6B-backbone system reports test-en WER 1.50% (lowest in the table) and test-zh CER 0.87% (second to MiniMax-Speech at 0.83%), with SIM above every baseline that reports it. Baseline values come from their papers and the SIM extractor is unspecified.
+    confidence: high
+    relevance: low
+  - claim_id: compressing_a_reference_prompt_into_a_fixed_set_of_learned
+    role: refines
+    claim: Compressing a reference prompt into a fixed set of learned condition tokens, rather than prepending it as token continuation, can preserve content accuracy and speaker similarity in autoregressive TTS. The gains in content accuracy are largest on acoustically hard inputs.
+    source: §4.6, Table 6
+    evidence: Removing the CAMPPlus embedding and the Q-Former tokens together raises test-hc CER from 7.83% to 10.62% and test-en WER from 1.94% to 2.71%. Removing only the speaker embedding lowers SIM on all three sets but slightly lowers test-zh/test-en errors. No setting ablates the Q-Former alone.
+    confidence: high
+    relevance: low
+  - claim_id: in_a_cascaded_lm_plus_decoder_tts_system_speaker_similarity
+    role: complicates
+    claim: In a cascaded LM-plus-decoder TTS system, speaker similarity can be largely determined by the acoustic decoder's own reference conditioning, so ablations of LM-side speaker conditioning may show only small similarity changes.
+    source: §3.4, §4.6, Table 6
+    evidence: The variant with both LM conditioning paths removed (text only) still reaches SIM 0.8617 on test-zh against 0.8626 for the full model, while its content errors rise substantially. The CFM decoder independently receives the reference mel and speaker embedding.
+    confidence: high
+    relevance: low
+  - claim_id: explicit_emotion_control_trades_off_against_timbre_preservation_in_zero
+    role: complicates
+    claim: Explicit emotion control trades off against timbre preservation in zero-shot TTS, and the size of the trade-off varies widely across systems.
+    source: §4.3, Table 3
+    evidence: Speaker similarity falls from 0.8101 to 0.7329 for PilotTTS, 0.7963 to 0.6940 for CosyVoice 3, and 0.7680 to 0.4233 for IndexTTS when emotion control is applied; Fish-Speech S2 is unchanged but at a much lower level (0.573).
+    confidence: high
+    relevance: high
+  - claim_id: pairing_pseudo_parallel_synthetic_prompt_target_data_with_mixed_language
+    role: supports
+    claim: Pairing pseudo-parallel synthetic prompt/target data with mixed-language prompt sampling enables dialect speech generation from prompts in a different variety when dialect data is scarce.
+    source: §3.3.5, §4.5, Table 5
+    evidence: Fine-tuning on 16,000 hours of dialectal ASR data with Mandarin or dialect prompts drawn at equal probability yields 86.46% dialect accuracy from Mandarin prompts and 85.38% cross-dialect, against 91.80% same-dialect. These come from human judgment with no baseline.
+    confidence: high
+    relevance: low
+  limitations:
+  - 'Text/table mismatches: the §4.3 prose gives an all-category emotion average favouring CosyVoice 3 (81.4 vs 80.2) that contradicts Table 2 (82.5 vs 85.7). The Table 4 "Overall" paralinguistic score is not the unweighted mean of its category columns, and the aggregation is not explained.'
+  - 'Controllability tests: all three tests (emotion, paralinguistic, dialect) use in-house test sets with human judges. The number of raters, rater agreement, and confidence intervals are not reported, and dialect synthesis has no baseline.'
+  - 'The headline zero-shot comparison rests only on objective CER/WER/SIM: baseline numbers appear to be copied from other papers, the speaker-verification model behind SIM is not named, and two strong baselines report no SIM. No naturalness MOS or CMOS is reported for zero-shot synthesis.'
+  - 'Ablation design: there is no Q-Former-only ablation, and the ablation is on a 60K-hour subset at a fixed step budget. The authors note that the content-error advantage of removing the speaker embedding narrows with longer training, but do not show it.'
+  caveats:
+  - Emotion control (Tables 2–3, human judgments).
+- id: '2606.00851'
+  published_date: '2026-05-30'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - SCA
+  architecture:
+  - autoregressive-LM
+  - flow-matching
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  - infrastructure
+  current_role: active_evidence
+  method_family:
+  - autoregressive_emotion_language_models
+  - flow_matching_emotional_synthesis
+  claims:
+  - claim_id: explicit_affect_conditioning_lets_an_end_to_end_spoken_dialogue
+    role: supports
+    claim: Explicit affect conditioning lets an end-to-end spoken dialogue model produce emotionally appropriate responses when the user's speech carries little affective evidence, a capability that prompting general speech LMs with discrete emotion labels does not reliably deliver.
+    source: §4.1, Table 1; Appendix C.2, Table 11
+    evidence: On neutral spoken queries with the target emotion supplied, the LoRA-tuned model scores 4.37 (judge) and 3.86 Emotion MOS against at most 3.64 and 3.32 for six baselines given a discrete label in the prompt; removing the VA cue drops it to 1.88, near the 1.76 base model.
+    confidence: high
+    relevance: high
+  - claim_id: fine_tuning_a_speech_lm_on_contrastive_data_that_pairs
+    role: supports
+    claim: Fine-tuning a speech LM on contrastive data that pairs one query with multiple emotion-conditioned spoken responses makes its output prosody track the target affect, particularly along the arousal dimension.
+    source: §4.2, Table 2
+    evidence: Spearman correlations between target arousal and F0 mean, F0 standard deviation, and F0 range of generated speech reach 0.40, 0.46, and 0.45, against at most 0.18, 0.14, and 0.16 for baselines; valence correlations with speaking rate and spectral centroid remain weak (0.01, 0.08).
+    confidence: high
+    relevance: high
+  - claim_id: a_continuous_valence_arousal_interface_allows_emotion_estimates_from_heterogeneous
+    role: supports
+    claim: A continuous valence-arousal interface allows emotion estimates from heterogeneous non-speech sensors to steer spoken response generation without retraining the dialogue model, with gains that scale with sensor reliability.
+    source: §4.3, Table 3; Appendix C.7, Table 19
+    evidence: Face, text, EEG, eye-tracking, ECG, and GSR modules all raise the judge score over the no-cue condition (3.64 vs. 1.92 for offline face, 2.74 vs. 1.84 for GSR), and the ordering follows standalone classifier accuracy (64.7% text, 62.9% face, 41.7% to 48.4% physiological).
+    confidence: high
+    relevance: high
+  - claim_id: emotion_targeted_lora_fine_tuning_of_a_spoken_dialogue_model
+    role: refines
+    claim: Emotion-targeted LoRA fine-tuning of a spoken dialogue model need not degrade its general conversational quality or speech naturalness.
+    source: §4.4, Table 3
+    evidence: On 100 neutral VoiceAssistant-400K QA queries without emotion conditioning, the fine-tuned model matches or slightly exceeds base GLM-4-Voice (UTMOS 4.18 vs. 4.02, BERTScore F1 0.627 vs. 0.569, WER 5.42% vs. 5.73%); the sample is small and no significance test is reported.
+    confidence: high
+    relevance: high
+  - claim_id: empathy_evaluations_of_spoken_dialogue_models_that_rely_on_an
+    role: complicates
+    claim: Empathy evaluations of spoken dialogue models that rely on an audio LLM judge from the same model family as the data-generation pipeline may be biased toward that family's style.
+    source: §Limitations; Appendix C.4, Table 13
+    evidence: Training audio is synthesized by Qwen3-TTS from Qwen3-32B text and the main metric is a Qwen3-Omni judge; the authors flag model-family bias as a risk, and only one human study (20 raters, neutral queries) cross-checks the automated scores.
+    confidence: high
+    relevance: high
+  limitations:
+  - Training data and two of the three automated test settings are synthetic (Qwen3-32B text voiced by Qwen3-TTS), and the main metric is a Qwen3-Omni judge from the same model family. Only Sympatheia is trained on this distribution, and baselines receive a discrete label rather than VA coordinates, so the in-domain margins overstate what a fair comparison would show.
+  - The VA anchor coordinates are heuristic; the authors note there is no universal mapping from emotion labels to valence-arousal across datasets, cultures, or individuals, and a single VA point cannot represent blended or rapidly shifting affect.
+  - Affect is conditioned per turn; temporal emotion tracking across a dialogue is left to future work.
+  - The human evaluation covers only the neutral-query setting with 20 raters and six queries each; perceived empathy, trust, and sincerity in spontaneous long-horizon conversation are untested.
+  caveats:
+  - Standard deviations are large relative to some gaps (Emotion MOS 3.86 ± 1.19 vs.
+- id: '2604.15923'
+  published_date: '2026-06-03'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: CVPR
+  task:
+  - TTS
+  architecture:
+  - diffusion
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  current_role: frontier_probe
+  method_family:
+  - diffusion_based_emotional_generation
+  claims:
+  - claim_id: matching_conditioning_signals_to_the_speech_token_hierarchy_they_best
+    role: supports
+    claim: Matching conditioning signals to the speech-token hierarchy they best explain (content and timbre to coarse levels, prosody to fine levels) improves discrete-token speech generation from non-acoustic inputs.
+    source: §5.4, Table 5
+    evidence: Collapsing the low-level/high-level split and injecting all conditions across all tokens worsens WER (30.65 vs 29.41), DNSMOS, MCD, and EmoAcc on LRS3, with the same pattern on LRS2.
+    confidence: high
+    relevance: medium
+  - claim_id: the_coarse_to_fine_levels_of_an_rvq_codec_carry
+    role: supports
+    claim: The coarse-to-fine levels of an RVQ codec carry separable speech attributes, with semantics and timbre concentrated in early levels and prosody gains in later levels.
+    source: §1, Figure 2
+    evidence: Cumulative decoding across token levels shows semantic fidelity and timbre similarity improving in lower layers while prosody quality improves in higher layers (single analysis on one codec, no per-level numbers in the text).
+    confidence: high
+    relevance: medium
+  - claim_id: discrete_token_generation_from_silent_video_is_more_robust_than
+    role: complicates
+    claim: Discrete token generation from silent video is more robust than mel-based generation on intelligibility and sync, but does not uniformly beat continuous baselines on perceptual quality and speaker similarity.
+    source: §5.2, Table 1, Table 2
+    evidence: HiCoDiT trails FTV on UTMOS (3.84 vs 3.99) and SpkSim (0.5678 vs 0.5981) on LRS3 and on WER and UTMOS on LRS2 (39.99 vs 38.09; 3.68 vs 3.88), although it leads DNSMOS, LSE-C, and MCD on LRS3.
+    confidence: high
+    relevance: low
+  - claim_id: aligning_a_face_derived_identity_embedding_to_a_speaker_verification
+    role: supports
+    claim: Aligning a face-derived identity embedding to a speaker-verification embedding during training is necessary for preserving speaker identity in face-conditioned speech generation.
+    source: §5.4, Table 7
+    evidence: Removing the GE2E L1 alignment loss drops SpkSim from 56.78 to 34.10 on LRS3 with WER unchanged.
+    confidence: high
+    relevance: medium
+  - claim_id: facial_emotion_class_labels_are_a_coarse_proxy_for_speech
+    role: complicates
+    claim: Facial emotion class labels are a coarse proxy for speech prosody, and visual-to-acoustic conditioning quality depends on using privileged acoustic conditions during training.
+    source: §4.2, §4.4
+    evidence: Identity and emotion conditions are replaced by ground-truth acoustic features during training while only visual features are used at inference, and the emotion signal is a smoothed per-class sequence.
+    confidence: high
+    relevance: high
+  limitations: []
+  caveats:
+  - During training, ground-truth acoustic features replace the identity and emotion conditions, while only visual features are used at inference (§4.4).
+- id: '2606.14922'
+  published_date: '2026-06-12'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - transformer-enc-dec
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  current_role: active_evidence
+  method_family:
+  - transformer_encoder_decoder_emotion_control
+  claims:
+  - claim_id: conditioning_a_non_autoregressive_acoustic_model_on_lookup_table_emotion
+    role: complicates
+    claim: Conditioning a non-autoregressive acoustic model on lookup-table emotion embeddings learned from a few hours of found, noisy emotional speech yields low naturalness and intelligibility.
+    source: §2.1, §2.2.1, §3.1, §3.3
+    evidence: FastSpeech 2 with an added emotion lookup table, trained on 3.8 h of denoised VLSP-EMO film and interview speech, scores MOS 2.719/5 and a 72.40% SUS syllable error rate in the organizers' evaluation.
+    confidence: high
+    relevance: high
+  - claim_id: transferring_emotion_to_a_target_speaker_who_has_only_neutral
+    role: complicates
+    claim: Transferring emotion to a target speaker who has only neutral training data, while preserving that speaker's identity, remains difficult in low-resource settings even with a prosody bottleneck.
+    source: §2.2.2, §3.1, §3.3
+    evidence: The sub-task 2 system (speaker and emotion embeddings plus a prosody bottleneck, trained on the union of 3.8 h VLSP-EMO and 11.89 h VLSP-NEU) scores MOS 1.622/5, speaker similarity 1.543/4 and a 64.80% SUS syllable error rate; no ablation isolates the bottleneck's contribution.
+    confidence: high
+    relevance: high
+  - claim_id: emotional_speech_harvested_from_films_and_interviews_needs_enhancement_and
+    role: supports
+    claim: Emotional speech harvested from films and interviews needs enhancement and transcript verification before it is usable for TTS training.
+    source: §2.1
+    evidence: VLSP-EMO contains background noise, music, other speakers and recording-condition shifts, plus typos, English words and mistranscribed utterances; the authors apply a speech-enhancement model, ASR-based CER filtering and manual exclusion of unintelligible clips before training.
+    confidence: high
+    relevance: high
+  limitations:
+  - Results are organizer-announced scores only, with no baselines, no other team's results, no ablations and no emotion-accuracy or expressiveness measure, so neither the benefit of the prosody bottleneck nor the system's relative standing can be assessed from the paper.
+  - The claimed disentanglement of prosody from content and speaker timbre by the bottleneck is asserted from prior work, not trained with an explicit objective or tested here.
+  - The paper does not report the effect of the denoising and transcript-filtering pipeline on synthesis quality.
+  - Evaluation covers only Vietnamese and the two VLSP speakers; the conclusion that the method adapts straightforwardly to other languages is not tested.
+  caveats:
+  - Emotion expressiveness itself is not scored in the reported results.
+- id: '2604.19055'
+  published_date: '2026-06-15'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: ICMR
+  task:
+  - TTS
+  architecture:
+  - autoregressive-LM
+  - flow-matching
+  - hybrid
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  current_role: active_evidence
+  method_family:
+  - autoregressive_emotion_language_models
+  - flow_matching_emotional_synthesis
+  - hybrid_semantic_acoustic_emotion_systems
+  claims:
+  - claim_id: distilling_an_llm_s_reasoning_about_character_persona_and_context
+    role: supports
+    claim: Distilling an LLM's reasoning about character persona and context into explicit prosody targets can improve emotional expressiveness of a frozen TTS backbone without running the LLM at synthesis time.
+    source: §5, Table 7; §4.5
+    evidence: Replacing the 14B LLM teacher with a plain VAD regressor drops EEA from 0.84 to 0.70 and CCS from 0.86 to 0.80; a 7B teacher sits in between (EEA 0.78); the 11.8M adapter runs at RTF 0.18 on an RTX 4090.
+    confidence: high
+    relevance: high
+  - claim_id: prompting_the_teacher_llm_to_reason_step_by_step_before
+    role: supports
+    claim: Prompting the teacher LLM to reason step by step before emitting emotion targets yields better emotion targets than direct emotion prediction.
+    source: §5, Table 7
+    evidence: Removing chain-of-thought prompting lowers EEA from 0.84 to 0.72 and raises F0-RMSE from 62.1 to 75.8.
+    confidence: high
+    relevance: high
+  - claim_id: a_contrastive_loss_that_separates_characters_in_prosody_embedding_space
+    role: supports
+    claim: A contrastive loss that separates characters in prosody-embedding space helps stop speaker identity from drifting as emotional expressiveness increases.
+    source: §3.3; §5, Table 7
+    evidence: Removing the contrastive persona loss lowers CCS from 0.86 to 0.79, the largest drop among the control-mechanism ablations, while EEA falls less (0.84 to 0.80).
+    confidence: high
+    relevance: high
+  - claim_id: gains_in_persona_consistency_and_emotion_accuracy_from_explicit_prosody
+    role: complicates
+    claim: Gains in persona consistency and emotion accuracy from explicit prosody control can come with lower automatic naturalness than strong LLM-based TTS.
+    source: §4.3.1, Table 3
+    evidence: ATRIE leads on CCS (0.86 vs. 0.76) and EEA (0.84 vs. 0.72) but trails retrained CosyVoice 2 on UTMOS (4.28 vs. 4.38) and MCD (4.10 vs. 3.90).
+    confidence: high
+    relevance: high
+  - claim_id: in_reference_prompted_expressive_tts_how_the_reference_clip_is
+    role: supports
+    claim: In reference-prompted expressive TTS, how the reference clip is chosen strongly affects both identity consistency and emotional accuracy.
+    source: §5, Table 7; §6.3
+    evidence: Random reference selection drops CCS to 0.76, EEA to 0.62, and raises F0-RMSE to 105.2. The paper also reports that about 8% of high-arousal samples get an inappropriate reference when emotions share similar VAD profiles (e.g., excited vs. angry).
+    confidence: high
+    relevance: high
+  limitations:
+  - The text claims "Emotion Prompting has the largest impact (-4.7% CCS)" among control components, but no variant with that name appears in Table 7. The -4.7% figure belongs to "Only Latent (no Prosody)", and the contrastive-loss ablation drops CCS more (-8.1%). §5.1 attributes a hyperparameter sensitivity analysis to Figure 6, which is the ablation heatmap.
+  - Quality depends on reference-library coverage; characters with little voice data may not reach the same consistency, and long sentences (over 50 characters) can lose consistent emotional intensity with a single reference.
+  - All results come from the authors' own AnimeTTS-Bench, with no code, model, demo, or dataset link, and with persona metrics (CCS, EEA) defined by the authors. Descriptions of the metrics, splits, and figures contradict each other (see the note under Key Results), so the reported numbers cannot be independently reproduced or reliably compared with other work.
+  - The role of the 14B LLM at inference is unclear. §1.2 and §4.5 say it is used only offline, but Algorithm 1 calls the Persona-LLM at inference, and §6.2 lists the LLM's ~500 ms first-token latency as a limitation for interactive use. The streaming claim in §3.8 is not backed by any latency-to-first-audio measurement.
+  caveats:
+  - 3.4 (p < 0.01) and Emotional Authenticity 4.0 vs.
+- id: '2606.05367'
+  published_date: '2026-06-23'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - autoregressive-LM
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  current_role: active_evidence
+  method_family:
+  - autoregressive_emotion_language_models
+  claims:
+  - claim_id: weight_space_task_vector_arithmetic_which_yields_controllable_emotion_in
+    role: complicates
+    claim: Weight-space task-vector arithmetic, which yields controllable emotion in modular TTS with explicit prosody modules, does not transfer straightforwardly to codec language-model TTS, where prosody emerges from conditioned autoregressive continuation.
+    source: §4.1, Table 1; §5.1; §5.5
+    evidence: Full fine-tuning and two LoRA configurations of Qwen3-TTS on about 30 minutes of single-speaker ESD data produced only noise, base-like calm speech, or undirected expressivity with off-task laughter across learning-rate and epoch sweeps; the authors limit the conclusion to this low-variability single-speaker regime.
+    confidence: high
+    relevance: high
+  - claim_id: in_codec_language_model_tts_whose_speaker_encoder_is_trained
+    role: supports
+    claim: In codec language-model TTS whose speaker encoder is trained jointly with the synthesis objective, the speaker embedding carries recoverable emotional prosody, not only identity.
+    source: §4.1, Table 1; §5.2
+    evidence: Combining all codec tokens of an angry reference with the neutral x-vector produced calm speech, while the angry x-vector produced angry speech; the PT-BR Base already reaches EECS 0.70 to 0.91 from reference prompts alone.
+    confidence: high
+    relevance: high
+  - claim_id: training_free_arithmetic_on_conditioning_embeddings_can_provide_continuous_inference
+    role: supports
+    claim: Training-free arithmetic on conditioning embeddings can provide continuous, inference-time emotion-intensity control for unseen speakers, including across languages.
+    source: §4.2.1, Table 2; §4.2.2, Table 3
+    evidence: An English-derived x-vector emotion direction raises EECS over the unmanipulated model by a mean of +0.29 on held-out ESD speakers (all six combinations between +0.20 and +0.39) and +0.09 on Brazilian Portuguese emoUERJ speakers, with intensity set by a single scale α.
+    confidence: high
+    relevance: high
+  - claim_id: emotion_transfer_by_embedding_steering_trades_off_against_speaker_identity
+    role: complicates
+    claim: Emotion transfer by embedding steering trades off against speaker identity and naturalness, and directions estimated from a single source speaker leak that speaker's timbre into the target.
+    source: §4.2.1, Table 2, Figure 3; §4.2.2, Figure 5; §5.3
+    evidence: The unmanipulated Base scores higher SECS_W and UTMOSv2 than both steered variants in every English emotion; the single-speaker direction lowers mean SECS_W to 0.810 versus 0.912 for the four-speaker average with equal EECS gain, and drops to 0.70 on one PT-BR combination, with xvec_cos_GT falling below the within-speaker reference at high α.
+    confidence: high
+    relevance: high
+  - claim_id: embedding_based_emotion_similarity_metrics_saturate_when_neutral_references_are
+    role: complicates
+    claim: Embedding-based emotion similarity metrics saturate when neutral references are already expressive or the emotion encoder is weak for the language, compressing measured gains.
+    source: §4.2.2; §5.3; §5.5
+    evidence: emotion2vec EECS saturates around 0.85 to 0.97 in PT-BR, where the Base already starts about 0.20 higher than in English, so the steered output reaches a similar absolute range as English while the measured gain falls from +0.29 to +0.09.
+    confidence: high
+    relevance: high
+  limitations:
+  - All evidence is automatic (emotion2vec, WavLM speaker similarity, UTMOSv2, Whisper WER) on a single backbone, Qwen3-TTS-12Hz-1.7B-Base; there is no human listening test in either language, and Steps 1 to 3 of the elimination study are reported only as qualitative perceptual descriptions without metric values.
+  - Generalization to other LM-TTS systems with learnable speaker encoders is argued architecturally but not tested (§5.5).
+  - The negative weight-space result rests on single-speaker, single-emotion fine-tuning; larger multi-speaker, multi-emotion fine-tuning might open a usable window, which the authors explicitly do not rule out (§5.5).
+  - The best α is selected per emotion, and reported results are at that selected operating point.
+  caveats:
+  - 0.914), a ceiling the authors note reflects the human speaker's own identity shift under emotion.
+- id: '2606.25529'
+  published_date: '2026-06-24'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - SCA
+  - evaluation
+  architecture: []
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  - infrastructure
+  current_role: active_evidence
+  method_family: []
+  claims:
+  - claim_id: current_speech_to_speech_translation_systems_preserve_lexical_content_much
+    role: supports
+    claim: Current speech-to-speech translation systems preserve lexical content much better than expressive attributes such as emotion and nonverbal vocalizations.
+    source: §4.2, Tables 2-4
+    evidence: Cascades reach up to 41.59 BLEU (zh→en) and 59.73 (en→zh), while the highest emotion score across all systems is 3.82/5 and the highest NV score 2.31/5; text-stage BLEU is close to speech-stage BLEU, locating the loss in expressive rather than semantic transfer.
+    confidence: high
+    relevance: high
+  - claim_id: generating_text_style_instructions_for_an_instruction_controllable_tts_stage
+    role: complicates
+    claim: Generating text style instructions for an instruction-controllable TTS stage does not recover source emotion in cascaded speech translation.
+    source: §4.2, Tables 2-3
+    evidence: With and without instructions, the Three-Stage and Two-Stage cascades score 1.67-1.73 on emotion in both directions, while end-to-end systems that operate on speech score 3.10-3.82.
+    confidence: high
+    relevance: high
+  - claim_id: nonverbal_vocalizations_transfer_better_when_represented_as_explicit_discrete_events
+    role: refines
+    claim: Nonverbal vocalizations transfer better when represented as explicit discrete events in an intermediate text than when left implicit in end-to-end speech generation, though absolute preservation remains low.
+    source: §4.2, Tables 2-3
+    evidence: Cascades that insert NV markers before TTS reach 2.31 (zh→en) and 2.21 (en→zh), while end-to-end systems score at most 1.58, including Step-Audio 2 when prompted to preserve NVs.
+    confidence: high
+    relevance: medium
+  - claim_id: reference_free_llm_judging_of_paralinguistic_preservation_aligns_with_human
+    role: supports
+    claim: Reference-free LLM judging of paralinguistic preservation aligns with human listeners when the speech is first reduced to short structured attribute descriptions, but not when the judge compares raw audio or long captions directly.
+    source: §4.3, Table 5
+    evidence: The summary-based judge reaches significant Spearman correlation with human scores on emotion (0.515), style (0.427), and NVs (0.518), while audio-based direct scoring and caption-based scoring show no significant correlation on any dimension (ρ from -0.009 to 0.193).
+    confidence: high
+    relevance: high
+  - claim_id: close_duration_alignment_between_source_and_translated_speech_requires_an
+    role: supports
+    claim: Close duration alignment between source and translated speech requires an explicit duration-control mechanism.
+    source: §4.2, Tables 2-3
+    evidence: UniSS, which models duration explicitly, reaches SLC-0.2 of 0.915 and 0.980, versus at most 0.614 and 0.659 for all other systems.
+    confidence: high
+    relevance: medium
+  limitations:
+  - Prosody beyond emotion and style (for example emphasis or speaking rate) is not scored, and no naturalness or audio-quality metric (MOS, UTMOS) is reported for system outputs.
+  - The expressiveness scores are produced by a chain of models (Qwen3-Omni-Captioner, Qwen3-30B-A3B summarizer and judge, BEATs NV detector), and the benchmark's reference annotations come from the same chain. The judge's agreement with humans is significant but moderate (ρ 0.43-0.52, with higher MAE than human-human), and systems that share components with the pipeline (the cascades use Qwen3-ASR, Qwen-family LLMs, and in the Three-Stage case the same BEATs NV detector) may be favoured in ways the paper does not test.
+  - Coverage is Chinese↔English only; the authors describe the pipeline as language-agnostic but do not demonstrate other pairs (§Limitations, §I.2).
+  - Scenario style is the most subjective dimension and has the weakest judge correlation; the authors note room for improvement (§Limitations, Table 5).
+  caveats:
+  - Emotion preservation lags, and cascades are weakest on it.
+- id: '2606.28249'
+  published_date: '2026-06-26'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - autoregressive-LM
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  current_role: active_evidence
+  method_family:
+  - autoregressive_emotion_language_models
+  claims:
+  - claim_id: reward_optimization_for_emotional_tts_is_prone_to_intelligibility_collapse
+    role: supports
+    claim: Reward optimization for emotional TTS is prone to intelligibility collapse when lexical-content constraints are removed from the reward.
+    source: §III-D, Table III
+    evidence: Training without the content-related rewards (ASR loss and content-token alignment) raises WER from 4.02% to 13.61%, and also lowers wVAD-CCC and EMO-SIM.
+    confidence: high
+    relevance: high
+  - claim_id: in_multi_scale_reward_optimization_a_sentence_level_emotion_objective
+    role: complicates
+    claim: In multi-scale reward optimization, a sentence-level emotion objective improves global emotion similarity at a small cost to word-level prosodic tracking and intelligibility.
+    source: §III-C, Table II
+    evidence: Adding the sentence-level SER reward after the word-level stage raises EMO-SIM from 0.653 to 0.672 but lowers wVAD-CCC from 0.350 to 0.339 and moves WER from 3.99% to 4.02%.
+    confidence: high
+    relevance: high
+  - claim_id: dense_frame_level_reward_terms_help_stabilise_differentiable_reward_optimization
+    role: supports
+    claim: Dense frame-level reward terms help stabilise differentiable reward optimization of autoregressive speech-token LMs, compared with sparse utterance-level rewards alone.
+    source: §III-D, Table III
+    evidence: Dropping the frame-level rewards raises WER to 4.97% and lowers EMO-SIM to 0.608. A DiffRO-style configuration with only sentence-level and ASR rewards (no frame or wVAD terms) reaches WER 4.35% and wVAD-CCC 0.315, against 4.02% and 0.339 for full HPRO.
+    confidence: high
+    relevance: medium
+  - claim_id: gains_in_emotional_expressiveness_from_preference_style_optimization_trade_off
+    role: complicates
+    claim: Gains in emotional expressiveness from preference-style optimization trade off against intelligibility, and removing emotion objectives gives the best WER.
+    source: §III-D, Table III
+    evidence: The variant without emotion rewards has the lowest WER (3.80%) and highest DNSMOS (3.78) in the reward ablation, but lower wVAD-CCC (0.295) and EMO-SIM (0.637) than full HPRO.
+    confidence: high
+    relevance: high
+  - claim_id: explicit_emotion_embedding_conditioning_can_raise_perceived_emotional_intensity_while
+    role: refines
+    claim: Explicit emotion-embedding conditioning can raise perceived emotional intensity while lowering naturalness and objective emotion alignment to the reference.
+    source: §III-B, Table I
+    evidence: IndexTTS2 has the highest MOS-E (3.692) but the lowest MOS-N (4.026), the lowest EMO-SIM (0.526), and a WER of 6.74%; the authors attribute this to stereotyped emotion from text-predicted emotion embeddings.
+    confidence: high
+    relevance: high
+  limitations:
+  - The content/style factorisation of the HD-Emo reward model, which the paper presents as its fix for information conflict, is never ablated against a single-stream reward model. The DiffRO comparison is a simulation inside HPRO's own framework, not the published system.
+  - The reward ablation (Table III) is described as non-progressive, yet its HPRO row matches the progressive full model in Tables I and II, so the comparison settings are not fully clear.
+  - Only one backbone (CosyVoice 2) is optimised, and only two emotional corpora are used.
+  - The paper does not explain how the target emotion is specified at inference, beyond the speech prompt.
+  caveats:
+  - How the target emotion is specified at inference (beyond the speech prompt) is not stated.
 claim_clusters:
 - id: explicit_emotion_conditioning_improves_expressiveness
-  claim: Explicit emotion conditioning improves the recognizability and perceived expressiveness of synthesized
-    speech.
+  claim: Explicit emotion conditioning improves the recognizability and perceived expressiveness of synthesized speech.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -8104,6 +9287,13 @@ claim_clusters:
   - '2602.03420'
   - '2603.09120'
   - '2603.17231'
+  - '2604.11424'
+  - '2601.18094'
+  - '2605.23373'
+  - '2604.15923'
+  - '2604.19055'
+  - '2606.05367'
+  - '2606.25529'
   contradicting_papers: []
   refining_papers:
   - '2503.11026'
@@ -8112,18 +9302,18 @@ claim_clusters:
   - '2510.18308'
   - '2511.18487'
   - '2512.09504'
+  - '2603.19798'
+  - '2601.03170'
+  - '2605.23373'
+  - '2606.14922'
   caveats:
   - Results depend on emotion taxonomy, corpus balance, and the strength of the neutral baseline.
-  - Q4 confirms controllability across continuous intensity, dialogue style, descriptive prompts, and
-    word-level transitions, while also showing that reference leakage and over-conditioning can inflate
-    apparent gains.
-  - Q1 adds direct conditioning through selective-editing tokens, continuous dimensions, learned prefixes,
-    composable layer directions, and sparse-neuron interventions; control remains sensitive to representation
-    and intervention strength.
-  last_reviewed: '2026-11-12'
+  - Q4 confirms controllability across continuous intensity, dialogue style, descriptive prompts, and word-level transitions, while also showing that reference leakage and over-conditioning can inflate apparent gains.
+  - Q1 adds direct conditioning through selective-editing tokens, continuous dimensions, learned prefixes, composable layer directions, and sparse-neuron interventions; control remains sensitive to representation and intervention strength.
+  - Q2 2026 adds 16 concept-relevant claims across 10 papers; control strength, speaker, language, context, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: natural_language_instructions_support_rich_style_control
-  claim: Natural-language descriptions and instructions support richer expressive control than fixed categorical
-    labels alone.
+  claim: Natural-language descriptions and instructions support richer expressive control than fixed categorical labels alone.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -8136,6 +9326,8 @@ claim_clusters:
   - 2025.emnlp-main.180
   - '2511.18487'
   - '2512.09504'
+  - '2603.19798'
+  - '2604.19055'
   contradicting_papers: []
   refining_papers:
   - '2504.12867'
@@ -8143,16 +9335,16 @@ claim_clusters:
   - '2601.12289'
   - '2601.22661'
   - 2026.iwsds-1.3
+  - '2604.08363'
+  - '2604.20842'
   caveats:
   - Instruction understanding and acoustic realization remain separable sources of failure.
-  - Text instructions improve breadth and prompt robustness, but audio prompting often retains a naturalness
-    advantage and open-ended instruction evaluation remains unstandardized.
-  - Q1 extends description-based control to prototype-anchored style spaces and role-play prompts, while
-    personality experiments show that nominally separate prompt dimensions can interfere.
-  last_reviewed: '2026-11-12'
+  - Text instructions improve breadth and prompt robustness, but audio prompting often retains a naturalness advantage and open-ended instruction evaluation remains unstandardized.
+  - Q1 extends description-based control to prototype-anchored style spaces and role-play prompts, while personality experiments show that nominally separate prompt dimensions can interfere.
+  - Q2 2026 adds 4 concept-relevant claims across 4 papers; control strength, speaker, language, context, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: fine_grained_temporal_conditioning_improves_emotional_dynamics
-  claim: Word-, phoneme-, frame-, and sub-sentence conditioning improves fine-grained emotional dynamics
-    over utterance-level control.
+  claim: Word-, phoneme-, frame-, and sub-sentence conditioning improves fine-grained emotional dynamics over utterance-level control.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -8172,6 +9364,8 @@ claim_clusters:
   - '2510.01722'
   - '2510.05758'
   - neurips-2025-SYcggdxX6W
+  - '2604.20842'
+  - '2601.03170'
   contradicting_papers: []
   refining_papers:
   - '2507.04349'
@@ -8181,16 +9375,15 @@ claim_clusters:
   - '2509.15253'
   - '2505.10599'
   - '2512.14291'
+  - '2603.19798'
   caveats:
-  - Fine-grained non-verbal tags improve recognition in one small study, but requested count and duration
-    were not objectively verified.
+  - Fine-grained non-verbal tags improve recognition in one small study, but requested count and duration were not objectively verified.
   - Finer control requires reliable alignment and can accumulate prediction errors.
-  - Q4 adds phoneme-aware embeddings, word-level emphasis and emotion transitions, and laughter-specific
-    reward control; their gains depend on alignment, transition smoothing, and task-specific objectives.
-  last_reviewed: '2026-10-31'
+  - Q4 adds phoneme-aware embeddings, word-level emphasis and emotion transitions, and laughter-specific reward control; their gains depend on alignment, transition smoothing, and task-specific objectives.
+  - Q2 2026 adds 5 concept-relevant claims across 3 papers; control strength, speaker, language, context, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: speaker_emotion_disentanglement_enables_independent_control
-  claim: Disentangling speaker identity from emotion and style enables more independent control of voice
-    and expression.
+  claim: Disentangling speaker identity from emotion and style enables more independent control of voice and expression.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -8211,6 +9404,8 @@ claim_clusters:
   - '2603.09120'
   - '2603.11683'
   - '2603.22252'
+  - '2601.18094'
+  - '2604.19055'
   contradicting_papers: []
   refining_papers:
   - '2510.11124'
@@ -8219,15 +9414,12 @@ claim_clusters:
   - '2603.22252'
   caveats:
   - Identity and habitual expression overlap perceptually, so complete separation may be undesirable.
-  - Q4 confirms that explicit predictors, contrastive objectives, perturbation, and hierarchical fusion
-    improve factor control, but cross-lingual and compositional tests still expose residual identity–emotion
-    coupling.
-  - Q1 strengthens architectural, adversarial, and causal-mediation evidence, but cross-corpus intelligibility
-    failures and omitted voice-quality mediators show that measured separation is incomplete.
-  last_reviewed: '2026-11-12'
+  - Q4 confirms that explicit predictors, contrastive objectives, perturbation, and hierarchical fusion improve factor control, but cross-lingual and compositional tests still expose residual identity–emotion coupling.
+  - Q1 strengthens architectural, adversarial, and causal-mediation evidence, but cross-corpus intelligibility failures and omitted voice-quality mediators show that measured separation is incomplete.
+  - Q2 2026 adds 3 concept-relevant claims across 2 papers; control strength, speaker, language, context, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: emotion_strength_trades_off_with_intelligibility_and_identity
-  claim: Stronger emotion and style control frequently trades off against intelligibility, naturalness,
-    or speaker identity.
+  claim: Stronger emotion and style control frequently trades off against intelligibility, naturalness, or speaker identity.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -8288,20 +9480,23 @@ claim_clusters:
   - neurips-2025-SYcggdxX6W
   - '2603.11683'
   - '2602.09823'
+  - '2604.08709'
+  - '2604.11424'
+  - '2601.18094'
+  - '2605.23373'
+  - '2605.27258'
+  - '2606.00851'
+  - '2604.19055'
+  - '2606.28249'
   caveats:
-  - Adding non-verbal emotion cues raised expressiveness and recognition while slightly lowering naturalness
-    across all tested emotions.
-  - Trade-offs vary with architecture, control strength, and whether vocal events count as transcription
-    errors.
-  - Q4 matched guidance and attribute-control ablations reinforce that emotion, naturalness, intelligibility,
-    and identity do not improve monotonically together; stronger or composed controls can reverse earlier
-    gains.
-  - Q1 reproduces the trade-off under reward optimization, voice conversion, internal activation steering,
-    and cross-corpus transfer; the exact failure mode depends on where control is injected.
-  last_reviewed: '2026-11-12'
+  - Adding non-verbal emotion cues raised expressiveness and recognition while slightly lowering naturalness across all tested emotions.
+  - Trade-offs vary with architecture, control strength, and whether vocal events count as transcription errors.
+  - Q4 matched guidance and attribute-control ablations reinforce that emotion, naturalness, intelligibility, and identity do not improve monotonically together; stronger or composed controls can reverse earlier gains.
+  - Q1 reproduces the trade-off under reward optimization, voice conversion, internal activation steering, and cross-corpus transfer; the exact failure mode depends on where control is injected.
+  - Q2 2026 adds 8 concept-relevant claims across 8 papers; control strength, speaker, language, context, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: multimodal_context_improves_affect_modeling
-  claim: Visual, textual, and conversational context provides complementary affect information that improves
-    emotional speech modeling.
+  claim: Visual, textual, and conversational context provides complementary affect information that improves emotional speech modeling.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -8313,16 +9508,15 @@ claim_clusters:
   contradicting_papers: []
   refining_papers:
   - '2503.11026'
+  - '2604.15923'
   caveats:
   - Multimodal pipelines can compound upstream recognition and attribution errors.
-  - Q4 retrieval systems show that semantic, prosodic, visual-scene, face, and text cues are complementary,
-    but excessive retrieval and weak similarity functions can reduce rather than improve affect fidelity.
-  - Q1 dialogue evidence supports interleaved semantic and acoustic context, but evaluation still separates
-    linguistic coherence from vocal empathy imperfectly.
-  last_reviewed: '2026-11-12'
+  - Q4 retrieval systems show that semantic, prosodic, visual-scene, face, and text cues are complementary, but excessive retrieval and weak similarity functions can reduce rather than improve affect fidelity.
+  - Q1 dialogue evidence supports interleaved semantic and acoustic context, but evaluation still separates linguistic coherence from vocal empathy imperfectly.
+  - Q2 2026 adds 1 concept-relevant claims across 1 papers; control strength, speaker, language, context, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: dialogue_context_supports_appropriate_emotional_responses
-  claim: Dialogue and narrative context improve the emotional appropriateness and cross-turn coherence
-    of generated speech.
+  claim: Dialogue and narrative context improve the emotional appropriateness and cross-turn coherence of generated speech.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -8346,6 +9540,8 @@ claim_clusters:
   - '2601.05564'
   - '2603.07599'
   - '2602.09823'
+  - '2604.08363'
+  - iclr-2026-CcmDDh070o
   contradicting_papers: []
   refining_papers:
   - 2025.sigdial-1.27
@@ -8353,17 +9549,16 @@ claim_clusters:
   - '2601.18281'
   - 2026.iwsds-1.9
   - '2603.07599'
+  - '2604.08363'
+  - '2604.20842'
   caveats:
   - Short laboratory interactions do not establish sustained engagement or long-horizon coherence.
-  - Q4 adds style-rich dialogue tuning, empathetic response data, audio-aware emotional evaluation, and
-    context-aware preference alignment, but much of the evidence remains single-turn or synthetically
-    constructed.
-  - Q1 adds multi-turn style gating, alternating reflective strategies, acoustic-history conditioning,
-    and emotion-aware dialogue modeling, while realistic sustained coherence remains difficult.
-  last_reviewed: '2026-11-12'
+  - Q4 adds style-rich dialogue tuning, empathetic response data, audio-aware emotional evaluation, and context-aware preference alignment, but much of the evidence remains single-turn or synthetically constructed.
+  - Q1 adds multi-turn style gating, alternating reflective strategies, acoustic-history conditioning, and emotion-aware dialogue modeling, while realistic sustained coherence remains difficult.
+  - Q2 2026 adds 5 concept-relevant claims across 3 papers; control strength, speaker, language, context, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: emotion_representations_benefit_from_combining_categorical_and_continuous_axes
-  claim: Combining categorical emotions with continuous affect dimensions expands controllability beyond
-    either representation alone.
+  claim: Combining categorical emotions with continuous affect dimensions expands controllability beyond either representation alone.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -8372,18 +9567,17 @@ claim_clusters:
   - '2505.10599'
   - '2510.05758'
   - '2409.16681'
+  - '2606.00851'
   contradicting_papers: []
   refining_papers: []
   caveats:
   - Continuous controls inherit ambiguity and sparsity from human annotations and quantization choices.
-  - Q4 confirms VAD-based graded intensity control, but its continuous geometry is still discretized for
-    training and evaluated on a narrow emotion inventory.
-  - Q1 shows that continuous emotion dimensions can synthesize unseen mixtures, but nearby positions in
-    affect space remain perceptually confusable.
-  last_reviewed: '2026-11-12'
+  - Q4 confirms VAD-based graded intensity control, but its continuous geometry is still discretized for training and evaluated on a narrow emotion inventory.
+  - Q1 shows that continuous emotion dimensions can synthesize unseen mixtures, but nearby positions in affect space remain perceptually confusable.
+  - Q2 2026 adds 3 concept-relevant claims across 1 papers; control strength, speaker, language, context, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: data_balance_and_taxonomy_limit_emotion_generalization
-  claim: Emotion taxonomy design, class imbalance, and annotation ambiguity materially limit generalization
-    and control quality.
+  claim: Emotion taxonomy design, class imbalance, and annotation ambiguity materially limit generalization and control quality.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -8392,6 +9586,7 @@ claim_clusters:
   - '2510.18308'
   - '2511.00256'
   - neurips-2025-SYcggdxX6W
+  - '2606.14922'
   contradicting_papers: []
   refining_papers:
   - 2025.findings-naacl.38
@@ -8402,16 +9597,15 @@ claim_clusters:
   - 2026.iwsds-1.3
   - '2603.07599'
   - '2603.16483'
+  - '2606.14922'
   caveats:
   - Category frequency, speaker demographics, and recording conditions are often confounded.
-  - Q4 shows that overlapping acoustic correlates, acted-versus-naturalistic data, and limited synthetic
-    source diversity can cap generalization or even reverse scaling gains.
-  - Q1 adds evidence that mismatched acted data can reduce control quality, compressed perceptual taxonomies
-    can be easier to control, and synthetic speech creates a recognition-domain gap.
-  last_reviewed: '2026-11-12'
+  - Q4 shows that overlapping acoustic correlates, acted-versus-naturalistic data, and limited synthetic source diversity can cap generalization or even reverse scaling gains.
+  - Q1 adds evidence that mismatched acted data can reduce control quality, compressed perceptual taxonomies can be easier to control, and synthetic speech creates a recognition-domain gap.
+  - Q2 2026 adds 2 concept-relevant claims across 1 papers; control strength, speaker, language, context, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: synthetic_and_automatic_annotations_scale_emotional_data
-  claim: Automatic annotation and synthetic augmentation can expand emotional-speech training data when
-    curated labels are scarce.
+  claim: Automatic annotation and synthetic augmentation can expand emotional-speech training data when curated labels are scarce.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -8438,15 +9632,11 @@ claim_clusters:
   - '2603.22252'
   caveats:
   - Automatically generated labels can reproduce classifier and prompt biases.
-  - Q4 confirms that automatic scoring, captioning, synthetic dialogue, and teacher-generated transitions
-    scale expressive data, but self-referential metrics and limited source diversity require independent
-    validation.
-  - Q1 self-augmentation improves naturalness when synthetic speech is used as an additional style reference,
-    while direct synthetic targets or mismatched emotional corpora can degrade quality.
+  - Q4 confirms that automatic scoring, captioning, synthetic dialogue, and teacher-generated transitions scale expressive data, but self-referential metrics and limited source diversity require independent validation.
+  - Q1 self-augmentation improves naturalness when synthetic speech is used as an additional style reference, while direct synthetic targets or mismatched emotional corpora can degrade quality.
   last_reviewed: '2026-11-12'
 - id: reference_and_style_transfer_enable_expressive_resynthesis
-  claim: Reference-based style and prosody transfer enables expressive resynthesis without requiring matched
-    expressive training for every target voice.
+  claim: Reference-based style and prosody transfer enables expressive resynthesis without requiring matched expressive training for every target voice.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -8464,6 +9654,8 @@ claim_clusters:
   - '2601.12289'
   - '2603.09120'
   - '2603.22252'
+  - '2409.18512'
+  - '2604.08709'
   contradicting_papers: []
   refining_papers:
   - interspeech-2025-1638
@@ -8471,17 +9663,16 @@ claim_clusters:
   - interspeech-2025-2586
   - '2510.13293'
   - '2603.22252'
+  - '2409.18512'
+  - '2604.08709'
   caveats:
   - Extreme transformations and mismatched references can degrade naturalness and identity.
-  - Q4 retrieval and fine-grained reference methods strengthen style transfer, while showing that lexical-content
-    leakage, spontaneous-domain mismatch, and emotion-bearing references can confound claimed control
-    gains.
-  - Q1 supports zero-shot affect transfer and disentangled reference control, but cross-corpus acoustic
-    mismatch can preserve identity while sharply reducing intelligibility.
-  last_reviewed: '2026-11-12'
+  - Q4 retrieval and fine-grained reference methods strengthen style transfer, while showing that lexical-content leakage, spontaneous-domain mismatch, and emotion-bearing references can confound claimed control gains.
+  - Q1 supports zero-shot affect transfer and disentangled reference control, but cross-corpus acoustic mismatch can preserve identity while sharply reducing intelligibility.
+  - Q2 2026 adds 5 concept-relevant claims across 2 papers; control strength, speaker, language, context, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: flow_and_diffusion_support_flexible_emotion_control
-  claim: Flow-matching and diffusion generators support flexible emotional conditioning and preference-based
-    refinement.
+  claim: Flow-matching and diffusion generators support flexible emotional conditioning and preference-based refinement.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -8507,15 +9698,11 @@ claim_clusters:
   - interspeech-2025-1210
   caveats:
   - Few studies compare flow, diffusion, and autoregressive systems under matched data and inference budgets.
-  - Q4 expands flow-based emotion control to text instructions, attribute editing, word-level transitions,
-    robust reward optimization, and parameter directions, but backbone transfer and multi-style composition
-    remain uneven.
-  - Q1 adds composable steering in flow-based hybrids and emotion-aware prefix control, while direct portability
-    across backbones remains unproven.
+  - Q4 expands flow-based emotion control to text instructions, attribute editing, word-level transitions, robust reward optimization, and parameter directions, but backbone transfer and multi-style composition remain uneven.
+  - Q1 adds composable steering in flow-based hybrids and emotion-aware prefix control, while direct portability across backbones remains unproven.
   last_reviewed: '2026-11-12'
 - id: paralinguistic_events_require_dedicated_modeling
-  claim: Laughter, sighs, fillers, emphasis, and other paralinguistic events require dedicated data and
-    objectives beyond ordinary TTS training.
+  claim: Laughter, sighs, fillers, emphasis, and other paralinguistic events require dedicated data and objectives beyond ordinary TTS training.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -8533,24 +9720,23 @@ claim_clusters:
   - '2510.05758'
   - '2512.14291'
   - 2026.iwsds-1.3
+  - '2603.19798'
   contradicting_papers: []
   refining_papers:
   - '2507.18119'
   - '2508.07273'
   - interspeech-2025-0166
+  - '2601.18094'
+  - '2606.25529'
   caveats:
-  - The late non-verbal TTS comparison confounds annotation granularity with source-corpus quality and
-    covers only female English speech.
+  - The late non-verbal TTS comparison confounds annotation granularity with source-corpus quality and covers only female English speech.
   - Lexical metrics penalize intentional non-verbal events and therefore understate perceptual quality.
-  - Q4 extends dedicated control to emphasis and laughter; both require specialized rewards, and laughter
-    optimization directly worsens transcription and identity metrics that treat the intended event as
-    an error.
-  - Q1 personality-control evidence confirms that fillers, pauses, rate, and backchannels carry perceptual
-    information that text-only generation does not reliably express.
-  last_reviewed: '2026-11-12'
+  - Q4 extends dedicated control to emphasis and laughter; both require specialized rewards, and laughter optimization directly worsens transcription and identity metrics that treat the intended event as an error.
+  - Q1 personality-control evidence confirms that fillers, pauses, rate, and backchannels carry perceptual information that text-only generation does not reliably express.
+  - Q2 2026 adds 3 concept-relevant claims across 3 papers; control strength, speaker, language, context, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: preference_optimization_can_improve_emotional_alignment
-  claim: Preference optimization can improve emotional coherence and expressive alignment beyond supervised
-    fine-tuning alone.
+  claim: Preference optimization can improve emotional coherence and expressive alignment beyond supervised fine-tuning alone.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -8565,23 +9751,25 @@ claim_clusters:
   - '2512.14291'
   - '2601.19063'
   - '2601.22661'
+  - '2604.08709'
+  - iclr-2026-CcmDDh070o
+  - '2606.28249'
   contradicting_papers: []
   refining_papers:
   - '2509.25416'
   - '2601.19063'
   - '2601.22661'
+  - '2604.08709'
+  - '2604.11424'
+  - '2606.28249'
   caveats:
-  - Reward models may favor classifier-recognizable cues or degenerate trajectories rather than natural
-    expression.
-  - Q4 independent studies confirm gains from GRPO, DPO, token-level rewards, and CTC preference optimization,
-    while reward-hacking evidence shows that robust reward-model training and multi-axis listening tests
-    are necessary.
-  - Q1 confirms targeted DPO and composite GRPO gains, but single-objective style rewards can produce
-    unintelligible reward-hacking outputs and combined preferences can trade away expressiveness.
-  last_reviewed: '2026-11-12'
+  - Reward models may favor classifier-recognizable cues or degenerate trajectories rather than natural expression.
+  - Q4 independent studies confirm gains from GRPO, DPO, token-level rewards, and CTC preference optimization, while reward-hacking evidence shows that robust reward-model training and multi-axis listening tests are necessary.
+  - Q1 confirms targeted DPO and composite GRPO gains, but single-objective style rewards can produce unintelligible reward-hacking outputs and combined preferences can trade away expressiveness.
+  - Q2 2026 adds 8 concept-relevant claims across 4 papers; control strength, speaker, language, context, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: automatic_emotion_metrics_do_not_replace_human_evaluation
-  claim: Automatic emotion and style metrics can diverge from human judgments and do not replace perceptual
-    evaluation.
+  claim: Automatic emotion and style metrics can diverge from human judgments and do not replace perceptual evaluation.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -8609,6 +9797,9 @@ claim_clusters:
   - '2603.07599'
   - '2602.09823'
   - '2603.16483'
+  - '2409.18512'
+  - '2604.20842'
+  - '2606.25529'
   contradicting_papers: []
   refining_papers:
   - interspeech-2025-0756
@@ -8622,14 +9813,18 @@ claim_clusters:
   - '2601.22661'
   - '2603.07599'
   - '2603.16483'
+  - '2603.19798'
+  - '2604.08363'
+  - iclr-2026-CcmDDh070o
+  - '2601.22873'
+  - '2606.00851'
+  - '2606.05367'
   caveats:
   - Agreement varies by emotion, language, system family, and whether judgments target category or trajectory.
-  - Q4 adds calibrated audio-aware judges and human-trained evaluators, yet low-level acoustic metrics,
-    general-purpose LLM labels, and archetype-oriented scores still miss fine-grained expressivity or
-    real unscripted performance.
-  - Q1 benchmarks show divergence between classifiers, scalar rewards, language-model judges, and human
-    judgments of empathy or graded style; calibrated multi-axis listening tests remain necessary.
-  last_reviewed: '2026-11-12'
+  - Q4 adds calibrated audio-aware judges and human-trained evaluators, yet low-level acoustic metrics, general-purpose LLM labels, and archetype-oriented scores still miss fine-grained expressivity or real unscripted performance.
+  - Q1 benchmarks show divergence between classifiers, scalar rewards, language-model judges, and human judgments of empathy or graded style; calibrated multi-axis listening tests remain necessary.
+  - Q2 2026 adds 10 concept-relevant claims across 9 papers; control strength, speaker, language, context, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: cross_lingual_emotion_control_remains_uneven
   claim: Emotion and speaking-style control transfer unevenly across languages, accents, and speaker groups.
   status: strongly_supported
@@ -8641,17 +9836,20 @@ claim_clusters:
   - '2508.07302'
   - '2510.11124'
   - '2510.22588'
+  - '2606.05367'
+  - '2606.25529'
   contradicting_papers: []
   refining_papers:
   - '2512.04552'
+  - '2604.20842'
+  - '2606.25529'
   caveats:
   - Language coverage, demographic balance, and emotion frequency are rarely isolated.
-  - Q4 bilingual and multilingual studies reproduce uneven transfer, but backbone pretraining, speaker
-    balance, and automatic cross-language evaluation remain confounded with language effects.
-  last_reviewed: '2026-09-26'
+  - Q4 bilingual and multilingual studies reproduce uneven transfer, but backbone pretraining, speaker balance, and automatic cross-language evaluation remain confounded with language effects.
+  - Q2 2026 adds 4 concept-relevant claims across 3 papers; control strength, speaker, language, context, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: current_systems_lack_robust_emotional_coherence
-  claim: Current speech generators still struggle with robust, sustained emotional coherence under realistic
-    instructions and dialogue conditions.
+  claim: Current speech generators still struggle with robust, sustained emotional coherence under realistic instructions and dialogue conditions.
   status: emerging
   confidence: medium
   supporting_papers: []
@@ -8667,31 +9865,27 @@ claim_clusters:
   - '2603.07599'
   caveats:
   - Capability varies sharply across closed and open systems, languages, and evaluation protocols.
-  - Q4 benchmarks continue to show that emotional dialogue is harder than casual conversation and that
-    synthetic empathy training remains voice-, culture-, and turn-structure-limited; direct sustained-coherence
-    evidence is still insufficient for promotion.
-  - Q1 realistic dialogue and style benchmarks strengthen the evidence for persistent gaps, but capability
-    remains task- and evaluator-dependent, so the cluster remains emerging.
+  - Q4 benchmarks continue to show that emotional dialogue is harder than casual conversation and that synthetic empathy training remains voice-, culture-, and turn-structure-limited; direct sustained-coherence evidence is still insufficient for promotion.
+  - Q1 realistic dialogue and style benchmarks strengthen the evidence for persistent gaps, but capability remains task- and evaluator-dependent, so the cluster remains emerging.
   last_reviewed: '2026-11-12'
 - id: internal_representation_steering_enables_training_free_emotion_control
-  claim: Emotion-related directions and sparse internal units can provide training-free control over synthesized
-    expression.
+  claim: Emotion-related directions and sparse internal units can provide training-free control over synthesized expression.
   status: emerging
   confidence: medium
   supporting_papers:
   - '2602.03420'
   - '2603.17231'
+  - '2601.22873'
   contradicting_papers: []
-  refining_papers: []
+  refining_papers:
+  - '2606.05367'
   caveats:
-  - Evidence currently covers two autoregressive or hybrid systems; transfer across architectures, speakers,
-    languages, and unseen emotions is uneven or untested.
-  - Stronger interventions can damage linguistic fidelity, and steering vectors do not transfer directly
-    between models.
-  last_reviewed: '2026-11-12'
+  - Evidence currently covers two autoregressive or hybrid systems; transfer across architectures, speakers, languages, and unseen emotions is uneven or untested.
+  - Stronger interventions can damage linguistic fidelity, and steering vectors do not transfer directly between models.
+  - Q2 2026 adds 5 concept-relevant claims across 2 papers; control strength, speaker, language, context, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: synthetic_emotion_domain_shift_limits_recognition_and_transfer
-  claim: Synthetic emotional speech remains acoustically out of domain from human emotional speech, limiting
-    recognition and cross-corpus transfer.
+  claim: Synthetic emotional speech remains acoustically out of domain from human emotional speech, limiting recognition and cross-corpus transfer.
   status: emerging
   confidence: medium
   supporting_papers:
@@ -8700,18 +9894,13 @@ claim_clusters:
   refining_papers:
   - '2603.22252'
   caveats:
-  - The direct recognition evidence comes from one study, and the transfer evidence confounds emotion
-    references with recording-condition mismatch.
+  - The direct recognition evidence comes from one study, and the transfer evidence confounds emotion references with recording-condition mismatch.
   - Current results do not isolate which autoregressive or acoustic components create the domain gap.
   last_reviewed: '2026-11-12'
 method_families:
 - id: autoregressive_emotion_language_models
   name: Autoregressive emotion-aware speech language models
-  summary: Autoregressive speech language models generate expressive speech from emotion labels, natural-language
-    instructions, dialogue context, or learned paralinguistic tokens. Q4 adds continuous-intensity and
-    word-level control, reward-guided editing, style-rich dialogue tuning, and robust preference optimization.
-    Q1 adds selective editing, continuous-dimensional control, empathetic dialogue strategies, preference
-    alignment, activation steering, and neuron-level causal control.
+  summary: Autoregressive speech language models generate expressive speech from emotion labels, natural-language instructions, dialogue context, or learned paralinguistic tokens. Q4 adds continuous-intensity and word-level control, reward-guided editing, style-rich dialogue tuning, and robust preference optimization. Q1 adds selective editing, continuous-dimensional control, empathetic dialogue strategies, preference alignment, activation steering, and neuron-level causal control.
   papers:
   - '2402.05755'
   - '2407.05407'
@@ -8761,16 +9950,26 @@ method_families:
   - '2602.09823'
   - '2603.16783'
   - '2603.17231'
+  - '2409.18512'
+  - '2603.19798'
+  - '2604.08363'
+  - '2604.08709'
+  - '2604.11424'
+  - iclr-2026-CcmDDh070o
+  - '2604.27393'
+  - '2601.22873'
+  - '2601.03170'
+  - '2601.18094'
+  - '2605.27258'
+  - '2606.00851'
+  - '2604.19055'
+  - '2606.05367'
+  - '2606.28249'
   open_questions:
-  - How can autoregressive systems retain fine-grained emotional dynamics without sacrificing latency,
-    lexical accuracy, or conversational coherence?
+  - How can autoregressive systems retain fine-grained emotional dynamics without sacrificing latency, lexical accuracy, or conversational coherence?
 - id: flow_matching_emotional_synthesis
   name: Flow-matching emotional synthesis
-  summary: Flow-matching systems inject global, local, reference-derived, or instruction-derived affect
-    controls into parallel acoustic generation. Q4 broadens the family with dialogue-style tuning, attribute
-    editing, text-only instruction control, reward-robust post-training, word-level transitions, and parameter-vector
-    styles. Q1 adds continuous affect dimensions, composable internal directions, prefix-based emotion
-    conversion, and emotionally aware dialogue hybrids.
+  summary: Flow-matching systems inject global, local, reference-derived, or instruction-derived affect controls into parallel acoustic generation. Q4 broadens the family with dialogue-style tuning, attribute editing, text-only instruction control, reward-robust post-training, word-level transitions, and parameter-vector styles. Q1 adds continuous affect dimensions, composable internal directions, prefix-based emotion conversion, and emotionally aware dialogue hybrids.
   papers:
   - '2407.05407'
   - '2501.06282'
@@ -8808,16 +10007,16 @@ method_families:
   - '2603.09120'
   - '2602.09823'
   - '2603.16783'
+  - '2604.27393'
+  - '2601.18094'
+  - '2605.27258'
+  - '2606.00851'
+  - '2604.19055'
   open_questions:
-  - Where in the flow trajectory should affect conditioning be applied to maximize control while preserving
-    intelligibility?
+  - Where in the flow trajectory should affect conditioning be applied to maximize control while preserving intelligibility?
 - id: transformer_encoder_decoder_emotion_control
   name: Transformer encoder–decoder emotion control
-  summary: Encoder–decoder systems predict or inject emotion and style at sentence, word, phoneme, or
-    frame level through attention and hierarchical conditioning. Q4 adds phoneme-aware style embeddings
-    and bilingual emotion–speaker disentanglement with explicit acoustic and self-supervised features.
-    Q1 adds causal-mediation losses that route emotion through explicit prosody features while exposing
-    omitted voice-quality cues.
+  summary: Encoder–decoder systems predict or inject emotion and style at sentence, word, phoneme, or frame level through attention and hierarchical conditioning. Q4 adds phoneme-aware style embeddings and bilingual emotion–speaker disentanglement with explicit acoustic and self-supervised features. Q1 adds causal-mediation losses that route emotion through explicit prosody features while exposing omitted voice-quality cues.
   papers:
   - 2025.findings-naacl.38
   - '2507.00808'
@@ -8840,16 +10039,12 @@ method_families:
   - '2510.01722'
   - '2510.11124'
   - '2603.11683'
+  - '2606.14922'
   open_questions:
-  - Which temporal granularity best balances stable synthesis with perceptually accurate within-utterance
-    emotional change?
+  - Which temporal granularity best balances stable synthesis with perceptually accurate within-utterance emotional change?
 - id: gan_based_expressive_transfer
   name: GAN-based expressive transfer
-  summary: Adversarial systems transfer emotional prosody or disentangle it from speaker identity through
-    reference encoders, explicit contours, and auxiliary objectives. Q4 adds retrieval-conditioned pragmatic
-    style, cross-lingual identity perturbation, compact paralinguistic control, and compositional factor
-    gating. Q1 adds a multimodal dialogue system whose adversarial acoustic rendering is evaluated separately
-    from semantic and empathy behavior.
+  summary: Adversarial systems transfer emotional prosody or disentangle it from speaker identity through reference encoders, explicit contours, and auxiliary objectives. Q4 adds retrieval-conditioned pragmatic style, cross-lingual identity perturbation, compact paralinguistic control, and compositional factor gating. Q1 adds a multimodal dialogue system whose adversarial acoustic rendering is evaluated separately from semantic and empathy behavior.
   papers:
   - '2312.01479'
   - '2507.04817'
@@ -8866,16 +10061,13 @@ method_families:
   - '2510.18308'
   - '2511.12074'
   - '2602.09823'
+  - '2605.23373'
+  - '2605.27258'
   open_questions:
-  - How far can adversarial prosody transfer move from neutral speech before naturalness and identity
-    deteriorate?
+  - How far can adversarial prosody transfer move from neutral speech before naturalness and identity deteriorate?
 - id: hybrid_semantic_acoustic_emotion_systems
   name: Hybrid semantic–acoustic emotion systems
-  summary: Hybrid systems separate semantic interpretation, affect planning, acoustic rendering, and sometimes
-    speaker or dialogue pathways to retain complementary signals. Q4 extends the pattern to style-rich
-    dialogue tuning, reward-guided regeneration, multimodal retrieval, omnimodal preference alignment,
-    and laughter-aware control. Q1 broadens hybrid systems with selective editing, continuous affect,
-    composable layer steering, emotion-aware prefixes, dialogue modeling, and self-augmentation.
+  summary: Hybrid systems separate semantic interpretation, affect planning, acoustic rendering, and sometimes speaker or dialogue pathways to retain complementary signals. Q4 extends the pattern to style-rich dialogue tuning, reward-guided regeneration, multimodal retrieval, omnimodal preference alignment, and laughter-aware control. Q1 broadens hybrid systems with selective editing, continuous affect, composable layer steering, emotion-aware prefixes, dialogue modeling, and self-augmentation.
   papers:
   - '2407.05407'
   - '2501.06282'
@@ -8901,13 +10093,15 @@ method_families:
   - '2603.09120'
   - '2602.09823'
   - '2603.22252'
+  - '2604.27393'
+  - '2601.18094'
+  - '2605.27258'
+  - '2604.19055'
   open_questions:
-  - Can modular affect planning improve controllability without compounding errors or adding conversational
-    latency?
+  - Can modular affect planning improve controllability without compounding errors or adding conversational latency?
 - id: diffusion_based_emotional_generation
   name: Diffusion-based emotional generation
-  summary: Diffusion systems model expressive acoustic variation through iterative denoising, multimodal
-    conditioning, or trajectory-level preference optimization.
+  summary: Diffusion systems model expressive acoustic variation through iterative denoising, multimodal conditioning, or trajectory-level preference optimization.
   papers:
   - '2605.25504'
   - 2025.ccl-1.77
@@ -8916,14 +10110,13 @@ method_families:
   - interspeech-2025-1115
   - interspeech-2025-1210
   - '2509.25416'
+  - '2604.08709'
+  - '2604.15923'
   open_questions:
-  - Can diffusion preference alignment remain stable when rewards are evaluated on noisy intermediate
-    states?
+  - Can diffusion preference alignment remain stable when rewards are evaluated on noisy intermediate states?
 - id: vae_emotion_style_latents
   name: VAE emotion and style latents
-  summary: VAE-based systems encode emotion, style, and speaker factors in continuous latent spaces for
-    transfer, interpolation, and disentangled control. Q4 adds retrieval-conditioned sarcasm and compact
-    separation of prosodic from paralinguistic style.
+  summary: VAE-based systems encode emotion, style, and speaker factors in continuous latent spaces for transfer, interpolation, and disentangled control. Q4 adds retrieval-conditioned sarcasm and compact separation of prosodic from paralinguistic style.
   papers:
   - '2312.01479'
   - 2025.findings-acl.687
@@ -8932,16 +10125,14 @@ method_families:
   - '2509.15626'
   - '2510.07096'
   - '2510.18308'
+  - '2604.08363'
   open_questions:
-  - How should latent spaces be regularized so that emotion remains controllable without leaking speaker
-    identity or corpus artefacts?
+  - How should latent spaces be regularized so that emotion remains controllable without leaking speaker identity or corpus artefacts?
 reassessment_queue:
 - id: emotion_strength_trades_off_with_intelligibility_and_identity
   type: claim_status
-  reason: Reported trade-offs vary with control strength, architecture, and transcription treatment of
-    vocal events.
-  trigger: Matched control-strength sweeps compare intelligibility, identity, naturalness, and emotion
-    perception.
+  reason: Reported trade-offs vary with control strength, architecture, and transcription treatment of vocal events.
+  trigger: Matched control-strength sweeps compare intelligibility, identity, naturalness, and emotion perception.
   due: 2026-10
   current_assessment: strongly_supported
   watch_for:
@@ -8950,8 +10141,7 @@ reassessment_queue:
 - id: automatic_emotion_metrics_do_not_replace_human_evaluation
   type: benchmark_validity
   reason: Metric–listener agreement varies across categories, languages, and atypical system outputs.
-  trigger: Cross-system, multilingual studies calibrate automatic scores against fine-grained listener
-    judgments.
+  trigger: Cross-system, multilingual studies calibrate automatic scores against fine-grained listener judgments.
   due: 2026-10
   current_assessment: strongly_supported
   watch_for:
@@ -8960,8 +10150,7 @@ reassessment_queue:
 - id: speaker_emotion_disentanglement_enables_independent_control
   type: claim_status
   reason: Identity and habitual expression are correlated, making independence difficult to verify.
-  trigger: Factorial listener studies isolate identity, emotion, accent, and habitual prosody across unseen
-    speakers.
+  trigger: Factorial listener studies isolate identity, emotion, accent, and habitual prosody across unseen speakers.
   due: 2026-10
   current_assessment: strongly_supported
   watch_for:
@@ -8977,47 +10166,28 @@ reassessment_queue:
   - Matched-language evaluations
   - Demographically balanced emotion corpora
 open_questions:
-- Which safeguards make emotion reward models resistant to acoustic reward hacking without suppressing
-  subtle, listener-preferred expressivity?
-- Can multi-attribute emotional control compose emotion, dialect, speaker identity, rate, and paralinguistic
-  events without the quality decline seen when controls are optimized or merged independently?
-- Which combination of categorical labels, continuous affect dimensions, and natural-language descriptions
-  gives the most reliable control?
-- What temporal granularity is sufficient for natural within-utterance emotional dynamics without fragile
-  alignment or error accumulation?
-- How can systems separate speaker identity from emotion while preserving speaker-specific expressive
-  habits?
-- Which perceptual protocol can jointly evaluate emotional appropriateness, trajectory, naturalness, intelligibility,
-  and identity?
+- Which safeguards make emotion reward models resistant to acoustic reward hacking without suppressing subtle, listener-preferred expressivity?
+- Can multi-attribute emotional control compose emotion, dialect, speaker identity, rate, and paralinguistic events without the quality decline seen when controls are optimized or merged independently?
+- Which combination of categorical labels, continuous affect dimensions, and natural-language descriptions gives the most reliable control?
+- What temporal granularity is sufficient for natural within-utterance emotional dynamics without fragile alignment or error accumulation?
+- How can systems separate speaker identity from emotion while preserving speaker-specific expressive habits?
+- Which perceptual protocol can jointly evaluate emotional appropriateness, trajectory, naturalness, intelligibility, and identity?
 - How can emotional coherence be maintained across long, multi-turn dialogue rather than isolated utterances?
-- How should consent, cultural variation, demographic balance, and misuse risk be handled in emotional
-  voice generation?
-- How transferable are training-free emotion directions and neuron-level interventions across models,
-  speakers, languages, and unseen emotions without damaging linguistic fidelity?
-- Which training and evaluation changes close the acoustic domain gap between human and synthetic emotional
-  speech without overfitting to a particular emotion classifier?
+- How should consent, cultural variation, demographic balance, and misuse risk be handled in emotional voice generation?
+- How transferable are training-free emotion directions and neuron-level interventions across models, speakers, languages, and unseen emotions without damaging linguistic fidelity?
+- Which training and evaluation changes close the acoustic domain gap between human and synthetic emotional speech without overfitting to a particular emotion classifier?
+- Which matched control-strength protocol can separate emotion intensity gains from losses in intelligibility, naturalness, speaker identity, and long-form coherence?
+- How should human and automatic evaluation jointly score emotional trajectories, paralinguistic events, empathy, and identity across languages and dialogue turns?
 trend_notes:
-- Emotion synthesis is moving from utterance-level category labels toward natural-language, continuous,
-  and temporally localized controls.
-- Flow matching and speech language models increasingly combine semantic emotion planning with separate
-  acoustic rendering.
-- Multimodal and conversational context is becoming a primary source of affect rather than an optional
-  auxiliary feature.
-- Disentanglement objectives increasingly target independent control of identity, emotion, prosody, and
-  paralinguistic events.
-- Evaluation is broadening from emotion-classification accuracy toward listener judgments of appropriateness,
-  trajectory, coherence, and trade-offs.
-- Q4 2025 strengthens reward-based emotion control across autoregressive, flow-matching, CTC, and hybrid
-  systems, while also establishing reward hacking and reward-model robustness as first-order design concerns.
-- Retrieval, natural-language descriptions, and multimodal context increasingly replace fixed emotion
-  labels, but text-only control, audio references, and retrieved exemplars expose different naturalness
-  and leakage trade-offs.
-- Q4 data work shifts from acted, categorical corpora toward spontaneous speech, synthetic style-rich
-  dialogue, automatic expressiveness filtering, and teacher-generated transitions; source diversity, annotation
-  bias, and self-referential evaluation remain limiting factors.
-- Q1 2026 introduces training-free emotion control through composable layer directions and sparse-neuron
-  interventions, shifting some control from explicit conditioning modules to internal representations.
-- Q1 preference studies confirm that targeted rewards can improve expressive alignment, while also making
-  content constraints and reward-hacking checks mandatory rather than optional.
-- Q1 causal and adversarial disentanglement methods improve identity–emotion separation, but synthetic-to-human
-  and cross-corpus domain gaps remain visible in recognition and intelligibility.
+- Emotion synthesis is moving from utterance-level category labels toward natural-language, continuous, and temporally localized controls.
+- Flow matching and speech language models increasingly combine semantic emotion planning with separate acoustic rendering.
+- Multimodal and conversational context is becoming a primary source of affect rather than an optional auxiliary feature.
+- Disentanglement objectives increasingly target independent control of identity, emotion, prosody, and paralinguistic events.
+- Evaluation is broadening from emotion-classification accuracy toward listener judgments of appropriateness, trajectory, coherence, and trade-offs.
+- Q4 2025 strengthens reward-based emotion control across autoregressive, flow-matching, CTC, and hybrid systems, while also establishing reward hacking and reward-model robustness as first-order design concerns.
+- Retrieval, natural-language descriptions, and multimodal context increasingly replace fixed emotion labels, but text-only control, audio references, and retrieved exemplars expose different naturalness and leakage trade-offs.
+- Q4 data work shifts from acted, categorical corpora toward spontaneous speech, synthetic style-rich dialogue, automatic expressiveness filtering, and teacher-generated transitions; source diversity, annotation bias, and self-referential evaluation remain limiting factors.
+- Q1 2026 introduces training-free emotion control through composable layer directions and sparse-neuron interventions, shifting some control from explicit conditioning modules to internal representations.
+- Q1 preference studies confirm that targeted rewards can improve expressive alignment, while also making content constraints and reward-hacking checks mandatory rather than optional.
+- Q1 causal and adversarial disentanglement methods improve identity–emotion separation, but synthetic-to-human and cross-corpus domain gaps remain visible in recognition and intelligibility.
+- Q2 2026 emotion synthesis expands natural-language planning, reference curation, activation and embedding steering, multimodal affect conditioning, preference optimization, and fine-grained temporal control, while identity trade-offs, multilingual gaps, and metric reliability remain persistent limitations.

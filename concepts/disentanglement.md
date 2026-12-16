@@ -5,19 +5,19 @@ render_type: overview
 title: Disentanglement
 aliases: [attribute disentanglement, representation factorization, content-speaker separation, prosody disentanglement]
 status: established
-last_reviewed: 2026-11-28
-source_digest_date: 2026-11-12
-paper_count: 130
+last_reviewed: 2026-12-16
+source_digest_date: 2026-11-30
+paper_count: 141
 generation:
   schema_version: 2
-  date: "2026-11-28"
+  date: "2026-12-16"
   stage: render
   mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
   model: "gpt-6.2-sol"
-  commit: "bcacb49"
+  commit: "275c3ba"
 ---
 
 > [!abstract]
@@ -28,6 +28,8 @@ generation:
 > suggests.
 
 ## Current State
+
+**Q2 2026 update.** Q2 2026 disentanglement expands temporally smoothed bottlenecks, conflict-aware data recipes, language-invariant speaker embeddings, attribute-reserving quantization, supervised global/local codecs, and signal-level singing controls. Results continue to show that cleaner separation on one probe can reduce intelligibility, reconstruction, identity, or downstream generation quality. Representative evidence includes [[2601.19781|Phonological Tokenizer: Prosody-Aware Phonetic Token via Multi-Objective Fine-Tuning with Differentiable K-Means]], [[2605.23373|AffectCodec: Emotion-Preserving Neural Speech Codec with Block-Diagonal Residual FSQ]] and [[2602.00594|Kanade: A Simple Disentangled Tokenizer for Spoken Language Modeling]].
 
 Targeted interventions improve separability, while reconstruction quality and intelligibility constrain how aggressively factors can be split ([[2603.11683|Counterfactual prosody mediation]], [[2601.00303]]).
 

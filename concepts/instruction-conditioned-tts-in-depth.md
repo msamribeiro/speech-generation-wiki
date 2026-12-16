@@ -2,18 +2,18 @@
 concept: instruction-conditioned-tts
 render_type: in-depth
 title: "Instruction-Conditioned Text-to-Speech: In Depth"
-source_digest_date: 2026-11-13
-paper_count: 68
+source_digest_date: 2026-12-01
+paper_count: 78
 generation:
   schema_version: 2
-  date: "2026-11-28"
+  date: "2026-12-16"
   stage: render
-  mode: light
+  mode: full
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
   model: "gpt-6.2-sol"
-  commit: "bcacb49"
+  commit: "275c3ba"
 ---
 
 For the concise view, see [[concepts/instruction-conditioned-tts|Instruction-Conditioned Text-to-Speech]]. Complete provenance remains in `wiki/_claims/instruction-conditioned-tts.yaml`.
@@ -121,6 +121,8 @@ Text-only voice control changes the ambiguity rather than eliminating it. [[2511
 
 ## How the Field Is Changing
 
+**Q2 2026 update.** Q2 2026 evidence shifts instruction-conditioned TTS toward hierarchical plans, caption-defined reusable voices, inference-time local control, and preference-based post-training. Evaluation also becomes more explicit about separating content accuracy, instruction adherence, diversity, and identity consistency. The expanded graph now directly represents these claims: An auxiliary caption-reconstruction objective does not by itself guarantee stronger instruction following in caption-conditioned TTS; Voice-design diversity is distinct from instruction adherence and should be evaluated as a separate property. Representative evidence includes [[2604.08363|CapTalk: Unified Voice Design for Single-Utterance and Dialogue Speech Generation]], [[2604.17958|MINT-Bench: A Comprehensive Multilingual Benchmark for Instruction-Following Text-to-Speech]] and [[2603.19798|Borderless Long Speech Synthesis]].
+
 Natural-language instructions can steer several attributes, while text-only descriptions leave details of timbre and local timing underdetermined. Q1 evidence extends text-only prompting across voice design and expressive styles ([[2601.01459]], [[2601.10629]], [[2601.12289]]). A description can specify a plausible style without fixing an exact voice. Strong prompt adherence therefore needs separate checks for identity, naturalness, and fine-grained control.
 
 The evidence shifts from broad multimodal instruction tuning in 2023–2024 toward dedicated controllable-TTS datasets, benchmarks, and audits in 2025.
@@ -157,4 +159,4 @@ Complete structured claims and provenance are in [`wiki/_claims/instruction-cond
 
 ---
 
-_This page is generated from `wiki/_claims/instruction-conditioned-tts.yaml` (digest date: 2026-09-26)._
+_This page is generated from `wiki/_claims/instruction-conditioned-tts.yaml` (digest date: 2026-12-01)._

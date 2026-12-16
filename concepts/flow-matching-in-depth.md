@@ -2,18 +2,18 @@
 concept: flow-matching
 render_type: in-depth
 title: "Flow Matching: In Depth"
-source_digest_date: 2026-11-12
-paper_count: 148
+source_digest_date: 2026-11-29
+paper_count: 196
 generation:
   schema_version: 2
-  date: "2026-11-28"
+  date: "2026-12-16"
   stage: render
   mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
   model: "gpt-6.2-sol"
-  commit: "bcacb49"
+  commit: "275c3ba"
 ---
 
 This page explains what the reviewed flow-matching research supports. For the short version, see
@@ -322,6 +322,8 @@ throughput advantage. The acoustic-model conclusion cannot yet be copied directl
 
 ## How the Field Is Changing
 
+**Q2 2026 update.** Q2 2026 flow-matching work broadens discrete-state paths, direct-waveform generation, continuous latents, conditional guidance, and one-step objectives, while representation choice and aggressive acceleration continue to expose intelligibility, speaker-fidelity, and prosody trade-offs. Reassessment changed the strength of evidence for: Discrete flow matching defined directly over factorized speech-attribute token subspaces, using multi-head velocity prediction with a separate head per subspace, can achieve competitive naturalness and superior prosody reconstruction compared to continuous-space flow-matching and diffusion TTS baselines trained on comparable data, while matching the inference latency of single-step continuous flow-matching systems at higher NFE; Conditioning a flow-matching trajectory on the original speech density path can support end-to-end speech editing while preserving unedited context. Representative evidence includes [[2605.06407|WavCube: Unifying Speech Representation for Understanding and Generation via Semantic-Acoustic Joint Modeling]], [[2606.03455|WavTTS: Towards High-Quality Zero-Shot TTS via Direct Raw Waveform Modeling]] and [[2606.09048|BareWave: Waveform-Native Flow-Matching Text-to-Speech]].
+
 Flow matching retains its speed advantage in several reviewed settings, with solver, target representation, and streaming constraints shaping the usable step budget. [[2602.09041]] and [[2602.11477]] extend evidence for efficient inference. Flow can also restore acoustic detail after quantization, where the quality improvement and the extra decoder cost belong in the same comparison ([[2601.09239]], [[2603.02022]]). A solver result measured offline cannot settle first-packet or chunk-boundary behavior in a causal system.
 
 The trajectory begins with a general continuous-transport objective and quickly moves into
@@ -385,5 +387,5 @@ available in `wiki/_claims/flow-matching.yaml`.
 
 ---
 
-_This page is generated from `wiki/_claims/flow-matching.yaml` (digest date: 2026-09-26).
+_This page is generated from `wiki/_claims/flow-matching.yaml` (digest date: 2026-11-29).
 Citations are selected for human readability; complete provenance remains in the source YAML._

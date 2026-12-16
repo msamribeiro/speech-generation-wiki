@@ -5,19 +5,19 @@ render_type: overview
 title: Autoregressive Codec Text-to-Speech
 aliases: [codec language model TTS, neural codec language model, speech-token autoregression, VALL-E-style TTS]
 status: established
-last_reviewed: 2026-11-28
-source_digest_date: 2026-11-12
-paper_count: 212
+last_reviewed: 2026-12-16
+source_digest_date: 2026-11-29
+paper_count: 248
 generation:
   schema_version: 2
-  date: "2026-11-28"
+  date: "2026-12-16"
   stage: render
   mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
   model: "gpt-6.2-sol"
-  commit: "bcacb49"
+  commit: "275c3ba"
 ---
 
 > [!abstract]
@@ -27,6 +27,8 @@ generation:
 > sequential latency, and stochastic instability remain its defining constraints.
 
 ## Current State
+
+**Q2 2026 update.** Q2 2026 autoregressive codec-TTS work increasingly compresses global token sequences, predicts token groups, and couples semantic planning to continuous or staged renderers, while alignment failures, reward trade-offs, and incomplete end-to-end latency accounting remain unresolved. Representative evidence includes [[2604.12438|An Ultra-Low Latency, End-to-End Streaming Speech Synthesis Architecture via Block-Wise Generation and Depth-Wise Codec Decoding]], [[2604.01760|T5Gemma-TTS Technical Report]] and [[2604.15804|Qwen3.5-Omni Technical Report]].
 
 Codec hierarchies help preserve content and voice in zero-shot generation, but identity and expressive style can still move together ([[2026.abjadnlp-1.6|Arabic dialect TTS evaluation]], [[2601.12480]]).
 
@@ -124,5 +126,5 @@ are interpreted separately from infrastructure, historical, and survey evidence.
 
 ---
 
-_This page is generated from `wiki/_claims/autoregressive-codec-tts.yaml` (digest date: 2026-09-26).
+_This page is generated from `wiki/_claims/autoregressive-codec-tts.yaml` (digest date: 2026-11-29).
 For complete structured claims and paper-level provenance, use the source YAML._

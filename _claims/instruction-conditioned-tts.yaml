@@ -1,6 +1,6 @@
 concept: instruction-conditioned-tts
-last_updated: '2026-11-13'
-paper_count: 68
+last_updated: '2026-12-01'
+paper_count: 78
 papers:
 - id: '2305.11000'
   published_date: "2023-05-18"
@@ -4697,10 +4697,626 @@ papers:
     paper.
   caveats:
   - For instruction-conditioned TTS, this paper provides high-relevance evidence on natural-language, persona, style, role-play, timbre, or internal-control instructions.
+- id: '2603.19798'
+  published_date: '2026-04-03'
+  entry_date: '2026-12-01'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - autoregressive-LM
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  current_role: frontier_probe
+  method_family:
+  - direct_prompt_conditioned_speech_lm
+  - structured_intermediate_control
+  - context_conditioned_situated_tts
+  - instruction_data_and_annotation_pipeline
+  claims:
+  - claim_id: preserving_acoustically_messy_naturalistic_speech_interruptions_overlapping_speech_background_sound
+    role: supports
+    claim: Preserving acoustically "messy" naturalistic speech (interruptions, overlapping speech, background sound) through rich descriptive annotation, rather than discarding it via quality-based filtering, can increase both data utilization and the diversity of expressive training signal available to a speech synthesis model.
+    source: §2.1
+    evidence: The paper's "label, don't filter" strategy retains and annotates data that conventional DNSMOS/WER/single-speaker filtering pipelines would discard (reported to leave only 10-30% of a corpus per cited prior work), reaching over 90% data utilization, and the authors report that models trained only on clean, simple data were more prone to hallucination at inference.
+    confidence: high
+    relevance: medium
+  - claim_id: decomposing_text_to_speech_generation_into_an_explicit_reasoning_stage
+    role: supports
+    claim: Decomposing text-to-speech generation into an explicit reasoning stage over context and prosody dimensions before audio synthesis can make the mapping from context to expressive delivery more inspectable and controllable than an implicit single-pass mapping.
+    source: §3.1
+    evidence: The Instruct/Think chain-of-thought decomposition has the model generate global atmosphere, per-sentence tone/intonation/pace/intent, and phoneme-level realization as explicit output before synthesizing audio, described as yielding better precision and global coherence in complex conditioning scenarios.
+    confidence: high
+    relevance: medium
+  - claim_id: conditioning_a_synthesis_model_on_many_simultaneous_descriptive_dimensions_scene
+    role: complicates
+    claim: Conditioning a synthesis model on many simultaneous descriptive dimensions (scene, speaker, prosody, background state) risks brittle over-reliance on all dimensions being present at inference, which explicit training-time dimension masking can mitigate.
+    source: §3.2
+    evidence: Dimension Dropout randomly masks a subset of Think-stream dimensions during training without requiring reconstruction, intended to let the model follow remaining instructions faithfully when some conditioning dimensions are missing at inference.
+    confidence: high
+    relevance: medium
+  - claim_id: expressive_long_form_multi_speaker_speech_synthesis_currently_lacks_any
+    role: complicates
+    claim: Expressive, long-form, multi-speaker speech synthesis currently lacks any automated evaluation metric capable of jointly capturing emotional-arc coherence, multi-speaker interaction naturalness, acoustic-scene fidelity, and instruction-following accuracy.
+    source: §5
+    evidence: The paper tests CLAP-based audio-text alignment, audio-captioning-based consistency checks, and signal-level metrics (DNSMOS, PESQ, POLQA) against its target phenomena and finds each insufficient, leaving the system's own capabilities unquantified in the paper.
+    confidence: high
+    relevance: medium
+  - claim_id: a_hierarchical_natural_language_annotation_schema_spanning_session_level_utterance
+    role: refines
+    claim: A hierarchical, natural-language annotation schema spanning session-level, utterance-level, and phoneme-level descriptions can function as a wider-bandwidth control interface between an upstream instruction source and a downstream synthesis engine than a plain-text-plus-speaker-ID interface.
+    source: §4, §4.1
+    evidence: The Global-Sentence-Token schema's three layers are mapped onto a session/transport/physical-layer control-protocol-stack analogy, argued to let scene, speaker, emotion, and acoustic understanding travel alongside the text rather than being compressed to lexical content alone.
+    confidence: high
+    relevance: medium
+  limitations: []
+  caveats:
+  - The system is built as a unified capability set (VoiceDesigner, multi-speaker synthesis, Instruct TTS, and long-form synthesis) rather than a single narrow task, and rests on three components.
+- id: '2604.08363'
+  published_date: '2026-04-09'
+  entry_date: '2026-12-01'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - autoregressive-LM
+  - VAE
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  current_role: active_evidence
+  method_family:
+  - direct_prompt_conditioned_speech_lm
+  - description_embedding_style_control
+  - structured_intermediate_control
+  - context_conditioned_situated_tts
+  - instruction_data_and_annotation_pipeline
+  claims:
+  - claim_id: splitting_stable_speaker_description_from_per_turn_expressive_control_using
+    role: supports
+    claim: Splitting stable speaker description from per-turn expressive control, using a persistent speaker-level caption plus an explicit per-turn attribute plan, improves the context coherence of synthesized dialogue turns.
+    source: §5.1.2, Table 4
+    evidence: Removing the five-attribute CoT sequence (emotion, tone, pitch, energy, speed) lowered human pairwise preference for context coherence from 65.5% to 34.5% over 15 dialogues with 20 annotators, and Gemini preference from 72% to 28%.
+    confidence: high
+    relevance: medium
+  - claim_id: in_caption_conditioned_voice_design_per_sample_human_timbre_ratings
+    role: complicates
+    claim: In caption-conditioned voice design, per-sample human timbre ratings confound one-to-many caption sampling with a model's ability to keep a designed voice consistent, so voice design evaluation needs separate measures for diversity and for reuse consistency.
+    source: §5.1.1, Table 2; Appendix C, Table 10
+    evidence: CapTalk had the lowest human timbre-consistency score among the top systems (3.59 vs. 4.15), yet fixing the caption-predicted speaker embedding gave 0.92 cross-utterance WavLM similarity against 0.42 when the embedding was re-predicted per utterance, which is the setting raters saw.
+    confidence: high
+    relevance: high
+  - claim_id: for_description_driven_voice_design_training_data_style_composition_matters
+    role: refines
+    claim: 'For description-driven voice design, training-data style composition matters as much as hours: large natural conversational corpora give broad coverage, but small amounts of acted speech remain necessary for strongly expressive and role-play descriptions.'
+    source: §5.2.1, Table 5
+    evidence: 300 h of acted data outperformed 1500 h of conversational data on InstructTTSEval-ZH (67.76 vs. 56.4 AVG); 5000 h conversational reached 67.5, and adding the 300 h acted set raised the AVG to 73.73 and the Role-Play score from 55.1 to 61.7.
+    confidence: high
+    relevance: high
+  - claim_id: llm_judged_instruction_following_benchmarks_for_voice_design_only_partly
+    role: complicates
+    claim: LLM-judged instruction-following benchmarks for voice design only partly agree with human listening tests, especially on natural, less exaggerated conversational speech.
+    source: §4.3, Table 1, Table 2
+    evidence: Qwen3TTS-12Hz-1.7B-VD led on the automatic APS and DSD splits of InstructTTSEval-ZH, while CapTalk ranked first on the human overall-consistency and MOS scores; the authors motivate their human protocol by the benchmark's reliance on automatic judges and its single-utterance, acted-style focus.
+    confidence: high
+    relevance: high
+  - claim_id: adding_an_explicit_caption_reconstruction_objective_to_a_caption_conditioned
+    role: complicates
+    claim: Adding an explicit caption reconstruction objective to a caption-conditioned codec language model does not necessarily improve instruction following.
+    source: §5.3, Table 8
+    evidence: Adding a caption_loss term lowered the InstructTTSEval-ZH AVG from 67.5 to 66.9 (APS 79.1 to 77.2, RP 55.1 to 54.4), with only DSD improving slightly (68.3 to 69.1), so it was disabled in the final model.
+    confidence: high
+    relevance: high
+  limitations:
+  - All training data except 300 h of public speech are internal, the tokenizer is unnamed, and code is not released; the authors plan to release only caption annotations and a data subset.
+  - Captions and emotion and tone labels all come from Qwen3-Omni, and the authors acknowledge that caption quality limits conditioning accuracy (Appendix A).
+  - Dialogue evaluation relies mainly on Gemini judgments; the human CoT check uses 30 samples and the with/without-CoT human test uses 15 dialogues.
+  - The cross-system dialogue comparison covers only Fish Speech S2 Pro.
+  caveats:
+  - Timbre reuse.
+- id: '2605.27376'
+  published_date: '2026-04-09'
+  entry_date: '2026-12-01'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - autoregressive-LM
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  current_role: active_evidence
+  method_family:
+  - direct_prompt_conditioned_speech_lm
+  - description_embedding_style_control
+  - guidance_based_instruction_control
+  claims:
+  - claim_id: contrastive_natural_language_style_prompts_that_differ_in_a_single
+    role: supports
+    claim: Contrastive natural-language style prompts that differ in a single attribute word occupy separable regions of a prompt-conditioned TTS model's text-encoder space, so linear interpolation and extrapolation along the difference vector yields graded, roughly monotonic control of continuous attributes such as pitch and speaking rate without retraining.
+    source: §3.3, Table 1, Table 2, Figure 3
+    evidence: Shifting only attribute-token embeddings by alpha times half the target-minus-source difference in Parler-TTS-mini changes F0 by up to -36.1/+35.8 Hz and speaking rate by up to -1.4/+1.6 SPS at alpha = 2.0, with listener-rated style change increasing with alpha and MOS of 3.99 to 4.40.
+    confidence: high
+    relevance: high
+  - claim_id: embedding_interpolation_does_not_yield_equally_graded_control_for_every
+    role: complicates
+    claim: Embedding interpolation does not yield equally graded control for every attribute; categorical attributes such as perceived gender can behave as a threshold switch rather than a continuum.
+    source: §3.3, Table 2
+    evidence: For Female to Male, listener-rated style change is 0.09 at alpha = 0.5 and 0.12 at alpha = 1.0 but 1.74 at alpha = 2.0, whereas pitch and speed already show changes of 0.68 to 1.45 at alpha = 1.0.
+    confidence: high
+    relevance: medium
+  - claim_id: in_autoregressive_tts_decoders_conditioned_on_a_style_prompt_through
+    role: supports
+    claim: In autoregressive TTS decoders conditioned on a style prompt through cross-attention, the style is established in the first generated audio tokens and then maintained through self-attention to those tokens, so changing the style condition mid-generation has little effect.
+    source: §4.1, §4.4, Figure 4, Table 4, Appendix C
+    evidence: Cross-attention weights over style tokens fluctuate early and then stay nearly constant (attention variance stabilizes); replacing the style embedding at the transition point without touching the KV-cache yields only -4.3 Hz and -2.40 Hz pitch differences, the latter in the wrong direction.
+    confidence: high
+    relevance: high
+  - claim_id: mid_utterance_style_transitions_in_an_autoregressive_tts_model_can
+    role: supports
+    claim: Mid-utterance style transitions in an autoregressive TTS model can be induced at inference time by overwriting the early KV-cache with a cache generated under the target style and masking attention to intermediate source-style tokens, with the cache region needing to include early audio tokens rather than only the text prefix.
+    source: §4.3, §4.4, Table 3, Figure 6
+    evidence: With k = 48 extra audio positions swapped and a sliding window, listeners detected the intended transition in 55.6% to 96.2% of samples with smoothness 3.48 to 4.48; with k = 0 (text region only) the High to Low pitch change goes the wrong way (+6.8 to +16.2 Hz), while k of 32 or more gives -5.3 to -12.4 Hz.
+    confidence: high
+    relevance: medium
+  - claim_id: limiting_the_self_attention_window_to_strengthen_an_inference_time
+    role: complicates
+    claim: Limiting the self-attention window to strengthen an inference-time style transition costs speaker consistency across the utterance, giving a trade-off between transition strength and identity preservation.
+    source: §4.3, Table 3, §Limitations
+    evidence: A 256-token window gives +27.4 Hz Low to High pitch change and 88.0% to 96.2% detection but speaker similarity of 0.81 to 0.86 between the first and last 3 s, versus +5.5 Hz, 55.6% to 84.6% detection, and 0.90 to 0.91 similarity with full attention.
+    confidence: high
+    relevance: medium
+  limitations:
+  - Only three attributes (gender, pitch, speed) are studied; emotion and intonation are left for future work.
+  - The transition-strength versus speaker-similarity trade-off depends on a window-size hyperparameter, and results across window sizes are not monotonic, so a practical setting is not clearly identified.
+  - The "success" rate for pitch and speed in Table 1 is not defined in the text, unlike the gender classifier success rate.
+  - Speaker similarity in Table 1 compares source and converted audio, which conflates intended attribute change with identity drift.
+  caveats:
+  - Intra-utterance style transition (§4.2).
+- id: '2604.17958'
+  published_date: '2026-04-20'
+  entry_date: '2026-12-01'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  - evaluation
+  architecture: []
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  - infrastructure
+  current_role: active_evidence
+  method_family:
+  - instruction_following_benchmark_and_audit
+  claims:
+  - claim_id: low_word_error_rate_is_not_a_reliable_indicator_of
+    role: complicates
+    claim: Low word error rate is not a reliable indicator of instruction-following ability in controllable TTS. Content fidelity and controllability should be measured separately.
+    source: §4.2, Table 3
+    evidence: On the English and Chinese large splits, most systems reach WERs between 0.6% and 3.5%, yet their overall IF/PE scores range from about 1.4/1.7 to 2.4/3.7. Similar WERs do not translate into similar instruction-following scores.
+    confidence: high
+    relevance: high
+  - claim_id: instruction_following_tts_systems_handle_single_attribute_instructions_much_better
+    role: supports
+    claim: Instruction-following TTS systems handle single-attribute instructions much better than dynamic, layered, conflictive or extra-vocal ones. Disfluency control is especially hard.
+    source: §4.2, Table 3
+    evidence: Across fourteen systems, scores fall from the Easy subsets to the Hard (dynamic, layered, conflict, scenario, character) and Special subsets. Disfluency is the lowest subset for most systems, e.g. ElevenLabs-ttv-v3 English 0.89 on disfluency vs 3.40 on explicit nonverbal events.
+    confidence: high
+    relevance: medium
+  - claim_id: audio_language_model_judges_given_task_specific_rubrics_can_approach
+    role: supports
+    claim: Audio-language-model judges, given task-specific rubrics, can approach human agreement levels when scoring whether synthesised speech follows a natural-language style instruction.
+    source: §4.4, Table 5
+    evidence: The Spearman correlation between the Gemini 3.1 Pro Preview judge and the mean human rating (67.12 to 77.35) stays within about 2 to 3 points of inter-human agreement (69.45 to 79.12) in all ten languages. The study used 30 native annotators each for English and Chinese and 10 for each other language, on four systems.
+    confidence: high
+    relevance: high
+  - claim_id: instruction_following_ability_in_multilingual_tts_is_uneven_across_languages
+    role: complicates
+    claim: Instruction-following ability in multilingual TTS is uneven across languages. Strength in the primary training languages does not carry over to other languages, particularly for open-source systems.
+    source: §4.3, Table 4
+    evidence: Four of the five open-source systems in the ten-language table score PE above 2.2 on Chinese but below 1.4 on each of the eight languages other than Chinese and English; MiMo-Audio-7B-Instruct, for example, scores between 0.19 and 0.59 there. Even Gemini 2.5-Pro beats the higher-ranked 2.5-Flash on Japanese and Korean.
+    confidence: high
+    relevance: medium
+  - claim_id: generation_diversity_under_a_fixed_voice_design_instruction_is_a
+    role: refines
+    claim: Generation diversity under a fixed voice-design instruction is a separate axis from controllability, and should be reported as its own diagnostic.
+    source: §3.4, §4.2, Table 3
+    evidence: The timbre diversity score (TDS) counts only candidates that fully follow the instruction, yet it does not track the IF/PE ranking. MiMo-Audio-7B-Instruct has a fairly high English TDS (0.52) despite low IF/PE (1.75/2.22).
+    confidence: high
+    relevance: medium
+  limitations:
+  - The instruction-following judge (Gemini 3.1 Pro Preview) and the benchmark-construction LLM (Gemini 2.5 Pro) come from the same vendor as the two top-ranked systems (Gemini 2.5-Flash and 2.5-Pro). The judge is also proprietary and its version can change. The human-agreement study covers only four systems, and its correlations are pooled rather than computed per system, so it does not rule out same-vendor preference in the commercial ranking.
+  - Uneven multilingual coverage. Only Chinese and English have large splits (890 items); the other eight languages have 274-item mini splits, so cross-language comparisons are less reliable (§6). Fine-grained accent control is defined mainly for English and Chinese (Appendix A.1).
+  - Coarse scoring. Judge scores are three-level, plus two binary bonuses. The Special and accent subsets skip the WER check, so content errors there go unpenalised.
+  - Pool-dependent content gate. Each language's WER threshold is the trimmed mean of the evaluated systems' WERs, so a system's scores depend on which other systems are included (§3.4, Appendix C.2).
+  caveats:
+  - '- Timbre diversity.'
+- id: '2604.20842'
+  published_date: '2026-04-22'
+  entry_date: '2026-12-01'
+  year: 2026
+  venue: arXiv
+  task:
+  - SCA
+  - evaluation
+  architecture: []
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  - infrastructure
+  current_role: frontier_probe
+  method_family:
+  - multimodal_spoken_instruction_model
+  - instruction_following_benchmark_and_audit
+  claims:
+  - claim_id: fine_grained_paralinguistic_control_in_end_to_end_spoken_assistants
+    role: complicates
+    claim: 'Fine-grained paralinguistic control in end-to-end spoken assistants is uneven across feature types and languages: no current system controls expressive, prosodic and acoustic dimensions equally well.'
+    source: §4.1, Table 3, Figure 5
+    evidence: On Chinese Paralanguage Control, Doubao is stronger on expressive and acoustic features but weaker on prosodic ones, while GPT and Gemini lead on pause and stress but trail on expressive dimensions. Model rankings flip between the Chinese and English subsets (Doubao 71.86 vs. 28.05 control score).
+    confidence: high
+    relevance: medium
+  - claim_id: changing_paralinguistic_features_within_a_single_utterance_is_harder_for
+    role: supports
+    claim: Changing paralinguistic features within a single utterance is harder for speech-generating language models than holding one style across an utterance.
+    source: §4.1, Table 3, Table 4
+    evidence: Averaged across five evaluated LALMs, the judge's initial scores are lowest for Dynamic Variation (56.51/100), compared with 66.01 for Paralanguage Control and 68.64 for Situational Adaptation. The Qwen3-Omni models often fail to turn variation instructions into acoustic change (5.00 to 7.92 on English Dynamic Variation).
+    confidence: high
+    relevance: medium
+  - claim_id: spoken_dialogue_models_often_fail_to_respond_appropriately_to_paralinguistic
+    role: complicates
+    claim: Spoken dialogue models often fail to respond appropriately to paralinguistic cues in user speech, such as sarcasm or laughter, even when the lexical content is understood.
+    source: §4.3, Figure 6, Table 5
+    evidence: Manual analysis of Gemini Audio on Chinese Situational Adaptation finds 67 failures out of 190 samples. 43.3% of these come from ignoring paralinguistic information, e.g. reading a sarcastic "truly 'perfect'" literally as praise.
+    confidence: high
+    relevance: medium
+  - claim_id: pairwise_comparison_against_a_fixed_baseline_judged_by_an_audio
+    role: supports
+    claim: Pairwise comparison against a fixed baseline, judged by an audio-capable LLM, can produce system rankings for paralinguistic speech quality that closely match human pairwise preferences.
+    source: §4.2
+    evidence: Human raters judged 416 response pairs (5% of each task). Spearman correlation between judge-derived and human-derived model rankings is 0.90 on Chinese and 1.00 on English, both statistically significant.
+    confidence: high
+    relevance: medium
+  - claim_id: in_speech_generating_language_models_following_explicit_style_instructions_and
+    role: complicates
+    claim: In speech-generating language models, following explicit style instructions and producing context-appropriate empathetic replies are separable abilities, so one cannot stand in for the other.
+    source: §4.1, Table 3
+    evidence: Qwen3-Omni-Realtime scores 4.72 (ZH) and 6.75 (EN) on Paralanguage Control yet places in the top three on Situational Adaptation in both languages (49.29 ZH, 48.57 EN).
+    confidence: high
+    relevance: medium
+  limitations:
+  - All scores come from one proprietary judge, Gemini 3 Pro, and the English baseline is Gemini Audio, from the same model family. Gemini 2.5 Flash also wrote all benchmark instructions. The human validation is a rank correlation over five systems, so it does not rule out item-level or same-family judge bias.
+  - Queries are synthesised by a single TTS system (IndexTTS2), and Control and Variation items use one fixed male reference voice. Robustness to natural human speech, other speakers and recording conditions is untested.
+  - The failure analysis covers only Gemini Audio on the Chinese Situational Adaptation subset.
+  - Scores are relative to a per-language baseline, so absolute numbers are not comparable across the Chinese and English subsets, and the baseline's score depends on the candidate pool (Eq. 3).
+  caveats:
+  - It also includes holistic "abstract style" prompts (e.g.
+- id: iclr-2026-F7GmbfyVg9
+  published_date: '2026-04-27'
+  entry_date: '2026-12-01'
+  year: 2026
+  venue: ICLR
+  task:
+  - TTS
+  architecture:
+  - autoregressive-LM
+  - flow-matching
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  - infrastructure
+  current_role: frontier_probe
+  method_family:
+  - direct_prompt_conditioned_speech_lm
+  - instruction_data_and_annotation_pipeline
+  - guidance_based_instruction_control
+  claims:
+  - claim_id: preference_and_reinforcement_based_post_training_can_substantially_improve_instruction
+    role: supports
+    claim: Preference and reinforcement-based post-training can substantially improve instruction adherence in LLM-based TTS beyond what supervised pre-training on instruction-speech data achieves.
+    source: §5.2, Table 2; §5.3, Table 4
+    evidence: Progressive Post-Training raises emotion instruction accuracy on text-only input from 72.4% to 97.4% (EN) and InstructTTSEval average from 66.4 to 79.3 (EN) and 58.4 to 70.8 (ZH) over the same pre-trained model.
+    confidence: high
+    relevance: medium
+  - claim_id: training_on_deliberately_conflicting_inputs_with_a_reward_that_penalises
+    role: supports
+    claim: Training on deliberately conflicting inputs, with a reward that penalises style leakage, can separate instruction-specified style from reference timbre and from the emotional content of the target text.
+    source: §3.2.2; §5.4, Table 5; Table 2
+    evidence: Decoupling GRPO with an emotion-recognition reward and speaker-verification reward on NCSSD texts with randomly mismatched emotions raises TO-hard accuracy from 81.4% to 88.0% and TR-hard from 72.2% to 80.2% over DPO alone; the final model leaks the text emotion in only 6.6% (EN) and 0.8% (ZH) of TO-hard outputs.
+    confidence: high
+    relevance: medium
+  - claim_id: continuous_speaker_embedding_similarity_is_a_poor_timbre_reward_for
+    role: complicates
+    claim: Continuous speaker-embedding similarity is a poor timbre reward for expressive or emotional speech generation because the embeddings also encode prosodic and emotional cues.
+    source: §Appendix A.6, Figure 4; §5.2, Table 2
+    evidence: Using WavLM speaker similarity alongside an emotion reward in multi-objective GRPO leaves TR accuracy largely unchanged or reduced, while a binary CAM++ verification reward yields clear gains; speaker verification also drops slightly after post-training (EN TR-easy 99.2 to 91.0) as the model alters pitch and energy to follow the instruction.
+    confidence: high
+    relevance: medium
+  - claim_id: when_multiple_rl_objectives_for_controllable_tts_conflict_staged_optimisation
+    role: refines
+    claim: When multiple RL objectives for controllable TTS conflict, staged optimisation can outperform joint optimisation, and stage order matters.
+    source: §5.4, Table 5
+    evidence: S1 → S2 → S3 reaches 88.7 decoupling average and 79.3 InstructTTSEval average, versus 84.1 / 75.5 for joint S2+S3 training and 84.4 / 74.8 for S3 → S1 → S2.
+    confidence: high
+    relevance: high
+  - claim_id: gains_in_expressive_style_control_from_post_training_can_come
+    role: complicates
+    claim: Gains in expressive style control from post-training can come with a small loss in ASR-measured intelligibility.
+    source: §5.2, Table 3
+    evidence: After post-training, English WER on TO-easy rises from 5.01 to 5.99 and Chinese CER on TO-easy from 5.01 to 7.59 relative to the base model, while human quality MOS stays similar or improves; the authors attribute the gap to ASR weakness on expressive speech.
+    confidence: high
+    relevance: medium
+  limitations:
+  - The disentanglement evaluation covers five emotion categories only and is scored by emotion2vec-Large, the same model family used as the S2 training reward, so decoupling gains may partly reflect reward fitting rather than perceptually verified separation; the human listening tests use only five samples per model per condition.
+  - The S3 reward model agrees with the Gemini benchmark judge only moderately (Macro-F1 about 0.6), and binary yes/no rewards are sparse; how far LLM-judge rewards can push open-ended style control without reward hacking is not examined.
+  - Timbre preservation trails CosyVoice 2 under conflicting references in English, and the paper treats the drop as an inherent trade-off of changing prosody rather than measuring it with human speaker-similarity judgements.
+  - FlexiVoice-Instruct descriptions are written by an LLM from metadata and transcripts without listening to the audio, so labels can mismatch the actual delivery despite the information-value filter.
+  caveats:
+  - '- S3, instruction GRPO.'
+- id: '2601.03170'
+  published_date: '2026-05-17'
+  entry_date: '2026-12-01'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - autoregressive-LM
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  - infrastructure
+  current_role: frontier_probe
+  method_family:
+  - direct_prompt_conditioned_speech_lm
+  - structured_intermediate_control
+  - guidance_based_instruction_control
+  claims:
+  - claim_id: segment_level_conditioning_can_be_applied_within_a_single_autoregressive
+    role: supports
+    claim: Segment-level conditioning can be applied within a single autoregressive TTS decoding pass, without any model retraining, by restricting attention between tokens and their corresponding segment condition embeddings while preserving standard causal attention over semantic content.
+    source: §3.2, §5.2, Table 3
+    evidence: The 2D causal attention mask that isolates each segment's condition embedding while preserving global causal semantic context achieves smoother transitions (higher DNSMOS-Pro and speaker similarity) than ablated variants restricting text access or removing alignment tracking, without any parameter updates to the underlying pretrained TTS model.
+    confidence: high
+    relevance: medium
+  - claim_id: tracking_token_level_text_to_semantic_alignment_online_via_a
+    role: supports
+    claim: Tracking token-level text-to-semantic alignment online via a Bayesian-style monotonic belief-propagation filter over multi-head attention observations is more reliable for driving segment-boundary transitions in autoregressive TTS than using raw attention maps directly.
+    source: §5.2, Figure 5
+    evidence: Adding a monotonic-stream constraint reduces segment-boundary mean absolute error from an unstable raw-attention baseline to 0.216, and further incorporating top-k (k=3) reliable-head selection as the attention observation reduces it to 0.157.
+    confidence: high
+    relevance: medium
+  - claim_id: local_per_step_duration_correction_combined_with_a_separate_global
+    role: supports
+    claim: Local, per-step duration correction combined with a separate global end-of-sequence bias term achieves more accurate segment-level duration control in autoregressive TTS than either mechanism alone.
+    source: §5.2, Table 4
+    evidence: Ablating local duration embedding steering causes the largest duration-accuracy degradation across scaling factors (semantic token number error rising from 3.211% to 11.594% at 1.25x scaling), while ablating global EOS steering causes a smaller but consistent degradation, and the combined method achieves the lowest error at every tested scaling factor.
+    confidence: high
+    relevance: medium
+  - claim_id: training_free_inference_time_control_methods_for_autoregressive_tts_incur
+    role: complicates
+    claim: Training-free, inference-time control methods for autoregressive TTS incur measurable computational overhead that scales with the number of composed control mechanisms.
+    source: §5.2, Figure 6
+    evidence: Adding segment-aware emotion conditioning increases real-time factor by 22.7%/24.5% (English/Chinese) over baseline, and further adding duration steering raises the total increase to 40.2%/42.2%, though real-time factor remains below 1.0 throughout.
+    confidence: high
+    relevance: medium
+  limitations:
+  - The authors state the framework does not explicitly model gradual emotion transitions between adjacent segments; emotional variation is controlled segment-wise rather than as a continuous trajectory, which may limit representation of intermediate emotional states.
+  - Duration control precision is bounded by the duration representation already learned by the pretrained baseline TTS model, since no parameter updates are made; the authors note this may not support strictly linear or fine-grained timing control under highly expressive or out-of-domain conditions.
+  - The MED-TTS dataset used to fine-tune the prompt-construction LLM is itself synthetically generated by GPT-4o and DeepSeek-Chat, so any systematic biases or stylistic artifacts of those models could propagate into the segmentation and emotion-description supervision, despite the manual verification step.
+  - The method's generality beyond IndexTTS2 is argued conceptually (restructuring conditioning during standard autoregressive decoding, no architectural modification needed) but not empirically demonstrated on a second autoregressive TTS backbone in this paper.
+  caveats:
+  - WER/CER and automatic emotion-recognition scores are not always best but remain comparable to the IndexTTS2 baseline, which the authors frame as expected given the method adds no new training signal.
+- id: '2605.31530'
+  published_date: '2026-06-02'
+  entry_date: '2026-12-01'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - flow-matching
+  - VAE
+  relevance: low
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  current_role: frontier_probe
+  method_family: []
+  claims:
+  - claim_id: plain_text_transcripts_encoded_by_a_large_frozen_llm_can
+    role: supports
+    claim: Plain-text transcripts encoded by a large frozen LLM can replace phoneme front-ends and explicit duration models in non-autoregressive flow-matching TTS without loss of intelligibility.
+    source: §3.3, §4.3.2, Table 2
+    evidence: With transcripts given only as plain text to a frozen Qwen2.5-Omni-7B and fixed-length padded latents, the D24 model reaches Seed-TTS zero-shot WER 1.50 (EN) and CER 0.89 (ZH), below G2P- or duration-based systems such as MaskGCT (2.62 / 2.27) and F5-TTS (1.83 / 1.56) as reported in the same table.
+    confidence: high
+    relevance: low
+  - claim_id: injecting_hidden_states_from_multiple_depths_of_a_frozen_llm
+    role: supports
+    claim: Injecting hidden states from multiple depths of a frozen LLM into matching layers of a diffusion transformer conditions audio and speech generation better than broadcasting a single late-layer embedding.
+    source: §4.4, Table 8
+    evidence: At 80K steps, per-block deep fusion (D24-O, 732M) gives FD 20.46, CLAP 0.180 and pure EN WER 4.33, against 22.71, 0.175 and 4.44 for penultimate-layer conditioning (975M); replacing the 7B LLM with a 3B one raises WER to 5.61. The WER gain over single-layer conditioning is small and from single runs.
+    confidence: high
+    relevance: low
+  - claim_id: text_conditioning_choices_that_improve_semantic_alignment_for_general_audio
+    role: complicates
+    claim: Text-conditioning choices that improve semantic alignment for general audio can degrade speech intelligibility in a shared model.
+    source: §4.4, Table 8
+    evidence: Combining deep fusion with a persistent penultimate-layer text stream (D24-OL) gives the best ablation FD (20.18) and CLAP (0.187) but raises pure EN WER from 4.33 to 5.52.
+    confidence: high
+    relevance: low
+  - claim_id: unified_audio_models_that_encode_speech_through_a_general_audio
+    role: complicates
+    claim: Unified audio models that encode speech through a general-audio latent may trade sample-rate fidelity against cloning intelligibility, and intelligibility-only evaluation leaves their speaker fidelity unverified.
+    source: §4.3.2, Table 2, §Limitations
+    evidence: The 44.1 kHz D20 variant has higher zero-shot error than the 16 kHz D24 variant (WER 1.80 vs 1.50, CER 1.71 vs 0.89) and trails ZipVoice and CosyVoice 2 on zero-shot CER; no speaker similarity or listening test is reported, and the authors state the MMAudio VAE, designed for environmental sound, may smooth speaker timbre in zero-shot TTS.
+    confidence: high
+    relevance: low
+  limitations:
+  - No speaker-similarity, MOS or other human evaluation is reported for TTS, zero-shot cloning, gender control or speech editing; all speech results are ASR-based intelligibility, gender-classifier accuracy, VAD removal rate, CLAP and LSD.
+  - The frozen MMAudio VAE was designed for environmental sound; the authors acknowledge it caps speech fidelity (formants, prosodic nuance, breathy or whispered voice) and may smooth timbre in cloning.
+  - D20 and D24 differ in both depth and sample rate/VAE, so the paper's attribution of D20's weaker TTS to capacity and 44.1 kHz difficulty is confounded.
+  - There is no single-task TTS control trained on the same data, so the statement that multi-task training does not hurt TTS is not directly tested.
+  caveats:
+  - Instruction-based gender control (Table 3).
+- id: '2606.06928'
+  published_date: '2026-06-05'
+  entry_date: '2026-12-01'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - autoregressive-LM
+  - diffusion
+  - VAE
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  - infrastructure
+  current_role: frontier_probe
+  method_family:
+  - direct_prompt_conditioned_speech_lm
+  - description_embedding_style_control
+  - prompt_conditioned_identity_and_privacy
+  claims:
+  - claim_id: continuous_latent_autoregressive_tts_without_a_discrete_speech_tokenizer_can
+    role: supports
+    claim: Continuous-latent autoregressive TTS without a discrete speech tokenizer can achieve higher speaker similarity than discrete-token systems across many languages.
+    source: §4.3, Table 7
+    evidence: On MiniMax-MLS-Test, VoxCPM2 has the highest SIM in 21 of 24 languages against MiniMax, ElevenLabs, Qwen3-TTS, and Fish Audio S2 (e.g., English 85.4 vs. 79.7 for Fish Audio S2); the authors attribute this to the continuous-latent paradigm, though model scale and data also differ.
+    confidence: high
+    relevance: low
+  - claim_id: high_objective_speaker_similarity_in_multilingual_zero_shot_tts_does
+    role: complicates
+    claim: High objective speaker similarity in multilingual zero-shot TTS does not imply comparable intelligibility, especially for lower-resource languages.
+    source: §4.3, Tables 5, 6, 7
+    evidence: The same model that leads SIM in 21 of 24 MiniMax-MLS languages has the lowest WER in only one (Finnish), with WER of 13.05 on Arabic, 19.7 on Hindi, and over 20 on unseen Czech and Romanian; it also trails Fish Audio S2 on 10 of 11 CV3-Eval columns.
+    confidence: high
+    relevance: low
+  - claim_id: providing_the_speaker_reference_both_as_an_isolated_identity_prefix
+    role: refines
+    claim: Providing the speaker reference both as an isolated identity prefix and as a transcribed continuation prompt gives higher speaker similarity than either route alone, while reference-only prompting can improve intelligibility on difficult content.
+    source: §4.2, Table 4
+    evidence: Reference + continuation gives the highest SIM on all three Seed-TTS-Eval subsets (79.5 / 75.2 / 74.9), and reference-only gives the lowest CER on test-ZH (1.81) and test-ZH-Hard (6.85) at reduced SIM (67.0 / 70.0).
+    confidence: high
+    relevance: low
+  - claim_id: natural_language_voice_design_and_style_controlled_cloning_can_be
+    role: supports
+    claim: Natural-language voice design and style-controlled cloning can be learned as plain text prefixes to a shared TTS backbone, without dedicated style encoders or per-mode modules.
+    source: §3.4, §4.4, §4.7, Tables 9, 14
+    evidence: VoxCPM2 handles voice design and controllable cloning purely through sequence layout and scores 84.2 / 83.2 / 71.4 on English InstructTTSEval, the highest among listed open systems, with the highest I-MOS (4.50) in the voice-design listening test; Chinese DSD and RP still trail Qwen3-TTS and MOSS-VoiceGenerator.
+    confidence: high
+    relevance: high
+  - claim_id: speaker_embedding_cosine_similarity_and_listener_rated_speaker_similarity_can
+    role: complicates
+    claim: Speaker-embedding cosine similarity and listener-rated speaker similarity can rank TTS systems differently.
+    source: §4.7, Tables 7, 13
+    evidence: VoxCPM2 leads objective SIM in 21 of 24 MiniMax-MLS languages, but in the 8-language listening test its S-MOS (4.66) ranks below OmniVoice (4.72) and Fish Audio S2 (4.70); the authors also note that SIM does not fully reflect perceived cloning quality.
+    confidence: high
+    relevance: low
+  limitations:
+  - None of the architectural refinements (concatenation-projection fusion, multi-token LocDiT conditioning, wider FSQ, NoPE RALM) or the self-synthesised style-decoupling data is ablated. Parameters, data scale, sample rate, and architecture all change at once relative to VoxCPM, so the report cannot attribute any gain to a specific design change.
+  - The zero-shot results in Table 3 and Table 4 disagree for what is stated to be the same inference recipe, and the report does not reconcile them. This leaves it unclear which numbers represent the default configuration.
+  - Several headline comparisons rest on internal choices. The 30-language benchmark, its Gemini-based ASR, and the Fish Audio S2 runs on it are not public, and the ASR differs from the Whisper-large-v3 setup on MiniMax-MLS-Test, which makes cross-benchmark intelligibility hard to compare.
+  - 'The text overstates some table results: "best on InstructTTSEval-EN" ignores Gemini-TTS-Pro, "highest SIM on 22 of 24 languages" counts Italian where Qwen3-TTS is higher, and the per-threshold language counts differ from Table 8.'
+  caveats:
+  - Descriptions are plain text prefixes to the TSLM; there is no style encoder.
+- id: '2606.09098'
+  published_date: '2026-06-15'
+  entry_date: '2026-12-01'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - autoregressive-LM
+  - flow-matching
+  - VAE
+  - hybrid
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  current_role: frontier_probe
+  method_family:
+  - direct_prompt_conditioned_speech_lm
+  - description_embedding_style_control
+  - instruction_data_and_annotation_pipeline
+  claims:
+  - claim_id: injecting_visual_lip_features_into_a_pre_trained_text_to
+    role: supports
+    claim: Injecting visual lip features into a pre-trained text-to-speech or text-to-audio generator through cross-attention preserves the generator's capabilities better than concatenating visual features into its input.
+    source: §5.4, Table 4
+    evidence: Replacing the patch-level cross-attention fusion with feature concatenation drops SPK-SIM from 0.68 to 0.15, raises WER from 24.12 to 62.19, and lowers UTMOS from 2.79 to 1.76 on VoxCeleb2.
+    confidence: high
+    relevance: low
+  - claim_id: in_video_dubbing_conditioning_on_video_for_lip_synchronization_trades
+    role: complicates
+    claim: In video dubbing, conditioning on video for lip synchronization trades off against speech intelligibility and automatically predicted quality.
+    source: §5.1, §5.4, Tables 1 and 4
+    evidence: Removing video at inference lowers LSE-C from 6.83 to 4.29 but improves WER (24.12 to 21.43) and UTMOS (2.79 to 2.91); across systems, FunCineForge has the highest UTMOS and MOS but by far the worst lip sync.
+    confidence: high
+    relevance: low
+  - claim_id: generating_speech_and_background_sound_jointly_in_one_model_yields
+    role: supports
+    claim: Generating speech and background sound jointly in one model yields better speech quality and intelligibility than generating them separately and mixing afterwards.
+    source: §C, Table 5
+    evidence: Against a speech-only HoliDubber output mixed at equal loudness with AudioLDM background audio, joint generation scores UTMOS 3.02 vs. 2.03, WER 12.81 vs. 16.67, and FAD 3.08 vs. 5.53 on HoliDub-Bench; the pipeline is better only on IS.
+    confidence: high
+    relevance: low
+  - claim_id: standard_speech_metrics_such_as_asr_based_wer_and_predicted
+    role: complicates
+    claim: Standard speech metrics such as ASR-based WER and predicted MOS become hard to compare across systems when one system's output contains co-generated background sound and the others' do not.
+    source: §5.1, Table 1
+    evidence: HoliDubber's zero-shot WER (24.12 on VoxCeleb2, 17.95 on CelebV-Dub) exceeds AlignDiT's (20.92, 12.31), which the authors attribute to co-generated ambient sound interfering with Whisper; the authors also argue that UTMOS above the ground-truth level indicates over-clean speech rather than better quality.
+    confidence: high
+    relevance: low
+  - claim_id: randomly_dropping_descriptive_prompt_fields_during_fine_tuning_lets_one
+    role: supports
+    claim: Randomly dropping descriptive prompt fields during fine-tuning lets one model serve both reference-audio voice cloning and description-only generation.
+    source: §5.4, Table 4
+    evidence: Training without the 50% field dropout lowers zero-shot-mode LSE-C from 6.83 to 4.61 and SPK-SIM from 0.68 to 0.56, which the authors attribute to train-test mismatch when only the transcript is given.
+    confidence: high
+    relevance: high
+  limitations:
+  - Speech metrics (WER, UTMOS, SPK-SIM, EMO-SIM, MOS) are computed on HoliDubber's mixed speech-plus-background output and compared with speech-only baselines; the paper does not report separating speech before scoring, so differences reflect both speech quality and the presence of ambient sound. The test sets are random clip-level holdouts from VoxCeleb2 and CelebV-Dub whose remaining clips form the training set, so evaluated speakers very likely appear in training and the "zero-shot" label does not establish cloning of unseen voices. The MOS protocol (number of raters, scale, instructions, whether raters judged speech or the whole scene) is not reported.
+  - FD, FAD, KLD, and IS are described as measuring non-speech audio, but they are computed against ground-truth audio that contains speech too; the paper does not describe isolating the non-speech component.
+  - In zero-shot mode, the reference utterance used for prompting and for SPK-SIM is not specified (for example, whether it is a different clip of the same speaker).
+  - Captions come from an LLM with only a stratified human check; caption error rates are not reported.
+  caveats:
+  - HoliDubber takes a structured text description, a silent video at 25 FPS, and optionally a reference utterance, and outputs a single audio stream containing speech and non-speech sound.
 claim_clusters:
 - id: natural_language_prompts_enable_multidimensional_style_control
-  claim: Natural-language instructions can control multiple speech attributes within one synthesis system,
-    including emotion, accent, speaking rate, prosody, and vocal identity.
+  claim: Natural-language instructions can control multiple speech attributes within one synthesis system, including emotion, accent, speaking rate, prosody, and vocal identity.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -4726,6 +5342,7 @@ claim_clusters:
   - '2601.12289'
   - '2601.22661'
   - '2603.16280'
+  - '2605.27376'
   contradicting_papers: []
   refining_papers:
   - '2506.16381'
@@ -4737,15 +5354,12 @@ claim_clusters:
   - '2511.18487'
   - '2512.09504'
   caveats:
-  - Control accuracy varies sharply by attribute and instruction abstraction; success on emotion or rate
-    does not imply reliable control of age, timbre, non-verbal events, or local emphasis.
-  - Q1 broadens this finding through open-vocabulary prompts, designed voices, multilingual personas,
-    prototype style spaces, role-play rewards, multimodal generation, factorized tokens, timbre captions,
-    and internal interventions.
-  last_reviewed: '2026-11-13'
+  - Control accuracy varies sharply by attribute and instruction abstraction; success on emotion or rate does not imply reliable control of age, timbre, non-verbal events, or local emphasis.
+  - Q1 broadens this finding through open-vocabulary prompts, designed voices, multilingual personas, prototype style spaces, role-play rewards, multimodal generation, factorized tokens, timbre captions, and internal interventions.
+  - Q2 2026 adds 1 concept-relevant claims across 1 papers; prompt scope, model family, language coverage, and judge design still limit shared effect sizes.
+  last_reviewed: '2026-12-01'
 - id: small_instruction_finetuning_adapts_pretrained_tts
-  claim: Instruction fine-tuning can add useful controllability to a pretrained speech generator with
-    substantially less data than full pretraining.
+  claim: Instruction fine-tuning can add useful controllability to a pretrained speech generator with substantially less data than full pretraining.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -4757,19 +5371,18 @@ claim_clusters:
   - '2601.01459'
   - '2602.11172'
   - '2601.22661'
+  - iclr-2026-F7GmbfyVg9
+  - '2606.09098'
   contradicting_papers: []
   refining_papers:
   - 2025.acl-long.681
   caveats:
-  - Small-data adaptation is demonstrated for bounded domains or attribute sets; diverse instruction tuning
-    can reduce performance on foundational tasks.
-  - Q1 broadens this finding through open-vocabulary prompts, designed voices, multilingual personas,
-    prototype style spaces, role-play rewards, multimodal generation, factorized tokens, timbre captions,
-    and internal interventions.
-  last_reviewed: '2026-11-13'
+  - Small-data adaptation is demonstrated for bounded domains or attribute sets; diverse instruction tuning can reduce performance on foundational tasks.
+  - Q1 broadens this finding through open-vocabulary prompts, designed voices, multilingual personas, prototype style spaces, role-play rewards, multimodal generation, factorized tokens, timbre captions, and internal interventions.
+  - Q2 2026 adds 2 concept-relevant claims across 2 papers; prompt scope, model family, language coverage, and judge design still limit shared effect sizes.
+  last_reviewed: '2026-12-01'
 - id: instruction_diversity_improves_generalization
-  claim: Diverse, fine-grained instruction supervision generalizes better than narrow templates or single-task
-    instruction corpora.
+  claim: Diverse, fine-grained instruction supervision generalizes better than narrow templates or single-task instruction corpora.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -4790,16 +5403,14 @@ claim_clusters:
   - '2409.06666'
   - '2510.22588'
   - 2025.emnlp-main.180
+  - '2604.08363'
   caveats:
-  - Instruction diversity is often confounded with dataset scale, source-domain diversity, and filtering
-    quality.
-  - Q1 broadens this finding through open-vocabulary prompts, designed voices, multilingual personas,
-    prototype style spaces, role-play rewards, multimodal generation, factorized tokens, timbre captions,
-    and internal interventions.
-  last_reviewed: '2026-11-13'
+  - Instruction diversity is often confounded with dataset scale, source-domain diversity, and filtering quality.
+  - Q1 broadens this finding through open-vocabulary prompts, designed voices, multilingual personas, prototype style spaces, role-play rewards, multimodal generation, factorized tokens, timbre captions, and internal interventions.
+  - Q2 2026 adds 1 concept-relevant claims across 1 papers; prompt scope, model family, language coverage, and judge design still limit shared effect sizes.
+  last_reviewed: '2026-12-01'
 - id: automatic_instruction_data_construction_scales_supervision
-  claim: Automatic labeling, LLM captioning or rewriting, and synthetic-speech pipelines can scale instruction-speech
-    supervision beyond manual annotation.
+  claim: Automatic labeling, LLM captioning or rewriting, and synthetic-speech pipelines can scale instruction-speech supervision beyond manual annotation.
   status: strongly_supported
   confidence: medium
   supporting_papers:
@@ -4815,19 +5426,17 @@ claim_clusters:
   - '2601.01459'
   - '2602.11172'
   - '2601.22661'
+  - '2603.19798'
   contradicting_papers: []
   refining_papers:
   - 2025.findings-acl.687
   caveats:
-  - Automatically generated labels inherit classifier, LLM, TTS, and voice-conversion errors; several
-    studies do not isolate scale from annotation quality.
-  - Q1 broadens this finding through open-vocabulary prompts, designed voices, multilingual personas,
-    prototype style spaces, role-play rewards, multimodal generation, factorized tokens, timbre captions,
-    and internal interventions.
-  last_reviewed: '2026-11-13'
+  - Automatically generated labels inherit classifier, LLM, TTS, and voice-conversion errors; several studies do not isolate scale from annotation quality.
+  - Q1 broadens this finding through open-vocabulary prompts, designed voices, multilingual personas, prototype style spaces, role-play rewards, multimodal generation, factorized tokens, timbre captions, and internal interventions.
+  - Q2 2026 adds 1 concept-relevant claims across 1 papers; prompt scope, model family, language coverage, and judge design still limit shared effect sizes.
+  last_reviewed: '2026-12-01'
 - id: structured_intermediates_decouple_interpretation_and_rendering
-  claim: Explicit intermediate representations can decouple instruction interpretation from speech rendering
-    and make controllability more modular.
+  claim: Explicit intermediate representations can decouple instruction interpretation from speech rendering and make controllability more modular.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -4843,19 +5452,20 @@ claim_clusters:
   - '2601.22661'
   - '2602.04683'
   - '2603.16280'
+  - '2603.19798'
+  - '2604.08363'
+  - '2601.03170'
   contradicting_papers: []
   refining_papers:
   - '2508.17494'
+  - '2603.19798'
   caveats:
-  - 'The best representation is unsettled: free-form descriptions are accessible, while categorical, SSML,
-    and numerical plans are usually more precise.'
-  - Q1 broadens this finding through open-vocabulary prompts, designed voices, multilingual personas,
-    prototype style spaces, role-play rewards, multimodal generation, factorized tokens, timbre captions,
-    and internal interventions.
-  last_reviewed: '2026-11-13'
+  - 'The best representation is unsettled: free-form descriptions are accessible, while categorical, SSML, and numerical plans are usually more precise.'
+  - Q1 broadens this finding through open-vocabulary prompts, designed voices, multilingual personas, prototype style spaces, role-play rewards, multimodal generation, factorized tokens, timbre captions, and internal interventions.
+  - Q2 2026 adds 6 concept-relevant claims across 3 papers; prompt scope, model family, language coverage, and judge design still limit shared effect sizes.
+  last_reviewed: '2026-12-01'
 - id: global_embeddings_limit_local_and_compositional_control
-  claim: Global style embeddings are insufficient for instructions that specify local timing, linguistic
-    position, or independently composable acoustic attributes.
+  claim: Global style embeddings are insufficient for instructions that specify local timing, linguistic position, or independently composable acoustic attributes.
   status: emerging
   confidence: medium
   supporting_papers:
@@ -4863,6 +5473,9 @@ claim_clusters:
   - '2509.26514'
   - '2601.12289'
   - '2603.16280'
+  - '2605.27376'
+  - '2604.20842'
+  - '2601.03170'
   contradicting_papers: []
   refining_papers:
   - 2025.acl-long.346
@@ -4870,15 +5483,12 @@ claim_clusters:
   - '2511.03601'
   - '2512.09504'
   caveats:
-  - Evidence comes from different tasks and representation families, so the boundary between embedding
-    limitations and training-data limitations is not yet isolated.
-  - Q1 broadens this finding through open-vocabulary prompts, designed voices, multilingual personas,
-    prototype style spaces, role-play rewards, multimodal generation, factorized tokens, timbre captions,
-    and internal interventions.
-  last_reviewed: '2026-11-13'
+  - Evidence comes from different tasks and representation families, so the boundary between embedding limitations and training-data limitations is not yet isolated.
+  - Q1 broadens this finding through open-vocabulary prompts, designed voices, multilingual personas, prototype style spaces, role-play rewards, multimodal generation, factorized tokens, timbre captions, and internal interventions.
+  - Q2 2026 adds 4 concept-relevant claims across 3 papers; prompt scope, model family, language coverage, and judge design still limit shared effect sizes.
+  last_reviewed: '2026-12-01'
 - id: style_and_timbre_control_remain_entangled
-  claim: Instruction-driven style changes can unintentionally alter speaker identity unless style and
-    timbre are explicitly separated or corrected.
+  claim: Instruction-driven style changes can unintentionally alter speaker identity unless style and timbre are explicitly separated or corrected.
   status: emerging
   confidence: medium
   supporting_papers:
@@ -4889,22 +5499,21 @@ claim_clusters:
   - '2601.12289'
   - '2603.16280'
   - '2603.17231'
+  - iclr-2026-F7GmbfyVg9
   contradicting_papers: []
   refining_papers:
   - '2506.16381'
   - '2509.15845'
   - 2025.findings-emnlp.1381
   - '2512.09504'
+  - iclr-2026-F7GmbfyVg9
   caveats:
-  - Explicit separation improves controllability, but its necessity has not been established across all
-    prompt-conditioned architectures.
-  - Q1 broadens this finding through open-vocabulary prompts, designed voices, multilingual personas,
-    prototype style spaces, role-play rewards, multimodal generation, factorized tokens, timbre captions,
-    and internal interventions.
-  last_reviewed: '2026-11-13'
+  - Explicit separation improves controllability, but its necessity has not been established across all prompt-conditioned architectures.
+  - Q1 broadens this finding through open-vocabulary prompts, designed voices, multilingual personas, prototype style spaces, role-play rewards, multimodal generation, factorized tokens, timbre captions, and internal interventions.
+  - Q2 2026 adds 2 concept-relevant claims across 1 papers; prompt scope, model family, language coverage, and judge design still limit shared effect sizes.
+  last_reviewed: '2026-12-01'
 - id: open_source_systems_lag_on_abstract_instruction_following
-  claim: Open-source instruction-conditioned speech systems lag closed commercial systems most clearly
-    on abstract, compositional, and degree-scaled control.
+  claim: Open-source instruction-conditioned speech systems lag closed commercial systems most clearly on abstract, compositional, and degree-scaled control.
   status: strongly_supported
   confidence: medium
   supporting_papers:
@@ -4916,16 +5525,14 @@ claim_clusters:
   contradicting_papers: []
   refining_papers:
   - 2025.emnlp-demos.70
+  - '2604.17958'
   caveats:
-  - Commercial systems are opaque and change over time, while evaluations cover different languages and
-    prompt taxonomies.
-  - Q1 broadens this finding through open-vocabulary prompts, designed voices, multilingual personas,
-    prototype style spaces, role-play rewards, multimodal generation, factorized tokens, timbre captions,
-    and internal interventions.
-  last_reviewed: '2026-11-13'
+  - Commercial systems are opaque and change over time, while evaluations cover different languages and prompt taxonomies.
+  - Q1 broadens this finding through open-vocabulary prompts, designed voices, multilingual personas, prototype style spaces, role-play rewards, multimodal generation, factorized tokens, timbre captions, and internal interventions.
+  - Q2 2026 adds 1 concept-relevant claims across 1 papers; prompt scope, model family, language coverage, and judge design still limit shared effect sizes.
+  last_reviewed: '2026-12-01'
 - id: fine_grained_control_is_attribute_dependent
-  claim: 'Fine-grained instruction following remains attribute-dependent: models that control emotion
-    or speaking rate may fail on age, timbre, phonemic length, emphasis, or non-verbal vocal events.'
+  claim: 'Fine-grained instruction following remains attribute-dependent: models that control emotion or speaking rate may fail on age, timbre, phonemic length, emphasis, or non-verbal vocal events.'
   status: emerging
   confidence: high
   supporting_papers:
@@ -4936,6 +5543,7 @@ claim_clusters:
   - '2601.12289'
   - '2603.16280'
   - '2603.17231'
+  - '2604.17958'
   contradicting_papers: []
   refining_papers:
   - '2506.16381'
@@ -4947,16 +5555,15 @@ claim_clusters:
   - 2025.emnlp-main.180
   - '2511.11104'
   - '2512.09504'
+  - '2605.27376'
+  - '2604.20842'
   caveats:
-  - Most evidence is diagnostic or complicating rather than a controlled comparison over a shared attribute
-    inventory.
-  - Q1 broadens this finding through open-vocabulary prompts, designed voices, multilingual personas,
-    prototype style spaces, role-play rewards, multimodal generation, factorized tokens, timbre captions,
-    and internal interventions.
-  last_reviewed: '2026-11-13'
+  - Most evidence is diagnostic or complicating rather than a controlled comparison over a shared attribute inventory.
+  - Q1 broadens this finding through open-vocabulary prompts, designed voices, multilingual personas, prototype style spaces, role-play rewards, multimodal generation, factorized tokens, timbre captions, and internal interventions.
+  - Q2 2026 adds 3 concept-relevant claims across 3 papers; prompt scope, model family, language coverage, and judge design still limit shared effect sizes.
+  last_reviewed: '2026-12-01'
 - id: automatic_judges_do_not_fully_replace_human_evaluation
-  claim: Automatic judges can approximate human instruction-adherence ratings, but they do not reliably
-    capture all perceptual alignment, naturalness, or domain-specific failure modes.
+  claim: Automatic judges can approximate human instruction-adherence ratings, but they do not reliably capture all perceptual alignment, naturalness, or domain-specific failure modes.
   status: contested
   confidence: high
   supporting_papers:
@@ -4966,6 +5573,8 @@ claim_clusters:
   - '2601.01459'
   - '2602.11172'
   - '2601.22661'
+  - '2604.17958'
+  - '2604.20842'
   contradicting_papers:
   - '2504.12867'
   - '2509.13989'
@@ -4978,16 +5587,16 @@ claim_clusters:
   - 2025.emnlp-main.40
   - '2511.03601'
   - '2511.11104'
+  - '2603.19798'
+  - '2604.08363'
+  - '2604.17958'
   caveats:
-  - Agreement depends on task subjectivity, judge model, prompt design, and whether the target domain
-    resembles the judge's calibration data.
-  - Q1 broadens this finding through open-vocabulary prompts, designed voices, multilingual personas,
-    prototype style spaces, role-play rewards, multimodal generation, factorized tokens, timbre captions,
-    and internal interventions.
-  last_reviewed: '2026-11-13'
+  - Agreement depends on task subjectivity, judge model, prompt design, and whether the target domain resembles the judge's calibration data.
+  - Q1 broadens this finding through open-vocabulary prompts, designed voices, multilingual personas, prototype style spaces, role-play rewards, multimodal generation, factorized tokens, timbre captions, and internal interventions.
+  - Q2 2026 adds 5 concept-relevant claims across 4 papers; prompt scope, model family, language coverage, and judge design still limit shared effect sizes.
+  last_reviewed: '2026-12-01'
 - id: prompt_interpretation_can_amplify_demographic_bias
-  claim: Natural-language style and identity prompts can reproduce or amplify demographic stereotypes
-    through both TTS training data and LLM-mediated prompt interpretation.
+  claim: Natural-language style and identity prompts can reproduce or amplify demographic stereotypes through both TTS training data and LLM-mediated prompt interpretation.
   status: strongly_supported
   confidence: medium
   supporting_papers:
@@ -5000,12 +5609,10 @@ claim_clusters:
   - '2509.13989'
   - '2511.11104'
   caveats:
-  - Bias profiles vary across models trained on similar data, and naive fairness prompting can introduce
-    compensatory rather than neutral behavior.
+  - Bias profiles vary across models trained on similar data, and naive fairness prompting can introduce compensatory rather than neutral behavior.
   last_reviewed: '2026-09-26'
 - id: situated_context_improves_expressive_speech_with_bounded_returns
-  claim: Dialogue, scene, and narrative context improve expressive or coherent speech generation, but
-    gains diminish or reverse when context becomes too long.
+  claim: Dialogue, scene, and narrative context improve expressive or coherent speech generation, but gains diminish or reverse when context becomes too long.
   status: strongly_supported
   confidence: medium
   supporting_papers:
@@ -5018,16 +5625,14 @@ claim_clusters:
   contradicting_papers: []
   refining_papers:
   - 2025.acl-long.911
+  - '2604.20842'
   caveats:
-  - The optimal context window is benchmark-dependent, and some evidence uses automatically derived emotion
-    or scene labels.
-  - Q1 broadens this finding through open-vocabulary prompts, designed voices, multilingual personas,
-    prototype style spaces, role-play rewards, multimodal generation, factorized tokens, timbre captions,
-    and internal interventions.
-  last_reviewed: '2026-11-13'
+  - The optimal context window is benchmark-dependent, and some evidence uses automatically derived emotion or scene labels.
+  - Q1 broadens this finding through open-vocabulary prompts, designed voices, multilingual personas, prototype style spaces, role-play rewards, multimodal generation, factorized tokens, timbre captions, and internal interventions.
+  - Q2 2026 adds 2 concept-relevant claims across 1 papers; prompt scope, model family, language coverage, and judge design still limit shared effect sizes.
+  last_reviewed: '2026-12-01'
 - id: instruction_control_transfers_to_low_resource_and_clinical_domains
-  claim: General instruction-conditioned TTS can be adapted or prompted for low-resource, historical-language,
-    and atypical-speech domains with limited task-specific data.
+  claim: General instruction-conditioned TTS can be adapted or prompted for low-resource, historical-language, and atypical-speech domains with limited task-specific data.
   status: emerging
   confidence: medium
   supporting_papers:
@@ -5037,15 +5642,11 @@ claim_clusters:
   contradicting_papers: []
   refining_papers: []
   caveats:
-  - Evidence covers isolated languages and one clinical speech domain; phonological interference and metric
-    validity remain unresolved.
-  - Q1 broadens this finding through open-vocabulary prompts, designed voices, multilingual personas,
-    prototype style spaces, role-play rewards, multimodal generation, factorized tokens, timbre captions,
-    and internal interventions.
+  - Evidence covers isolated languages and one clinical speech domain; phonological interference and metric validity remain unresolved.
+  - Q1 broadens this finding through open-vocabulary prompts, designed voices, multilingual personas, prototype style spaces, role-play rewards, multimodal generation, factorized tokens, timbre captions, and internal interventions.
   last_reviewed: '2026-11-13'
 - id: instruction_conditioning_enables_audio_free_anonymization
-  claim: Textual speaker descriptions can support speech anonymisation without passing source-speaker
-    audio or embeddings to the generator.
+  claim: Textual speaker descriptions can support speech anonymisation without passing source-speaker audio or embeddings to the generator.
   status: emerging
   confidence: medium
   supporting_papers:
@@ -5054,15 +5655,11 @@ claim_clusters:
   contradicting_papers: []
   refining_papers: []
   caveats:
-  - Prompt-based identities vary across utterances, and privacy conclusions depend strongly on attacker
-    and evaluation design.
-  - Q1 broadens this finding through open-vocabulary prompts, designed voices, multilingual personas,
-    prototype style spaces, role-play rewards, multimodal generation, factorized tokens, timbre captions,
-    and internal interventions.
+  - Prompt-based identities vary across utterances, and privacy conclusions depend strongly on attacker and evaluation design.
+  - Q1 broadens this finding through open-vocabulary prompts, designed voices, multilingual personas, prototype style spaces, role-play rewards, multimodal generation, factorized tokens, timbre captions, and internal interventions.
   last_reviewed: '2026-11-13'
 - id: stronger_interpreters_improve_fixed_renderers
-  claim: A stronger upstream language model can improve instruction-conditioned synthesis through an explicit
-    control plan without retraining the downstream renderer.
+  claim: A stronger upstream language model can improve instruction-conditioned synthesis through an explicit control plan without retraining the downstream renderer.
   status: contested
   confidence: medium
   supporting_papers:
@@ -5074,15 +5671,11 @@ claim_clusters:
   - '2510.18308'
   refining_papers: []
   caveats:
-  - Stronger language models can improve explicit planning, but direct acoustic grounding may be more
-    robust to paraphrases and can avoid semantic over-interpretation.
-  - Q1 broadens this finding through open-vocabulary prompts, designed voices, multilingual personas,
-    prototype style spaces, role-play rewards, multimodal generation, factorized tokens, timbre captions,
-    and internal interventions.
+  - Stronger language models can improve explicit planning, but direct acoustic grounding may be more robust to paraphrases and can avoid semantic over-interpretation.
+  - Q1 broadens this finding through open-vocabulary prompts, designed voices, multilingual personas, prototype style spaces, role-play rewards, multimodal generation, factorized tokens, timbre captions, and internal interventions.
   last_reviewed: '2026-11-13'
 - id: guidance_strength_trades_control_against_output_fidelity
-  claim: Stronger inference-time or iterative guidance improves instruction adherence but can reduce naturalness,
-    intelligibility, or preservation of untargeted content.
+  claim: Stronger inference-time or iterative guidance improves instruction adherence but can reduce naturalness, intelligibility, or preservation of untargeted content.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -5093,17 +5686,17 @@ claim_clusters:
   - '2601.22661'
   - '2603.17231'
   contradicting_papers: []
-  refining_papers: []
+  refining_papers:
+  - '2605.27376'
+  - iclr-2026-F7GmbfyVg9
+  - '2601.03170'
   caveats:
-  - Preference distillation can recover part of the fidelity loss, while the optimal guidance strength
-    remains attribute- and model-dependent.
-  - Q1 broadens this finding through open-vocabulary prompts, designed voices, multilingual personas,
-    prototype style spaces, role-play rewards, multimodal generation, factorized tokens, timbre captions,
-    and internal interventions.
-  last_reviewed: '2026-11-13'
+  - Preference distillation can recover part of the fidelity loss, while the optimal guidance strength remains attribute- and model-dependent.
+  - Q1 broadens this finding through open-vocabulary prompts, designed voices, multilingual personas, prototype style spaces, role-play rewards, multimodal generation, factorized tokens, timbre captions, and internal interventions.
+  - Q2 2026 adds 4 concept-relevant claims across 3 papers; prompt scope, model family, language coverage, and judge design still limit shared effect sizes.
+  last_reviewed: '2026-12-01'
 - id: text_only_voice_control_is_flexible_but_underconstrained
-  claim: Text-only instructions enable flexible voice, accent, and style control without reference audio,
-    but their one-to-many ambiguity and training-data priors limit fidelity and reliability.
+  claim: Text-only instructions enable flexible voice, accent, and style control without reference audio, but their one-to-many ambiguity and training-data priors limit fidelity and reliability.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -5115,21 +5708,43 @@ claim_clusters:
   - '2601.10629'
   - '2601.12289'
   - '2603.16280'
+  - '2606.06928'
   contradicting_papers: []
-  refining_papers: []
+  refining_papers:
+  - '2604.08363'
   caveats:
-  - 'The severity of underconstraint varies by attribute: broad style and timbre descriptions may work
-    well, while exact identity and minority-accent control remain less reliable.'
-  - Q1 broadens this finding through open-vocabulary prompts, designed voices, multilingual personas,
-    prototype style spaces, role-play rewards, multimodal generation, factorized tokens, timbre captions,
-    and internal interventions.
-  last_reviewed: '2026-11-13'
+  - 'The severity of underconstraint varies by attribute: broad style and timbre descriptions may work well, while exact identity and minority-accent control remain less reliable.'
+  - Q1 broadens this finding through open-vocabulary prompts, designed voices, multilingual personas, prototype style spaces, role-play rewards, multimodal generation, factorized tokens, timbre captions, and internal interventions.
+  - Q2 2026 adds 2 concept-relevant claims across 2 papers; prompt scope, model family, language coverage, and judge design still limit shared effect sizes.
+  last_reviewed: '2026-12-01'
+- id: auxiliary_caption_reconstruction_does_not_guarantee_instruction_following
+  claim: An auxiliary caption-reconstruction objective does not by itself guarantee stronger instruction following in caption-conditioned TTS.
+  status: emerging
+  confidence: medium
+  supporting_papers: []
+  contradicting_papers: []
+  refining_papers:
+  - '2604.08363'
+  caveats:
+  - The Q2 2026 evidence comes from one evaluation setting and requires independent replication.
+  - Q2 2026 adds 1 concept-relevant claims across 1 papers; prompt scope, model family, language coverage, and judge design still limit shared effect sizes.
+  last_reviewed: '2026-12-01'
+- id: voice_design_diversity_requires_separate_evaluation
+  claim: Voice-design diversity is distinct from instruction adherence and should be evaluated as a separate property.
+  status: emerging
+  confidence: medium
+  supporting_papers: []
+  contradicting_papers: []
+  refining_papers:
+  - '2604.17958'
+  caveats:
+  - The Q2 2026 evidence comes from one evaluation setting and requires independent replication.
+  - Q2 2026 adds 1 concept-relevant claims across 1 papers; prompt scope, model family, language coverage, and judge design still limit shared effect sizes.
+  last_reviewed: '2026-12-01'
 method_families:
 - id: direct_prompt_conditioned_speech_lm
   name: Direct prompt-conditioned speech language models
-  summary: Autoregressive or hybrid speech language models consume natural-language style or interaction
-    instructions alongside text and generate speech tokens directly. Q1 adds open-vocabulary, persona,
-    role-play, multimodal, timbre-caption, and internal-control evidence.
+  summary: Autoregressive or hybrid speech language models consume natural-language style or interaction instructions alongside text and generate speech tokens directly. Q1 adds open-vocabulary, persona, role-play, multimodal, timbre-caption, and internal-control evidence.
   papers:
   - '2305.11000'
   - '2402.01912'
@@ -5153,14 +5768,18 @@ method_families:
   - '2602.04683'
   - '2603.08823'
   - '2603.17231'
+  - '2603.19798'
+  - '2604.08363'
+  - '2605.27376'
+  - iclr-2026-F7GmbfyVg9
+  - '2601.03170'
+  - '2606.06928'
+  - '2606.09098'
   open_questions:
-  - Which instruction representations retain fine-grained acoustic control without weakening content accuracy
-    or base-model capabilities?
+  - Which instruction representations retain fine-grained acoustic control without weakening content accuracy or base-model capabilities?
 - id: multimodal_spoken_instruction_model
   name: Multimodal spoken-instruction models
-  summary: Speech-capable LLMs learn instruction following across comprehension, dialogue, and generation,
-    often using interleaved or parallel text and speech outputs. Q1 adds open-vocabulary, persona, role-play,
-    multimodal, timbre-caption, and internal-control evidence.
+  summary: Speech-capable LLMs learn instruction following across comprehension, dialogue, and generation, often using interleaved or parallel text and speech outputs. Q1 adds open-vocabulary, persona, role-play, multimodal, timbre-caption, and internal-control evidence.
   papers:
   - '2305.11000'
   - '2408.16725'
@@ -5177,15 +5796,12 @@ method_families:
   - '2602.11172'
   - '2602.04683'
   - '2603.08823'
+  - '2604.20842'
   open_questions:
-  - Can native spoken-instruction models match text-pipeline reasoning and safety while preserving low
-    response latency?
+  - Can native spoken-instruction models match text-pipeline reasoning and safety while preserving low response latency?
 - id: description_embedding_style_control
   name: Description-embedding style control
-  summary: Text descriptions are embedded into a continuous conditioning space that controls emotion,
-    prosody, speaker attributes, or singing style in encoder-decoder, flow-matching, diffusion, and hybrid
-    generators. Q1 adds open-vocabulary, persona, role-play, multimodal, timbre-caption, and internal-control
-    evidence.
+  summary: Text descriptions are embedded into a continuous conditioning space that controls emotion, prosody, speaker attributes, or singing style in encoder-decoder, flow-matching, diffusion, and hybrid generators. Q1 adds open-vocabulary, persona, role-play, multimodal, timbre-caption, and internal-control evidence.
   papers:
   - '2312.15821'
   - '2507.00808'
@@ -5207,14 +5823,15 @@ method_families:
   - '2601.10629'
   - '2601.12289'
   - '2603.16280'
+  - '2604.08363'
+  - '2605.27376'
+  - '2606.06928'
+  - '2606.09098'
   open_questions:
-  - How should description encoders represent local timing and compositional attributes that global embeddings
-    routinely blur?
+  - How should description encoders represent local timing and compositional attributes that global embeddings routinely blur?
 - id: structured_intermediate_control
   name: Structured intermediate control
-  summary: An LLM or analysis stage converts free-form requests into emotion captions, style tags, SSML,
-    or numerical vocal plans before a separate speech renderer applies them. Q1 adds open-vocabulary,
-    persona, role-play, multimodal, timbre-caption, and internal-control evidence.
+  summary: An LLM or analysis stage converts free-form requests into emotion captions, style tags, SSML, or numerical vocal plans before a separate speech renderer applies them. Q1 adds open-vocabulary, persona, role-play, multimodal, timbre-caption, and internal-control evidence.
   papers:
   - 2025.findings-naacl.38
   - 2025.findings-acl.101
@@ -5228,28 +5845,27 @@ method_families:
   - '2601.22661'
   - '2602.04683'
   - '2603.16280'
+  - '2603.19798'
+  - '2604.08363'
+  - '2601.03170'
   open_questions:
-  - Which intermediate representation best balances user accessibility, precision, and portability across
-    renderers?
+  - Which intermediate representation best balances user accessibility, precision, and portability across renderers?
 - id: context_conditioned_situated_tts
   name: Context-conditioned situated TTS
-  summary: Dialogue history, narrative context, scene descriptions, or inferred interlocutor state condition
-    speech generation beyond the current sentence. Q1 adds open-vocabulary, persona, role-play, multimodal,
-    timbre-caption, and internal-control evidence.
+  summary: Dialogue history, narrative context, scene descriptions, or inferred interlocutor state condition speech generation beyond the current sentence. Q1 adds open-vocabulary, persona, role-play, multimodal, timbre-caption, and internal-control evidence.
   papers:
   - 2025.acl-long.911
   - 2025.findings-acl.101
   - 2025.findings-acl.1226
   - '2509.17516'
   - '2601.22661'
+  - '2603.19798'
+  - '2604.08363'
   open_questions:
-  - Why does additional dialogue context help only up to a bounded window, and how should longer context
-    be selected or compressed?
+  - Why does additional dialogue context help only up to a bounded window, and how should longer context be selected or compressed?
 - id: instruction_data_and_annotation_pipeline
   name: Instruction-data and annotation pipelines
-  summary: Automatic acoustic labels, LLM rewriting or captioning, synthetic speech, and filtering pipelines
-    create instruction-speech supervision at scales impractical for manual annotation. Q1 adds open-vocabulary,
-    persona, role-play, multimodal, timbre-caption, and internal-control evidence.
+  summary: Automatic acoustic labels, LLM rewriting or captioning, synthetic speech, and filtering pipelines create instruction-speech supervision at scales impractical for manual annotation. Q1 adds open-vocabulary, persona, role-play, multimodal, timbre-caption, and internal-control evidence.
   papers:
   - '2305.11000'
   - '2402.01912'
@@ -5265,14 +5881,15 @@ method_families:
   - '2601.01459'
   - '2602.11172'
   - '2601.12289'
+  - '2603.19798'
+  - '2604.08363'
+  - iclr-2026-F7GmbfyVg9
+  - '2606.09098'
   open_questions:
-  - How much of the observed gain comes from instruction diversity, raw scale, label quality, or the filtering
-    policy?
+  - How much of the observed gain comes from instruction diversity, raw scale, label quality, or the filtering policy?
 - id: instruction_following_benchmark_and_audit
   name: Instruction-following benchmarks and audits
-  summary: Benchmarks and audits test compositional acoustic control, human alignment, robustness, demographic
-    bias, and the validity of automatic judges rather than proposing a new renderer. Q1 adds open-vocabulary,
-    persona, role-play, multimodal, timbre-caption, and internal-control evidence.
+  summary: Benchmarks and audits test compositional acoustic control, human alignment, robustness, demographic bias, and the validity of automatic judges rather than proposing a new renderer. Q1 adds open-vocabulary, persona, role-play, multimodal, timbre-caption, and internal-control evidence.
   papers:
   - 2025.findings-naacl.298
   - '2506.16381'
@@ -5288,14 +5905,13 @@ method_families:
   - '2602.11172'
   - '2601.10629'
   - '2601.22661'
+  - '2604.17958'
+  - '2604.20842'
   open_questions:
-  - Can a benchmark jointly measure instruction adherence, naturalness, identity preservation, fairness,
-    and robustness without relying on the evaluated model family?
+  - Can a benchmark jointly measure instruction adherence, naturalness, identity preservation, fairness, and robustness without relying on the evaluated model family?
 - id: prompt_conditioned_identity_and_privacy
   name: Prompt-conditioned identity and privacy control
-  summary: Natural-language speaker descriptions or attributes are used for anonymisation, voice creation,
-    cloning, and identity-preserving style transfer. Q1 adds open-vocabulary, persona, role-play, multimodal,
-    timbre-caption, and internal-control evidence.
+  summary: Natural-language speaker descriptions or attributes are used for anonymisation, voice creation, cloning, and identity-preserving style transfer. Q1 adds open-vocabulary, persona, role-play, multimodal, timbre-caption, and internal-control evidence.
   papers:
   - '2507.07799'
   - 2025.acl-long.346
@@ -5305,30 +5921,28 @@ method_families:
   - '2601.01568'
   - '2601.10629'
   - '2603.16280'
+  - '2606.06928'
   open_questions:
-  - How can prompt-defined identity remain consistent across utterances without reproducing protected
-    speaker information or demographic stereotypes?
+  - How can prompt-defined identity remain consistent across utterances without reproducing protected speaker information or demographic stereotypes?
 - id: guidance_based_instruction_control
   name: Guidance-Based Instruction Control
-  summary: Inference-time guidance, iterative regeneration, or preference-distilled guidance strengthens
-    instruction adherence without changing the underlying speech renderer. Q1 adds open-vocabulary, persona,
-    role-play, multimodal, timbre-caption, and internal-control evidence.
+  summary: Inference-time guidance, iterative regeneration, or preference-distilled guidance strengthens instruction adherence without changing the underlying speech renderer. Q1 adds open-vocabulary, persona, role-play, multimodal, timbre-caption, and internal-control evidence.
   papers:
   - '2510.13293'
   - '2511.03601'
   - '2512.09504'
   - '2601.01568'
   - '2603.17231'
+  - '2605.27376'
+  - iclr-2026-F7GmbfyVg9
+  - '2601.03170'
   open_questions:
-  - Can guidance strength be calibrated per attribute without degrading naturalness, intelligibility,
-    or preservation of untargeted content?
+  - Can guidance strength be calibrated per attribute without degrading naturalness, intelligibility, or preservation of untargeted content?
 reassessment_queue:
 - id: automatic_judges_do_not_fully_replace_human_evaluation
   type: benchmark_validity
-  reason: The current evidence is genuinely mixed between high judge-human agreement and systematic perceptual
-    blind spots.
-  trigger: An independently validated multilingual benchmark reports per-attribute judge-human agreement
-    and naturalness correlations across open and closed systems.
+  reason: The current evidence is genuinely mixed between high judge-human agreement and systematic perceptual blind spots.
+  trigger: An independently validated multilingual benchmark reports per-attribute judge-human agreement and naturalness correlations across open and closed systems.
   due: 2026-10
   current_assessment: contested
   watch_for:
@@ -5337,8 +5951,7 @@ reassessment_queue:
 - id: prompt_interpretation_can_amplify_demographic_bias
   type: claim_status
   reason: Three papers support the risk, but model-specific bias profiles and mitigation behavior vary.
-  trigger: A cross-model, multilingual audit separates training-data bias from LLM interpretation bias
-    and tests mitigation.
+  trigger: A cross-model, multilingual audit separates training-data bias from LLM interpretation bias and tests mitigation.
   due: 2026-10
   current_assessment: strongly_supported
   watch_for:
@@ -5346,10 +5959,8 @@ reassessment_queue:
   - Evidence that mitigation generalizes without compensatory bias
 - id: global_embeddings_limit_local_and_compositional_control
   type: claim_status
-  reason: The claim is supported by only two direct studies and may depend on the embedding architecture
-    or data.
-  trigger: A controlled comparison holds renderer and data fixed while varying global, sequence-level,
-    and structured conditioning.
+  reason: The claim is supported by only two direct studies and may depend on the embedding architecture or data.
+  trigger: A controlled comparison holds renderer and data fixed while varying global, sequence-level, and structured conditioning.
   due: 2026-10
   current_assessment: emerging
   watch_for:
@@ -5357,52 +5968,34 @@ reassessment_queue:
   - Compositional multi-attribute ablations
 - id: instruction_diversity_improves_generalization
   type: claim_status
-  reason: Instruction diversity is repeatedly beneficial but remains confounded with dataset size and
-    filtering.
-  trigger: A factorial ablation separates instruction diversity, hours, domain breadth, and filtering
-    quality.
+  reason: Instruction diversity is repeatedly beneficial but remains confounded with dataset size and filtering.
+  trigger: A factorial ablation separates instruction diversity, hours, domain breadth, and filtering quality.
   due: 2026-10
   current_assessment: strongly_supported
   watch_for:
   - Matched-scale template-versus-free-form comparisons
   - Cross-domain instruction-following tests
 open_questions:
-- Which instruction representation provides the best balance of free-form usability, local temporal precision,
-  and compositional control?
-- How can instruction-conditioned systems preserve speaker identity while independently changing style,
-  emotion, and non-verbal events?
-- Which automatic evaluation protocol predicts human judgments across abstract prompts, atypical speech,
-  and multilingual settings?
-- How much instruction diversity is needed before gains saturate, and can it be separated from raw data
-  scale?
-- Can open systems close the commercial-system gap on abstract and degree-scaled control without relying
-  on proprietary data or judge models?
-- Can instruction-guidance strength be calibrated automatically per attribute while preserving naturalness
-  and untargeted content?
-- How should text-only voice descriptions be evaluated when multiple acoustically valid realizations satisfy
-  the same instruction?
-- How should instruction systems expose ambiguity when several acoustically different voices or styles
-  all satisfy the same prompt?
-- Can reward-based instruction alignment preserve content, identity, and naturalness without task-specific
-  reward hacking?
+- Which instruction representation provides the best balance of free-form usability, local temporal precision, and compositional control?
+- How can instruction-conditioned systems preserve speaker identity while independently changing style, emotion, and non-verbal events?
+- Which automatic evaluation protocol predicts human judgments across abstract prompts, atypical speech, and multilingual settings?
+- How much instruction diversity is needed before gains saturate, and can it be separated from raw data scale?
+- Can open systems close the commercial-system gap on abstract and degree-scaled control without relying on proprietary data or judge models?
+- Can instruction-guidance strength be calibrated automatically per attribute while preserving naturalness and untargeted content?
+- How should text-only voice descriptions be evaluated when multiple acoustically valid realizations satisfy the same instruction?
+- How should instruction systems expose ambiguity when several acoustically different voices or styles all satisfy the same prompt?
+- Can reward-based instruction alignment preserve content, identity, and naturalness without task-specific reward hacking?
+- Can matched experiments separate the effects of prompt representation, structured planning, and inference-time intervention on local instruction control?
+- Which multilingual human-evaluation protocol can jointly measure instruction adherence, voice consistency, diversity, and naturalness without relying on a same-vendor automatic judge?
 trend_notes:
-- The evidence shifts from broad multimodal instruction tuning in 2023–2024 toward dedicated controllable-TTS
-  datasets, benchmarks, and audits in 2025.
-- By 2025, instruction conditioning increasingly uses LLM-generated descriptions or structured intermediate
-  plans rather than fixed categorical style labels alone.
-- Evaluation work in 2025 moves beyond emotion accuracy toward compositional attributes, human alignment,
-  demographic bias, and domain robustness.
-- A recurring 2025 pattern separates instruction interpretation from rendering, allowing stronger language
-  models or explicit vocal plans to improve a fixed speech generator.
-- Q4 2025 expands instruction-conditioned speech from global style prompts toward per-attribute guidance,
-  iterative editing, accent retrieval, and multimodal voice creation.
-- Instruction supervision is increasingly synthesized through LLM captioning, controllable TTS, retrieval,
-  and automated filtering rather than manual annotation alone.
-- Text-only conditioning reduces dependence on reference audio but exposes one-to-many ambiguity, demographic
-  and accent priors, and persistent fidelity trade-offs.
-- Q1 2026 expands instruction control from style descriptions toward open-vocabulary attributes, designed
-  identities, multilingual personas, and expressive role-play.
-- Q1 systems increasingly separate instruction interpretation, structured token planning, and acoustic
-  rendering so each stage can be evaluated independently.
-- Q1 internal-control work complements text prompts with activation and neuron interventions, while exposing
-  backbone- and strength-dependent fidelity trade-offs.
+- The evidence shifts from broad multimodal instruction tuning in 2023–2024 toward dedicated controllable-TTS datasets, benchmarks, and audits in 2025.
+- By 2025, instruction conditioning increasingly uses LLM-generated descriptions or structured intermediate plans rather than fixed categorical style labels alone.
+- Evaluation work in 2025 moves beyond emotion accuracy toward compositional attributes, human alignment, demographic bias, and domain robustness.
+- A recurring 2025 pattern separates instruction interpretation from rendering, allowing stronger language models or explicit vocal plans to improve a fixed speech generator.
+- Q4 2025 expands instruction-conditioned speech from global style prompts toward per-attribute guidance, iterative editing, accent retrieval, and multimodal voice creation.
+- Instruction supervision is increasingly synthesized through LLM captioning, controllable TTS, retrieval, and automated filtering rather than manual annotation alone.
+- Text-only conditioning reduces dependence on reference audio but exposes one-to-many ambiguity, demographic and accent priors, and persistent fidelity trade-offs.
+- Q1 2026 expands instruction control from style descriptions toward open-vocabulary attributes, designed identities, multilingual personas, and expressive role-play.
+- Q1 systems increasingly separate instruction interpretation, structured token planning, and acoustic rendering so each stage can be evaluated independently.
+- Q1 internal-control work complements text prompts with activation and neuron interventions, while exposing backbone- and strength-dependent fidelity trade-offs.
+- Q2 2026 evidence shifts instruction-conditioned TTS toward hierarchical plans, caption-defined reusable voices, inference-time local control, and preference-based post-training. Evaluation also becomes more explicit about separating content accuracy, instruction adherence, diversity, and identity consistency.

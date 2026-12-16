@@ -1,6 +1,6 @@
 concept: transformer-enc-dec-tts
-last_updated: '2026-11-13'
-paper_count: 35
+last_updated: '2026-11-30'
+paper_count: 46
 papers:
 - id: '1703.10135'
   published_date: "2017-03-29"
@@ -2422,32 +2422,661 @@ papers:
   caveats:
   - For transformer-enc-dec-tts, this paper contributes medium-relevance evidence bounded to the ingested version
     and reported evaluation setting.
+- id: '2603.24116'
+  published_date: '2026-04-01'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  - evaluation
+  architecture:
+  - transformer-enc-dec
+  - VAE
+  - GAN
+  - diffusion
+  - flow-matching
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  - infrastructure
+  current_role: frontier_probe
+  method_family: []
+  claims:
+  - claim_id: objective_automatic_naturalness_predictors_e_g_utmos_style_mos_estimators
+    role: supports
+    claim: Objective automatic naturalness predictors (e.g. UTMOS-style MOS estimators) can rank systems differently than human listeners in direct listening tests.
+    source: §4.3, §5
+    evidence: Matcha-TTS scored highest on automatic UTMOS naturalness but was ranked only third by the 31-listener subjective panel for both naturalness and speaker similarity.
+    confidence: high
+    relevance: low
+  - claim_id: word_error_rate_computed_via_automatic_speech_recognition_transcription_can
+    role: complicates
+    claim: Word Error Rate computed via automatic speech recognition transcription can misrepresent the intelligibility of TTS systems whose output contains recognizer-unfriendly artifacts.
+    source: §4.2.1, §5
+    evidence: VITS and Grad-TTS produced Whisper-transcription WERs frequently above 10%, yet none of the 31 listeners spontaneously reported intelligibility problems with these systems' audio.
+    confidence: high
+    relevance: low
+  - claim_id: under_extreme_low_resource_speaker_adaptation_tens_of_seconds_of
+    role: refines
+    claim: Under extreme low-resource speaker adaptation (tens of seconds of target-speaker audio), architecture choice matters more than further increasing adaptation data or training iterations.
+    source: §4.2.6
+    evidence: With only 10 adaptation samples and 120 finetuning steps, FastPitch (WER 0.03, SPK-SIM 0.72, UTMOS 2.94) and Matcha-TTS (WER 0.05, SPK-SIM 0.87, UTMOS 2.98) already matched or exceeded their own higher-data baselines, while VITS and Grad-TTS required substantially more data and iterations to reach comparable quality.
+    confidence: high
+    relevance: medium
+  - claim_id: reported_ease_of_use_and_community_support_for_open_source
+    role: complicates
+    claim: Reported ease-of-use and community support for open-source TTS toolkits do not necessarily track their measured synthesis quality.
+    source: §4.1, Table 2, §4.3
+    evidence: Grad-TTS required manual patching of an incomplete monotonic-alignment module and unmerged multi-speaker fixes before it could be trained for a new language, and it ranked last in both objective and subjective quality among the four systems.
+    confidence: high
+    relevance: low
+  limitations: []
+  caveats:
+  - 'The authors select four widely-referenced open-source TTS architectures spanning different generative paradigms: FastPitch (non-autoregressive Transformer encoder-decoder with explicit phoneme-level F0 conditioning and a duration predictor), VITS (conditional VAE with normalizing flows and adversarial training, end-to-end waveform generation via monotonic alignment search), Grad-TTS (score-based diffusion decoder over Mel-spectrograms with monotonic alignment search), and Matcha-TTS (conditional'
+- id: '2604.01760'
+  published_date: '2026-04-02'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - autoregressive-LM
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  current_role: active_evidence
+  method_family:
+  - transformer_encoder_decoder_tts
+  - autoregressive_token_decoders
+  claims:
+  - claim_id: encoder_decoder_architectures_avoid_the_text_conditioning_dilution_present_in
+    role: supports
+    claim: Encoder-decoder architectures avoid the text-conditioning dilution present in decoder-only codec language models by routing bidirectional text representations through dedicated cross-attention at every decoder layer.
+    source: §1, §2.1
+    evidence: The paper reports that encoder-decoder architectures avoid the text-conditioning dilution present in decoder-only codec language models by routing bidirectional text representations through dedicated cross-attention at every decoder layer.
+    confidence: high
+    relevance: high
+  - claim_id: progress_monitoring_rope_duration_control_originally_validated_for_english_only
+    role: supports
+    claim: Progress-Monitoring RoPE duration control, originally validated for English-only TTS, generalizes to multilingual autoregressive synthesis when integrated into a large pretrained encoder-decoder backbone.
+    source: §3.2, §5.3, Table 3
+    evidence: The paper reports that progress-Monitoring RoPE duration control, originally validated for English-only TTS, generalizes to multilingual autoregressive synthesis when integrated into a large pretrained encoder-decoder backbone.
+    confidence: high
+    relevance: medium
+  - claim_id: subword_tokenization_can_substitute_for_language_specific_phoneme_conversion_in
+    role: supports
+    claim: Subword tokenization can substitute for language-specific phoneme conversion in autoregressive encoder-decoder TTS while preserving intelligibility across typologically diverse training languages.
+    source: §2.2, §5.1
+    evidence: The paper reports that subword tokenization can substitute for language-specific phoneme conversion in autoregressive encoder-decoder TTS while preserving intelligibility across typologically diverse training languages.
+    confidence: high
+    relevance: high
+  - claim_id: cross_lingual_speaker_similarity_generalization_is_stronger_for_languages_typologically
+    role: supports
+    claim: Cross-lingual speaker similarity generalization is stronger for languages typologically adjacent to the training distribution than for phonologically distant European languages unseen during training.
+    source: §5.2
+    evidence: The paper reports that cross-lingual speaker similarity generalization is stronger for languages typologically adjacent to the training distribution than for phonologically distant European languages unseen during training.
+    confidence: high
+    relevance: low
+  - claim_id: explicit_duration_control_mechanisms_improve_autoregressive_tts_robustness_substantially_but
+    role: complicates
+    claim: Explicit duration control mechanisms improve autoregressive TTS robustness substantially, but removing them at inference from a checkpoint trained with them causes near-complete synthesis failure rather than graceful degradation.
+    source: §4.2, §5.3, Table 3
+    evidence: The paper reports that explicit duration control mechanisms improve autoregressive TTS robustness substantially, but removing them at inference from a checkpoint trained with them causes near-complete synthesis failure rather than graceful degradation.
+    confidence: high
+    relevance: medium
+  limitations:
+  - RTF of 0.8–2.0 on AMD MI300X makes the system unsuitable for real-time applications; the authors note it is positioned for offline batch TTS (audiobooks, document synthesis).
+  - The effect of phoneme vs. subword input on PM-RoPE duration control effectiveness is not ablated.
+  - Duration estimation for out-of-training languages uses a language-agnostic English fallback, introducing estimation error.
+  - The Japanese fine-tuned XCodec2 decoder may slightly disadvantage non-Japanese reconstruction quality, though the evaluation metrics are computed consistently across languages.
+  caveats:
+  - Text encoder.
+- id: '2604.12438'
+  published_date: '2026-04-14'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - transformer-enc-dec
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - acceleration_evidence
+  current_role: frontier_probe
+  method_family:
+  - transformer_encoder_decoder_tts
+  - hybrid_acoustic_generation_pipelines
+  claims:
+  - claim_id: replacing_continuous_mel_spectrogram_generation_with_discrete_neural_codec_decoding
+    role: supports
+    claim: Replacing continuous Mel-spectrogram generation with discrete neural codec decoding can eliminate the neural vocoder bottleneck and achieve sub-100 ms time-to-first-byte in non-autoregressive TTS.
+    source: §4.2.4
+    evidence: The paper reports that replacing continuous Mel-spectrogram generation with discrete neural codec decoding can eliminate the neural vocoder bottleneck and achieve sub-100 ms time-to-first-byte in non-autoregressive TTS.
+    confidence: high
+    relevance: medium
+  - claim_id: naive_parallel_prediction_of_multi_layer_rvq_codes_in_non
+    role: complicates
+    claim: Naive parallel prediction of multi-layer RVQ codes in non-autoregressive TTS degrades intelligibility; sequential conditioning across quantizer depth within individual frames recovers acoustic quality without introducing temporal autoregressive delay.
+    source: §3.3.2, §4.4.2, Table 10
+    evidence: The paper reports that naive parallel prediction of multi-layer RVQ codes in non-autoregressive TTS degrades intelligibility; sequential conditioning across quantizer depth within individual frames recovers acoustic quality without introducing temporal autoregressive delay.
+    confidence: high
+    relevance: medium
+  - claim_id: the_quality_latency_trade_off_for_aggressive_low_frame_rate
+    role: complicates
+    claim: 'The quality-latency trade-off for aggressive low-frame-rate codec quantization (12.5 Hz) is language-dependent: phonetically transparent languages tolerate the compression better than deep-orthography languages with complex prosodic variation.'
+    source: §4.3, Table 8
+    evidence: 'The paper reports that the quality-latency trade-off for aggressive low-frame-rate codec quantization (12.5 Hz) is language-dependent: phonetically transparent languages tolerate the compression better than deep-orthography languages with complex prosodic variation.'
+    confidence: high
+    relevance: medium
+  - claim_id: ultra_low_frame_rate_codecs_reduce_quadratic_transformer_attention_cost
+    role: supports
+    claim: Ultra-low frame-rate codecs reduce quadratic transformer attention cost and are a practical enabler of lightweight non-autoregressive streaming architectures.
+    source: §3.1, §4.2.2
+    evidence: The paper reports that ultra-low frame-rate codecs reduce quadratic transformer attention cost and are a practical enabler of lightweight non-autoregressive streaming architectures.
+    confidence: high
+    relevance: medium
+  - claim_id: subword_level_input_aggregation_is_incompatible_with_non_autoregressive_depth
+    role: supports
+    claim: Subword-level input aggregation is incompatible with non-autoregressive depth-wise codec decoding, as it breaks the one-to-one alignment required between linguistic units and codec frames.
+    source: §4.4.3
+    evidence: The paper reports that subword-level input aggregation is incompatible with non-autoregressive depth-wise codec decoding, as it breaks the one-to-one alignment required between linguistic units and codec frames.
+    confidence: high
+    relevance: medium
+  limitations:
+  - English MOS (2.51) falls below the continuous FS2+vocoder baseline (2.81), and the Malay evaluation uses only 11 listeners with no baseline system for comparison. The MOS gap and the disparate listener pools mean the naturalness claims should be treated cautiously.
+  caveats:
+  - The second module is the depth-wise cascaded discrete decoder.
+- id: '2605.00861'
+  published_date: '2026-04-21'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  - evaluation
+  architecture: []
+  relevance: low
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  current_role: frontier_probe
+  method_family: []
+  claims:
+  - claim_id: utterance_averaged_objective_metrics_hide_how_a_synthetic_voice_covers
+    role: supports
+    claim: Utterance-averaged objective metrics hide how a synthetic voice covers a speaker's pitch and loudness range. Mapping cycle-level voice-quality measures over the f0–SPL plane exposes differences in dynamic range between TTS systems.
+    source: §3.2, Figure 3; §3.3, Table 2
+    evidence: Voice-map coverage separates the original LJSpeech speaker (widest), VITS (closest to it), mid-range transformer-based systems, and Glow-TTS (narrow range), while mean crest factor differs by at most 0.10 across these same systems.
+    confidence: high
+    relevance: low
+  - claim_id: excess_periodicity_is_a_measurable_acoustic_signature_of_older_statistical
+    role: supports
+    claim: Excess periodicity is a measurable acoustic signature of older statistical-parametric synthesis compared with neural end-to-end TTS.
+    source: §3.3, Table 4; §3.4, Figures 4–5
+    evidence: Merlin's mean CPPs is 12.24 dB against 7.73 dB for the original speaker. Neural systems trained on the same data (Tacotron 2, Transformer TTS, FastSpeech 2, Glow-TTS, VITS) fall between 6.68 and 7.96 dB, and VITS is within 0.02 dB of the speaker.
+    confidence: high
+    relevance: low
+  - claim_id: neural_vocoders_differ_in_how_faithfully_they_preserve_periodicity_and
+    role: refines
+    claim: Neural vocoders differ in how faithfully they preserve periodicity and spectral tilt, and the differences depend on vocal effort rather than being uniform.
+    source: §3.5, Tables 5–6, Figure 7
+    evidence: With Tacotron 2 held fixed, UnivNet gives higher CPPs than Multiband-MelGAN mainly above about 65 dB SPL, while its spectrum-balance advantage becomes inconsistent below 70 dB SPL.
+    confidence: high
+    relevance: low
+  - claim_id: comparing_synthetic_and_natural_voices_with_voice_range_methods_is
+    role: complicates
+    claim: Comparing synthetic and natural voices with voice-range methods is limited because TTS corpora carry no sound-level calibration.
+    source: §2.3; §4
+    evidence: LJSpeech and most TTS datasets lack SPL calibration, so the authors have to assume system outputs are "self-calibrated". The intensities they map are not physical SPL values, and level affects the voice-quality metrics.
+    confidence: high
+    relevance: low
+  limitations:
+  - All results come from one female speaker (LJSpeech) and texts drawn from the models' own training data. Generalization to unseen text, multi-speaker or multilingual models, and zero-shot systems is untested. The authors acknowledge that comparing against the original voice does not suit models trained on mixed corpora (§4).
+  - The systems evaluated date from 2016–2021. Current flow-matching, diffusion, and codec-LM TTS systems are mentioned but not evaluated (§1.3).
+  - The paper reports no listening test or other perceptual validation. Claims that particular CPPs ranges sound "natural" or "robotic", or that higher spectrum balance means better soft phonation, are the authors' interpretations of acoustic measures and have not been tested against listener judgments of these systems.
+  - Statistics are limited to means, standard deviations, and 95% confidence intervals, with no significance testing. Voice-range differences are shown only as plots (§3.2–3.3).
+  caveats:
+  - The systems are Merlin (DNN statistical parametric), Tacotron 2, Transformer TTS, FastSpeech 2, Glow-TTS, and VITS.
+- id: 2026.lrec-1.375
+  published_date: '2026-05-01'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: LREC 2026
+  task:
+  - TTS
+  - evaluation
+  architecture:
+  - transformer-enc-dec
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  current_role: frontier_probe
+  method_family:
+  - transformer_encoder_decoder_tts
+  claims:
+  - claim_id: acoustic_vowel_space_trajectories_computed_from_synthesised_speech_during_accent
+    role: supports
+    claim: Acoustic vowel-space trajectories computed from synthesised speech during accent fine-tuning can expose which vowels a TTS model has and has not adapted to, information that the training loss does not provide.
+    source: §4.1, Figure 3
+    evidence: Fine-tuning Tacotron 2 from GAE to NZE moves most monophthongs toward the NZE ground-truth triangle (e.g. TRAP from low-front to mid-front), while GOOSE stays central and KIT stays high-front, despite training being stopped on loss saturation.
+    confidence: high
+    relevance: medium
+  - claim_id: agreement_between_formant_space_movement_and_listener_accent_perception_is
+    role: complicates
+    claim: Agreement between formant-space movement and listener accent perception is vowel-dependent, so vowel-space proximity to a target accent is not a reliable stand-alone proxy for perceived accent.
+    source: §4.1, Figure 4
+    evidence: Six of nine tested monophthongs show plot movement and NZE ratings changing in the same direction, but DRESS moves toward NZE while NZE responses fall from 37.5% to 25%, and KIT does not move toward NZE while NZE responses rise from 0% to 37.5%; no statistical agreement measure is reported.
+    confidence: high
+    relevance: low
+  - claim_id: during_low_resource_accent_fine_tuning_most_acoustic_change_in
+    role: refines
+    claim: During low-resource accent fine-tuning, most acoustic change in vowel formants occurs early, and some vowels reach their best match to the target before training ends.
+    source: §4.1, §4.2, Figure 3
+    evidence: Linear mixed models show significant formant shifts within the first 10000 of 28000 steps for all monophthongs except FOOT (p < .001); MOUTH and PRICE trajectories match the ground truth best at step 3000 and diverge afterwards.
+    confidence: high
+    relevance: medium
+  - claim_id: vowel_space_evaluation_against_a_reference_corpus_inherits_that_corpus
+    role: complicates
+    claim: Vowel-space evaluation against a reference corpus inherits that corpus's speaking style and its sociophonetic vintage, which can differ from listeners' expectations of the target accent.
+    source: §4.1
+    evidence: Synthesised vowels remain offset in height from the carefully articulated Mansfield ground truth, and the 2014 recordings' raised DRESS conflicts with more recent DRESS lowering that the authors suggest listeners expected.
+    confidence: high
+    relevance: low
+  limitations:
+  - Validation covers one model (Tacotron 2), one accent pair (GAE to NZE), one speaker per side, and a 23-listener test; agreement with perception holds for six of nine vowels and is not quantified statistically, so the tool's reliability as a training diagnostic for modern TTS architectures is untested.
+  - Running synthesis, alignment, and formant extraction at many checkpoints adds cost; the paper does not report the tool's runtime overhead.
+  - The proposed uses (early stopping from vowel-space convergence, vowel-space-informed losses or attention) are future work, not demonstrated.
+  - Whether the tool generalises to languages other than English and to non-autoregressive or codec-based TTS is asserted by design but not tested.
+  caveats:
+  - No statistical test of agreement between formant movement and listener ratings is reported; the alignment argument is qualitative, read from stacked bar charts.
+- id: 2026.lrec-1.437
+  published_date: '2026-05-01'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: LREC 2026
+  task:
+  - TTS
+  architecture:
+  - transformer-enc-dec
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  current_role: frontier_probe
+  method_family:
+  - transformer_encoder_decoder_tts
+  claims:
+  - claim_id: pretrained_text_encoder_representations_queried_with_a_phonetic_syllable_sequence
+    role: supports
+    claim: Pretrained text-encoder representations, queried with a phonetic syllable sequence, improve text-only prediction of interpretable continuous prosodic labels over predictors trained jointly inside an acoustic TTS model.
+    source: §5.1, Table 2
+    evidence: BIPP (frozen CamemBERT keys and values, syllable query) reaches prominence MSE 0.491 and MDA 0.802 versus 0.704 and 0.348 for FastSpeech2's jointly trained predictors, and boundary MSE 0.601 and MDA 0.680 versus 1.079 and 0.293, on a held-out French audiobook test split.
+    confidence: high
+    relevance: medium
+  - claim_id: prosodic_phrasing_boundaries_are_more_predictable_from_text_than_prominence
+    role: refines
+    claim: Prosodic phrasing boundaries are more predictable from text than prominence, consistent with boundaries tracking syntactic structure while prominence depends more on semantic, pragmatic and speaker-intention factors.
+    source: §5.2.1, §5.3, Table 4a, Table 4b
+    evidence: BIPP's advantage on salient events is large for boundaries (high-threshold precision 60.5% vs. 18.0%, recall 41.9% vs. 11.0%) but disappears for high prominence peaks, where FastSpeech2 is slightly ahead on precision (23.3% vs. 20.0%) and recall (16.8% vs. 14.6%) while BIPP keeps a lower recall MSE (0.163 vs. 0.210).
+    confidence: high
+    relevance: medium
+  - claim_id: text_only_prosody_predictors_trained_with_regression_losses_tend_to
+    role: complicates
+    claim: Text-only prosody predictors trained with regression losses tend to be conservative and under-predict rare high-salience prosodic events, so overall error metrics can hide poor modelling of the emphatic peaks that matter most for expressiveness.
+    source: §5.1, §5.2.1, §5.3, Table 4a, Figure 5
+    evidence: Peaks above the 90th percentile are rare and accuracy exceeds 90% for all models, yet high-threshold prominence precision and recall stay at or below 23.3% and 16.8% for every system. The authors describe BIPP as predicting peaks less often than FastSpeech2 and as failing to reach the highest reference values.
+    confidence: high
+    relevance: medium
+  - claim_id: for_attention_based_prosody_predictors_over_language_model_embeddings_the
+    role: complicates
+    claim: 'For attention-based prosody predictors over language-model embeddings, the query sequence matters: conditioning on the input''s phonetic or syllabic structure works much better than auto-regressively conditioning on previously predicted prosodic values.'
+    source: §3.1, §5.1, Table 2
+    evidence: Auto-regressive BIPP, which replaces the syllable query with the history of its own predictions, has the worst prominence MSE (0.985) and falls behind syllable-query BIPP on every global metric for both event types.
+    confidence: high
+    relevance: medium
+  limitations:
+  - Reference labels are themselves model output. The targets come from an unsupervised wavelet decomposition of F0, energy and duration. Error is measured against these derived labels, not against human prosodic annotation, and their perceptual validity for French is not assessed here.
+  - Open question. Would the more conservative but better-placed BIPP predictions lead to more varied prosody in synthesised speech, as the conclusion speculates about reducing TTS monotony, and would they work as a manual control interface?
+  - Single language and style. Experiments use only French read audiobook speech from 9 speakers. The authors frame BIPP as suited to "homogeneous speaking styles" and acknowledge that it misses very salient events. Generalisation to expressive or conversational speech, or to other languages, is untested.
+  - Confounded comparison. BIPP's gain over the FastSpeech2 predictors cannot be split between its access to a frozen pretrained language model and its being a standalone predictor rather than one trained jointly. No ablation isolates CamemBERT's contribution beyond the auto-regressive variant, which changes the query rather than removing the language model.
+  caveats:
+  - During training the targets are projected into CamemBERT's embedding space and revealed to the decoder step by step.
+- id: '2607.01238'
+  published_date: '2026-05-01'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - transformer-enc-dec
+  - VAE
+  - GAN
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  current_role: frontier_probe
+  method_family:
+  - transformer_encoder_decoder_tts
+  - vae_latent_encoder_decoder_systems
+  - gan_augmented_encoder_decoder_systems
+  - hybrid_acoustic_generation_pipelines
+  claims:
+  - claim_id: pretraining_a_grapheme_encoder_to_align_with_self_supervised_acoustic
+    role: supports
+    claim: Pretraining a grapheme encoder to align with self-supervised acoustic representations improves intelligibility of low-resource TTS relative to learned-from-scratch character embeddings.
+    source: §5, Table 1
+    evidence: Replacing ParrotTTS character embeddings with SPARCLE lowers Whisper WER on VCTK at every budget, from 85.7 to 42.2 at 10 min and 24.7 to 7.5 at 1 h, with the gap narrowing to 14.4 versus 9.9 at 10 h.
+    confidence: high
+    relevance: medium
+  - claim_id: dictionary_based_phoneme_inputs_can_underperform_raw_graphemes_when_the
+    role: complicates
+    claim: Dictionary-based phoneme inputs can underperform raw graphemes when the pronunciation dictionary's accent does not match the target speakers.
+    source: §5, Table 1
+    evidence: A g2pE (CMUdict-based) phoneme ParrotTTS is worse than the character model on British English VCTK at 10 min, 1 h, 5 h and 10 h, better only at 30 min (32.6 versus 35.3), contrasting with earlier LJSpeech-based findings that phonemes help at low resource.
+    confidence: high
+    relevance: medium
+  - claim_id: when_transferring_a_pretrained_text_front_end_into_tts_training
+    role: refines
+    claim: When transferring a pretrained text front end into TTS training, partial fine-tuning of upper layers outperforms both freezing and full fine-tuning.
+    source: §5, Table 1
+    evidence: Without timbre at 10 min, WER is 53.4 frozen, 42.4 with the last seven blocks unfrozen, and 52.1 fully unfrozen; at 1 h the pattern is 13.7, 9.2 and 11.6.
+    confidence: high
+    relevance: medium
+  - claim_id: speaker_conditioning_of_a_text_representation_can_harm_intelligibility_unless
+    role: complicates
+    claim: Speaker conditioning of a text representation can harm intelligibility unless the conditioned layers are adapted to the downstream speaker distribution.
+    source: §5, Table 1
+    evidence: Adding FaCodec timbre to a frozen SPARCLE raises 1 h WER from 13.7 to 18.0 and 10 min WER from 53.4 to 69.2, while with K=7 fine-tuning it lowers 1 h WER from 9.2 to 7.5.
+    confidence: high
+    relevance: medium
+  - claim_id: improved_text_representations_alone_do_not_rescue_end_to_end
+    role: complicates
+    claim: Improved text representations alone do not rescue end-to-end TTS trained on extremely little multi-speaker data.
+    source: §5, Table 2
+    evidence: VITS with 1 h of VCTK produces WER above 100% with both character inputs (121.7) and SPARCLE inputs (117.34), although speaker EER improves from 5.6 to 3.9.
+    confidence: high
+    relevance: medium
+  limitations:
+  - SPARCLE's pretraining requires forced alignment of transcribed speech, so it trades the G2P dictionary dependency for an aligner and a transcribed corpus in the target language.
+  - The ParrotTTS vocoder and aligner are trained on full VCTK and frozen across budgets, so the "10 min" condition is not a true 10-minute end-to-end setup.
+  - The benefit for modern large-scale grapheme-input systems such as flow-matching or codec-LM TTS, which the authors cite as motivation, is not measured.
+  - The paper states the SPARCLE pretraining checkpoint was chosen as "the best checkpoint on the test data" (§3.5), a further source of optimistic selection.
+  caveats:
+  - 'Timbre conditioning hurts a frozen encoder (1 h: 13.7 to 18.0) but helps once upper layers adapt (1 h, K=7: 9.2 to 7.5).'
+- id: '2606.01905'
+  published_date: '2026-05-19'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: IEEE TBME
+  task:
+  - VC
+  architecture:
+  - transformer-enc-dec
+  - GAN
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - architecture_variant
+  current_role: frontier_probe
+  method_family:
+  - transformer_encoder_decoder_tts
+  - gan_augmented_encoder_decoder_systems
+  - hybrid_acoustic_generation_pipelines
+  claims:
+  - claim_id: text_transcripts_used_only_during_training_can_improve_speech_only
+    role: supports
+    claim: Text transcripts used only during training can improve speech-only sequence-to-sequence voice conversion under severe source-target acoustic mismatch, without adding inference inputs or parameters.
+    source: §IV-A, Tables II–VI; §IV-B, Fig. 5
+    evidence: After training with joint speech-text fusion and transferring to a speech-only encoder, the strongest final 30.4M-parameter EL2SP model (P-HF-3) beats the two-stage synthetic-data baseline of the same size on MCD and CER across all five datasets (Patient-1 CER 18.4 vs 23.3; Patient-3 CER 27.0 vs 37.0). In the listening test, which covered the "-2" systems, P-HF-2 also gets higher naturalness MOS than that baseline on both rated patient datasets (3.54 vs 2.90, 3.34 vs 2.98).
+    confidence: high
+    relevance: medium
+  - claim_id: where_auxiliary_text_is_fused_relative_to_the_speech_encoder
+    role: refines
+    claim: 'Where auxiliary text is fused relative to the speech encoder matters: early fusion that lets the encoder internalise text-aligned cues transfers better to a speech-only model than fusing at the encoder output.'
+    source: §IV-A2, Tables II–VI; §IV-B, Fig. 5
+    evidence: Within matched data and loss settings, input-level fusion generally beats middle-level fusion and hybrid fusion beats both on MCD and CER. Naturalness MOS rises from P-MF-2 (3.07) to P-IF-2 (3.43) to P-HF-2 (3.54) on Patient-1.
+    confidence: high
+    relevance: medium
+  - claim_id: in_data_starved_voice_conversion_extra_synthetic_parallel_data_contributes
+    role: complicates
+    claim: In data-starved voice conversion, extra synthetic parallel data contributes more to quality than a better training-time representation does.
+    source: §IV-A1, §IV-A2, Tables II–VI
+    evidence: Without synthetic data, the text-integrated "-1" systems usually trail Baseline 2 (speech-only plus synthetic data) on CER, for example Patient-3 CER 40.8 to 46.5 vs 37.0. Adding synthetic data ("-2") gives large gains, significant in 19 of 24 comparisons on Patient-1/2.
+    confidence: high
+    relevance: low
+  - claim_id: adding_linguistic_supervision_to_conversion_models_can_improve_intelligibility_and
+    role: complicates
+    claim: Adding linguistic supervision to conversion models can improve intelligibility and spectral fidelity while leaving pitch-contour reconstruction unchanged or slightly worse.
+    source: §IV-A2, Tables III, V, VI
+    evidence: The best-overall system leads on MCD and CER on every dataset but trails other systems on log-F0 correlation for Patient-2, Pseudo-Patient-1 and Pseudo-Patient-2. The authors report that significance is clearer for MCD and CER than for pitch metrics.
+    confidence: high
+    relevance: low
+  limitations:
+  - Training needs transcripts of the patient's EL recordings and a target-normal TTS model per dataset. That burden is small for read speech but matters for real clinical recording.
+  - The model is autoregressive and non-causal, so conversion starts only after the full utterance. The reported RTF of about 0.18 is not interaction latency, and streaming EL2SP is left to future work.
+  - The listening tests cover only the "-2" systems on two datasets. The best objective system (P-HF-3) has no subjective scores, and intelligibility MOS was not collected for the baselines.
+  - Target speech is a healthy stand-in speaker for Patient-1 but the patient's own preoperative voice for Patient-2/3, so speaker identity preservation is not evaluated (no speaker-similarity metric).
+  caveats:
+  - The text encoder is removed and the decoder is frozen.
+- id: 2026.swisstext-1.7
+  published_date: '2026-06-01'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: SwissText 2026
+  task:
+  - TTS
+  architecture:
+  - transformer-enc-dec
+  - autoregressive-LM
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  - infrastructure
+  current_role: frontier_probe
+  method_family:
+  - transformer_encoder_decoder_tts
+  - autoregressive_token_decoders
+  claims:
+  - claim_id: for_dialects_without_a_standardized_orthography_conditioning_tts_on_a
+    role: supports
+    claim: For dialects without a standardized orthography, conditioning TTS on a translated written-dialect intermediate can yield more natural output than conditioning directly on the standard-language text.
+    source: §4.2, Tables 4 and 5
+    evidence: CH-TTS has the highest synthesized MOS on both backbones (SpeechT5 4.00 vs. 3.53 for DE-TTS; Orpheus 4.67 vs. 3.80 with full data and 4.56 vs. 3.26 with half data).
+    confidence: high
+    relevance: medium
+  - claim_id: closed_loop_asr_metrics_scored_against_a_reference_in_a
+    role: complicates
+    claim: Closed-loop ASR metrics scored against a reference in a different language variety can misrank TTS pipelines whose intermediate step legitimately changes wording.
+    source: §4.1, §5, Tables 2 to 4
+    evidence: With High German references, DE-TTS gets lower WER and higher SacreBLEU than CH-TTS for SpeechT5 (0.214 vs. 0.237 WER) and full-data Orpheus (0.254 vs. 0.284), the opposite of the MOS ranking; for SpeechT5, DE-TTS even beats the original recordings (0.235 WER).
+    confidence: high
+    relevance: low
+  - claim_id: phoneme_intermediates_derived_automatically_from_audio_phoneme_recognition_plus_fusion
+    role: complicates
+    claim: Phoneme intermediates derived automatically from audio (phoneme recognition plus fusion) can underperform text intermediates in low-resource dialect TTS, because recognition and fusion errors propagate into the conditioning signal.
+    source: §4, §5, Tables 1 to 5
+    evidence: PH-TTS is the weakest branch on every objective column and every MOS comparison across SpeechT5 and Orpheus, even though the selected LLM fusion scores 98.1 boundary accuracy on the gold set; the authors attribute the gap to noisy supervision and tokenizer mismatch.
+    confidence: high
+    relevance: medium
+  - claim_id: sensitivity_to_reduced_training_data_depends_on_how_close_the
+    role: refines
+    claim: Sensitivity to reduced training data depends on how close the conditioning representation is to the target dialect.
+    source: §4.2.2, Table 5
+    evidence: Halving Orpheus training data lowers MOS by 0.11 for CH-TTS but by 0.54 for DE-TTS (and 0.18 for PH-TTS), and leaves the half-data DE-TTS and PH-TTS MOS separated by only 0.01.
+    confidence: high
+    relevance: medium
+  limitations:
+  - The PH-TTS comparison conflates the phoneme representation with the quality of its automatic supervision; there is no oracle or lexicon-based phoneme condition to separate the two.
+  - The STT scorer is an internal fine-tuned Whisper model, and SpeechT5 required ad hoc character and phoneme remapping into spare tokens, which may handicap SpeechT5's PH-TTS branch specifically.
+  - The fusion gold set (100 examples) was used both to tune strategy parameters and prompts and to select the strategy, so the Table 1 scores are optimistic.
+  - Results are not broken down by dialect, so it is unknown whether the ranking holds across all eight SwissDial dialects, and speaker identity is not analysed.
+  caveats:
+  - LLM-based fusion reaches 94.9 precision, 93.8 recall and 98.1 accuracy on boundary placement, against 30.6 / 30.0 / 76.3 for eSpeak phoneme alignment and 10.7 / 10.6 / 69.4 for dual wav2vec2 alignment; it is the highest of the three on all three measures.
+- id: '2606.09553'
+  published_date: '2026-06-08'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  - evaluation
+  architecture:
+  - transformer-enc-dec
+  - VAE
+  - GAN
+  - flow-matching
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  - infrastructure
+  current_role: frontier_probe
+  method_family:
+  - transformer_encoder_decoder_tts
+  - vae_latent_encoder_decoder_systems
+  - gan_augmented_encoder_decoder_systems
+  - flow_matching_acoustic_decoders
+  - hybrid_acoustic_generation_pipelines
+  claims:
+  - claim_id: small_single_language_tts_models_trained_from_scratch_on_about
+    role: supports
+    claim: Small single-language TTS models trained from scratch on about 100 hours of target-language read speech can match or exceed large multilingual pretrained TTS systems on intelligibility for low-resource languages.
+    source: §5.1, Table 4
+    evidence: Monolingual EveryVoice (FastSpeech 2, 18.2M) reaches 16.95% mean WER over 36 languages, against 21.50% for OmniVoice and 26.86% for Gemini-TTS, and has the lowest synthetic-system WER in 25 of 36 languages.
+    confidence: high
+    relevance: medium
+  - claim_id: nominal_language_coverage_in_large_multilingual_tts_models_does_not
+    role: complicates
+    claim: Nominal language coverage in large multilingual TTS models does not guarantee usable synthesis on low-resource languages outside their explicitly supported set.
+    source: §5.1, §5.2, Table 3
+    evidence: Gemini-TTS averages 3.88% WER on supported African languages but 40.59% on unsupported ones, and receives MOS 2.36-2.92 in Yoruba, Shona and Oromo while scoring above 4.5 on supported mid-resource languages.
+    confidence: high
+    relevance: medium
+  - claim_id: english_trained_automatic_mos_predictors_are_unreliable_proxies_for_human
+    role: complicates
+    claim: English-trained automatic MOS predictors are unreliable proxies for human naturalness judgments on low-resource languages, where ASR-based WER tracks listener ratings more closely.
+    source: §5.2, Table 3
+    evidence: Spearman |ρ| ≥ 0.7 with human MOS holds for WER in 7 of 10 languages but for UTMOSv2 in only 3; UTMOSv2 ranks Gemini first in all ten languages, whereas native listeners prefer it in six, and UTMOSv2 correlates negatively with MOS in Oromo (-0.61).
+    confidence: high
+    relevance: low
+  - claim_id: tts_models_trained_on_narrow_domain_read_speech_lose_quality
+    role: complicates
+    claim: TTS models trained on narrow-domain read speech lose quality on out-of-domain text even when their in-domain intelligibility is high, while large pretrained systems degrade less.
+    source: §5.3, Figure 3
+    evidence: Pooled human MOS for EveryVoice drops from Open Bible to FLEURS and BOUQuET, while Gemini stays roughly flat and OmniVoice catches up out of domain; in the four low-resource languages EveryVoice still leads across domains.
+    confidence: high
+    relevance: medium
+  - claim_id: at_a_fixed_update_budget_on_about_100_hours_per
+    role: refines
+    claim: At a fixed update budget on about 100 hours per language, larger from-scratch TTS architectures do not yield better intelligibility.
+    source: §5.1, Table 4, Table 5
+    evidence: 'Mean WER grows with parameter count across the from-scratch systems: EveryVoice 18.2M at 16.95%, VITS 36.3M at 31.13%, F5-TTS 335.8M at 44.51%, all trained for 500k updates; the systems also differ in paradigm and vocoder, so size is not isolated.'
+    confidence: high
+    relevance: medium
+  limitations:
+  - 'System comparisons are confounded by toolchain defaults: EveryVoice fine-tunes its vocoder, F5-TTS uses a frozen Vocos, and tokenization and inference schedules differ. Upstream default hyperparameters may also not suit a 336M-parameter F5-TTS trained on about 100 hours (§Limitations, Appendix B).'
+  - All trained models are monolingual. Whether pooled multilingual or cross-lingual training on OpenBibleTTS would help the weakest (African, tonal) languages remains untested; the authors attribute the African-language gap to tonal contrasts and orthographic variation without testing that hypothesis (§5.1).
+  - 'Training and in-domain evaluation are scripture-only: narrow vocabulary, formal style and repetitive phrasing. Out-of-domain evidence is limited to 20 FLEURS and 20 BOUQuET utterances per language in the 10-language human study (§Limitations, §5.3).'
+  - Human evaluation uses three raters per language and a single combined naturalness-plus-intelligibility score, so the two dimensions cannot be separated. No inter-rater agreement statistic is reported (§4.2, Appendix C).
+  caveats:
+  - 'Quality filtering follows the BibleTTS framework: a 30-second duration ceiling, a 10-character transcript floor, a CTC feasibility check, and removal of audio-to-text ratio outliers beyond three standard deviations (§3.5).'
+- id: '2606.14922'
+  published_date: '2026-06-12'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - transformer-enc-dec
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  current_role: frontier_probe
+  method_family:
+  - transformer_encoder_decoder_tts
+  - vae_latent_encoder_decoder_systems
+  claims:
+  - claim_id: conditioning_a_non_autoregressive_acoustic_model_on_lookup_table_emotion
+    role: complicates
+    claim: Conditioning a non-autoregressive acoustic model on lookup-table emotion embeddings learned from a few hours of found, noisy emotional speech yields low naturalness and intelligibility.
+    source: §2.1, §2.2.1, §3.1, §3.3
+    evidence: FastSpeech 2 with an added emotion lookup table, trained on 3.8 h of denoised VLSP-EMO film and interview speech, scores MOS 2.719/5 and a 72.40% SUS syllable error rate in the organizers' evaluation.
+    confidence: high
+    relevance: medium
+  - claim_id: transferring_emotion_to_a_target_speaker_who_has_only_neutral
+    role: complicates
+    claim: Transferring emotion to a target speaker who has only neutral training data, while preserving that speaker's identity, remains difficult in low-resource settings even with a prosody bottleneck.
+    source: §2.2.2, §3.1, §3.3
+    evidence: The sub-task 2 system (speaker and emotion embeddings plus a prosody bottleneck, trained on the union of 3.8 h VLSP-EMO and 11.89 h VLSP-NEU) scores MOS 1.622/5, speaker similarity 1.543/4 and a 64.80% SUS syllable error rate; no ablation isolates the bottleneck's contribution.
+    confidence: high
+    relevance: medium
+  - claim_id: emotional_speech_harvested_from_films_and_interviews_needs_enhancement_and
+    role: supports
+    claim: Emotional speech harvested from films and interviews needs enhancement and transcript verification before it is usable for TTS training.
+    source: §2.1
+    evidence: VLSP-EMO contains background noise, music, other speakers and recording-condition shifts, plus typos, English words and mistranscribed utterances; the authors apply a speech-enhancement model, ASR-based CER filtering and manual exclusion of unintelligible clips before training.
+    confidence: high
+    relevance: medium
+  limitations:
+  - Results are organizer-announced scores only, with no baselines, no other team's results, no ablations and no emotion-accuracy or expressiveness measure, so neither the benefit of the prosody bottleneck nor the system's relative standing can be assessed from the paper.
+  - The claimed disentanglement of prosody from content and speaker timbre by the bottleneck is asserted from prior work, not trained with an explicit objective or tested here.
+  - The paper does not report the effect of the denoising and transcript-filtering pipeline on synthesis quality.
+  - Evaluation covers only Vietnamese and the two VLSP speakers; the conclusion that the method adapts straightforwardly to other languages is not tested.
+  caveats:
+  - Both sub-tasks use a modified FastSpeech 2 that maps phoneme sequences to log-mel spectrograms, with phoneme durations extracted by Montreal Forced Aligner.
 claim_clusters:
 - id: end_to_end_seq2seq_reduces_feature_engineering
-  claim: End-to-end sequence-to-sequence TTS can match conventional pipelines without hand-engineered linguistic
-    features.
+  claim: End-to-end sequence-to-sequence TTS can match conventional pipelines without hand-engineered linguistic features.
   status: emerging
   confidence: medium
   supporting_papers:
   - '1703.10135'
+  - '2604.01760'
+  - '2606.01905'
   contradicting_papers: []
-  refining_papers: []
+  refining_papers:
+  - '2607.01238'
+  - '2606.09553'
   caveats:
   - Early evidence is concentrated in clean, single-speaker settings.
-  last_reviewed: '2026-07-30'
+  - Q2 2026 adds 4 concept-relevant claims across 4 papers; architecture, language, data, alignment, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: decoder_reduction_and_bottlenecks_stabilize_attention
-  claim: Decoder reduction factors and pre-net bottlenecks improve attention stability in autoregressive encoder–decoder
-    TTS.
+  claim: Decoder reduction factors and pre-net bottlenecks improve attention stability in autoregressive encoder–decoder TTS.
   status: emerging
   confidence: medium
   supporting_papers:
   - '1703.10135'
   - '1712.05884'
+  - 2026.lrec-1.437
   contradicting_papers: []
   refining_papers: []
   caveats:
   - The mechanism is specific to autoregressive acoustic decoders and does not remove long-form failure modes.
-  last_reviewed: '2026-07-30'
+  - Q2 2026 adds 1 concept-relevant claims across 1 papers; architecture, language, data, alignment, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: multi_scale_encoders_and_postnets_improve_acoustics
   claim: Multi-scale text encoders and sequence-level post-nets improve representation robustness and acoustic detail.
   status: emerging
@@ -2481,12 +3110,15 @@ claim_clusters:
   - '2006.04558'
   - '2106.15561'
   - '2508.12001'
+  - '2604.01760'
   contradicting_papers: []
   refining_papers:
   - '2511.14779'
+  - '2604.01760'
   caveats:
   - Duration errors can shift rather than eliminate alignment failures.
-  last_reviewed: '2026-09-26'
+  - Q2 2026 adds 2 concept-relevant claims across 1 papers; architecture, language, data, alignment, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: forced_alignment_durations_outperform_teacher_attention
   claim: Forced-alignment durations can be more accurate than durations extracted from autoregressive teacher attention.
   status: emerging
@@ -2504,14 +3136,15 @@ claim_clusters:
   confidence: medium
   supporting_papers:
   - 2025.naacl-long.591
+  - '2604.12438'
   contradicting_papers: []
   refining_papers: []
   caveats:
   - Unbounded synthetic tests do not establish robustness on unconstrained discourse.
-  last_reviewed: '2026-07-30'
+  - Q2 2026 adds 1 concept-relevant claims across 1 papers; architecture, language, data, alignment, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: positional_bias_accelerates_text_speech_alignment
-  claim: Diagonal or monotonic positional biases accelerate text–speech alignment and can reduce the model capacity
-    required for accurate pronunciation.
+  claim: Diagonal or monotonic positional biases accelerate text–speech alignment and can reduce the model capacity required for accurate pronunciation.
   status: emerging
   confidence: medium
   supporting_papers:
@@ -2522,8 +3155,7 @@ claim_clusters:
   - Compact-model comparisons remain sensitive to training data and front-end normalization.
   last_reviewed: '2026-07-30'
 - id: parallel_generation_needs_variance_modeling
-  claim: Parallel acoustic generation requires explicit modeling of duration, pitch, and other sources of speech
-    variation.
+  claim: Parallel acoustic generation requires explicit modeling of duration, pitch, and other sources of speech variation.
   status: emerging
   confidence: medium
   supporting_papers:
@@ -2552,9 +3184,12 @@ claim_clusters:
   refining_papers:
   - '2507.04598'
   - '2603.11683'
+  - 2026.lrec-1.437
+  - '2606.14922'
   caveats:
   - Sequential hierarchical prediction can accumulate errors across levels.
-  last_reviewed: '2026-11-13'
+  - Q2 2026 adds 4 concept-relevant claims across 2 papers; architecture, language, data, alignment, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: stochastic_prosody_models_increase_diversity
   claim: Stochastic prosody predictors increase acoustic diversity while retaining competitive naturalness.
   status: emerging
@@ -2572,11 +3207,13 @@ claim_clusters:
   confidence: medium
   supporting_papers:
   - '2508.11273'
+  - '2607.01238'
   contradicting_papers: []
   refining_papers: []
   caveats:
   - Token stability depends on the upstream representation, clustering, and reference domain.
-  last_reviewed: '2026-07-30'
+  - Q2 2026 adds 1 concept-relevant claims across 1 papers; architecture, language, data, alignment, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: unseen_speaker_prosody_generalization_remains_hard
   claim: Prosody and style conditioning learned from seen speakers often generalizes poorly to unseen speakers.
   status: emerging
@@ -2586,12 +3223,13 @@ claim_clusters:
   contradicting_papers: []
   refining_papers:
   - interspeech-2025-1098
+  - '2607.01238'
   caveats:
   - Speaker encoders and reference representations are evaluated under heterogeneous enrollment conditions.
-  last_reviewed: '2026-07-30'
+  - Q2 2026 adds 1 concept-relevant claims across 1 papers; architecture, language, data, alignment, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: cross_attention_fuses_multimodal_and_local_context
-  claim: Cross-attention effectively fuses text with visual, acoustic, or local speech context for prosody prediction
-    and editing.
+  claim: Cross-attention effectively fuses text with visual, acoustic, or local speech context for prosody prediction and editing.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -2600,11 +3238,14 @@ claim_clusters:
   - '2508.17031'
   - '2509.11084'
   - '2510.01722'
+  - '2604.01760'
   contradicting_papers: []
-  refining_papers: []
+  refining_papers:
+  - '2606.01905'
   caveats:
   - Additional context does not improve every acoustic dimension uniformly.
-  last_reviewed: '2026-09-26'
+  - Q2 2026 adds 2 concept-relevant claims across 2 papers; architecture, language, data, alignment, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: disentanglement_needs_complementary_preservation_losses
   claim: Style and emotion disentanglement benefits from complementary preservation losses and targeted augmentation.
   status: strongly_supported
@@ -2640,16 +3281,18 @@ claim_clusters:
   confidence: medium
   supporting_papers:
   - interspeech-2025-1122
+  - '2604.12438'
   contradicting_papers: []
   refining_papers:
   - '2509.19592'
   - '2510.05984'
+  - '2604.12438'
   caveats:
   - Nominal compression and throughput gains may not translate to common integer hardware or low-step decoding.
-  last_reviewed: '2026-09-26'
+  - Q2 2026 adds 4 concept-relevant claims across 1 papers; architecture, language, data, alignment, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: prosodically_informed_segmentation_improves_spontaneous_speech_tts
-  claim: Training on prosodically meaningful utterance boundaries improves spontaneous-speech intelligibility and
-    intonation relative to ASR-driven segmentation.
+  claim: Training on prosodically meaningful utterance boundaries improves spontaneous-speech intelligibility and intonation relative to ASR-driven segmentation.
   status: emerging
   confidence: medium
   supporting_papers:
@@ -2660,23 +3303,31 @@ claim_clusters:
   - The evidence comes from one Brazilian Portuguese corpus, one FastSpeech 2 system, and a small acoustic evaluation.
   last_reviewed: '2026-09-26'
 - id: data_curation_enables_low_resource_transformer_tts
-  claim: Quality stratification, synthetic augmentation, and linguistically informed segmentation make established
-    transformer TTS pipelines viable in low-resource settings.
+  claim: Quality stratification, synthetic augmentation, and linguistically informed segmentation make established transformer TTS pipelines viable in low-resource settings.
   status: strongly_supported
   confidence: high
   supporting_papers:
   - '2511.14779'
   - '2512.00937'
   - 2025.iwclul-1.3
+  - 2026.lrec-1.375
+  - 2026.swisstext-1.7
+  - '2606.09553'
+  - '2606.14922'
   contradicting_papers: []
-  refining_papers: []
+  refining_papers:
+  - '2603.24116'
+  - 2026.lrec-1.375
+  - '2607.01238'
+  - 2026.swisstext-1.7
+  - '2606.09553'
+  - '2606.14922'
   caveats:
-  - The interventions differ across languages and datasets, and listener validation is limited or absent in two
-    studies.
-  last_reviewed: '2026-09-26'
+  - The interventions differ across languages and datasets, and listener validation is limited or absent in two studies.
+  - Q2 2026 adds 13 concept-relevant claims across 6 papers; architecture, language, data, alignment, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: segmental_prosody_generalization_fails_on_unseen_lexical_items
-  claim: Transformer encoder–decoder TTS systems can reproduce local consonant-induced F0 patterns for familiar
-    words yet fail to generalize the same phonetic effect to unseen lexical items.
+  claim: Transformer encoder–decoder TTS systems can reproduce local consonant-induced F0 patterns for familiar words yet fail to generalize the same phonetic effect to unseen lexical items.
   status: emerging
   confidence: medium
   supporting_papers:
@@ -2684,14 +3335,12 @@ claim_clusters:
   contradicting_papers: []
   refining_papers: []
   caveats:
-  - Evidence currently covers Tacotron 2 and FastSpeech 2 on English, with lexical frequency used as a proxy for
-    training exposure and no dedicated perceptual test.
+  - Evidence currently covers Tacotron 2 and FastSpeech 2 on English, with lexical frequency used as a proxy for training exposure and no dedicated perceptual test.
   last_reviewed: '2026-11-13'
 method_families:
 - id: transformer_encoder_decoder_tts
   name: Transformer encoder–decoder TTS
-  summary: Encoder–decoder TTS maps text or auxiliary context to acoustic representations through attention, explicit
-    alignment, or parallel duration expansion.
+  summary: Encoder–decoder TTS maps text or auxiliary context to acoustic representations through attention, explicit alignment, or parallel duration expansion.
   papers:
   - '1703.10135'
   - '1712.05884'
@@ -2723,12 +3372,20 @@ method_families:
   - 2025.iwclul-1.3
   - '2603.11683'
   - '2603.21078'
+  - '2604.01760'
+  - '2604.12438'
+  - 2026.lrec-1.375
+  - 2026.lrec-1.437
+  - '2607.01238'
+  - '2606.01905'
+  - 2026.swisstext-1.7
+  - '2606.09553'
+  - '2606.14922'
   open_questions:
   - Which alignment and conditioning mechanisms remain most reliable for long, expressive, and out-of-domain inputs?
 - id: gan_augmented_encoder_decoder_systems
   name: GAN-augmented encoder–decoder systems
-  summary: Adversarial losses and waveform decoders sharpen acoustic detail or regularize style and reconstruction
-    in encoder–decoder pipelines.
+  summary: Adversarial losses and waveform decoders sharpen acoustic detail or regularize style and reconstruction in encoder–decoder pipelines.
   papers:
   - '2106.15561'
   - 2025.americasnlp-1.1
@@ -2738,12 +3395,14 @@ method_families:
   - '2508.17031'
   - '2512.00937'
   - 2025.iwclul-1.3
+  - '2607.01238'
+  - '2606.01905'
+  - '2606.09553'
   open_questions:
   - How should adversarial objectives be balanced against alignment, prosody, and reconstruction losses?
 - id: diffusion_augmented_acoustic_decoders
   name: Diffusion-augmented acoustic decoders
-  summary: Diffusion components replace or refine deterministic acoustic decoding while retaining transformer conditioning
-    and alignment.
+  summary: Diffusion components replace or refine deterministic acoustic decoding while retaining transformer conditioning and alignment.
   papers:
   - '2105.06337'
   - '2106.15561'
@@ -2754,22 +3413,23 @@ method_families:
   - When does iterative acoustic generation justify its additional inference cost?
 - id: flow_matching_acoustic_decoders
   name: Flow-matching acoustic decoders
-  summary: Flow-matching decoders model continuous acoustic or prosodic variation conditioned by transformer text
-    representations.
+  summary: Flow-matching decoders model continuous acoustic or prosodic variation conditioned by transformer text representations.
   papers:
   - '2106.15561'
   - 2025.coling-main.518
   - interspeech-2025-1940
   - '2509.11084'
+  - '2606.09553'
   open_questions:
   - Can flow decoders improve variation without weakening explicit alignment or controllability?
 - id: autoregressive_token_decoders
   name: Autoregressive token decoders
-  summary: Autoregressive systems decode acoustic frames or codebooks sequentially, preserving dependencies at a
-    throughput cost.
+  summary: Autoregressive systems decode acoustic frames or codebooks sequentially, preserving dependencies at a throughput cost.
   papers:
   - '2106.15561'
   - '2509.19592'
+  - '2604.01760'
+  - 2026.swisstext-1.7
   open_questions:
   - Which dependencies require serial decoding and which can be parallelized safely?
 - id: vae_latent_encoder_decoder_systems
@@ -2778,6 +3438,9 @@ method_families:
   papers:
   - '2106.15561'
   - '2508.12001'
+  - '2607.01238'
+  - '2606.09553'
+  - '2606.14922'
   open_questions:
   - How can latent factors remain interpretable and controllable without posterior collapse or leakage?
 - id: hybrid_acoustic_generation_pipelines
@@ -2786,6 +3449,10 @@ method_families:
   papers:
   - 2025.coling-main.518
   - '2508.12001'
+  - '2604.12438'
+  - '2607.01238'
+  - '2606.01905'
+  - '2606.09553'
   open_questions:
   - Which module boundaries provide the best balance of quality, diagnosability, and end-to-end optimization?
 reassessment_queue:
@@ -2841,32 +3508,22 @@ open_questions:
 - Can discrete SSL controls transfer across speakers and languages without leaking identity or content?
 - Which transformer components remain useful when diffusion, flow, or codec-token decoders replace mel prediction?
 - How should compact encoder–decoder systems be evaluated under real hardware and memory constraints?
-- Which automatic segmentation methods preserve prosodic boundaries well enough to replace expert annotation across
-  languages and speaking styles?
+- Which automatic segmentation methods preserve prosodic boundaries well enough to replace expert annotation across languages and speaking styles?
 - Do cepstral oversmoothing improvements from adversarial acoustic-model training reliably predict listener preference?
-- Which architecture or training signal enables transformer TTS to generalize segmental acoustic rules beyond familiar
-  lexical items?
-- How should causal prosody mediators incorporate voice-quality cues beyond duration, pitch, and energy without
-  reintroducing identity leakage?
+- Which architecture or training signal enables transformer TTS to generalize segmental acoustic rules beyond familiar lexical items?
+- How should causal prosody mediators incorporate voice-quality cues beyond duration, pitch, and energy without reintroducing identity leakage?
+- Which matched multilingual study can separate encoder-decoder topology, duration source, tokenizer, vocoder, and training-data scale under one evaluation protocol?
+- How should codec-depth parallelism, explicit duration control, text-front-end pretraining, and prosody prediction be compared on long-form quality and deployment hardware?
 trend_notes:
-- Encoder–decoder TTS has shifted from autoregressive attention toward explicit duration and monotonic alignment
-  mechanisms.
-- Transformer conditioning increasingly persists as a front end while diffusion, flow, GAN, or token decoders replace
-  deterministic mel generation.
+- Encoder–decoder TTS has shifted from autoregressive attention toward explicit duration and monotonic alignment mechanisms.
+- Transformer conditioning increasingly persists as a front end while diffusion, flow, GAN, or token decoders replace deterministic mel generation.
 - Prosody work is moving from utterance-level style vectors toward hierarchical, stochastic, and context-aware predictors.
-- Cross-attention is expanding beyond text–speech alignment to visual context, local acoustic editing, and neural-signal
-  decoding.
-- Compact and quantized systems increasingly expose the difference between theoretical efficiency and realizable
-  hardware gains.
-- Q4 2025 evidence emphasizes modular improvements and data curation around established FastSpeech and FastPitch
-  backbones rather than replacement of the encoder–decoder paradigm.
-- Transformer acoustic models remain useful in severely low-resource and archival-language settings where transparent
-  duration, pitch, and text-normalization modules are operational advantages.
-- Adversarial acoustic losses, consistency tuning, and phoneme-level reference attention extend transformer front
-  ends toward sharper, faster, and more expressive generation.
-- Q1 2026 transformer TTS work increasingly treats prosody as a causal mediation problem rather than only a variance-prediction
-  target.
-- Segmental phonetic probes reveal lexical generalization failures that aggregate naturalness and intelligibility
-  scores do not expose.
-- FastSpeech-style parallel systems remain useful controlled backbones for studying attribute leakage, counterfactual
-  constraints, and local prosodic generalization.
+- Cross-attention is expanding beyond text–speech alignment to visual context, local acoustic editing, and neural-signal decoding.
+- Compact and quantized systems increasingly expose the difference between theoretical efficiency and realizable hardware gains.
+- Q4 2025 evidence emphasizes modular improvements and data curation around established FastSpeech and FastPitch backbones rather than replacement of the encoder–decoder paradigm.
+- Transformer acoustic models remain useful in severely low-resource and archival-language settings where transparent duration, pitch, and text-normalization modules are operational advantages.
+- Adversarial acoustic losses, consistency tuning, and phoneme-level reference attention extend transformer front ends toward sharper, faster, and more expressive generation.
+- Q1 2026 transformer TTS work increasingly treats prosody as a causal mediation problem rather than only a variance-prediction target.
+- Segmental phonetic probes reveal lexical generalization failures that aggregate naturalness and intelligibility scores do not expose.
+- FastSpeech-style parallel systems remain useful controlled backbones for studying attribute leakage, counterfactual constraints, and local prosodic generalization.
+- Q2 2026 transformer encoder-decoder evidence expands multilingual autoregressive backbones, block-wise codec decoding, pretrained text front ends, interpretable prosody prediction, and low-resource dialect intermediates. Explicit duration and cross-attention remain effective, while codec compression, data scarcity, and language-specific front ends continue to bound robustness.

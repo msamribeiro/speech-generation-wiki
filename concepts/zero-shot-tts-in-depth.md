@@ -2,18 +2,18 @@
 concept: zero-shot-tts
 render_type: in-depth
 title: "Zero-Shot Text-to-Speech: In Depth"
-source_digest_date: 2026-11-11
-paper_count: 303
+source_digest_date: 2026-11-29
+paper_count: 354
 generation:
   schema_version: 2
-  date: "2026-11-28"
+  date: "2026-12-16"
   stage: render
   mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
   model: "gpt-6.2-sol"
-  commit: "bcacb49"
+  commit: "275c3ba"
 ---
 
 For the short state-of-the-art view, see [[concepts/zero-shot-tts|Zero-Shot Text-to-Speech]]. This
@@ -318,6 +318,8 @@ property of the evidence, not an invitation to average incomparable numbers.
 
 ## How the Field Is Changing
 
+**Q2 2026 update.** Q2 2026 zero-shot TTS broadens continuous-latent, direct-waveform, and hybrid semantic-acoustic generation while prompt curation, cross-lingual leakage, in-the-wild robustness, and intelligibility–identity trade-offs remain persistent constraints. Representative evidence includes [[2605.27258|PilotTTS: A Disciplined Modular Recipe for Competitive Speech Synthesis]], [[2606.06928|VoxCPM2 Technical Report]] and [[2602.00594|Kanade: A Simple Disentangled Tokenizer for Spoken Language Modeling]].
+
 Zero-shot voice cloning increasingly supports style and prosody control, with consistency across languages, references, and identities still uneven. Q1 work broadens reference-conditioned and hybrid semantic–acoustic generation ([[2601.01568]], [[2601.16023]], [[2601.17761]]). Explicit style controls add flexibility, and the newer evidence reinforces the need to measure whether they preserve identity and intelligibility ([[2601.10629]], [[2601.12480]]). Tests should exercise reference variation and language transfer separately.
 
 From 2023 through Q4 2025, the center shifted from encoder–decoder and GAN-centered cloning toward
@@ -374,4 +376,4 @@ Complete structured claims and provenance are available in
 
 ---
 
-_This page is generated from `wiki/_claims/zero-shot-tts.yaml` (digest date: 2026-09-20)._
+_This page is generated from `wiki/_claims/zero-shot-tts.yaml` (digest date: 2026-11-29)._

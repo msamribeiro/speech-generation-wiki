@@ -2,18 +2,18 @@
 concept: gan-vocoder
 render_type: in-depth
 title: "GAN Vocoders: In Depth"
-source_digest_date: 2026-11-13
-paper_count: 92
+source_digest_date: 2026-11-30
+paper_count: 117
 generation:
   schema_version: 2
-  date: "2026-11-28"
+  date: "2026-12-16"
   stage: render
   mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
   model: "gpt-6.2-sol"
-  commit: "bcacb49"
+  commit: "275c3ba"
 ---
 
 For the short version, see [[concepts/gan-vocoder|GAN Vocoders]]. This page explains what the
@@ -174,6 +174,8 @@ Metrics agree more reliably on gross degradation than on near-tied systems or re
 
 ## How the Field Is Changing
 
+**Q2 2026 update.** Q2 2026 vocoder work expands complex-valued spectral generation, one-step and few-step iterative decoding, explicit pitch and timbre conditioning, low-bitrate refinement, and causal conversion, while metric disagreement and upstream-representation sensitivity remain persistent limitations. Representative evidence includes [[2601.14472|Prosody-Guided Harmonic Attention for Phase-Coherent Neural Vocoding in the Complex Spectrum]], [[2605.12310|Poly-SVC: Polyphony-Aware Singing Voice Conversion with Harmonic Modeling]] and [[2601.03892|Lightweight and perceptually-guided voice conversion for electro-laryngeal speech]].
+
 Frequency structure and codec-aware decoding matter when the vocoder must recover detail from compressed or limited-bandwidth inputs. The newer codec-decoder studies connect vocoder quality to the input representation and compression regime ([[2601.14960]], [[2602.06180]], [[2603.01476]]). Frequency-structured reconstruction adds a complementary route for restoring high-band detail ([[2603.08574]]). Evaluate artifact patterns and runtime on the intended inputs, since a strong clean-input result leaves compression robustness open.
 
 The historical transition was from sample-autoregressive waveform generation to parallel adversarial decoding. The current transition is from a generic “GAN vocoder” category toward representation-aware synthesis. Critics increasingly encode periodic, harmonic, multi-band, or projected structure; generators increasingly operate in complex spectra, bands, or codec latent spaces.
@@ -205,4 +207,4 @@ This page selects citations for human readability. The complete claim graph, pap
 
 ---
 
-_This page is generated from `wiki/_claims/gan-vocoder.yaml` (digest date: 2026-10-31)._
+_This page is generated from `wiki/_claims/gan-vocoder.yaml` (digest date: 2026-11-30)._

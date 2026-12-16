@@ -2,18 +2,18 @@
 concept: emotion-synthesis
 render_type: in-depth
 title: "Emotional and Expressive Speech Synthesis: In Depth"
-source_digest_date: 2026-11-12
-paper_count: 119
+source_digest_date: 2026-11-30
+paper_count: 139
 generation:
   schema_version: 2
-  date: "2026-11-28"
+  date: "2026-12-16"
   stage: render
   mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
   model: "gpt-6.2-sol"
-  commit: "bcacb49"
+  commit: "275c3ba"
 ---
 
 For the short version, see [[concepts/emotion-synthesis|Emotional and Expressive Speech
@@ -187,6 +187,8 @@ Evidence supports utterance-level and short-context appropriateness. Direct evid
 
 ## How the Field Is Changing
 
+**Q2 2026 update.** Q2 2026 emotion synthesis expands natural-language planning, reference curation, activation and embedding steering, multimodal affect conditioning, preference optimization, and fine-grained temporal control, while identity trade-offs, multilingual gaps, and metric reliability remain persistent limitations. Representative evidence includes [[2603.19798|Borderless Long Speech Synthesis]], [[2604.08709|Enhancing Conversational TTS with Cascaded Prompting and ICL-Based Online Reinforcement Learning]] and [[2604.20842|SpeechParaling-Bench: A Comprehensive Benchmark for Paralinguistic-Aware Speech Generation]].
+
 Conversational context and explicit emotion conditioning help with different parts of the problem. Context guides when an expression fits, and conditioning guides how it sounds. Dialogue evidence strengthens the case for judging emotional fit across turns ([[2026.iwsds-1.9]], [[2601.18281]]). In voice conversion, [[2603.09120|Emotion-Aware Prefix]] improves targeted expression in a two-stage model, with weaker transfer to a more tightly coupled architecture. Judge expressiveness, intelligibility, and identity separately, especially when increasing control strength.
 
 Emotion synthesis is moving from utterance-level categorical labels toward natural-language descriptions, continuous affect axes, localized controls, and compositional attributes. Flow matching and speech language models increasingly separate semantic affect planning from acoustic realization, while retrieval and multimodal context provide alternatives to fixed labels.
@@ -219,4 +221,4 @@ This page selects citations for human readability. The complete claim graph, pap
 
 ---
 
-_This page is generated from `wiki/_claims/emotion-synthesis.yaml` (digest date: 2026-10-31)._
+_This page is generated from `wiki/_claims/emotion-synthesis.yaml` (digest date: 2026-11-30)._

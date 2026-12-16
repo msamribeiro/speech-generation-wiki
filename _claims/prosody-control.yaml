@@ -1,6 +1,6 @@
 concept: prosody-control
-last_updated: '2026-11-13'
-paper_count: 128
+last_updated: '2026-11-30'
+paper_count: 146
 papers:
 - id: '1609.03499'
   published_date: '2016-09-12'
@@ -8990,10 +8990,1081 @@ papers:
   - The study evaluates only two specific TTS systems (Tacotron 2 and FastSpeech 2), both trained on a single small corpus (LJSpeech), so conclusions about "TTS architectures" broadly are extrapolated from a narrow architectural sample; the authors themselves note diffusion- and flow-based models remain untested. Lexical frequency is used as a proxy for training-set membership rather than ground-truth confirmation for most of the analysis (though a seen/unseen validation check is run as a secondary confirmation). The In-the-Wild multi-speaker analysis cannot control for the exact training data or architecture of the systems that produced the deepfake audio, since these are not publicly documented, limiting causal attribution of the observed attenuation. The paper does not run a perceptual listening study to establish whether the identified segmental generalization gap actually affects listener-perceived naturalness or authenticity judgments; this connection remains speculative.
   caveats:
   - For prosody control, this paper provides high-relevance evidence on explicit, transferred, multimodal, or diagnostic control of pitch, timing, energy, rhythm, voice quality, or expressive style.
+- id: '2604.01760'
+  published_date: '2026-04-02'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - autoregressive-LM
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  current_role: active_evidence
+  method_family:
+  - explicit_acoustic_variance_control
+  - language_and_domain_specific_prosody_modeling
+  claims:
+  - claim_id: encoder_decoder_architectures_avoid_the_text_conditioning_dilution_present_in
+    role: supports
+    claim: Encoder-decoder architectures avoid the text-conditioning dilution present in decoder-only codec language models by routing bidirectional text representations through dedicated cross-attention at every decoder layer.
+    source: §1, §2.1
+    evidence: The paper reports that encoder-decoder architectures avoid the text-conditioning dilution present in decoder-only codec language models by routing bidirectional text representations through dedicated cross-attention at every decoder layer.
+    confidence: high
+    relevance: low
+  - claim_id: progress_monitoring_rope_duration_control_originally_validated_for_english_only
+    role: supports
+    claim: Progress-Monitoring RoPE duration control, originally validated for English-only TTS, generalizes to multilingual autoregressive synthesis when integrated into a large pretrained encoder-decoder backbone.
+    source: §3.2, §5.3, Table 3
+    evidence: The paper reports that progress-Monitoring RoPE duration control, originally validated for English-only TTS, generalizes to multilingual autoregressive synthesis when integrated into a large pretrained encoder-decoder backbone.
+    confidence: high
+    relevance: high
+  - claim_id: subword_tokenization_can_substitute_for_language_specific_phoneme_conversion_in
+    role: supports
+    claim: Subword tokenization can substitute for language-specific phoneme conversion in autoregressive encoder-decoder TTS while preserving intelligibility across typologically diverse training languages.
+    source: §2.2, §5.1
+    evidence: The paper reports that subword tokenization can substitute for language-specific phoneme conversion in autoregressive encoder-decoder TTS while preserving intelligibility across typologically diverse training languages.
+    confidence: high
+    relevance: low
+  - claim_id: cross_lingual_speaker_similarity_generalization_is_stronger_for_languages_typologically
+    role: supports
+    claim: Cross-lingual speaker similarity generalization is stronger for languages typologically adjacent to the training distribution than for phonologically distant European languages unseen during training.
+    source: §5.2
+    evidence: The paper reports that cross-lingual speaker similarity generalization is stronger for languages typologically adjacent to the training distribution than for phonologically distant European languages unseen during training.
+    confidence: high
+    relevance: low
+  - claim_id: explicit_duration_control_mechanisms_improve_autoregressive_tts_robustness_substantially_but
+    role: complicates
+    claim: Explicit duration control mechanisms improve autoregressive TTS robustness substantially, but removing them at inference from a checkpoint trained with them causes near-complete synthesis failure rather than graceful degradation.
+    source: §4.2, §5.3, Table 3
+    evidence: The paper reports that explicit duration control mechanisms improve autoregressive TTS robustness substantially, but removing them at inference from a checkpoint trained with them causes near-complete synthesis failure rather than graceful degradation.
+    confidence: high
+    relevance: high
+  limitations:
+  - RTF of 0.8–2.0 on AMD MI300X makes the system unsuitable for real-time applications; the authors note it is positioned for offline batch TTS (audiobooks, document synthesis).
+  - The effect of phoneme vs. subword input on PM-RoPE duration control effectiveness is not ablated.
+  - Duration estimation for out-of-training languages uses a language-agnostic English fallback, introducing estimation error.
+  - Higher WER on unseen European languages (French, German) compared to systems explicitly trained on those languages indicates limited generalization to typologically distant out-of-training languages.
+  caveats:
+  - Duration estimation at inference.
+- id: '2603.19798'
+  published_date: '2026-04-03'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - autoregressive-LM
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  current_role: active_evidence
+  method_family:
+  - linguistic_context_prosody_prediction
+  - structured_language_prosody_control
+  - emotion_expressive_prosody_control
+  - implicit_scale_and_data_prosody_modeling
+  claims:
+  - claim_id: preserving_acoustically_messy_naturalistic_speech_interruptions_overlapping_speech_background_sound
+    role: supports
+    claim: Preserving acoustically "messy" naturalistic speech (interruptions, overlapping speech, background sound) through rich descriptive annotation, rather than discarding it via quality-based filtering, can increase both data utilization and the diversity of expressive training signal available to a speech synthesis model.
+    source: §2.1
+    evidence: The paper's "label, don't filter" strategy retains and annotates data that conventional DNSMOS/WER/single-speaker filtering pipelines would discard (reported to leave only 10-30% of a corpus per cited prior work), reaching over 90% data utilization, and the authors report that models trained only on clean, simple data were more prone to hallucination at inference.
+    confidence: high
+    relevance: medium
+  - claim_id: decomposing_text_to_speech_generation_into_an_explicit_reasoning_stage
+    role: supports
+    claim: Decomposing text-to-speech generation into an explicit reasoning stage over context and prosody dimensions before audio synthesis can make the mapping from context to expressive delivery more inspectable and controllable than an implicit single-pass mapping.
+    source: §3.1
+    evidence: The Instruct/Think chain-of-thought decomposition has the model generate global atmosphere, per-sentence tone/intonation/pace/intent, and phoneme-level realization as explicit output before synthesizing audio, described as yielding better precision and global coherence in complex conditioning scenarios.
+    confidence: high
+    relevance: high
+  - claim_id: conditioning_a_synthesis_model_on_many_simultaneous_descriptive_dimensions_scene
+    role: complicates
+    claim: Conditioning a synthesis model on many simultaneous descriptive dimensions (scene, speaker, prosody, background state) risks brittle over-reliance on all dimensions being present at inference, which explicit training-time dimension masking can mitigate.
+    source: §3.2
+    evidence: Dimension Dropout randomly masks a subset of Think-stream dimensions during training without requiring reconstruction, intended to let the model follow remaining instructions faithfully when some conditioning dimensions are missing at inference.
+    confidence: high
+    relevance: high
+  - claim_id: expressive_long_form_multi_speaker_speech_synthesis_currently_lacks_any
+    role: complicates
+    claim: Expressive, long-form, multi-speaker speech synthesis currently lacks any automated evaluation metric capable of jointly capturing emotional-arc coherence, multi-speaker interaction naturalness, acoustic-scene fidelity, and instruction-following accuracy.
+    source: §5
+    evidence: The paper tests CLAP-based audio-text alignment, audio-captioning-based consistency checks, and signal-level metrics (DNSMOS, PESQ, POLQA) against its target phenomena and finds each insufficient, leaving the system's own capabilities unquantified in the paper.
+    confidence: high
+    relevance: medium
+  - claim_id: a_hierarchical_natural_language_annotation_schema_spanning_session_level_utterance
+    role: refines
+    claim: A hierarchical, natural-language annotation schema spanning session-level, utterance-level, and phoneme-level descriptions can function as a wider-bandwidth control interface between an upstream instruction source and a downstream synthesis engine than a plain-text-plus-speaker-ID interface.
+    source: §4, §4.1
+    evidence: The Global-Sentence-Token schema's three layers are mapped onto a session/transport/physical-layer control-protocol-stack analogy, argued to let scene, speaker, emotion, and acoustic understanding travel alongside the text rather than being compressed to lexical content alone.
+    confidence: high
+    relevance: medium
+  limitations: []
+  caveats:
+  - The system is built as a unified capability set (VoiceDesigner, multi-speaker synthesis, Instruct TTS, and long-form synthesis) rather than a single narrow task, and rests on three components.
+- id: '2604.08363'
+  published_date: '2026-04-09'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - autoregressive-LM
+  - VAE
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  current_role: frontier_probe
+  method_family:
+  - disentangled_prosody_content_timbre
+  - structured_language_prosody_control
+  - emotion_expressive_prosody_control
+  - implicit_scale_and_data_prosody_modeling
+  claims:
+  - claim_id: splitting_stable_speaker_description_from_per_turn_expressive_control_using
+    role: supports
+    claim: Splitting stable speaker description from per-turn expressive control, using a persistent speaker-level caption plus an explicit per-turn attribute plan, improves the context coherence of synthesized dialogue turns.
+    source: §5.1.2, Table 4
+    evidence: Removing the five-attribute CoT sequence (emotion, tone, pitch, energy, speed) lowered human pairwise preference for context coherence from 65.5% to 34.5% over 15 dialogues with 20 annotators, and Gemini preference from 72% to 28%.
+    confidence: high
+    relevance: high
+  - claim_id: in_caption_conditioned_voice_design_per_sample_human_timbre_ratings
+    role: complicates
+    claim: In caption-conditioned voice design, per-sample human timbre ratings confound one-to-many caption sampling with a model's ability to keep a designed voice consistent, so voice design evaluation needs separate measures for diversity and for reuse consistency.
+    source: §5.1.1, Table 2; Appendix C, Table 10
+    evidence: CapTalk had the lowest human timbre-consistency score among the top systems (3.59 vs. 4.15), yet fixing the caption-predicted speaker embedding gave 0.92 cross-utterance WavLM similarity against 0.42 when the embedding was re-predicted per utterance, which is the setting raters saw.
+    confidence: high
+    relevance: medium
+  - claim_id: for_description_driven_voice_design_training_data_style_composition_matters
+    role: refines
+    claim: 'For description-driven voice design, training-data style composition matters as much as hours: large natural conversational corpora give broad coverage, but small amounts of acted speech remain necessary for strongly expressive and role-play descriptions.'
+    source: §5.2.1, Table 5
+    evidence: 300 h of acted data outperformed 1500 h of conversational data on InstructTTSEval-ZH (67.76 vs. 56.4 AVG); 5000 h conversational reached 67.5, and adding the 300 h acted set raised the AVG to 73.73 and the Role-Play score from 55.1 to 61.7.
+    confidence: high
+    relevance: medium
+  - claim_id: llm_judged_instruction_following_benchmarks_for_voice_design_only_partly
+    role: complicates
+    claim: LLM-judged instruction-following benchmarks for voice design only partly agree with human listening tests, especially on natural, less exaggerated conversational speech.
+    source: §4.3, Table 1, Table 2
+    evidence: Qwen3TTS-12Hz-1.7B-VD led on the automatic APS and DSD splits of InstructTTSEval-ZH, while CapTalk ranked first on the human overall-consistency and MOS scores; the authors motivate their human protocol by the benchmark's reliance on automatic judges and its single-utterance, acted-style focus.
+    confidence: high
+    relevance: medium
+  - claim_id: adding_an_explicit_caption_reconstruction_objective_to_a_caption_conditioned
+    role: complicates
+    claim: Adding an explicit caption reconstruction objective to a caption-conditioned codec language model does not necessarily improve instruction following.
+    source: §5.3, Table 8
+    evidence: Adding a caption_loss term lowered the InstructTTSEval-ZH AVG from 67.5 to 66.9 (APS 79.1 to 77.2, RP 55.1 to 54.4), with only DSD improving slightly (68.3 to 69.1), so it was disabled in the final model.
+    confidence: high
+    relevance: low
+  limitations:
+  - Captions and emotion and tone labels all come from Qwen3-Omni, and the authors acknowledge that caption quality limits conditioning accuracy (Appendix A).
+  - Training data are dominated by casual conversational speech, which the authors note limits expressive range (Appendix A).
+  - All training data except 300 h of public speech are internal, the tokenizer is unnamed, and code is not released; the authors plan to release only caption annotations and a data subset.
+  - Dialogue evaluation relies mainly on Gemini judgments; the human CoT check uses 30 samples and the with/without-CoT human test uses 15 dialogues.
+  caveats:
+  - All captions are generated by Qwen3-Omni in the three InstructTTSEval styles (Acoustic-Parameter Specification, Descriptive-Style Directive, Role-Play), and all three variants are used as separate training instances (§4.1).
+- id: '2605.27376'
+  published_date: '2026-04-09'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - autoregressive-LM
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  current_role: frontier_probe
+  method_family:
+  - explicit_acoustic_variance_control
+  - structured_language_prosody_control
+  - voice_quality_and_paralinguistic_feature_control
+  claims:
+  - claim_id: contrastive_natural_language_style_prompts_that_differ_in_a_single
+    role: supports
+    claim: Contrastive natural-language style prompts that differ in a single attribute word occupy separable regions of a prompt-conditioned TTS model's text-encoder space, so linear interpolation and extrapolation along the difference vector yields graded, roughly monotonic control of continuous attributes such as pitch and speaking rate without retraining.
+    source: §3.3, Table 1, Table 2, Figure 3
+    evidence: Shifting only attribute-token embeddings by alpha times half the target-minus-source difference in Parler-TTS-mini changes F0 by up to -36.1/+35.8 Hz and speaking rate by up to -1.4/+1.6 SPS at alpha = 2.0, with listener-rated style change increasing with alpha and MOS of 3.99 to 4.40.
+    confidence: high
+    relevance: high
+  - claim_id: embedding_interpolation_does_not_yield_equally_graded_control_for_every
+    role: complicates
+    claim: Embedding interpolation does not yield equally graded control for every attribute; categorical attributes such as perceived gender can behave as a threshold switch rather than a continuum.
+    source: §3.3, Table 2
+    evidence: For Female to Male, listener-rated style change is 0.09 at alpha = 0.5 and 0.12 at alpha = 1.0 but 1.74 at alpha = 2.0, whereas pitch and speed already show changes of 0.68 to 1.45 at alpha = 1.0.
+    confidence: high
+    relevance: medium
+  - claim_id: in_autoregressive_tts_decoders_conditioned_on_a_style_prompt_through
+    role: supports
+    claim: In autoregressive TTS decoders conditioned on a style prompt through cross-attention, the style is established in the first generated audio tokens and then maintained through self-attention to those tokens, so changing the style condition mid-generation has little effect.
+    source: §4.1, §4.4, Figure 4, Table 4, Appendix C
+    evidence: Cross-attention weights over style tokens fluctuate early and then stay nearly constant (attention variance stabilizes); replacing the style embedding at the transition point without touching the KV-cache yields only -4.3 Hz and -2.40 Hz pitch differences, the latter in the wrong direction.
+    confidence: high
+    relevance: medium
+  - claim_id: mid_utterance_style_transitions_in_an_autoregressive_tts_model_can
+    role: supports
+    claim: Mid-utterance style transitions in an autoregressive TTS model can be induced at inference time by overwriting the early KV-cache with a cache generated under the target style and masking attention to intermediate source-style tokens, with the cache region needing to include early audio tokens rather than only the text prefix.
+    source: §4.3, §4.4, Table 3, Figure 6
+    evidence: With k = 48 extra audio positions swapped and a sliding window, listeners detected the intended transition in 55.6% to 96.2% of samples with smoothness 3.48 to 4.48; with k = 0 (text region only) the High to Low pitch change goes the wrong way (+6.8 to +16.2 Hz), while k of 32 or more gives -5.3 to -12.4 Hz.
+    confidence: high
+    relevance: medium
+  - claim_id: limiting_the_self_attention_window_to_strengthen_an_inference_time
+    role: complicates
+    claim: Limiting the self-attention window to strengthen an inference-time style transition costs speaker consistency across the utterance, giving a trade-off between transition strength and identity preservation.
+    source: §4.3, Table 3, §Limitations
+    evidence: A 256-token window gives +27.4 Hz Low to High pitch change and 88.0% to 96.2% detection but speaker similarity of 0.81 to 0.86 between the first and last 3 s, versus +5.5 Hz, 55.6% to 84.6% detection, and 0.90 to 0.91 similarity with full attention.
+    confidence: high
+    relevance: medium
+  limitations:
+  - Only three attributes (gender, pitch, speed) are studied; emotion and intonation are left for future work.
+  - The "success" rate for pitch and speed in Table 1 is not defined in the text, unlike the gender classifier success rate.
+  - The transition-strength versus speaker-similarity trade-off depends on a window-size hyperparameter, and results across window sizes are not monotonic, so a practical setting is not clearly identified.
+  - Intra-utterance transition requires a second decoder pass; the authors call the overhead marginal but do not measure latency.
+  caveats:
+  - Intra-utterance style transition (§4.2).
+- id: '2604.20842'
+  published_date: '2026-04-22'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - SCA
+  - evaluation
+  architecture: []
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  - infrastructure
+  current_role: frontier_probe
+  method_family:
+  - prosody_analysis_and_evaluation_method
+  - voice_quality_and_paralinguistic_feature_control
+  claims:
+  - claim_id: fine_grained_paralinguistic_control_in_end_to_end_spoken_assistants
+    role: complicates
+    claim: 'Fine-grained paralinguistic control in end-to-end spoken assistants is uneven across feature types and languages: no current system controls expressive, prosodic and acoustic dimensions equally well.'
+    source: §4.1, Table 3, Figure 5
+    evidence: On Chinese Paralanguage Control, Doubao is stronger on expressive and acoustic features but weaker on prosodic ones, while GPT and Gemini lead on pause and stress but trail on expressive dimensions. Model rankings flip between the Chinese and English subsets (Doubao 71.86 vs. 28.05 control score).
+    confidence: high
+    relevance: high
+  - claim_id: changing_paralinguistic_features_within_a_single_utterance_is_harder_for
+    role: supports
+    claim: Changing paralinguistic features within a single utterance is harder for speech-generating language models than holding one style across an utterance.
+    source: §4.1, Table 3, Table 4
+    evidence: Averaged across five evaluated LALMs, the judge's initial scores are lowest for Dynamic Variation (56.51/100), compared with 66.01 for Paralanguage Control and 68.64 for Situational Adaptation. The Qwen3-Omni models often fail to turn variation instructions into acoustic change (5.00 to 7.92 on English Dynamic Variation).
+    confidence: high
+    relevance: medium
+  - claim_id: spoken_dialogue_models_often_fail_to_respond_appropriately_to_paralinguistic
+    role: complicates
+    claim: Spoken dialogue models often fail to respond appropriately to paralinguistic cues in user speech, such as sarcasm or laughter, even when the lexical content is understood.
+    source: §4.3, Figure 6, Table 5
+    evidence: Manual analysis of Gemini Audio on Chinese Situational Adaptation finds 67 failures out of 190 samples. 43.3% of these come from ignoring paralinguistic information, e.g. reading a sarcastic "truly 'perfect'" literally as praise.
+    confidence: high
+    relevance: low
+  - claim_id: pairwise_comparison_against_a_fixed_baseline_judged_by_an_audio
+    role: supports
+    claim: Pairwise comparison against a fixed baseline, judged by an audio-capable LLM, can produce system rankings for paralinguistic speech quality that closely match human pairwise preferences.
+    source: §4.2
+    evidence: Human raters judged 416 response pairs (5% of each task). Spearman correlation between judge-derived and human-derived model rankings is 0.90 on Chinese and 1.00 on English, both statistically significant.
+    confidence: high
+    relevance: low
+  - claim_id: in_speech_generating_language_models_following_explicit_style_instructions_and
+    role: complicates
+    claim: In speech-generating language models, following explicit style instructions and producing context-appropriate empathetic replies are separable abilities, so one cannot stand in for the other.
+    source: §4.1, Table 3
+    evidence: Qwen3-Omni-Realtime scores 4.72 (ZH) and 6.75 (EN) on Paralanguage Control yet places in the top three on Situational Adaptation in both languages (49.29 ZH, 48.57 EN).
+    confidence: high
+    relevance: medium
+  limitations:
+  - Queries are synthesised by a single TTS system (IndexTTS2), and Control and Variation items use one fixed male reference voice. Robustness to natural human speech, other speakers and recording conditions is untested.
+  - All scores come from one proprietary judge, Gemini 3 Pro, and the English baseline is Gemini Audio, from the same model family. Gemini 2.5 Flash also wrote all benchmark instructions. The human validation is a rank correlation over five systems, so it does not rule out item-level or same-family judge bias.
+  - Scores are relative to a per-language baseline, so absolute numbers are not comparable across the Chinese and English subsets, and the baseline's score depends on the candidate pool (Eq. 3).
+  - Only five API-accessed systems are evaluated, with default decoding. No open research checkpoints are included beyond the Qwen3-Omni product variants.
+  caveats:
+  - It also includes holistic "abstract style" prompts (e.g.
+- id: '2604.21164'
+  published_date: '2026-04-27'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - flow-matching
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  current_role: active_evidence
+  method_family:
+  - explicit_acoustic_variance_control
+  - structured_language_prosody_control
+  - stochastic_generative_prosody_model
+  claims:
+  - claim_id: alignment_free_flow_matching_tts_backbones_can_be_given_explicit
+    role: supports
+    claim: Alignment-free flow-matching TTS backbones can be given explicit token-level duration and pause control by injecting numeric timing residuals into the text conditioning, without changing the generative objective.
+    source: §3.2, §4.2, Table 1
+    evidence: Gated MLP residuals for content duration and pause added to F5-TTS text embeddings cut content-duration MAE from 36.88 to 10.56 ms and pause MAE from 18.92 to 8.32 ms versus the same model without a timing track.
+    confidence: high
+    relevance: high
+  - claim_id: the_precision_of_local_timing_control_depends_on_the_reliability
+    role: supports
+    claim: The precision of local timing control depends on the reliability of token-boundary supervision, more for token-internal duration than for pauses.
+    source: §3.3, §4.4, Table 3
+    evidence: Fine-tuning on a Stable-ts/MFA cross-validated subset (230.72 h) lowers content MAE from 15.93 to 10.56 ms and raises content correlation from 0.787 to 0.918, while pause metrics change less.
+    confidence: high
+    relevance: medium
+  - claim_id: when_sparse_timing_controls_such_as_pauses_are_mostly_zero
+    role: refines
+    claim: When sparse timing controls such as pauses are mostly zero, encoding zero as a nonzero vector adds a dense bias that lets the model rely on the easier control at the expense of the harder one. Centring the encoders at zero restores balance.
+    source: §3.4, §4.4, Table 3
+    evidence: Removing zero-value correction raises content MAE from 10.56 to 12.89 ms, while pause F1@50 rises slightly (0.410 to 0.428), consistent with over-reliance on pause cues.
+    confidence: high
+    relevance: high
+  - claim_id: adding_fine_grained_controllability_to_a_zero_shot_tts_model
+    role: complicates
+    claim: Adding fine-grained controllability to a zero-shot TTS model can degrade intelligibility in uncontrolled synthesis, even when the control input is optional at inference time.
+    source: §Appendix B, Table 7
+    evidence: Against a control-free baseline continued-trained on the same data, spontaneous-mode English WER rises from 1.994 to 3.434 and Chinese CER from 1.772 to 2.215. The degradation grows from the CPT to the SFT checkpoint, while speaker similarity barely changes.
+    confidence: high
+    relevance: medium
+  - claim_id: overriding_internal_duration_variables_in_duration_predictor_tts_systems_does
+    role: complicates
+    claim: Overriding internal duration variables in duration-predictor TTS systems does not by itself give a clean user-facing timing control.
+    source: §Appendix B
+    evidence: Zero-training probes that replace Grad-TTS duration expansion and YourTTS duration and blank-token timing with MFA-derived targets shift rhythm partially but sharply degrade timbre and intelligibility in informal listening; no quantitative results are reported.
+    confidence: high
+    relevance: medium
+  limitations:
+  - Timing accuracy is measured on 100 utterances sampled from the same B@150 subset used for SFT, and the paper does not state that they were held out. The only comparisons are with the model's own spontaneous mode and ablations, not with other duration-controllable systems. No subjective naturalness evaluation is reported, so it is unknown how natural the edited speech sounds.
+  - Evaluation depends on MFA re-alignment of generated speech. The authors find, by listening, that MFA underestimates pause and stretch edits and fails to align some samples (92 of 100 controlled and 90 of 100 spontaneous cases scored). They therefore treat the editing results as lower bounds, but this cannot be verified from the reported numbers.
+  - The best control requires timing tracks for both the prompt and the target text. Target-only control is much weaker (Table 8), which matters for real editing workflows where prompt timing may not be available.
+  - The scenario benchmark has only three Chinese demos. The Chinese stress-test subsets are small (14 to 18 rows after strict filtering) and show weaker edit realization than English.
+  caveats:
+  - Pause F1@50 is slightly higher without zero correction (0.428 vs.
+- id: 2026.lrec-1.437
+  published_date: '2026-05-01'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: LREC 2026
+  task:
+  - TTS
+  architecture:
+  - transformer-enc-dec
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  current_role: active_evidence
+  method_family:
+  - linguistic_context_prosody_prediction
+  - prosody_analysis_and_evaluation_method
+  claims:
+  - claim_id: pretrained_text_encoder_representations_queried_with_a_phonetic_syllable_sequence
+    role: supports
+    claim: Pretrained text-encoder representations, queried with a phonetic syllable sequence, improve text-only prediction of interpretable continuous prosodic labels over predictors trained jointly inside an acoustic TTS model.
+    source: §5.1, Table 2
+    evidence: BIPP (frozen CamemBERT keys and values, syllable query) reaches prominence MSE 0.491 and MDA 0.802 versus 0.704 and 0.348 for FastSpeech2's jointly trained predictors, and boundary MSE 0.601 and MDA 0.680 versus 1.079 and 0.293, on a held-out French audiobook test split.
+    confidence: high
+    relevance: high
+  - claim_id: prosodic_phrasing_boundaries_are_more_predictable_from_text_than_prominence
+    role: refines
+    claim: Prosodic phrasing boundaries are more predictable from text than prominence, consistent with boundaries tracking syntactic structure while prominence depends more on semantic, pragmatic and speaker-intention factors.
+    source: §5.2.1, §5.3, Table 4a, Table 4b
+    evidence: BIPP's advantage on salient events is large for boundaries (high-threshold precision 60.5% vs. 18.0%, recall 41.9% vs. 11.0%) but disappears for high prominence peaks, where FastSpeech2 is slightly ahead on precision (23.3% vs. 20.0%) and recall (16.8% vs. 14.6%) while BIPP keeps a lower recall MSE (0.163 vs. 0.210).
+    confidence: high
+    relevance: high
+  - claim_id: text_only_prosody_predictors_trained_with_regression_losses_tend_to
+    role: complicates
+    claim: Text-only prosody predictors trained with regression losses tend to be conservative and under-predict rare high-salience prosodic events, so overall error metrics can hide poor modelling of the emphatic peaks that matter most for expressiveness.
+    source: §5.1, §5.2.1, §5.3, Table 4a, Figure 5
+    evidence: Peaks above the 90th percentile are rare and accuracy exceeds 90% for all models, yet high-threshold prominence precision and recall stay at or below 23.3% and 16.8% for every system. The authors describe BIPP as predicting peaks less often than FastSpeech2 and as failing to reach the highest reference values.
+    confidence: high
+    relevance: high
+  - claim_id: for_attention_based_prosody_predictors_over_language_model_embeddings_the
+    role: complicates
+    claim: 'For attention-based prosody predictors over language-model embeddings, the query sequence matters: conditioning on the input''s phonetic or syllabic structure works much better than auto-regressively conditioning on previously predicted prosodic values.'
+    source: §3.1, §5.1, Table 2
+    evidence: Auto-regressive BIPP, which replaces the syllable query with the history of its own predictions, has the worst prominence MSE (0.985) and falls behind syllable-query BIPP on every global metric for both event types.
+    confidence: high
+    relevance: high
+  limitations:
+  - Single language and style. Experiments use only French read audiobook speech from 9 speakers. The authors frame BIPP as suited to "homogeneous speaking styles" and acknowledge that it misses very salient events. Generalisation to expressive or conversational speech, or to other languages, is untested.
+  - Reference labels are themselves model output. The targets come from an unsupervised wavelet decomposition of F0, energy and duration. Error is measured against these derived labels, not against human prosodic annotation, and their perceptual validity for French is not assessed here.
+  - Open question. Would the more conservative but better-placed BIPP predictions lead to more varied prosody in synthesised speech, as the conclusion speculates about reducing TTS monotony, and would they work as a manual control interface?
+  - Confounded comparison. BIPP's gain over the FastSpeech2 predictors cannot be split between its access to a frozen pretrained language model and its being a standalone predictor rather than one trained jointly. No ablation isolates CamemBERT's contribution beyond the auto-regressive variant, which changes the query rather than removing the language model.
+  caveats:
+  - Prosodic targets.
+- id: '2601.13835'
+  published_date: '2026-05-03'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: ICASSP
+  task:
+  - SCA
+  architecture:
+  - hybrid
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  current_role: active_evidence
+  method_family:
+  - prosody_analysis_and_evaluation_method
+  - disentangled_prosody_content_timbre
+  claims:
+  - claim_id: self_supervised_speech_representations_encode_prosodic_and_lexical_cues_supporting
+    role: supports
+    claim: Self-supervised speech representations encode prosodic and lexical cues supporting a downstream prediction task largely independently, such that either cue alone can sustain prediction accuracy close to using both.
+    source: §4.3, Table 3, Figure 4
+    evidence: A VAP model trained and tested exclusively on prosody-matched unintelligible noise retains 87-91% of clean-speech balanced accuracy, and a model trained on prosody-flattened but lexically intact speech retains 89-96% (§4.3, Table 3, Figure 4).
+    confidence: high
+    relevance: high
+  - claim_id: a_model_trained_only_on_clean_speech_can_flexibly_fall
+    role: supports
+    claim: A model trained only on clean speech can flexibly fall back on whichever cue (prosodic or lexical) remains available at test time, without any additional training on the degraded condition.
+    source: §4.2, Figure 2A, Figure 3
+    evidence: The clean-speech-trained VAP model still achieves 66% balanced accuracy on prosody-matched noise with WER above 100% at -10 dB SNR, versus 85% on clean speech and only 52% on generic background noise at comparably high WER (§4.2, Figure 2A, Figure 3).
+    confidence: high
+    relevance: high
+  - claim_id: interpretability_probes_for_self_supervised_speech_models_that_manipulate_only
+    role: complicates
+    claim: Interpretability probes for self-supervised speech models that manipulate only a single acoustic dimension (e.g., flattening pitch or intensity alone) can conflate prosodic and lexical contributions and understate cue independence.
+    source: §4.1, Table 2
+    evidence: Individually flattening pitch or intensity only partially degrades accuracy (68-71% S-Pred) because the untouched cue remains available, whereas the vocoder-based method that fully removes lexical content while preserving prosody produces a larger, cleaner drop (58-60%) (§4.1, Table 2).
+    confidence: high
+    relevance: high
+  - claim_id: prosodic_structure_alone_stripped_of_all_lexical_or_intelligible_content
+    role: supports
+    claim: Prosodic structure alone, stripped of all lexical or intelligible content, can support a spoken-dialogue timing task at performance approaching that of full speech, suggesting privacy-preserving deployments are feasible.
+    source: §4.3, §5
+    evidence: A VAP model trained specifically on prosody-matched unintelligible noise reaches 91% of the balanced accuracy of the clean-speech model, despite the stimulus containing no recoverable lexical content (WER at or above 100%) (§4.3, §5).
+    confidence: high
+    relevance: high
+  - claim_id: findings_about_cue_independence_derived_from_one_self_supervised_encoder
+    role: complicates
+    claim: Findings about cue independence derived from one self-supervised encoder may not transfer cleanly to encoders with different temporal properties, since some encoders exhibit information leakage that inflates apparent robustness.
+    source: §4.4, Table 4
+    evidence: The wav2vec2.0-based VAP variant shows near-ceiling accuracy (93% vs. 92%) regardless of which cue is removed, which the authors attribute to wav2vec2.0 embeddings containing future-frame information rather than genuine causal robustness, unlike the causal CPC-based model (§4.4, Table 4).
+    confidence: high
+    relevance: low
+  limitations: []
+  caveats:
+  - The paper introduces a vocoder-based stimulus manipulation method built on the WORLD vocoder to control prosodic and lexical information in speech more cleanly than prior corruption-based probing.
+- id: '2601.14472'
+  published_date: '2026-05-03'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: ICASSP
+  task:
+  - TTS
+  architecture:
+  - GAN
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - architecture_variant
+  current_role: active_evidence
+  method_family:
+  - explicit_acoustic_variance_control
+  - signal_level_pitch_modification
+  claims:
+  - claim_id: conditioning_a_vocoder_s_spectral_encoder_on_an_explicit_f0
+    role: supports
+    claim: Conditioning a vocoder's spectral encoder on an explicit F0-driven attention mechanism, rather than treating pitch as an auxiliary input feature, can measurably improve pitch-tracking accuracy relative to mel-spectrogram-conditioned and representation-conditioned vocoders.
+    source: §4, Table I
+    evidence: The harmonic attention module reduces F0-RMSE by 22% relative to HiFi-GAN (16.8 vs. 21.6) and by 18% relative to AutoVocoder (16.8 vs. 19.7), with a corresponding drop in voiced/unvoiced error rate.
+    confidence: high
+    relevance: high
+  - claim_id: predicting_the_complex_stft_spectrum_directly_and_reconstructing_via_inverse
+    role: supports
+    claim: Predicting the complex STFT spectrum directly and reconstructing via inverse STFT, instead of predicting magnitude-only mel features and estimating phase separately, can reduce spectral distortion and improve perceived naturalness.
+    source: §4, Table I
+    evidence: The proposed complex-spectrum decoder attains lower MCD (0.72) and higher MOS (4.45) than mel-conditioned HiFi-GAN (MCD 0.84, MOS 4.2) and than Vocos (MCD 0.81, MOS 4.1), which also predicts spectral components directly but without explicit phase supervision.
+    confidence: high
+    relevance: low
+  - claim_id: letting_a_conditioning_signal_such_as_f0_actively_reweight_a
+    role: refines
+    claim: Letting a conditioning signal (such as F0) actively reweight a spectral representation via attention is a more effective use of that signal than appending it as a concatenated auxiliary feature.
+    source: §2.1
+    evidence: The paper contrasts its query-key-value harmonic attention formulation, where F0 embeddings shape attention weights over encoded spectral features, with BigVGAN's approach of appending F0 as an auxiliary conditioning feature.
+    confidence: high
+    relevance: high
+  - claim_id: reported_mos_gains_between_competing_neural_vocoder_designs_can_be
+    role: complicates
+    claim: Reported MOS gains between competing neural vocoder designs can be numerically small relative to the scale of the listening study used to measure them.
+    source: §3.2, §4
+    evidence: The MOS study used only 20 listeners rating randomized samples, and the proposed system's 4.45 MOS exceeds the next-best baseline (AutoVocoder, 4.3) by only 0.15 points, with no statistical significance test reported for this gap.
+    confidence: high
+    relevance: low
+  limitations: []
+  caveats:
+  - The vocoder takes STFT-derived spectral frames augmented with a fundamental-frequency (F0) contour extracted from the reference waveform using the Harvest algorithm.
+- id: '2602.17157'
+  published_date: '2026-05-03'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: ICASSP
+  task:
+  - TTS
+  architecture:
+  - hybrid
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - infrastructure
+  current_role: active_evidence
+  method_family:
+  - structured_language_prosody_control
+  - language_and_domain_specific_prosody_modeling
+  claims:
+  - claim_id: guaranteeing_a_minimum_amount_of_future_look_ahead_for_every
+    role: supports
+    claim: Guaranteeing a minimum amount of future look-ahead for every token in a chunk-aware streaming attention scheme, rather than allowing chunk-final tokens to have zero look-ahead, improves the consistency of chunk-boundary predictions in streaming sequence-labeling tasks.
+    source: §3.2, Table 1
+    evidence: Adding minimum look-ahead (M=1 or M=2) consistently improves CER and SER over the M=0 configuration at both tested chunk sizes (2 and 5), with CC-G2PnP-5-1 reaching 1.79% CER versus 2.01% for CC-G2PnP-5-0.
+    confidence: high
+    relevance: low
+  - claim_id: a_ctc_decoder_that_learns_grapheme_to_phoneme_and_prosody
+    role: supports
+    claim: A CTC decoder that learns grapheme-to-phoneme(-and-prosody) alignment during training can remove the dependence on explicit word-boundary information that limits prior streaming text-to-phoneme methods to segmented languages.
+    source: §1, §2.1
+    evidence: Unlike LLM2PnP, which applies a word-level restriction to the Transformer attention mask and cannot be directly applied to Japanese or Chinese, CC-G2PnP's CTC decoder learns the grapheme-phoneme alignment dynamically and is evaluated on Japanese, an unsegmented language with no explicit word boundaries.
+    confidence: high
+    relevance: high
+  - claim_id: streaming_grapheme_to_phoneme_and_prosody_conversion_feeding_a_downstream
+    role: supports
+    claim: Streaming grapheme-to-phoneme-and-prosody conversion feeding a downstream TTS system can approach the perceived naturalness of non-streaming conversion, despite processing input incrementally.
+    source: §3.4, Table 2
+    evidence: In a 15-rater MOS listening test on TTS speech synthesized from predicted PnP sequences, the best streaming configuration (CC-G2PnP-5-1) scores 4.02 MOS, matching the non-streaming CC-G2PnP-NS (4.02) and close to non-streaming Dict-DNN-NS (4.07) and ground-truth labels (4.16).
+    confidence: high
+    relevance: high
+  - claim_id: streaming_grapheme_to_phoneme_and_prosody_accuracy_gains_from_architectural
+    role: complicates
+    claim: Streaming grapheme-to-phoneme-and-prosody accuracy gains from architectural improvements depend on having a large amount of training data, since the model cannot fall back on an external pronunciation dictionary.
+    source: §3.5, Table 3; §4
+    evidence: A data-scaling ablation on CC-G2PnP-5-1 shows CER degrades from 1.79% at 100% of the 14.96M-transcription training set to 2.34% at 10% and 4.55% at 1%, and the authors state the CTC-only approach requires large training data specifically because it does not rely on external dictionaries.
+    confidence: high
+    relevance: high
+  limitations: []
+  caveats:
+  - The model does not use an audio codec; its inputs and outputs are text-domain (grapheme, phoneme, and prosodic-label tokens).
+- id: '2601.03170'
+  published_date: '2026-05-17'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - autoregressive-LM
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  - infrastructure
+  current_role: frontier_probe
+  method_family:
+  - explicit_acoustic_variance_control
+  - structured_language_prosody_control
+  claims:
+  - claim_id: segment_level_conditioning_can_be_applied_within_a_single_autoregressive
+    role: supports
+    claim: Segment-level conditioning can be applied within a single autoregressive TTS decoding pass, without any model retraining, by restricting attention between tokens and their corresponding segment condition embeddings while preserving standard causal attention over semantic content.
+    source: §3.2, §5.2, Table 3
+    evidence: The 2D causal attention mask that isolates each segment's condition embedding while preserving global causal semantic context achieves smoother transitions (higher DNSMOS-Pro and speaker similarity) than ablated variants restricting text access or removing alignment tracking, without any parameter updates to the underlying pretrained TTS model.
+    confidence: high
+    relevance: medium
+  - claim_id: tracking_token_level_text_to_semantic_alignment_online_via_a
+    role: supports
+    claim: Tracking token-level text-to-semantic alignment online via a Bayesian-style monotonic belief-propagation filter over multi-head attention observations is more reliable for driving segment-boundary transitions in autoregressive TTS than using raw attention maps directly.
+    source: §5.2, Figure 5
+    evidence: Adding a monotonic-stream constraint reduces segment-boundary mean absolute error from an unstable raw-attention baseline to 0.216, and further incorporating top-k (k=3) reliable-head selection as the attention observation reduces it to 0.157.
+    confidence: high
+    relevance: medium
+  - claim_id: local_per_step_duration_correction_combined_with_a_separate_global
+    role: supports
+    claim: Local, per-step duration correction combined with a separate global end-of-sequence bias term achieves more accurate segment-level duration control in autoregressive TTS than either mechanism alone.
+    source: §5.2, Table 4
+    evidence: Ablating local duration embedding steering causes the largest duration-accuracy degradation across scaling factors (semantic token number error rising from 3.211% to 11.594% at 1.25x scaling), while ablating global EOS steering causes a smaller but consistent degradation, and the combined method achieves the lowest error at every tested scaling factor.
+    confidence: high
+    relevance: high
+  - claim_id: training_free_inference_time_control_methods_for_autoregressive_tts_incur
+    role: complicates
+    claim: Training-free, inference-time control methods for autoregressive TTS incur measurable computational overhead that scales with the number of composed control mechanisms.
+    source: §5.2, Figure 6
+    evidence: Adding segment-aware emotion conditioning increases real-time factor by 22.7%/24.5% (English/Chinese) over baseline, and further adding duration steering raises the total increase to 40.2%/42.2%, though real-time factor remains below 1.0 throughout.
+    confidence: high
+    relevance: medium
+  limitations:
+  - The authors state the framework does not explicitly model gradual emotion transitions between adjacent segments; emotional variation is controlled segment-wise rather than as a continuous trajectory, which may limit representation of intermediate emotional states.
+  - Duration control precision is bounded by the duration representation already learned by the pretrained baseline TTS model, since no parameter updates are made; the authors note this may not support strictly linear or fine-grained timing control under highly expressive or out-of-domain conditions.
+  - The MED-TTS dataset used to fine-tune the prompt-construction LLM is itself synthetically generated by GPT-4o and DeepSeek-Chat, so any systematic biases or stylistic artifacts of those models could propagate into the segmentation and emotion-description supervision, despite the manual verification step.
+  - The method's generality beyond IndexTTS2 is argued conceptually (restructuring conditioning during standard autoregressive decoding, no architectural modification needed) but not empirically demonstrated on a second autoregressive TTS backbone in this paper.
+  caveats:
+  - WER/CER and automatic emotion-recognition scores are not always best but remain comparable to the IndexTTS2 baseline, which the authors frame as expected given the method adds no new training signal.
+- id: '2601.18094'
+  published_date: '2026-05-21'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - VC
+  - singing
+  architecture:
+  - autoregressive-LM
+  - flow-matching
+  - hybrid
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  - infrastructure
+  current_role: active_evidence
+  method_family:
+  - disentangled_prosody_content_timbre
+  - speech_singing_shared_prosody
+  - voice_quality_and_paralinguistic_feature_control
+  claims:
+  - claim_id: a_single_voice_conversion_model_can_jointly_handle_linguistic_preserving
+    role: supports
+    claim: A single voice-conversion model can jointly handle linguistic-preserving, expressive, and singing conversion scenarios without dedicated per-scenario architectures, matching or exceeding specialized scenario-specific models.
+    source: §4.2, Tables 1, 2, 4
+    evidence: OneVoice's LVC/EVC/SVC modes match or exceed dedicated baselines (SeedVC, Metis-VC for LVC; Vevo, REF-VC for EVC; SeedVC-Sing, YINGSVC for SVC) on the majority of objective and subjective metrics reported.
+    confidence: high
+    relevance: medium
+  - claim_id: explicitly_separating_shared_conversion_knowledge_from_scenario_specific_expressivity_via
+    role: supports
+    claim: Explicitly separating shared conversion knowledge from scenario-specific expressivity via dedicated shared-versus-domain expert specialization in a Mixture-of-Experts layer, combined with global scenario-prior and local dynamic-context routing signals, improves conversion quality over a single undifferentiated expert pool or a single routing signal alone.
+    source: §4.3, Table 3
+    evidence: Ablating either the global routing prior or the local dynamic router independently degrades EVC/SVC prosody-consistency metrics (F0 correlation, PSIM) relative to the full dual-path routing design.
+    confidence: high
+    relevance: high
+  - claim_id: injecting_scenario_specific_prosodic_conditioning_directly_and_unregulated_into_every
+    role: complicates
+    claim: Injecting scenario-specific prosodic conditioning directly and unregulated into every layer of a language-model backbone degrades conversion quality rather than improving it, compared to an adaptively gated fusion mechanism.
+    source: §4.3, Table 3
+    evidence: Removing the gating units (unregulated per-layer prosody injection) increases CER and reduces SSIM/F0-correlation/PSIM across EVC and SVC relative to the gated-fusion design; restricting fusion to a single layer instead of every layer similarly degrades results.
+    confidence: high
+    relevance: high
+  - claim_id: a_two_stage_training_paradigm_that_first_establishes_a_shared
+    role: supports
+    claim: A two-stage training paradigm that first establishes a shared foundation on abundant speech data, then fine-tunes lightweight domain-specific (LoRA) experts on scarce scenario data with balanced per-batch sampling, can close most of the performance gap against models trained on proportionally matched, task-specific data.
+    source: §4.1 Corpus; §4.2, Table 4
+    evidence: OneVoice is pretrained on ~100,000 hours of speech but only ~400 hours of singing data (roughly 250x imbalance), yet reaches SVC quality (A-CE 6.15) exceeding specialized singing-voice-conversion baselines (YINGSVC 5.96, SeedVC-Sing 5.79) trained specifically for that task.
+    confidence: high
+    relevance: low
+  - claim_id: asr_derived_linguistic_features_conventionally_assumed_to_discard_non_linguistic
+    role: complicates
+    claim: ASR-derived linguistic features, conventionally assumed to discard non-linguistic acoustic information because they are trained under text-based supervision, can retain enough residual signal at sufficient training scale to reproduce non-verbal vocalizations during content-preserving conversion.
+    source: §4.2, EVC Evaluation discussion
+    evidence: OneVoice's LVC mode, conditioned only on ASR-based semantic features without additional prosody conditioning, is observed to successfully convert non-verbal sounds such as laughter and coughs, which the authors note challenges the standard assumption that ASR-driven, text-loss-trained features discard such non-linguistic information.
+    confidence: high
+    relevance: low
+  limitations: []
+  caveats:
+  - singing, provided manually or predicted automatically) with a local routing signal computed from the current hidden state fused with scenario-specific prosody.
+- id: '2603.14267'
+  published_date: '2026-06-03'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: CVPR
+  task:
+  - TTS
+  architecture:
+  - flow-matching
+  - hybrid
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  current_role: frontier_probe
+  method_family:
+  - stochastic_generative_prosody_model
+  - multimodal_visual_prosody_conditioning
+  claims:
+  - claim_id: a_discrete_flow_matching_generative_backbone_can_model_joint_prosody
+    role: supports
+    claim: A discrete flow matching generative backbone can model joint prosody-acoustic token distributions with fewer denoising steps than continuous flow or diffusion counterparts of similar generative capacity, at comparable inference-time cost.
+    source: §4.4, Table 4
+    evidence: At only 8-10 NFEs, the proposed 250M-parameter discrete flow matching model matches the real-time factor (RTF ≈ 0.05-0.06) of a smaller 116M-parameter continuous flow-based baseline (EmoDubber), while most quality metrics besides UTMOS remain stable from 8 to 128 NFEs.
+    confidence: high
+    relevance: high
+  - claim_id: explicit_cross_modal_alignment_supervision_between_visual_textual_and_speech
+    role: supports
+    claim: Explicit cross-modal alignment supervision between visual, textual, and speech streams improves audio-visual synchronization more than relying on text-only duration prediction in video-conditioned speech generation.
+    source: §4.4, Table 3
+    evidence: Removing both alignment losses (video-text and speech-text) from the Synchronizer drops the AVSync score from 0.721 to 0.652 and raises WER from 9.65 to 17.15 on the Chem test set; adding the speech-text loss back is the primary driver of the AVSync improvement.
+    confidence: high
+    relevance: medium
+  - claim_id: transferring_representations_from_a_large_scale_zero_shot_tts_pre
+    role: supports
+    claim: Transferring representations from a large-scale zero-shot TTS pre-training stage into a downstream, domain-specific adaptation stage improves output naturalness and pronunciation accuracy relative to training the adaptation stage without such a pre-trained initialization.
+    source: §4.4, Table 3
+    evidence: Removing zero-shot TTS pre-training lowers UTMOS from 4.02 to 3.53 and raises WER from 9.65 to 12.04 on the Chem ablation set.
+    confidence: high
+    relevance: low
+  - claim_id: speaker_similarity_scores_computed_with_a_cosine_similarity_speaker_encoder
+    role: complicates
+    claim: Speaker-similarity scores computed with a cosine-similarity speaker encoder can be biased in favor of systems evaluated with the same embedding extractor used elsewhere in their pipeline, so automatic speaker-similarity metrics alone can misstate true perceptual speaker fidelity.
+    source: §4.2, Table 1
+    evidence: DiFlowDubber shows no clear SECS advantage over baselines on either benchmark, which the authors attribute to shared speaker-embedding-extractor bias favoring those baselines, while a 20-listener MOS-Similarity study rates DiFlowDubber highest among the four most recent baselines in the same setting.
+    confidence: high
+    relevance: low
+  - claim_id: building_a_video_dubbing_pipeline_on_top_of_a_fixed
+    role: complicates
+    claim: Building a video dubbing pipeline on top of a fixed, off-the-shelf factorized speech codec inherits that codec's representational limitations, particularly around speaker-timbre fidelity, regardless of downstream architectural improvements.
+    source: §Limitations
+    evidence: The paper's own Limitations section states the framework depends on the third-party FACodec and inherits its constraints, and that the current design "does not fully meet expectations in voice cloning," identifying speaker-timbre mimicry in real-world dubbing as an open problem.
+    confidence: high
+    relevance: medium
+  limitations: []
+  caveats:
+  - Meanwhile, FaPro extracts a global prosody prior from facial expression cues.
+- id: '2606.05889'
+  published_date: '2026-06-04'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - autoregressive-LM
+  - flow-matching
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  current_role: active_evidence
+  method_family:
+  - reward_optimized_prosody_control
+  - explicit_acoustic_variance_control
+  claims:
+  - claim_id: group_relative_policy_optimization_with_automatic_non_differentiable_acoustic_rewards
+    role: supports
+    claim: Group-relative policy optimization with automatic, non-differentiable acoustic rewards can teach a frozen zero-shot TTS model targeted prosodic shifts without any style-labelled training data.
+    source: §3.3, §4.2, Table 1
+    evidence: LoRA adapters trained with token-length or mean-F0 rewards plus a WER anchor shift speaking rate from 3.65 to 5.59 or 2.30 SPS and mean F0 by up to +35.7 Hz (male) on unseen Seed-TTS-eval speakers, matching or approaching DSP-level target shifts.
+    confidence: high
+    relevance: high
+  - claim_id: model_side_prosody_manipulation_preserves_speaker_identity_and_naturalness_far
+    role: supports
+    claim: Model-side prosody manipulation preserves speaker identity and naturalness far better than signal-processing transforms of the synthesized waveform at comparable target shifts.
+    source: §4.2, Table 1
+    evidence: At similar SPS/F0 targets, LoRA SpkSim is 0.609 to 0.650 vs. 0.158 to 0.500 for DSP, UTMOSv2 is 3.05 to 3.37 vs. 1.45 to 1.57, and human S-MOS/N-MOS are 4.12 to 4.72 / 4.24 to 4.84 vs. 1.40 to 3.08 / 2.00 to 2.76.
+    confidence: high
+    relevance: high
+  - claim_id: low_rank_weight_updates_learned_for_separate_prosodic_directions_combine
+    role: refines
+    claim: Low-rank weight updates learned for separate prosodic directions combine approximately additively in weight space, but only when scaled down; summing them at full strength overshoots or degrades phonation.
+    source: §Appendix C, Tables 3 and 4
+    evidence: At w = 0.5 each, speed and pitch adapters retain 80% to 121% of their single-axis effects; at w = 1.0 each, fast ⊕ high reaches 318.9 Hz male mean F0 (about 5.6× the single-axis shift) and pairings with low drop voicing ratio to 0.32 to 0.37 from 0.65.
+    confidence: high
+    relevance: high
+  - claim_id: reward_driven_style_steering_of_zero_shot_tts_carries_an
+    role: complicates
+    claim: Reward-driven style steering of zero-shot TTS carries an intelligibility cost even when an ASR-based reward anchor is included.
+    source: §4.2, §4.3, Tables 1 and 2
+    evidence: All four single-direction adapters raise WER above the 2.81 baseline (3.01 to 3.49), DSP gives lower WER than the matching adapter for slow-down and pitch-up, and interpolation endpoints reach 4.50% WER (slow) while the α = 0.5 blend reaches 2.16%.
+    confidence: high
+    relevance: medium
+  limitations:
+  - The only comparisons are DSP post-processing and the unmodified backbone, and the unmodified backbone was not included in the human listening test. The claim that adapters preserve naturalness and speaker similarity relative to the original model therefore rests on automatic metrics (UTMOSv2, WavLM SpkSim), and no conditioned or prompt-based controllable TTS baseline is tested.
+  - Only two acoustic axes are studied, speaking rate and pitch, and both have simple automatic proxies. The authors note that emotion, effort, accent or conversational style would need reliable automatic rewards or human preference feedback (§Limitations).
+  - Rewards and most evaluations rely on proxies (token length, pyworld mean F0, Whisper WER, automatic similarity and naturalness), which may not capture perceptual style quality (§Limitations). Speech-token length as a rate reward also does not separate faster articulation from shorter pauses or dropped content.
+  - 'The human test is small: 25 utterances per system, five ratings each.'
+  caveats:
+  - 3.18 and pitch-up 2.59 vs.
+- id: '2606.10029'
+  published_date: '2026-06-08'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - autoregressive-LM
+  - flow-matching
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - acceleration_evidence
+  - control_evidence
+  - infrastructure
+  current_role: frontier_probe
+  method_family:
+  - voice_quality_and_paralinguistic_feature_control
+  - implicit_scale_and_data_prosody_modeling
+  claims:
+  - claim_id: intermediate_to_late_layers_of_an_lm_based_tts_backbone
+    role: supports
+    claim: Intermediate-to-late layers of an LM-based TTS backbone contain sparse features tied predominantly to generated speech-token positions, while the final layer reverts toward text-aligned features.
+    source: §4.1, Figure 1b, Appendix D
+    evidence: Audio-modal features make up 76.1% at layer 16 and 74.3% at layer 20 of CosyVoice3's Qwen2.5-0.5B backbone, mixed features fall from 40.9% (layer 14) to 4.1% (layer 20), and layer 23 is 83.1% text-modal.
+    confidence: high
+    relevance: medium
+  - claim_id: sparse_features_in_an_lm_based_tts_backbone_can_act
+    role: supports
+    claim: Sparse features in an LM-based TTS backbone can act as causal control directions for paralinguistic and prosodic properties without retraining the TTS model.
+    source: §4.4, Figure 4
+    evidence: Shifting layer-20 SAE features raises laughter probability from 0.015 to 0.791 (α=+60), moves wav2vec2 P(male) from 0.629 to 0.944 or 0.063 (α=-50 / +50), and changes voiced duration from 3.96 s to 10.57 s or 2.75 s (α=-50 / +50).
+    confidence: high
+    relevance: high
+  - claim_id: single_feature_steering_in_a_tts_lm_is_not_attribute
+    role: complicates
+    claim: 'Single-feature steering in a TTS LM is not attribute-isolated: steering one feature can shift other properties of the output.'
+    source: §4.4, Figures 3-4
+    evidence: The laughter feature also lengthens voiced duration to roughly 10.7 s at α=+60 and the gender feature to roughly 5.6 s at α=+50; male-prompted gender shift appears only at the largest positive α. No content-preservation metric is reported for any steered condition.
+    confidence: high
+    relevance: medium
+  - claim_id: automatically_generated_labels_for_speech_side_features_in_tts_models
+    role: complicates
+    claim: Automatically generated labels for speech-side features in TTS models are less reliable than labels for text-side features.
+    source: §4.2, Figure 2, Appendix E, §Limitations
+    evidence: At layer 20 the held-out detection AUROC is 0.921 for text-modal, 0.653 for audio-modal and 0.558 for mixed features, with the same ordering across completed layers; labeller and scorer share one Gemini model, which the authors flag as circular.
+    confidence: high
+    relevance: medium
+  - claim_id: speech_style_concepts_that_are_linearly_decodable_from_a_tts
+    role: refines
+    claim: Speech-style concepts that are linearly decodable from a TTS backbone's residual stream are only partly concentrated in single sparse features, and the degree of concentration varies by layer.
+    source: Appendix G, Tables 4-5
+    evidence: Raw-residual probes exceed 0.99 ROC-AUC by layer 8 for laughter, emotion and accent, but top-1 SAE coordinate probes peak at 0.929 / 0.928 / 0.925 and drop to 0.695 for laughter at layer 20.
+    confidence: high
+    relevance: medium
+  limitations:
+  - Single model. Results cover only CosyVoice3 with a 0.5B LM backbone; transfer to larger or differently structured TTS LMs is untested (§Limitations).
+  - Some VCTK accent buckets (Welsh, New Zealand) are single-speaker, so those probes partly conflate accent with speaker identity (Appendix G).
+  - Circular auto-interp evaluation. The same Gemini model writes and scores labels; the authors call for human evaluation and a scorer-model ablation (§Limitations).
+  - Partial auto-interp sweep. Detection scores exist only for a subset of layers, while modality and reconstruction statistics cover the full sweep (§Limitations).
+  caveats:
+  - 'Single-coordinate (top-1) probes are weaker and layer-dependent: laughter peaks at 0.929 (L16) and falls to 0.695 at L20, emotion mean peaks at 0.928 (L16), accent mean at 0.925 (L8).'
+- id: '2604.19055'
+  published_date: '2026-06-15'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: ICMR
+  task:
+  - TTS
+  architecture:
+  - autoregressive-LM
+  - flow-matching
+  - hybrid
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  current_role: active_evidence
+  method_family:
+  - linguistic_context_prosody_prediction
+  - emotion_expressive_prosody_control
+  - structured_language_prosody_control
+  - disentangled_prosody_content_timbre
+  - latent_reference_prosody_transfer
+  claims:
+  - claim_id: distilling_an_llm_s_reasoning_about_character_persona_and_context
+    role: supports
+    claim: Distilling an LLM's reasoning about character persona and context into explicit prosody targets can improve emotional expressiveness of a frozen TTS backbone without running the LLM at synthesis time.
+    source: §5, Table 7; §4.5
+    evidence: Replacing the 14B LLM teacher with a plain VAD regressor drops EEA from 0.84 to 0.70 and CCS from 0.86 to 0.80; a 7B teacher sits in between (EEA 0.78); the 11.8M adapter runs at RTF 0.18 on an RTX 4090.
+    confidence: high
+    relevance: high
+  - claim_id: prompting_the_teacher_llm_to_reason_step_by_step_before
+    role: supports
+    claim: Prompting the teacher LLM to reason step by step before emitting emotion targets yields better emotion targets than direct emotion prediction.
+    source: §5, Table 7
+    evidence: Removing chain-of-thought prompting lowers EEA from 0.84 to 0.72 and raises F0-RMSE from 62.1 to 75.8.
+    confidence: high
+    relevance: medium
+  - claim_id: a_contrastive_loss_that_separates_characters_in_prosody_embedding_space
+    role: supports
+    claim: A contrastive loss that separates characters in prosody-embedding space helps stop speaker identity from drifting as emotional expressiveness increases.
+    source: §3.3; §5, Table 7
+    evidence: Removing the contrastive persona loss lowers CCS from 0.86 to 0.79, the largest drop among the control-mechanism ablations, while EEA falls less (0.84 to 0.80).
+    confidence: high
+    relevance: high
+  - claim_id: gains_in_persona_consistency_and_emotion_accuracy_from_explicit_prosody
+    role: complicates
+    claim: Gains in persona consistency and emotion accuracy from explicit prosody control can come with lower automatic naturalness than strong LLM-based TTS.
+    source: §4.3.1, Table 3
+    evidence: ATRIE leads on CCS (0.86 vs. 0.76) and EEA (0.84 vs. 0.72) but trails retrained CosyVoice 2 on UTMOS (4.28 vs. 4.38) and MCD (4.10 vs. 3.90).
+    confidence: high
+    relevance: high
+  - claim_id: in_reference_prompted_expressive_tts_how_the_reference_clip_is
+    role: supports
+    claim: In reference-prompted expressive TTS, how the reference clip is chosen strongly affects both identity consistency and emotional accuracy.
+    source: §5, Table 7; §6.3
+    evidence: Random reference selection drops CCS to 0.76, EEA to 0.62, and raises F0-RMSE to 105.2. The paper also reports that about 8% of high-arousal samples get an inappropriate reference when emotions share similar VAD profiles (e.g., excited vs. angry).
+    confidence: high
+    relevance: medium
+  limitations:
+  - The text claims "Emotion Prompting has the largest impact (-4.7% CCS)" among control components, but no variant with that name appears in Table 7. The -4.7% figure belongs to "Only Latent (no Prosody)", and the contrastive-loss ablation drops CCS more (-8.1%). §5.1 attributes a hyperparameter sensitivity analysis to Figure 6, which is the ablation heatmap.
+  - Evaluation is limited to Japanese anime character speech, and the backbone is pretrained on Chinese audiobook data. The authors note that other languages would need language-specific prosodic modeling.
+  - All results come from the authors' own AnimeTTS-Bench, with no code, model, demo, or dataset link, and with persona metrics (CCS, EEA) defined by the authors. Descriptions of the metrics, splits, and figures contradict each other (see the note under Key Results), so the reported numbers cannot be independently reproduced or reliably compared with other work.
+  - The role of the 14B LLM at inference is unclear. §1.2 and §4.5 say it is used only offline, but Algorithm 1 calls the Persona-LLM at inference, and §6.2 lists the LLM's ~500 ms first-token latency as a limitation for interactive use. The streaming claim in §3.8 is not backed by any latency-to-first-audio measurement.
+  caveats:
+  - The prosody scalars are injected after the duration predictor and before the flow decoder, so backbone weights are not modified.
+- id: '2606.17126'
+  published_date: '2026-06-19'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: IEEE TASLP
+  task:
+  - singing
+  - VC
+  architecture:
+  - diffusion
+  - GAN
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  current_role: active_evidence
+  method_family:
+  - signal_level_pitch_modification
+  - speech_singing_shared_prosody
+  - disentangled_prosody_content_timbre
+  claims:
+  - claim_id: in_singing_voice_conversion_vibrato_style_information_persists_in_the
+    role: supports
+    claim: In singing voice conversion, vibrato style information persists in the energy contour as well as in F0, so converting only the pitch contour leaves residual source style in the output.
+    source: §V.A, Table I; §V.C
+    evidence: Adding an energy style converter to the DWT pitch converter raises Vibrato-to-Straight style accuracy from 0.636 (VibE-SVC) to 0.725 and average accuracy from 0.693 to 0.736, with average nMOS 4.000 vs. 3.924; scaling only the energy extent yields a volume vibrato that still raises style accuracy.
+    confidence: high
+    relevance: high
+  - claim_id: separately_controllable_vibrato_rate_and_extent_can_be_obtained_at
+    role: supports
+    claim: Separately controllable vibrato rate and extent can be obtained at inference time by time-stretching the input to a trained high-frequency F0 predictor, without vibrato-parameter supervision.
+    source: §III.D, §V.C, Figures 7 and 8
+    evidence: Upsampling the low-frequency F0 by β before the style encoder and downsampling its output changes vibrato rate while the extent factor α is varied independently; style accuracy holds up to β = 2.0 and drops sharply beyond it, while SECS stays stable across rate settings.
+    confidence: high
+    relevance: high
+  - claim_id: explicit_id_based_style_decoupling_in_singing_voice_conversion_improves
+    role: complicates
+    claim: Explicit, ID-based style decoupling in singing voice conversion improves style transfer accuracy but trails reference-conditioned zero-shot systems on naturalness and speaker similarity.
+    source: §V.B, Tables II and III; §V.F
+    evidence: VibE-SVC2-ZSC has the highest zero-shot pitch style accuracy (0.614 vs. 0.427 for the next best) but lower average nMOS, sMOS and SECS than NeuCoSVC2 (3.876/3.271/0.787 vs. 3.971/3.314/0.803), and the lowest nMOS and SECS on unseen glissando despite the highest F0 correlation.
+    confidence: high
+    relevance: high
+  - claim_id: pushing_explicit_f0_manipulation_to_strengthen_a_singing_style_trades
+    role: complicates
+    claim: Pushing explicit F0 manipulation to strengthen a singing style trades off against preservation of the target singer's identity.
+    source: §V.D, Table V; §V.F, Figure 8
+    evidence: Halving the source F0 to enforce vocal fry raises vocal fry accuracy from 0.778 to 0.976 but lowers SECS from 0.763 to 0.743, and increasing vibrato extent beyond about α = 3.0 reduces both SECS and style accuracy.
+    confidence: high
+    relevance: high
+  - claim_id: octave_errors_in_f0_extraction_on_subharmonic_phonations_such_as
+    role: refines
+    claim: Octave errors in F0 extraction on subharmonic phonations such as vocal fry degrade timbre style conversion, and correcting the F0 contour before conversion mitigates this.
+    source: §V.D, Table IV; §V.E, Tables VII and VIII
+    evidence: Adding the subharmonic correction to the timbre-conditioned model raises style accuracy for straight (0.675 to 0.715), belt (0.668 to 0.722) and breathy (0.787 to 0.858) targets, and to 0.794 vs. 0.672 in speaker-preserving conversion; mode-based re-anchoring outperforms mean-based (0.771 vs. 0.730 accuracy).
+    confidence: high
+    relevance: high
+  limitations: []
+  caveats:
+  - '- Zero-shot style converter (ZSC).'
+- id: '2608.26146'
+  published_date: '2026-06-28'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - flow-matching
+  - GAN
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  current_role: active_evidence
+  method_family:
+  - latent_reference_prosody_transfer
+  - stochastic_generative_prosody_model
+  - explicit_acoustic_variance_control
+  claims:
+  - claim_id: adding_a_text_side_prosody_embedding_to_a_self_infilling
+    role: contradicts
+    claim: Adding a text-side prosody embedding to a self-infilling flow-matching TTS model gives explicit control over the melodic contour.
+    source: §7, Appendix C
+    evidence: A swara or syllable-weight conditioner on the IndicF5 backbone had a gradient norm near 0.02. Outputs with it on and off could not be told apart, and the effect at high guidance was about zero semitones. An implicit meter-conditioning ablation changed results by +0.00 percent. The paper attributes this to the context mel already revealing pitch during infilling.
+    confidence: high
+    relevance: high
+  - claim_id: in_prompt_based_flow_matching_tts_without_explicit_duration_or
+    role: supports
+    claim: In prompt-based flow-matching TTS without explicit duration or pitch predictors, the choice and construction of the audio reference is the main lever over pace and melodic contour.
+    source: §5.2, §7, Appendix C
+    evidence: Meter-matched reference selection sets the prosodic template. A clean half-verse reference repeated to about 20 seconds improves the contour more than a full verse, which swallows the first syllable. The reference alone caused a 1.6 times swing in duration (E35). Different references with the same verse gave pitch correlations of about 0.40 to 0.54.
+    confidence: high
+    relevance: high
+  - claim_id: in_multilingual_indic_tts_backbones_the_input_script_can_change
+    role: complicates
+    claim: In multilingual Indic TTS backbones, the input script can change pronunciation rules, so a language written in a shared script may need to be routed through another orthography.
+    source: §3.1, §4, Appendix C
+    evidence: Devanagari input made the Indic backbone apply Hindi-style schwa deletion to Sanskrit. Transliterating to Kannada avoided this, and a Kannada-versus-transliteration fine-tune ablation favored Kannada.
+    confidence: high
+    relevance: medium
+  - claim_id: a_short_single_speaker_fine_tune_of_a_large_pretrained
+    role: supports
+    claim: A short single-speaker fine-tune of a large pretrained flow-matching backbone can overcome phonetic failures that smaller TTS models trained on the same low-resource data could not fix.
+    source: §4, Table 1
+    evidence: StyleTTS2, VITS2 and Matcha-TTS trained on the same Sanskrit data all left conjuncts muffled or prosody missing. A five-hour fine-tune of the 337M IndicF5 backbone rendered all conjuncts, including retroflex aspirates, at an expert single-listener MOS of about 4.6. The paper notes that these MOS values are not comparable across rows.
+    confidence: high
+    relevance: low
+  - claim_id: classifier_free_guidance_strength_in_flow_matching_tts_trades_prosodic
+    role: complicates
+    claim: Classifier-free guidance strength in flow-matching TTS trades prosodic expressiveness against pitch tremor.
+    source: §7, Appendix A
+    evidence: A low guidance value gave expressive but tremulous output, and a high value gave clean but flatter output, because both ride the same stochastic pitch and jitter. Batch rendering used guidance of about 3.0 to suppress tremor.
+    confidence: high
+    relevance: high
+  limitations:
+  - Verse-independent, designable prosody is out of reach on this backbone. It would need an explicit duration predictor and length regulator, which was designed but not built.
+  - The released weights are single-speaker. Chanting zero-shot in an arbitrary voice would need a multi-reciter chant fine-tune.
+  - Synthesis on the held-out meters (rucira, malini) is planned in the corpus design but not reported.
+  - Repeated syllables beyond a depth of about four cannot be recovered, and some rare artifacts are fixed per clip.
+  caveats:
+  - '- Prosody controllability (§7).'
 claim_clusters:
 - id: explicit_pitch_energy_duration_enable_controllability
-  claim: Explicit prediction or conditioning of pitch, energy, and duration enables interpretable prosodic
-    control and reduces variation left unresolved by text alone.
+  claim: Explicit prediction or conditioning of pitch, energy, and duration enables interpretable prosodic control and reduces variation left unresolved by text alone.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -9036,21 +10107,27 @@ claim_clusters:
   - '2603.11683'
   - '2603.13518'
   - '2602.07803'
+  - '2601.14472'
+  - '2606.05889'
+  - '2606.10029'
   contradicting_papers: []
   refining_papers:
   - 2025.acl-long.346
   - 2025.acl-long.790
   - '2510.25566'
   - '2512.16519'
+  - '2605.27376'
+  - '2601.14472'
+  - '2603.14267'
+  - '2606.10029'
+  - '2606.17126'
   caveats:
-  - Evidence spans different acoustic backbones and attribute subsets; improvements in one variable do
-    not guarantee joint control.
-  - Q1 extends explicit control to accent rhythm, pitch–creak interaction, causal duration–pitch–energy
-    mediation, dynamic rate histograms, melody paths, Lombard effort, and ordinal codec-LM instructions.
-  last_reviewed: '2026-11-13'
+  - Evidence spans different acoustic backbones and attribute subsets; improvements in one variable do not guarantee joint control.
+  - Q1 extends explicit control to accent rhythm, pitch–creak interaction, causal duration–pitch–energy mediation, dynamic rate histograms, melody paths, Lombard effort, and ordinal codec-LM instructions.
+  - Q2 2026 adds 9 concept-relevant claims across 6 papers; architecture, language, control granularity, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: stochastic_models_preserve_one_to_many_prosody
-  claim: Stochastic prosody models preserve one-to-many variation better than deterministic regression
-    while maintaining competitive synthesis quality.
+  claim: Stochastic prosody models preserve one-to-many variation better than deterministic regression while maintaining competitive synthesis quality.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -9064,16 +10141,17 @@ claim_clusters:
   - 2025.emnlp-main.1730
   - '2512.04779'
   - '2512.09504'
+  - '2603.14267'
   contradicting_papers: []
   refining_papers:
   - 2025.coling-main.352
   - '2512.09504'
   caveats:
   - Reported gains use different latent spaces, inference budgets, and diversity metrics.
-  last_reviewed: '2026-09-26'
+  - Q2 2026 adds 1 concept-relevant claims across 1 papers; architecture, language, control granularity, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: prosodic_diversity_trades_off_with_naturalness
-  claim: Increasing prosodic diversity or transformation strength can reduce naturalness, intelligibility,
-    or speaker similarity beyond a task-dependent operating range.
+  claim: Increasing prosodic diversity or transformation strength can reduce naturalness, intelligibility, or speaker similarity beyond a task-dependent operating range.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -9096,14 +10174,17 @@ claim_clusters:
   - '2512.00451'
   - '2601.12966'
   - '2603.13518'
+  - '2605.27376'
+  - '2604.21164'
+  - '2604.19055'
+  - '2608.26146'
   caveats:
   - The location of the operating point depends on representation, sampling scale, and evaluation protocol.
-  - Q1 reproduces non-monotonic trade-offs across multilingual prosody conditioning, Lombard strength,
-    pitch–creak decorrelation, causal mediation, and extreme speaking rates.
-  last_reviewed: '2026-11-13'
+  - Q1 reproduces non-monotonic trade-offs across multilingual prosody conditioning, Lombard strength, pitch–creak decorrelation, causal mediation, and extreme speaking rates.
+  - Q2 2026 adds 4 concept-relevant claims across 4 papers; architecture, language, control granularity, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: disentanglement_enables_independent_prosody_transfer
-  claim: Separating prosody from linguistic content and speaker timbre enables more independent transfer
-    and manipulation of speaking style.
+  claim: Separating prosody from linguistic content and speaker timbre enables more independent transfer and manipulation of speaking style.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -9121,6 +10202,9 @@ claim_clusters:
   - '2601.12480'
   - '2602.14686'
   - '2603.11683'
+  - '2604.08363'
+  - '2601.18094'
+  - '2604.19055'
   contradicting_papers: []
   refining_papers:
   - '2511.10112'
@@ -9129,12 +10213,11 @@ claim_clusters:
   - '2603.11683'
   caveats:
   - Several systems still retain speaker-correlated information or pay an intelligibility cost.
-  - Q1 data, architectural, and causal separation improve control, while residual voice quality and speaker-specific
-    correlations remain outside the chosen mediators.
-  last_reviewed: '2026-11-13'
+  - Q1 data, architectural, and causal separation improve control, while residual voice quality and speaker-specific correlations remain outside the chosen mediators.
+  - Q2 2026 adds 3 concept-relevant claims across 3 papers; architecture, language, control granularity, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: reference_prompts_transfer_prosody_but_leak_attributes
-  claim: Reference prompts transfer prosodic style effectively, but can leak speaker identity, content,
-    pitch, or recording conditions into the output.
+  claim: Reference prompts transfer prosodic style effectively, but can leak speaker identity, content, pitch, or recording conditions into the output.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -9155,6 +10238,8 @@ claim_clusters:
   - '2601.12966'
   - '2603.13518'
   - '2602.07803'
+  - '2604.19055'
+  - '2608.26146'
   contradicting_papers: []
   refining_papers:
   - interspeech-2025-2684
@@ -9165,14 +10250,12 @@ claim_clusters:
   - '2601.12480'
   - '2603.13518'
   caveats:
-  - Prompt duration, pairing policy, and same-speaker training assumptions materially affect both transfer
-    and leakage.
-  - Q1 shows prompt-derived affect, Lombard style, melody, and speaking rate can transfer, but reference
-    text, speaker, lyrics, and rate still leak into output.
-  last_reviewed: '2026-11-13'
+  - Prompt duration, pairing policy, and same-speaker training assumptions materially affect both transfer and leakage.
+  - Q1 shows prompt-derived affect, Lombard style, melody, and speaking rate can transfer, but reference text, speaker, lyrics, and rate still leak into output.
+  - Q2 2026 adds 2 concept-relevant claims across 2 papers; architecture, language, control granularity, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: linguistic_context_improves_prosody_prediction
-  claim: Linguistic and conversational context improves prediction of phrasing, prominence, stress, pitch,
-    and duration over sentence-isolated or word-level conditioning.
+  claim: Linguistic and conversational context improves prediction of phrasing, prominence, stress, pitch, and duration over sentence-isolated or word-level conditioning.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -9195,20 +10278,23 @@ claim_clusters:
   - 2026.iwsds-1.3
   - '2603.07550'
   - '2603.21078'
+  - '2603.19798'
+  - 2026.lrec-1.437
+  - '2606.10029'
+  - '2604.19055'
   contradicting_papers: []
   refining_papers:
   - '2507.08012'
   - interspeech-2025-1494
   - '2603.21078'
+  - 2026.lrec-1.437
   caveats:
-  - Different attributes depend on asymmetric past and future context windows, and longer context is not
-    uniformly beneficial.
-  - Q1 affective context, personality cues, phonological rules, and segmental probes show that prosody
-    depends on discourse and lexical-phonological structure.
-  last_reviewed: '2026-11-13'
+  - Different attributes depend on asymmetric past and future context windows, and longer context is not uniformly beneficial.
+  - Q1 affective context, personality cues, phonological rules, and segmental probes show that prosody depends on discourse and lexical-phonological structure.
+  - Q2 2026 adds 6 concept-relevant claims across 4 papers; architecture, language, control granularity, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: duration_and_alignment_are_central_to_rhythm_control
-  claim: Duration, pause, and alignment modeling are central to intelligible rhythm, stress, phrasing,
-    and cross-modal synchronization.
+  claim: Duration, pause, and alignment modeling are central to intelligible rhythm, stress, phrasing, and cross-modal synchronization.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -9245,6 +10331,9 @@ claim_clusters:
   - '2603.13518'
   - '2602.07803'
   - '2603.19831'
+  - '2604.01760'
+  - '2605.27376'
+  - '2602.17157'
   contradicting_papers: []
   refining_papers:
   - '2507.03912'
@@ -9257,14 +10346,16 @@ claim_clusters:
   - '2603.07550'
   - '2603.13518'
   - '2603.19831'
+  - '2604.01760'
+  - '2604.21164'
+  - '2602.17157'
   caveats:
   - Fine-grained duration control can become unstable, and alignment supervision is costly or language-dependent.
-  - Q1 adds word alignment, pauses and fillers, accent rhythm, causal duration mediation, rate-token reweighting,
-    melody alignment, and gesture–speech synchrony.
-  last_reviewed: '2026-11-13'
+  - Q1 adds word alignment, pauses and fillers, accent rhythm, causal duration mediation, rate-token reweighting, melody alignment, and gesture–speech synchrony.
+  - Q2 2026 adds 7 concept-relevant claims across 4 papers; architecture, language, control granularity, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: fine_grained_local_control_is_harder_than_global_style
-  claim: Word- and phoneme-level prosodic control is less reliable than utterance-level style control
-    because local timing and linguistic interactions must be modeled explicitly.
+  claim: Word- and phoneme-level prosodic control is less reliable than utterance-level style control because local timing and linguistic interactions must be modeled explicitly.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -9293,6 +10384,10 @@ claim_clusters:
   - '2603.13518'
   - '2603.19831'
   - '2603.21078'
+  - '2605.27376'
+  - '2604.20842'
+  - '2604.21164'
+  - '2601.03170'
   contradicting_papers: []
   refining_papers:
   - '2507.04598'
@@ -9302,14 +10397,12 @@ claim_clusters:
   - '2603.07550'
   - '2603.21078'
   caveats:
-  - Local control results are concentrated in emphasis, emotion, and duration tasks rather than a shared
-    comprehensive benchmark.
-  - Q1 local accent, creak, rate, gesture, and consonant-F0 evidence confirms that timing and lexical
-    interactions make local control fragile.
-  last_reviewed: '2026-11-13'
+  - Local control results are concentrated in emphasis, emotion, and duration tasks rather than a shared comprehensive benchmark.
+  - Q1 local accent, creak, rate, gesture, and consonant-F0 evidence confirms that timing and lexical interactions make local control fragile.
+  - Q2 2026 adds 7 concept-relevant claims across 4 papers; architecture, language, control granularity, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: targeted_data_and_finetuning_improve_prosodic_contrasts
-  claim: Targeted expressive data or fine-tuning improves prosodic contrasts that broad read-speech training
-    does not reliably produce.
+  claim: Targeted expressive data or fine-tuning improves prosodic contrasts that broad read-speech training does not reliably produce.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -9324,12 +10417,10 @@ claim_clusters:
   refining_papers: []
   caveats:
   - Improvements often fail to generalize uniformly across contrast types, speakers, or domains.
-  - Q1 specialized Lombard data, pitch-decorrelated augmentation, and explicit phonological rules improve
-    contrasts that general read-speech models do not express reliably.
+  - Q1 specialized Lombard data, pitch-decorrelated augmentation, and explicit phonological rules improve contrasts that general read-speech models do not express reliably.
   last_reviewed: '2026-11-13'
 - id: ssl_representations_are_useful_but_entangled_for_prosody
-  claim: Self-supervised speech representations provide strong prosodic signals, but remain entangled
-    with speaker identity, content, or task-specific information.
+  claim: Self-supervised speech representations provide strong prosodic signals, but remain entangled with speaker identity, content, or task-specific information.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -9346,6 +10437,7 @@ claim_clusters:
   - '2511.10112'
   - '2601.16225'
   - '2602.07803'
+  - '2601.13835'
   contradicting_papers: []
   refining_papers:
   - 2025.findings-naacl.471
@@ -9355,15 +10447,14 @@ claim_clusters:
   - interspeech-2025-2684
   - '2510.25566'
   - '2602.07803'
+  - '2601.13835'
   caveats:
-  - Which SSL layer or objective is best depends on whether the downstream task values reconstruction,
-    transfer, or factor separation.
-  - Q1 affective and singing systems use pretrained representations effectively, while language, lyric,
-    speaker, and style information remain coupled.
-  last_reviewed: '2026-11-13'
+  - Which SSL layer or objective is best depends on whether the downstream task values reconstruction, transfer, or factor separation.
+  - Q1 affective and singing systems use pretrained representations effectively, while language, lyric, speaker, and style information remain coupled.
+  - Q2 2026 adds 3 concept-relevant claims across 1 papers; architecture, language, control granularity, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: objective_prosody_metrics_do_not_fully_predict_perception
-  claim: Objective prosody and alignment metrics do not consistently predict perceived naturalness, expressiveness,
-    or control success.
+  claim: Objective prosody and alignment metrics do not consistently predict perceived naturalness, expressiveness, or control success.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -9384,15 +10475,16 @@ claim_clusters:
   - '2601.12966'
   - '2603.07550'
   - '2603.21078'
+  - '2603.19798'
+  - '2604.08363'
+  - 2026.lrec-1.437
   caveats:
-  - Disagreement varies by task and metric; objective measures remain useful for diagnosis even when unsuitable
-    as sole endpoints.
-  - Q1 exposes WER confounds for Lombard and accent speech, metric-specific multimodal gains, and segmental
-    F0 failures hidden by overall naturalness.
-  last_reviewed: '2026-11-13'
+  - Disagreement varies by task and metric; objective measures remain useful for diagnosis even when unsuitable as sole endpoints.
+  - Q1 exposes WER confounds for Lombard and accent speech, metric-specific multimodal gains, and segmental F0 failures hidden by overall naturalness.
+  - Q2 2026 adds 4 concept-relevant claims across 3 papers; architecture, language, control granularity, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: multimodal_cues_add_prosodic_information
-  claim: Visual and other multimodal cues add information for prosody, emotion, timing, or duration beyond
-    text-only conditioning.
+  claim: Visual and other multimodal cues add information for prosody, emotion, timing, or duration beyond text-only conditioning.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -9404,20 +10496,19 @@ claim_clusters:
   - '2509.22718'
   - '2512.09504'
   - '2603.19831'
+  - '2603.14267'
   contradicting_papers: []
   refining_papers:
   - interspeech-2025-1494
   - '2509.22718'
   - '2603.19831'
   caveats:
-  - Benefits are dimension-specific and cross-modal fusion designs do not transfer uniformly between speech,
-    dubbing, and singing.
-  - Q1 gesture conditioning and temporal alignment improve measured speech–gesture synchrony, though metric
-    gains vary by fusion method.
-  last_reviewed: '2026-11-13'
+  - Benefits are dimension-specific and cross-modal fusion designs do not transfer uniformly between speech, dubbing, and singing.
+  - Q1 gesture conditioning and temporal alignment improve measured speech–gesture synchrony, though metric gains vary by fusion method.
+  - Q2 2026 adds 1 concept-relevant claims across 1 papers; architecture, language, control granularity, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: hierarchical_emotion_modeling_improves_expressive_prosody
-  claim: Hierarchical or localized emotion modeling improves expressive prosody compared with a single
-    global emotion representation.
+  claim: Hierarchical or localized emotion modeling improves expressive prosody compared with a single global emotion representation.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -9435,17 +10526,17 @@ claim_clusters:
   - '2601.12480'
   - 2026.iwsds-1.3
   - '2603.11683'
+  - '2604.19055'
   contradicting_papers: []
   refining_papers:
   - '2507.04598'
   caveats:
   - Local emotion targets are harder to infer from text and can accumulate prediction errors across levels.
-  - Q1 prepositive affective context, selective attributes, personality cues, and causal mediators reinforce
-    separation between affect planning and acoustic realization.
-  last_reviewed: '2026-11-13'
+  - Q1 prepositive affective context, selective attributes, personality cues, and causal mediators reinforce separation between affect planning and acoustic realization.
+  - Q2 2026 adds 1 concept-relevant claims across 1 papers; architecture, language, control granularity, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: structured_prosody_plans_outperform_free_form_generation
-  claim: Structured tags, SSML, or numerical vocal plans provide more precise prosodic control than unconstrained
-    free-form generation.
+  claim: Structured tags, SSML, or numerical vocal plans provide more precise prosodic control than unconstrained free-form generation.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -9459,22 +10550,24 @@ claim_clusters:
   - '2603.07550'
   - '2603.13518'
   - '2602.07803'
-  contradicting_papers: []
+  - '2605.27376'
+  contradicting_papers:
+  - '2608.26146'
   refining_papers:
   - '2505.17093'
   - '2509.26514'
   - 2025.emnlp-main.40
   - '2603.07550'
   - '2603.13518'
+  - '2603.19798'
+  - '2604.08363'
   caveats:
-  - Structured plans increase precision but require an interpretation layer and may constrain unanticipated
-    attributes.
-  - Q1 explicit attribute tokens, phonological rules, duration histograms, personality manipulations,
-    and score or melody paths broaden structured control.
-  last_reviewed: '2026-11-13'
+  - Structured plans increase precision but require an interpretation layer and may constrain unanticipated attributes.
+  - Q1 explicit attribute tokens, phonological rules, duration histograms, personality manipulations, and score or melody paths broaden structured control.
+  - Q2 2026 adds 4 concept-relevant claims across 4 papers; architecture, language, control granularity, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: language_specific_structure_matters_for_prosody
-  claim: Tonal, stress-marked, low-resource, and historical languages require language-specific representations
-    or preprocessing for reliable prosody.
+  claim: Tonal, stress-marked, low-resource, and historical languages require language-specific representations or preprocessing for reliable prosody.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -9498,14 +10591,15 @@ claim_clusters:
   - 2025.clicit-1.27
   - '2603.07550'
   - '2603.21078'
+  - '2601.18094'
+  - '2608.26146'
   caveats:
   - Evidence is distributed across languages and tasks with few shared evaluation sets.
-  - Q1 multilingual phonetic alignment, Japanese personality cues, L2 accent rules, singing lyrics, and
-    consonant-induced F0 show that language structure remains essential.
-  last_reviewed: '2026-11-13'
+  - Q1 multilingual phonetic alignment, Japanese personality cues, L2 accent rules, singing lyrics, and consonant-induced F0 show that language structure remains essential.
+  - Q2 2026 adds 2 concept-relevant claims across 2 papers; architecture, language, control granularity, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: speech_and_singing_benefit_from_shared_prosody_learning
-  claim: Joint speech–singing learning and shared pitch or rhythm representations can improve expressive
-    generation across both domains.
+  claim: Joint speech–singing learning and shared pitch or rhythm representations can improve expressive generation across both domains.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -9516,17 +10610,19 @@ claim_clusters:
   - '2510.21685'
   - '2512.04779'
   - '2602.07803'
+  - '2601.18094'
+  - '2606.17126'
   contradicting_papers: []
   refining_papers:
   - '2509.22718'
+  - '2606.17126'
   caveats:
   - Cross-domain gains coexist with distribution mismatch in pitch range, rhythm, and annotation conventions.
-  - Q1 complementary score and acoustic-melody paths support zero-shot singing and cross-lingual timbre
-    transfer, but lyric edits expose entanglement.
-  last_reviewed: '2026-11-13'
+  - Q1 complementary score and acoustic-melody paths support zero-shot singing and cross-lingual timbre transfer, but lyric edits expose entanglement.
+  - Q2 2026 adds 5 concept-relevant claims across 2 papers; architecture, language, control granularity, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: scale_and_data_improve_implicit_prosody_modeling
-  claim: Model scale and broad training data improve implicit prosody rendering even without explicit
-    prosodic annotation.
+  claim: Model scale and broad training data improve implicit prosody rendering even without explicit prosodic annotation.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -9535,17 +10631,18 @@ claim_clusters:
   - 2025.acl-long.1471
   - '2510.22588'
   - 2025.emnlp-main.180
+  - '2603.19798'
   contradicting_papers: []
   refining_papers:
   - 2025.coling-main.352
   - neurips-2025-SYcggdxX6W
+  - '2601.03170'
   caveats:
   - Scale is confounded with data quality, architecture, and evaluation difficulty.
-  last_reviewed: '2026-09-26'
+  - Q2 2026 adds 2 concept-relevant claims across 2 papers; architecture, language, control granularity, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: multi_attribute_control_exposes_cross_attribute_interference
-  claim: Fine-grained control of one prosodic or paralinguistic attribute can perturb intelligibility,
-    speaker identity, naturalness, or other controlled attributes unless the representation and guidance
-    mechanism explicitly separate them.
+  claim: Fine-grained control of one prosodic or paralinguistic attribute can perturb intelligibility, speaker identity, naturalness, or other controlled attributes unless the representation and guidance mechanism explicitly separate them.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -9565,48 +10662,50 @@ claim_clusters:
   - '2602.14686'
   - '2603.11683'
   - '2603.13518'
+  - '2603.19798'
+  - '2604.20842'
+  - '2604.21164'
+  - '2606.10029'
   caveats:
-  - Interference depends on attribute pairing, representation capacity, guidance scale, and whether the
-    desired style itself changes intelligibility or identity cues.
-  - Q1 prosody, identity, emotion, creak, rate, and accent controls repeatedly interfere unless training
-    data, stages, or mediators explicitly separate them.
-  last_reviewed: '2026-11-13'
+  - Interference depends on attribute pairing, representation capacity, guidance scale, and whether the desired style itself changes intelligibility or identity cues.
+  - Q1 prosody, identity, emotion, creak, rate, and accent controls repeatedly interfere unless training data, stages, or mediators explicitly separate them.
+  - Q2 2026 adds 5 concept-relevant claims across 4 papers; architecture, language, control granularity, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: reward_guided_post_training_improves_prosodic_control
-  claim: Reward-guided post-training can improve fine-grained emotion, emphasis, and melody control beyond
-    supervised generation objectives.
+  claim: Reward-guided post-training can improve fine-grained emotion, emphasis, and melody control beyond supervised generation objectives.
   status: emerging
   confidence: medium
   supporting_papers:
   - '2510.05758'
   - '2512.04779'
+  - '2606.05889'
   contradicting_papers: []
-  refining_papers: []
+  refining_papers:
+  - '2606.05889'
   caveats:
-  - Evidence spans different reward definitions and tasks, and matched studies have not yet established
-    whether control gains generalize without reward-specific regressions.
-  last_reviewed: '2026-09-26'
+  - Evidence spans different reward definitions and tasks, and matched studies have not yet established whether control gains generalize without reward-specific regressions.
+  - Q2 2026 adds 3 concept-relevant claims across 1 papers; architecture, language, control granularity, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: segmental_prosodic_rules_fail_to_generalize_lexically
-  claim: TTS systems can reproduce local phonetic–prosodic effects in familiar words yet fail to generalize
-    them to unseen lexical items.
+  claim: TTS systems can reproduce local phonetic–prosodic effects in familiar words yet fail to generalize them to unseen lexical items.
   status: emerging
   confidence: medium
   supporting_papers:
   - '2603.21078'
+  - '2601.13835'
   contradicting_papers: []
   refining_papers:
   - '2603.07550'
   - '2603.11683'
   caveats:
-  - Direct evidence currently comes from consonant-induced F0 in English; accent rules and causal mediators
-    refine the mechanism but do not independently replicate the lexical-generalization test.
+  - Direct evidence currently comes from consonant-induced F0 in English; accent rules and causal mediators refine the mechanism but do not independently replicate the lexical-generalization test.
   - Overall MOS and architecture labels do not reveal this failure, so broader segmental probes are needed.
-  last_reviewed: '2026-11-13'
+  - Q2 2026 adds 1 concept-relevant claims across 1 papers; architecture, language, control granularity, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 method_families:
 - id: explicit_acoustic_variance_control
   name: Explicit acoustic variance control
-  summary: Pitch, energy, duration, rate, and related interpretable variables are predicted or supplied
-    explicitly to control prosodic realization. Q1 adds selective pitch, rate, accent-rhythm, creak, melody,
-    and causal duration–pitch–energy control.
+  summary: Pitch, energy, duration, rate, and related interpretable variables are predicted or supplied explicitly to control prosodic realization. Q1 adds selective pitch, rate, accent-rhythm, creak, melody, and causal duration–pitch–energy control.
   papers:
   - '1609.03499'
   - '2006.04558'
@@ -9666,14 +10765,18 @@ method_families:
   - '2603.13518'
   - '2602.07803'
   - '2603.21078'
+  - '2604.01760'
+  - '2605.27376'
+  - '2604.21164'
+  - '2601.14472'
+  - '2601.03170'
+  - '2606.05889'
+  - '2608.26146'
   open_questions:
-  - How should explicit variables be normalized across speakers and languages without suppressing expressive
-    variation?
+  - How should explicit variables be normalized across speakers and languages without suppressing expressive variation?
 - id: latent_reference_prosody_transfer
   name: Latent and reference-based prosody transfer
-  summary: Reference audio or learned latent/style representations transfer global or local prosodic characteristics
-    to a target utterance. Q1 adds affective-context encoding, Lombard style embeddings, singing references,
-    and a scaled hybrid TTS report.
+  summary: Reference audio or learned latent/style representations transfer global or local prosodic characteristics to a target utterance. Q1 adds affective-context encoding, Lombard style embeddings, singing references, and a scaled hybrid TTS report.
   papers:
   - '2304.09116'
   - 2025.coling-main.518
@@ -9706,14 +10809,13 @@ method_families:
   - '2601.12966'
   - '2602.07803'
   - '2603.18090'
+  - '2604.19055'
+  - '2608.26146'
   open_questions:
-  - How can reference conditioning transfer prosody without leaking speaker identity, content, or recording
-    conditions?
+  - How can reference conditioning transfer prosody without leaking speaker identity, content, or recording conditions?
 - id: stochastic_generative_prosody_model
   name: Stochastic generative prosody models
-  summary: Diffusion, flow matching, or other stochastic predictors model one-to-many prosodic variation
-    rather than regressing to a single contour. Q1 adds multilingual flow generation, controllable Lombard
-    style, and a scaled hybrid system.
+  summary: Diffusion, flow matching, or other stochastic predictors model one-to-many prosodic variation rather than regressing to a single contour. Q1 adds multilingual flow generation, controllable Lombard style, and a scaled hybrid system.
   papers:
   - 2025.coling-main.352
   - 2025.coling-main.518
@@ -9731,13 +10833,14 @@ method_families:
   - '2601.04233'
   - '2601.12966'
   - '2603.18090'
+  - '2604.21164'
+  - '2603.14267'
+  - '2608.26146'
   open_questions:
   - Where is the practical frontier between useful diversity, inference cost, and loss of naturalness?
 - id: disentangled_prosody_content_timbre
   name: Disentangled prosody, content, and timbre
-  summary: Architectures separate prosody from linguistic content and speaker timbre so attributes can
-    be transferred or manipulated independently. Q1 adds accent-adversarial training, selective attribute
-    editing, pitch–creak decorrelation, and causal mediation.
+  summary: Architectures separate prosody from linguistic content and speaker timbre so attributes can be transferred or manipulated independently. Q1 adds accent-adversarial training, selective attribute editing, pitch–creak decorrelation, and causal mediation.
   papers:
   - '2104.00355'
   - '2403.03100'
@@ -9767,13 +10870,16 @@ method_families:
   - '2601.12480'
   - '2602.14686'
   - '2603.11683'
+  - '2604.08363'
+  - '2601.13835'
+  - '2601.18094'
+  - '2604.19055'
+  - '2606.17126'
   open_questions:
   - Which objectives remove attribute leakage without sacrificing intelligibility or speaker similarity?
 - id: linguistic_context_prosody_prediction
   name: Linguistic and dialogue-context prosody prediction
-  summary: Textual, conversational, and speaker context is encoded to predict phrasing, prominence, stress,
-    pauses, and conversational prosody. Q1 adds prepositive affective context and a segmental phonological-generalization
-    probe.
+  summary: Textual, conversational, and speaker context is encoded to predict phrasing, prominence, stress, pauses, and conversational prosody. Q1 adds prepositive affective context and a segmental phonological-generalization probe.
   papers:
   - '2507.03912'
   - 2025.acl-industry.42
@@ -9789,14 +10895,14 @@ method_families:
   - '2512.22491'
   - '2601.16225'
   - '2603.21078'
+  - '2603.19798'
+  - 2026.lrec-1.437
+  - '2604.19055'
   open_questions:
-  - How much past and future context is useful for each prosodic attribute, and how should irrelevant
-    context be suppressed?
+  - How much past and future context is useful for each prosodic attribute, and how should irrelevant context be suppressed?
 - id: emotion_expressive_prosody_control
   name: Emotion and expressive prosody control
-  summary: Emotion labels, intensities, learned directions, or expressive references condition prosodic
-    realization at utterance and sub-utterance levels. Q1 adds empathetic context, personality cues, selective
-    emotion editing, and causal emotion-to-prosody routing.
+  summary: Emotion labels, intensities, learned directions, or expressive references condition prosodic realization at utterance and sub-utterance levels. Q1 adds empathetic context, personality cues, selective emotion editing, and causal emotion-to-prosody routing.
   papers:
   - 2025.findings-naacl.38
   - '2507.04598'
@@ -9837,13 +10943,14 @@ method_families:
   - '2601.12480'
   - 2026.iwsds-1.3
   - '2603.11683'
+  - '2603.19798'
+  - '2604.08363'
+  - '2604.19055'
   open_questions:
   - Can emotion control remain perceptually coherent when intensity varies locally within an utterance?
 - id: structured_language_prosody_control
   name: Structured and language-mediated prosody control
-  summary: Natural-language requests are mapped directly or through SSML, tags, or numerical plans into
-    controllable prosodic targets. Q1 adds explicit attribute tokens, personality manipulations, phonological
-    rules, and duration histograms.
+  summary: Natural-language requests are mapped directly or through SSML, tags, or numerical plans into controllable prosodic targets. Q1 adds explicit attribute tokens, personality manipulations, phonological rules, and duration histograms.
   papers:
   - '2402.01912'
   - 2025.findings-naacl.38
@@ -9862,14 +10969,18 @@ method_families:
   - 2026.iwsds-1.3
   - '2603.07550'
   - '2603.13518'
+  - '2603.19798'
+  - '2604.08363'
+  - '2605.27376'
+  - '2604.21164'
+  - '2602.17157'
+  - '2601.03170'
+  - '2604.19055'
   open_questions:
-  - Which intermediate representation best combines user accessibility with precise timing and magnitude
-    control?
+  - Which intermediate representation best combines user accessibility with precise timing and magnitude control?
 - id: multimodal_visual_prosody_conditioning
   name: Multimodal and visual prosody conditioning
-  summary: Visual, textual, and acoustic modalities are fused to infer timing, emotion, pitch, duration,
-    or dubbing alignment. Q1 adds gesture-conditioned prosody with explicit cross-modal temporal alignment
-    and expert routing.
+  summary: Visual, textual, and acoustic modalities are fused to infer timing, emotion, pitch, duration, or dubbing alignment. Q1 adds gesture-conditioned prosody with explicit cross-modal temporal alignment and expert routing.
   papers:
   - '2304.09116'
   - 2025.ccl-1.77
@@ -9879,13 +10990,12 @@ method_families:
   - '2509.06074'
   - '2509.22718'
   - '2603.19831'
+  - '2603.14267'
   open_questions:
   - Which visual signals genuinely add prosodic information beyond correlated text and speaker cues?
 - id: signal_level_pitch_modification
   name: Signal-level pitch and contour modification
-  summary: Vocoder or signal-level mechanisms directly modify pitch and related contours, often beyond
-    the range represented in acoustic-model training. Q1 adds pitch–creak decorrelation, phonological
-    substitutions, causal pitch mediation, and consonant-F0 probing.
+  summary: Vocoder or signal-level mechanisms directly modify pitch and related contours, often beyond the range represented in acoustic-model training. Q1 adds pitch–creak decorrelation, phonological substitutions, causal pitch mediation, and consonant-F0 probing.
   papers:
   - '2104.00355'
   - '2507.06235'
@@ -9900,14 +11010,13 @@ method_families:
   - '2603.07550'
   - '2603.11683'
   - '2603.21078'
+  - '2601.14472'
+  - '2606.17126'
   open_questions:
-  - How far can pitch and contour manipulation move from the training distribution before voicing and
-    identity failures dominate?
+  - How far can pitch and contour manipulation move from the training distribution before voicing and identity failures dominate?
 - id: speech_singing_shared_prosody
   name: Shared speech–singing prosody representations
-  summary: Shared or bridged representations transfer pitch, rhythm, timbre, and expressive information
-    between speech and singing synthesis. Q1 adds complementary score and acoustic-melody control for
-    zero-shot singing and cross-lingual timbre transfer.
+  summary: Shared or bridged representations transfer pitch, rhythm, timbre, and expressive information between speech and singing synthesis. Q1 adds complementary score and acoustic-melody control for zero-shot singing and cross-lingual timbre transfer.
   papers:
   - '2304.09116'
   - interspeech-2025-0347
@@ -9918,14 +11027,13 @@ method_families:
   - '2510.21685'
   - '2512.04779'
   - '2602.07803'
+  - '2601.18094'
+  - '2606.17126'
   open_questions:
-  - What representation preserves speech naturalness and singing accuracy without requiring symbolic music
-    annotation?
+  - What representation preserves speech naturalness and singing accuracy without requiring symbolic music annotation?
 - id: implicit_scale_and_data_prosody_modeling
   name: Implicit scale- and data-driven prosody modeling
-  summary: Large models and broad corpora acquire prosodic rendering without explicit acoustic-variable
-    supervision. Q1 adds large multilingual data and a scaled hybrid TTS system with implicit expressive
-    rendering.
+  summary: Large models and broad corpora acquire prosodic rendering without explicit acoustic-variable supervision. Q1 adds large multilingual data and a scaled hybrid TTS system with implicit expressive rendering.
   papers:
   - '2402.08093'
   - 2025.coling-main.352
@@ -9937,14 +11045,14 @@ method_families:
   - 2025.emnlp-main.180
   - '2601.04233'
   - '2603.18090'
+  - '2603.19798'
+  - '2604.08363'
+  - '2606.10029'
   open_questions:
-  - How much improvement comes from model capacity, data volume, data diversity, or codec and decoder
-    choices?
+  - How much improvement comes from model capacity, data volume, data diversity, or codec and decoder choices?
 - id: language_and_domain_specific_prosody_modeling
   name: Language- and domain-specific prosody modeling
-  summary: Language structure, speaking domain, and atypical speech require targeted representations,
-    preprocessing, or adaptation for prosodic fidelity. Q1 broadens domain-specific control across Lombard
-    speech, Japanese personality, L2 accent, singing, and segmental F0.
+  summary: Language structure, speaking domain, and atypical speech require targeted representations, preprocessing, or adaptation for prosodic fidelity. Q1 broadens domain-specific control across Lombard speech, Japanese personality, L2 accent, singing, and segmental F0.
   papers:
   - 2025.nodalida-1.32
   - '2507.03912'
@@ -9965,13 +11073,13 @@ method_families:
   - '2603.07550'
   - '2602.07803'
   - '2603.21078'
+  - '2604.01760'
+  - '2602.17157'
   open_questions:
   - Which prosodic mechanisms transfer across languages and domains, and which require targeted supervision?
 - id: prosody_analysis_and_evaluation_method
   name: Prosody analysis and evaluation methods
-  summary: Diagnostic and evaluation methods identify prosodic information, predict labels, or expose
-    gaps between measured and perceived behavior. Q1 adds gesture-synchrony evaluation and an articulatorily
-    grounded consonant-induced F0 probe.
+  summary: Diagnostic and evaluation methods identify prosodic information, predict labels, or expose gaps between measured and perceived behavior. Q1 adds gesture-synchrony evaluation and an articulatorily grounded consonant-induced F0 probe.
   papers:
   - '2402.08093'
   - 2025.findings-naacl.471
@@ -9980,12 +11088,14 @@ method_families:
   - '2509.03940'
   - '2603.19831'
   - '2603.21078'
+  - '2604.20842'
+  - 2026.lrec-1.437
+  - '2601.13835'
   open_questions:
   - Can a shared analysis protocol connect acoustic contours, communicative function, and perceptual quality?
 - id: voice_quality_and_paralinguistic_feature_control
   name: Voice-quality and paralinguistic feature control
-  summary: Interpretable voice-quality and paralinguistic acoustic features control phonation and perceived
-    speaker characteristics. Q1 adds Lombard effort, fillers and pauses, and pitch-linked creak manipulation.
+  summary: Interpretable voice-quality and paralinguistic acoustic features control phonation and perceived speaker characteristics. Q1 adds Lombard effort, fillers and pauses, and pitch-linked creak manipulation.
   papers:
   - '2006.04558'
   - '2507.06235'
@@ -9994,25 +11104,26 @@ method_families:
   - '2601.12966'
   - 2026.iwsds-1.3
   - '2602.14686'
+  - '2605.27376'
+  - '2604.20842'
+  - '2601.18094'
+  - '2606.10029'
   open_questions:
   - How can voice-quality controls be changed independently of pitch, identity, and linguistic prosody?
 - id: reward_optimized_prosody_control
   name: Reward-optimized prosody control
-  summary: Reinforcement-learning and reward-guided post-training optimize emotion, emphasis, melody,
-    or other prosodic targets after supervised pretraining.
+  summary: Reinforcement-learning and reward-guided post-training optimize emotion, emphasis, melody, or other prosodic targets after supervised pretraining.
   papers:
   - '2510.05758'
   - '2512.04779'
+  - '2606.05889'
   open_questions:
-  - Which reward combinations improve fine-grained control without encouraging metric gaming or degrading
-    naturalness, identity, and intelligibility?
+  - Which reward combinations improve fine-grained control without encouraging metric gaming or degrading naturalness, identity, and intelligibility?
 reassessment_queue:
 - id: prosodic_diversity_trades_off_with_naturalness
   type: claim_status
-  reason: Independent Q4 systems reinforce the trade-off across singing, style prompting, guidance strength,
-    and codec disentanglement, but the frontier is not yet measured under matched conditions.
-  trigger: A controlled multi-model study traces a common diversity–naturalness frontier under matched
-    data and evaluation.
+  reason: Independent Q4 systems reinforce the trade-off across singing, style prompting, guidance strength, and codec disentanglement, but the frontier is not yet measured under matched conditions.
+  trigger: A controlled multi-model study traces a common diversity–naturalness frontier under matched data and evaluation.
   due: 2026-10
   current_assessment: strongly_supported
   watch_for:
@@ -10020,10 +11131,8 @@ reassessment_queue:
   - Joint subjective diversity and naturalness evaluation
 - id: objective_prosody_metrics_do_not_fully_predict_perception
   type: benchmark_validity
-  reason: Metric disagreement now recurs across pragmatic expression, expressive pitch, generative reconstruction,
-    and instruction-conditioned style, while calibrated attribute-level validation remains incomplete.
-  trigger: A validated benchmark reports attribute-level correlations between objective contours, automatic
-    judges, and human perception.
+  reason: Metric disagreement now recurs across pragmatic expression, expressive pitch, generative reconstruction, and instruction-conditioned style, while calibrated attribute-level validation remains incomplete.
+  trigger: A validated benchmark reports attribute-level correlations between objective contours, automatic judges, and human perception.
   due: 2026-10
   current_assessment: strongly_supported
   watch_for:
@@ -10031,8 +11140,7 @@ reassessment_queue:
   - Metric behavior under local versus global control
 - id: explicit_acoustic_variance_control
   type: method_family
-  reason: The family is broad and may need separation into predictor-based, externally specified, and
-    post-hoc modification branches.
+  reason: The family is broad and may need separation into predictor-based, externally specified, and post-hoc modification branches.
   trigger: At least three additional papers establish a stable subgroup with distinct conditioning placement.
   due: 2026-10
   current_assessment: active_evidence
@@ -10049,10 +11157,8 @@ reassessment_queue:
   - Speaker-controlled leakage tests
 - id: structured_prosody_plans_outperform_free_form_generation
   type: claim_status
-  reason: Structured emphasis, attribute, and rich-style plans now have broader support, but no matched
-    study spans free-form, categorical, SSML, and numerical interfaces.
-  trigger: A matched renderer comparison evaluates free-form, categorical, SSML, and numerical controls
-    with human raters.
+  reason: Structured emphasis, attribute, and rich-style plans now have broader support, but no matched study spans free-form, categorical, SSML, and numerical interfaces.
+  trigger: A matched renderer comparison evaluates free-form, categorical, SSML, and numerical controls with human raters.
   due: 2026-10
   current_assessment: strongly_supported
   watch_for:
@@ -10069,50 +11175,33 @@ reassessment_queue:
   - Cross-speaker and cross-language leakage audits
 - id: emotion_expressive_prosody_control
   type: method_family
-  reason: The family spans categorical emotion, localized intensity, activation steering, dialogue affect,
-    and reference-based expression.
-  trigger: At least three additional papers reinforce a stable mechanistic subdivision rather than a task-only
-    distinction.
+  reason: The family spans categorical emotion, localized intensity, activation steering, dialogue affect, and reference-based expression.
+  trigger: At least three additional papers reinforce a stable mechanistic subdivision rather than a task-only distinction.
   due: 2026-10
   current_assessment: active_evidence
   watch_for:
   - Separable localized-control, latent-steering, and reference-transfer branches
 open_questions:
-- How should prosodic control be represented so local timing, global style, and speaker identity remain
-  independently editable?
-- Which objective and automatic metrics reliably predict human judgments of prosodic naturalness, diversity,
-  and instruction adherence?
-- Where is the practical operating frontier between prosodic diversity and naturalness for stochastic
-  generators?
+- How should prosodic control be represented so local timing, global style, and speaker identity remain independently editable?
+- Which objective and automatic metrics reliably predict human judgments of prosodic naturalness, diversity, and instruction adherence?
+- Where is the practical operating frontier between prosodic diversity and naturalness for stochastic generators?
 - How much linguistic, dialogue, and acoustic context is needed for each prosodic attribute?
-- Can language-independent prosody models retain tonal, stress, and phonemic-length distinctions without
-  language-specific supervision?
+- Can language-independent prosody models retain tonal, stress, and phonemic-length distinctions without language-specific supervision?
 - Which SSL representations and layers preserve useful prosody while minimizing speaker and content leakage?
-- How should multi-attribute controls be regularized so changing prosody does not unintentionally alter
-  intelligibility, speaker identity, or unrelated style dimensions?
-- Can reward-guided prosody post-training generalize across emotion, emphasis, rhythm, and melody without
-  reward hacking or task-specific regressions?
-- Which segmental-level phonetic and prosodic probes best reveal failures hidden by utterance-level naturalness
-  and pitch metrics?
-- How can gesture, dialogue context, phonological rules, and reference audio be combined without conflicting
-  temporal control signals?
+- How should multi-attribute controls be regularized so changing prosody does not unintentionally alter intelligibility, speaker identity, or unrelated style dimensions?
+- Can reward-guided prosody post-training generalize across emotion, emphasis, rhythm, and melody without reward hacking or task-specific regressions?
+- Which segmental-level phonetic and prosodic probes best reveal failures hidden by utterance-level naturalness and pitch metrics?
+- How can gesture, dialogue context, phonological rules, and reference audio be combined without conflicting temporal control signals?
+- Which matched protocol can trace local and global prosody-control strength against naturalness, intelligibility, speaker identity, and unintended attribute shifts?
+- How should text-derived plans, reference prompts, internal steering directions, and explicit acoustic controls be compared across languages with human-validated attribute-level metrics?
 trend_notes:
-- Prosody control increasingly combines explicit pitch, energy, duration, and rate variables with stochastic
-  flow or codec representations rather than relying on a single control mechanism.
-- Q4 work shifts fine-grained control toward word-level emotion, emphasis, filler style, pitch editing,
-  and melody-conditioned singing, while exposing stronger cross-attribute interference than global-style
-  systems.
-- Disentanglement is moving into codec and bottleneck design so timbre, prosody, content, and speaker
-  identity can be edited independently before generation.
-- Natural-language and structured style interfaces are scaling through annotated expressive datasets,
-  but rich control frequently trades against intelligibility and lacks standardized automatic evaluation.
-- Reward-guided post-training appears as an emerging route to emotion, emphasis, and melody adherence,
-  with limited evidence so far on cross-task transfer and reward robustness.
-- Language-specific phonology, stress transfer, script changes, and hierarchical morphology remain important
-  even as larger multilingual and zero-shot systems improve implicit prosody.
-- Q1 2026 expands prosody control toward explicit causal mediators, rule-based accent rhythm, dynamic
-  duration distributions, and cross-modal gesture alignment.
-- Q1 diagnostic work moves below the utterance level, exposing lexical generalization failures in consonant-induced
-  F0 that overall naturalness scores conceal.
-- Q1 multi-attribute systems reinforce that pitch, rate, energy, emotion, speaker identity, voice quality,
-  and accent require jointly designed separation rather than independent controls.
+- Prosody control increasingly combines explicit pitch, energy, duration, and rate variables with stochastic flow or codec representations rather than relying on a single control mechanism.
+- Q4 work shifts fine-grained control toward word-level emotion, emphasis, filler style, pitch editing, and melody-conditioned singing, while exposing stronger cross-attribute interference than global-style systems.
+- Disentanglement is moving into codec and bottleneck design so timbre, prosody, content, and speaker identity can be edited independently before generation.
+- Natural-language and structured style interfaces are scaling through annotated expressive datasets, but rich control frequently trades against intelligibility and lacks standardized automatic evaluation.
+- Reward-guided post-training appears as an emerging route to emotion, emphasis, and melody adherence, with limited evidence so far on cross-task transfer and reward robustness.
+- Language-specific phonology, stress transfer, script changes, and hierarchical morphology remain important even as larger multilingual and zero-shot systems improve implicit prosody.
+- Q1 2026 expands prosody control toward explicit causal mediators, rule-based accent rhythm, dynamic duration distributions, and cross-modal gesture alignment.
+- Q1 diagnostic work moves below the utterance level, exposing lexical generalization failures in consonant-induced F0 that overall naturalness scores conceal.
+- Q1 multi-attribute systems reinforce that pitch, rate, energy, emotion, speaker identity, voice quality, and accent require jointly designed separation rather than independent controls.
+- Q2 2026 prosody control expands numeric timing residuals, text-derived plans, contrastive prompt directions, internal feature steering, reward-optimized acoustic shifts, and explicit singing controls; local precision, identity preservation, multilingual transfer, and perceptual evaluation remain limiting factors.

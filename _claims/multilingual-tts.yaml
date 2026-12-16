@@ -1,6 +1,6 @@
 concept: multilingual-tts
-last_updated: '2026-11-12'
-paper_count: 129
+last_updated: '2026-11-30'
+paper_count: 151
 papers:
 - id: '2206.04658'
   published_date: "2022-06-09"
@@ -8577,10 +8577,1332 @@ papers:
   caveats:
   - For multilingual TTS, this paper provides medium-relevance evidence; claims primarily concerning adjacent tasks
     remain included at lower relevance.
+- id: '2604.01760'
+  published_date: '2026-04-02'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - autoregressive-LM
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  current_role: active_evidence
+  method_family:
+  - autoregressive_multilingual_codec_models
+  claims:
+  - claim_id: encoder_decoder_architectures_avoid_the_text_conditioning_dilution_present_in
+    role: supports
+    claim: Encoder-decoder architectures avoid the text-conditioning dilution present in decoder-only codec language models by routing bidirectional text representations through dedicated cross-attention at every decoder layer.
+    source: §1, §2.1
+    evidence: The paper reports that encoder-decoder architectures avoid the text-conditioning dilution present in decoder-only codec language models by routing bidirectional text representations through dedicated cross-attention at every decoder layer.
+    confidence: high
+    relevance: medium
+  - claim_id: progress_monitoring_rope_duration_control_originally_validated_for_english_only
+    role: supports
+    claim: Progress-Monitoring RoPE duration control, originally validated for English-only TTS, generalizes to multilingual autoregressive synthesis when integrated into a large pretrained encoder-decoder backbone.
+    source: §3.2, §5.3, Table 3
+    evidence: The paper reports that progress-Monitoring RoPE duration control, originally validated for English-only TTS, generalizes to multilingual autoregressive synthesis when integrated into a large pretrained encoder-decoder backbone.
+    confidence: high
+    relevance: high
+  - claim_id: subword_tokenization_can_substitute_for_language_specific_phoneme_conversion_in
+    role: supports
+    claim: Subword tokenization can substitute for language-specific phoneme conversion in autoregressive encoder-decoder TTS while preserving intelligibility across typologically diverse training languages.
+    source: §2.2, §5.1
+    evidence: The paper reports that subword tokenization can substitute for language-specific phoneme conversion in autoregressive encoder-decoder TTS while preserving intelligibility across typologically diverse training languages.
+    confidence: high
+    relevance: medium
+  - claim_id: cross_lingual_speaker_similarity_generalization_is_stronger_for_languages_typologically
+    role: supports
+    claim: Cross-lingual speaker similarity generalization is stronger for languages typologically adjacent to the training distribution than for phonologically distant European languages unseen during training.
+    source: §5.2
+    evidence: The paper reports that cross-lingual speaker similarity generalization is stronger for languages typologically adjacent to the training distribution than for phonologically distant European languages unseen during training.
+    confidence: high
+    relevance: high
+  - claim_id: explicit_duration_control_mechanisms_improve_autoregressive_tts_robustness_substantially_but
+    role: complicates
+    claim: Explicit duration control mechanisms improve autoregressive TTS robustness substantially, but removing them at inference from a checkpoint trained with them causes near-complete synthesis failure rather than graceful degradation.
+    source: §4.2, §5.3, Table 3
+    evidence: The paper reports that explicit duration control mechanisms improve autoregressive TTS robustness substantially, but removing them at inference from a checkpoint trained with them causes near-complete synthesis failure rather than graceful degradation.
+    confidence: high
+    relevance: medium
+  limitations:
+  - RTF of 0.8–2.0 on AMD MI300X makes the system unsuitable for real-time applications; the authors note it is positioned for offline batch TTS (audiobooks, document synthesis).
+  - The effect of phoneme vs. subword input on PM-RoPE duration control effectiveness is not ablated.
+  - Duration estimation for out-of-training languages uses a language-agnostic English fallback, introducing estimation error.
+  - Higher WER on unseen European languages (French, German) compared to systems explicitly trained on those languages indicates limited generalization to typologically distant out-of-training languages.
+  caveats:
+  - Language-specific tools supply phoneme counts (espeak-ng for English, pyopenjtalk for Japanese, character count for Chinese).
+- id: '2604.15804'
+  published_date: '2026-04-21'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  - SCA
+  architecture:
+  - autoregressive-LM
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - acceleration_evidence
+  - control_evidence
+  current_role: active_evidence
+  method_family:
+  - autoregressive_multilingual_codec_models
+  claims:
+  - claim_id: constraining_the_cumulative_speech_to_text_token_ratio_over_every
+    role: supports
+    claim: Constraining the cumulative speech-to-text token ratio over every generated prefix allows text and speech tokens to be interleaved in a single autoregressive stream without forced alignment or a fixed interleaving rate.
+    source: §2.4, §2.5, Table 8
+    evidence: ARIA replaces Qwen3-Omni's dual-channel Talker input with a single interleaved stream in which the prefix speech-to-text ratio may not exceed the utterance-level ratio; the authors motivate it by skipped words and number errors under mismatched tokenization rates, and the resulting model improves Seed-TTS test-en WER from 1.39 (Qwen3-Omni-30B-A3B) to 1.26, though model scale and data also change.
+    confidence: high
+    relevance: low
+  - claim_id: a_conversational_speech_lm_talker_trained_at_large_multilingual_scale
+    role: supports
+    claim: A conversational speech LM Talker trained at large multilingual scale can reach content accuracy and speaker similarity comparable to or better than dedicated commercial zero-shot TTS systems in many languages.
+    source: §5.2.2, §5.2.3, Tables 9 and 11
+    evidence: On the 20-language TTS multilingual test set, Qwen3.5-Omni-Plus has the lowest WER in 13 languages and highest speaker similarity in 15 against MiniMax and ElevenLabs, and the lowest cross-lingual error rate in 11 of 12 CV3-Eval directions.
+    confidence: high
+    relevance: high
+  - claim_id: gains_in_multilingual_speech_generation_from_scale_are_uneven_across
+    role: complicates
+    claim: Gains in multilingual speech generation from scale are uneven across languages, with lower-resource or less-tokenization-efficient languages still trailing specialised systems.
+    source: §5.2.2, §5.2.4, Tables 9 and 12
+    evidence: Qwen3.5-Omni-Plus trails MiniMax or ElevenLabs on WER in Arabic, Vietnamese, Turkish, Polish, Hindi, Dutch, and Czech, and its custom-voice WER remains above 10 for Urdu, Icelandic, and Persian.
+    confidence: high
+    relevance: high
+  - claim_id: streaming_speech_generation_with_a_multi_codebook_codec_a_lightweight
+    role: supports
+    claim: Streaming speech generation with a multi-codebook codec, a lightweight residual-codebook predictor, and a causal convolutional decoder keeps speech synthesis off the critical latency path in large omni models.
+    source: §2.5, Table 2
+    evidence: For audio input on the Plus variant, the Talker's time-to-first-chunk is 54-95 ms across one to eight concurrent streams and codec decoding takes 3-5 ms, with generation RTF between 0.178 and 0.334 across all settings, while first-packet latency is dominated by the Thinker's time-to-first-token (162-260 ms for audio input on Plus).
+    confidence: high
+    relevance: low
+  - claim_id: speaker_fine_tuning_on_monolingual_data_can_transfer_a_custom
+    role: complicates
+    claim: Speaker fine-tuning on monolingual data can transfer a custom voice across many languages, but intelligibility after transfer varies widely by language.
+    source: §5.2.4, Table 12
+    evidence: The speaker-fine-tuned model generates all 29 languages, achieving the best WER among five systems in 10 languages, yet is clearly behind commercial preset voices in Danish (7.183 vs. 2.604) and Czech (3.769 vs. 1.766).
+    confidence: high
+    relevance: medium
+  limitations: []
+  caveats:
+  - Cross-lingual cloning (Table 11).
+- id: iclr-2026-5o0ZvYzh6B
+  published_date: '2026-04-27'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: ICLR
+  task:
+  - TTS
+  architecture:
+  - autoregressive-LM
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  - infrastructure
+  current_role: frontier_probe
+  method_family:
+  - autoregressive_multilingual_codec_models
+  claims:
+  - claim_id: generating_intermediate_source_and_target_text_before_target_speech_tokens
+    role: supports
+    claim: Generating intermediate source and target text before target speech tokens substantially improves translation fidelity in LLM-based speech-to-speech translation compared with direct speech-token generation.
+    source: §5.6.3, Table 4; §5.5, Table 3
+    evidence: Running the same trained model in direct S2ST mode without intermediate text lowers CVSS-T Speech-BLEU by 14.94 (EN-ZH) and 14.40 (ZH-EN) relative to the Performance-mode base. Quality mode, which also transcribes the source, is a further 1.84 points better on average than Performance mode.
+    confidence: high
+    relevance: medium
+  - claim_id: discrete_speech_tokens_optimized_for_waveform_reconstruction_are_poorer_inputs
+    role: supports
+    claim: Discrete speech tokens optimized for waveform reconstruction are poorer inputs for content understanding than tokens derived from a supervised ASR encoder, which motivates separate tokenizers for the understanding and generation sides of a speech LM.
+    source: §3.1.2, §5.6.2, Table 4
+    evidence: Replacing the GLM-4 (quantized Whisper encoder) linguistic tokens with BiCodec semantic tokens as the source representation drops Speech-BLEU by 15.01 (EN-ZH) and 8.73 (ZH-EN), while BiCodec semantic tokens remain the generation target.
+    confidence: high
+    relevance: medium
+  - claim_id: explicit_speech_text_alignment_pre_training_of_a_text_llm
+    role: supports
+    claim: Explicit speech-text alignment pre-training of a text LLM is a prerequisite for learning speech-to-speech translation from parallel speech data.
+    source: §5.6.1, Table 4
+    evidence: Training only on UniST S2ST data without the Phase 1 ASR/TTS/S2TT/MT alignment stage costs 7.18 (EN-ZH) and 10.15 (ZH-EN) Speech-BLEU, while Phase 3 high-quality annealing adds 0.90 and 2.06.
+    confidence: high
+    relevance: medium
+  - claim_id: carrying_a_fixed_length_global_speaker_token_sequence_from_source
+    role: supports
+    claim: Carrying a fixed-length global speaker-token sequence from source to decoder can preserve voice and emotion across languages in single-stage speech translation without a separate acoustic-generation stage.
+    source: §3.1.3, §5.4, Table 2, Appendix C.2
+    evidence: UniSS (Q) gets subjective emotion-similarity 4.51 and speaker-similarity 4.42, against 3.56 and 2.94 for SeamlessExpressive and 4.33–4.35 speaker similarity for CosyVoice 2 cascades, from six bilingual raters on ESD/CREMA-D samples.
+    confidence: high
+    relevance: medium
+  - claim_id: general_purpose_speech_llms_can_lead_on_output_speech_quality
+    role: complicates
+    claim: General-purpose speech LLMs can lead on output speech quality and translation in some directions while failing at expressive S2ST, because they do not preserve the source voice and can translate very unevenly across directions.
+    source: §5.3, Table 1; Appendix A
+    evidence: GPT-4o and Qwen2.5-Omni have the highest ZH-EN UTMOS on CVSS-T (4.18, 4.30) but do not preserve source voice. Qwen2.5-Omni gets only 7.10 EN-ZH Speech-BLEU despite 34.85 Text-BLEU, and both trail on duration compliance (SLC-0.2 ≤ 0.47).
+    confidence: high
+    relevance: medium
+  limitations:
+  - All S2ST training targets are Spark-TTS syntheses of LLM translations. Voice and emotion preservation is therefore distilled from one TTS model rather than learned from natural cross-lingual speech, and evaluation covers only English-Chinese.
+  - Language coverage is limited to English and Chinese. The authors name multilingual extension as their immediate next step (§6).
+  - Prosody preservation (A.PCP) is slightly below SeamlessExpressive and the cascades. The strong SLC duration scores benefit from speed-token conditioning and from duration-ratio filtering of the training targets.
+  - Two tokenizer families (BiCodec and GLM-4) inflate the vocabulary. The authors propose a unified tokenizer as future work (§6).
+  caveats:
+  - Cross-modal chain-of-thought (CoT) prompting breaks translation into steps (§3.2).
+- id: '2604.25441'
+  published_date: '2026-04-28'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - autoregressive-LM
+  - flow-matching
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  current_role: frontier_probe
+  method_family:
+  - autoregressive_multilingual_codec_models
+  - flow_matching_multilingual_tts
+  claims:
+  - claim_id: adapting_only_the_text_to_token_stage_of_a_frozen
+    role: supports
+    claim: Adapting only the text-to-token stage of a frozen multilingual TTS model can extend it to languages whose scripts the base tokeniser does not cover, provided the text is routed through a script the tokeniser already handles.
+    source: §III-A, §III-B, Table I
+    evidence: BUPS romanisation to ISO-15919 plus a 7.86M-parameter LoRA on Chatterbox's t3 (acoustic decoder frozen, Hindi-proxy language ID) yields Telugu LLM-WER 0.033 and Tamil LLM-WER 0.041 on 10-utterance pilots, where the unmodified base cannot accept these scripts.
+    confidence: high
+    relevance: high
+  - claim_id: language_extension_fine_tuning_of_a_shared_text_front_end
+    role: complicates
+    claim: Language-extension fine-tuning of a shared text front end can degrade a language the base model already supported.
+    source: §V-C, Table III
+    evidence: Applying the Telugu/Tamil-trained LoRA to Hindi raises LLM-WER from 0.025 (vanilla) to 0.334 (0.204 without BUPS), while per-phoneme retroflex and aspiration collapse stay at 0%, so the damage is at the token level; deployment therefore routes Hindi to the unmodified base.
+    confidence: high
+    relevance: medium
+  - claim_id: in_zero_shot_tts_with_a_frozen_acoustic_decoder_a
+    role: supports
+    claim: In zero-shot TTS with a frozen acoustic decoder, a same-language reference prompt improves target-language acoustic and prosodic fidelity, while a cross-language prompt degrades it.
+    source: §V-D, Table IV
+    evidence: On Telugu with the LoRA branch and fixed sampling, a same-language Sarvam-Te reference gives FAD 291.3 and PSD 13.1 versus 355.0 and 61.7 with no reference, while a 49 s English reference worsens FAD to 448.2.
+    confidence: high
+    relevance: medium
+  - claim_id: scaling_adaptation_data_for_a_new_language_can_improve_intelligibility
+    role: complicates
+    claim: Scaling adaptation data for a new language can improve intelligibility and distributional similarity while worsening prosodic similarity to native speech.
+    source: §V-E
+    evidence: Moving from 85 h (R5) to about 1,220 h (R6) of Indic data reduced Telugu FAD from 534 to 355 and LLM-WER from 0.171 to 0.034, but increased PSD from 14 to 62.
+    confidence: high
+    relevance: medium
+  - claim_id: asr_based_intelligibility_metrics_can_penalise_nativised_pronunciation_of_embedded
+    role: complicates
+    claim: ASR-based intelligibility metrics can penalise nativised pronunciation of embedded foreign words in code-switched TTS, so they may disagree with native-listener judgements.
+    source: §VI-B, Table V
+    evidence: The author attributes Cartesia Sonic-3's 0.000 LLM-WER on Hindi code-mix (versus 0.198 for the transliterate-then-IndicF5 branch) partly to Whisper-based transcription favouring American-English pronunciation of English spans; no listening test was run to confirm this.
+    confidence: high
+    relevance: medium
+  limitations:
+  - Every comparison uses 10-utterance pilot sets (n=10 for Praxy, n=20 for commercial systems), with as few as 7 to 15 target tokens per per-phoneme cell; the author states that 5-point differences are not statistically separable, and there is no formal MOS or listening test.
+  - The evaluation benchmark (PSP) and the system come from the same author; per-phoneme probes have a high native-audio noise floor (the paper cites about 46% retroflex collapse on native Telugu audio; the PSP paper's own calibration table reports 0.43), so these numbers are only interpretable as relative rankings.
+  - The code-mix branch depends on a proprietary LLM at inference and is independent of the LoRA contribution; Tamil commercial code-mix cells were not measured.
+  - The voice-prompt references for the headline Praxy rows are clips synthesised by Sarvam and Cartesia, the same commercial systems used as baselines, which entangles the comparison.
+  caveats:
+  - BUPS (Brahmic Unified Phoneme Space).
+- id: '2604.27393'
+  published_date: '2026-04-30'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - SCA
+  - TTS
+  architecture:
+  - autoregressive-LM
+  - flow-matching
+  - hybrid
+  relevance: low
+  evidence_role:
+  - core_evidence
+  - architecture_variant
+  - control_evidence
+  current_role: minor
+  method_family:
+  - autoregressive_multilingual_codec_models
+  - flow_matching_multilingual_tts
+  - hybrid_multilingual_semantic_acoustic_systems
+  claims:
+  - claim_id: delegating_speech_token_generation_to_a_small_decoder_conditioned_on
+    role: supports
+    claim: Delegating speech-token generation to a small decoder conditioned on LLM hidden states lets an omni-modal model reach dedicated-TTS-level intelligibility and speaker similarity while the backbone only emits text tokens.
+    source: §2, §6.3, Table 5
+    evidence: A ~0.3B speech token decoder fed with projected Qwen3-8B hidden states reaches 0.86 CER / 2.38 WER on SeedTTS test-zh/en against 1.45 / 2.57 for CosyVoice 2, with SIM-o on par (74.5 vs. 74.8, 64.9 vs. 65.2); the backbone needs only 3-4 decoding steps per second.
+    confidence: high
+    relevance: low
+  - claim_id: aligning_streamed_speech_output_to_wall_clock_time_for_full
+    role: complicates
+    claim: Aligning streamed speech output to wall-clock time for full-duplex interaction costs intelligibility relative to fixed-ratio text/speech interleaving.
+    source: §6.6, Table 10, Table 5
+    evidence: On SeedTTS test sets, time-aligned interleaving (TAIL) gives 1.04 CER / 3.93 WER versus 0.86 / 2.38 for fixed-ratio interleaving, with SIM-o essentially unchanged; the English WER in full-duplex mode is worse than the CosyVoice 2 and Qwen3-Omni baselines.
+    confidence: high
+    relevance: low
+  - claim_id: generating_speech_in_chunks_interleaved_with_text_improves_pronunciation_accuracy
+    role: supports
+    claim: Generating speech in chunks interleaved with text improves pronunciation accuracy over synthesising speech only after the full text response is complete.
+    source: §6.6, Table 10
+    evidence: Fixed-ratio interleaving lowers CER from 1.44 to 0.86 and WER from 2.70 to 2.38 compared with non-interleaved generation, with SIM-o unchanged or slightly higher.
+    confidence: high
+    relevance: low
+  - claim_id: in_time_chunked_full_duplex_serialisation_chunk_granularity_trades_responsiveness
+    role: refines
+    claim: In time-chunked full-duplex serialisation, chunk granularity trades responsiveness against output quality, and too-short chunks break stable listen/speak decisions.
+    source: §3.3, Table 1
+    evidence: With explicit boundaries and a separate listen/speak control token, 1.0 s chunks give MMLU 0.65 and AlpacaEval 3.56, while 0.2 s chunks drop to 0.45 and 1.22 and 0.1 s chunks to 0.32 and 2.40; explicit boundaries and a decoupled control token both beat their alternatives at 1.0 s.
+    confidence: high
+    relevance: low
+  limitations:
+  - All speech generation results are automatic (CER/WER, SIM-o, an undefined emotion/style control score); there is no MOS or other human listening test, and naturalness of the streamed speech is unmeasured.
+  - 'The full-duplex speech capability is not quantitatively evaluated: the only full-duplex benchmark (LiveSports-3K-CC) is audio-free, and there are no turn-taking, interruption, backchannel or speech response-latency measurements. The SeedTTS headline numbers come from the fixed-ratio mode, not the TAIL mode used in full-duplex interaction.'
+  - TAIL is meant to reduce the lag between perception and speech playback, but no lag or staleness metric is reported, so the benefit is asserted rather than shown.
+  - Speech baselines are limited to CosyVoice 2 and Qwen3-Omni for generation and Kimi-Audio and Qwen3-Omni for understanding; no dedicated full-duplex speech LM is compared.
+  caveats:
+  - Stage two unfreezes everything for joint pretraining on vision-language, speech, omni-modal and full-duplex data with time-aligned text, speech and video.
+- id: '2604.13288'
+  published_date: '2026-05-01'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: PoliticalNLP 2026
+  task:
+  - TTS
+  architecture:
+  - autoregressive-LM
+  - flow-matching
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  current_role: active_evidence
+  method_family:
+  - autoregressive_multilingual_codec_models
+  - flow_matching_multilingual_tts
+  claims:
+  - claim_id: when_adapting_tts_to_a_low_resource_language_smaller_non
+    role: supports
+    claim: When adapting TTS to a low-resource language, smaller non-autoregressive flow-matching models can match or exceed a larger autoregressive model on automatic naturalness, intelligibility, and pitch accuracy.
+    source: §4, Table 1
+    evidence: Under the same bilingual Spanish and Quechua data, DiFlow-TTS (164M) obtains UTMOS 3.31, WER 0.16, and F0 RMSE 10.24, against 3.22, 0.19, and 21.03 for XTTS-v2 (470M); F5-TTS (336M) sits between them on F0 RMSE (15.17).
+    confidence: high
+    relevance: high
+  - claim_id: rankings_of_low_resource_tts_systems_depend_on_which_automatic
+    role: complicates
+    claim: Rankings of low-resource TTS systems depend on which automatic metric is used, since speaker similarity can move opposite to naturalness and prosody accuracy.
+    source: §4, Table 1
+    evidence: DiFlow-TTS is best on UTMOS, WER, and both RMSE metrics but worst on SIM-O (0.49), while F5-TTS has the highest SIM-O (0.60) with middling UTMOS (3.23).
+    confidence: high
+    relevance: medium
+  - claim_id: found_speech_corpora_for_low_resource_languages_can_lose_most
+    role: supports
+    claim: Found speech corpora for low-resource languages can lose most of their volume under TTS-oriented duration and quality filtering.
+    source: §3.1
+    evidence: Removing segments under one second and noisy, musical, or silent clips cuts the combined Siminchik and Lurin Quechua data from about 180 hours to about 40 hours.
+    confidence: high
+    relevance: medium
+  - claim_id: claims_that_cross_lingual_pooling_with_a_high_resource_language
+    role: complicates
+    claim: Claims that cross-lingual pooling with a high-resource language improves low-resource TTS need a target-language-only control, because architecture, size, and recipe differences confound comparisons among pooled systems.
+    source: §4, Table 1
+    evidence: The paper attributes Quechua quality to Spanish transfer and states that cross-lingual learning outweighs scale, but all reported systems are bilingual and no Quechua-only or reference row is given.
+    confidence: high
+    relevance: high
+  limitations:
+  - The dialect scope (Cusco Collao influence) and the suitability of synthesized legal text for formal or court settings are noted by the authors as open (§5).
+  - Evaluation is entirely automatic. UTMOS is an English-trained MOS predictor whose validity for Quechua is not examined, and the WER depends on a single Quechua ASR model.
+  - Only Quechua output is evaluated, although the system and stated goal are bilingual; Spanish quality is not reported.
+  - Training details are given as ranges shared across models (two learning rates, "tens to hundreds of thousands of steps"), so per-model settings, which models are fine-tuned from pretrained checkpoints, and the vocoder or codec used for each system are not reported.
+  caveats:
+  - The UTMOS spread across systems is narrow (3.22 to 3.31), and XTTS-v2 and F5-TTS tie on WER.
+- id: '2602.04160'
+  published_date: '2026-05-03'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: ICASSP
+  task:
+  - TTS
+  architecture:
+  - flow-matching
+  - hybrid
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  current_role: frontier_probe
+  method_family:
+  - flow_matching_multilingual_tts
+  - hybrid_multilingual_semantic_acoustic_systems
+  claims:
+  - claim_id: fusing_the_vector_fields_of_two_independently_trained_flow_matching
+    role: supports
+    claim: Fusing the vector fields of two independently trained flow-matching decoders during ODE integration can combine the stability of duration-guided alignment with the fluency of alignment-free decoding, without joint training.
+    source: §3.2, Fig. 2
+    evidence: On VoxLingua-dev paired with ELLA-V-hard text, CER falls from 14.1% (alignment-free only, α=0) and 10.6% (duration-guided only, α=1) to 8.6% under the fused schedule (α=0.75).
+    confidence: high
+    relevance: low
+  - claim_id: conditioning_zero_shot_voice_cloning_on_a_sequence_of_pooled
+    role: supports
+    claim: Conditioning zero-shot voice cloning on a sequence of pooled prompt embeddings, rather than a single fixed speaker vector, improves cross-lingual speaker-similarity preservation.
+    source: §3.2
+    evidence: Replacing a fixed prompt embedding with query-pooled sequence conditioning (K=16) raises objective SPK-SIM from 0.47 to 0.57 and wins a CMOS listening test by ΔCMOS=1.19 (p<0.05).
+    confidence: high
+    relevance: high
+  - claim_id: sequence_level_prompt_conditioning_that_stabilizes_voice_cloning_in_a
+    role: complicates
+    claim: Sequence-level prompt conditioning that stabilizes voice cloning in a duration-guided decoder can destabilize an alignment-free decoder's implicit alignment.
+    source: §2.2
+    evidence: Applying sequence-level prompt conditioning to the alignment-free path caused frequent word skipping, which the authors mitigate by retaining a fixed prompt embedding for that path instead.
+    confidence: high
+    relevance: medium
+  - claim_id: a_flow_matching_vocoder_can_be_adapted_to_reconstruct_full
+    role: supports
+    claim: A flow-matching vocoder can be adapted to reconstruct full-band audio from a lower mel frame rate than it was originally designed for by adding resampling blocks and prompt-aware speaker conditioning, without introducing a new vocoder architecture.
+    source: §3.2, Table 3
+    evidence: The modified PeriodWave+SR vocoder achieves the best log-spectral distance on VCTK-test (0.66) and mTEDx (1.01), outperforming NVSR (0.70 / 1.63) and BigVGAN+AudioSR (0.99 / 1.39), with the largest margin on the out-of-domain mTEDx set.
+    confidence: high
+    relevance: low
+  limitations: []
+  caveats:
+  - Both paths share phoneme inputs (extracted via espeak-ng) and are additionally conditioned on a language ID and a pretrained ECAPA-TDNN speaker embedding via AdaLN in their text encoders.
+- id: '2602.05207'
+  published_date: '2026-05-03'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: ICASSP
+  task:
+  - TTS
+  architecture:
+  - flow-matching
+  relevance: low
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  current_role: minor
+  method_family:
+  - flow_matching_multilingual_tts
+  claims:
+  - claim_id: splitting_a_flow_matching_tts_decoder_into_a_condition_encoder
+    role: supports
+    claim: Splitting a flow-matching TTS decoder into a condition encoder and a velocity decoder, with the encoder's hidden states injected as a global condition rather than concatenated per-frame, enables training-free inference acceleration by reusing encoder outputs across multiple denoising steps.
+    source: §2.6, §3.4, Figure 2
+    evidence: Sharing condition-encoder hidden states across denoising steps at a 75% sharing ratio reduces RTF from 0.21 to 0.09 at 32 NFE while maintaining WER 1.98% and SSIM 0.70, with no additional distillation training required.
+    confidence: high
+    relevance: low
+  - claim_id: an_auxiliary_ctc_based_alignment_loss_applied_to_an_intermediate
+    role: supports
+    claim: An auxiliary CTC-based alignment loss applied to an intermediate layer of a flow-matching TTS encoder can supplement implicit alignment learning and accelerate WER convergence.
+    source: §3.4
+    evidence: Ablation shows the model reaches a WER of 2.14% at 100k training updates with the CTC alignment loss present, attributed to the loss providing a faster-converging alignment signal alongside the CFM objective.
+    confidence: high
+    relevance: low
+  - claim_id: replacing_mel_spectrograms_with_a_highly_compressed_low_token_rate
+    role: complicates
+    claim: Replacing mel-spectrograms with a highly compressed, low-token-rate continuous VAE latent representation trades off some inherent speaker-identity information, making an explicit speaker-embedding conditioning signal more load-bearing than in mel-spectrogram-based pipelines.
+    source: §3.4, Table 4
+    evidence: Removing the speaker embedding causes a significant drop in SSIM on the LibriHeavy-trained base model (0.71 → 0.62), a larger relative degradation than reported in comparable mel-spectrogram-based systems, suggesting 12.5Hz VAE latents compress mostly acoustic rather than speaker-identity information.
+    confidence: high
+    relevance: low
+  - claim_id: strong_objective_metrics_wer_speaker_similarity_on_standard_tts_benchmarks
+    role: complicates
+    claim: Strong objective metrics (WER, speaker-similarity) on standard TTS benchmarks do not guarantee parity with established systems on human-rated naturalness and similarity.
+    source: §3.4, Table 3
+    evidence: Despite outperforming F5-TTS and CosyVoice2 on WER across LibriSpeech-PC and SeedTTS test sets, ARCHI-TTS's NMOS (3.53) and SMOS (3.48) in a 16-rater human evaluation trail both F5-TTS (3.62/3.54) and CosyVoice2 (3.57/3.32) on naturalness.
+    confidence: high
+    relevance: low
+  limitations: []
+  caveats:
+  - Training used the 100k-hour multilingual Emilia dataset for the base model (289M parameters, 8 RTX 5090 GPUs, 4 days, 800k updates), with the 50k-hour LibriHeavy and 600-hour LibriTTS corpora used for ablation studies at smaller scale.
+- id: '2604.27607'
+  published_date: '2026-05-07'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - autoregressive-LM
+  - flow-matching
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  current_role: frontier_probe
+  method_family:
+  - autoregressive_multilingual_codec_models
+  - flow_matching_multilingual_tts
+  claims:
+  - claim_id: continual_training_of_a_pretrained_zero_shot_tts_model_on
+    role: supports
+    claim: Continual training of a pretrained zero-shot TTS model on a large single-language corpus can bring intelligibility for that language close to the level of real recordings, including on long utterances where general multilingual models degrade.
+    source: §4, Table 1
+    evidence: JaiTTS-v1.0 reaches 1.94% CER on 1-15 s Thai inputs (human 1.98%) and 2.55% on 16-30 s inputs (human 2.47%), while Qwen3-TTS-0.6B rises from 3.14% to 6.10% and the commercial Kaitom Voice V3 from 2.34% to 5.81%.
+    confidence: high
+    relevance: high
+  - claim_id: gains_in_intelligibility_from_language_specific_adaptation_do_not_necessarily
+    role: complicates
+    claim: Gains in intelligibility from language-specific adaptation do not necessarily carry over to speaker similarity, especially on long-form generation.
+    source: §4, Table 1
+    evidence: JaiTTS-v1.0 ties both Qwen3-TTS models at 0.62 SIM on the short set and has the lowest SIM among synthesized systems on the long set (0.76 versus 0.78-0.79).
+    confidence: high
+    relevance: medium
+  - claim_id: training_a_tts_model_end_to_end_on_raw_text
+    role: supports
+    claim: Training a TTS model end to end on raw text containing digits and code-switched foreign words can replace an explicit text normalization front end for languages where such inputs are frequent.
+    source: §3.1, §5, Table 1, Figure 2
+    evidence: Evaluation inputs keep Arabic numerals and English spellings, yet JaiTTS achieves the lowest CER of all synthesized systems, and the human-judgment texts (23 of 30 with numbers and/or code-switching) yield 283 wins, 59 ties, and 58 losses against ElevenLabs eleven_v3 and MiniMax speech-2.8-hd.
+    confidence: high
+    relevance: medium
+  - claim_id: comparing_synthesized_speech_cer_to_human_ground_truth_cer_is
+    role: complicates
+    claim: Comparing synthesized speech CER to "human ground truth" CER is sensitive to reference text normalization and ASR choice, so small margins over human recordings are weak evidence of superiority.
+    source: §3.3, §4
+    evidence: CER is computed with a Thai Whisper model against a reference rewritten into the ASR's normalized form, and the authors attribute the 1.94% versus 1.98% margin to synthesized audio being cleaner than natural speech.
+    confidence: high
+    relevance: low
+  - claim_id: short_utterance_training_data_limits_a_tts_model_s_ability
+    role: complicates
+    claim: Short-utterance training data limits a TTS model's ability to generate long utterances.
+    source: §1, §4, Table 1
+    evidence: ThonburianTTS, which the authors note was trained on short-utterance-dominated GigaSpeech2, produces 6.26% CER on 1-15 s inputs and fails to produce sensible output on 16-30 s inputs, so it is omitted from the long-duration results.
+    confidence: high
+    relevance: medium
+  limitations:
+  - The base VoxCPM model is not evaluated, and there are no ablations, so the effect of the 10,000-hour Thai continual training (and of training on raw text) is not isolated from what the architecture already provides. The training corpus is internal and its composition (including the share of English or code-switched speech) is not quantified.
+  - Speaker similarity is not a strength on long inputs (lowest among synthesized systems), which the "competitive SIM" framing in §1 does not make explicit.
+  - The human test compares only against two commercial systems, combines naturalness/intelligibility and similarity into one vote per pair, and reports no confidence intervals or significance tests; the open-source baselines and Kaitom are absent from it.
+  - RTF hardware is not reported, and per-run variance for the five-run averages is not given.
+  caveats:
+  - A Text-Semantic Language Model (TSLM), a decoder-only Transformer initialized from MiniCPM-4, consumes BPE text tokens plus this acoustic context to produce a semantic-prosodic hidden state.
+- id: '2605.05611'
+  published_date: '2026-05-09'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - flow-matching
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  - infrastructure
+  current_role: active_evidence
+  method_family:
+  - flow_matching_multilingual_tts
+  claims:
+  - claim_id: injecting_a_global_language_identity_signal_into_the_flow_matching
+    role: supports
+    claim: Injecting a global language identity signal into the flow-matching time conditioning, not only into text embeddings, substantially reduces accent leakage in cross-lingual zero-shot synthesis.
+    source: §4.5, Table 8
+    evidence: Adding timestep-level language-ID concatenation to FiLM text-level injection lowers cross-lingual WER from 6.05 to 1.87 (en to zh), 5.89 to 3.44 (zh to it) and 6.85 to 2.93 (it to zh), versus much smaller changes from text-level injection alone over no injection.
+    confidence: high
+    relevance: high
+  - claim_id: removing_the_need_for_prompt_transcripts_in_infilling_based_zero
+    role: complicates
+    claim: Removing the need for prompt transcripts in infilling-based zero-shot TTS trades away some intelligibility and speaker similarity.
+    source: §4.3, Table 4, Table 6
+    evidence: The transcript-free X-Voice s2 has higher WER than the transcript-dependent s1 in 9 of 10 languages on the LEMAS-TTS test set (e.g. Chinese 1.38 to 1.87) and lower SMOS in most languages in the 30-language listening test, attributed to more standardized pronunciation.
+    confidence: high
+    relevance: medium
+  - claim_id: synthetic_audio_prompts_generated_by_a_pretrained_zero_shot_tts
+    role: supports
+    claim: Synthetic audio prompts generated by a pretrained zero-shot TTS model can serve as training data for transcript-free voice cloning without forced alignment or auxiliary speaker encoders.
+    source: §3.5, Table 3
+    evidence: Fine-tuning on 10,533 hours of self-synthesized prompt/real-target pairs with prompt text replaced by placeholder tokens yields a model that clones voices without prompt transcripts while keeping Seed-TTS WER at 1.28 (zh) and 1.30 (en).
+    confidence: high
+    relevance: medium
+  - claim_id: separating_acoustic_and_linguistic_classifier_free_guidance_improves_intelligibility_and
+    role: refines
+    claim: Separating acoustic and linguistic classifier-free guidance improves intelligibility and naturalness in multilingual flow-matching TTS, but a single conservative guidance scale still preserves speaker timbre best.
+    source: §4.6, Table 9
+    evidence: Decoupled guidance with decay and asymmetric warmup gives the lowest average WER (8.20) and highest UTMOS (3.284), while the highest SIM-o (0.694) comes from single-scale CFG at w = 2.5 with decay.
+    confidence: high
+    relevance: high
+  - claim_id: speaker_similarity_remains_the_weakest_axis_for_compact_multilingual_zero
+    role: complicates
+    claim: Speaker similarity remains the weakest axis for compact multilingual zero-shot TTS relative to larger systems, even when intelligibility is competitive.
+    source: §4.3, Table 5
+    evidence: X-Voice s2 achieves the best English WER on the 30-language test set (2.29) but its English SIM-o (0.547) is far below OmniVoice (0.719) and Qwen3-TTS (0.697), and Qwen3-TTS has higher SIM-o in all 10 shared languages.
+    confidence: high
+    relevance: high
+  limitations:
+  - Speaker similarity lags the strongest baselines across nearly all languages, by a wide margin in English; the authors acknowledge that the accent-suppression versus timbre-preservation trade-off needs finer modelling.
+  - Cross-lingual evaluation reports WER only. Without cross-lingual SIM or an accent measure, the claim that dual-level injection suppresses accent leakage "while maintaining" timbre is supported only on the intelligibility side.
+  - The transcript-free stage depends on high-quality synthetic data from the stage-1 model, so any stage-1 weaknesses (e.g. on Japanese) can propagate; the authors name purely unsupervised cross-lingual transfer as open.
+  - No direct comparison with Cross-Lingual F5-TTS, the forced-alignment approach X-Voice is positioned against, so the practical benefit of avoiding forced alignment is argued rather than measured.
+  caveats:
+  - Dual-level language injection.
+- id: '2605.09386'
+  published_date: '2026-05-10'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - flow-matching
+  relevance: low
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  current_role: minor
+  method_family:
+  - flow_matching_multilingual_tts
+  claims:
+  - claim_id: probability_paths_that_exploit_the_embedding_geometry_of_codec_tokens
+    role: supports
+    claim: Probability paths that exploit the embedding geometry of codec tokens (uniform source with distance-based Gibbs intermediates) are a competitive alternative to mask-source discrete generation for non-autoregressive codec-token TTS.
+    source: §7, Tables 2 and 3
+    evidence: With the backbone, data, and pipeline held fixed, MI-DFM with the KO scheduler and corrector has the best UTMOS on all four test sets and the best Seed-TTS test-en WER and SIM. However, masked DFM with the closed-form KO schedule is within 0.012 UTMOS and 0.001 SIM on Seed-TTS test-en and slightly ahead on CosyVoice 3 SIM, and the CMOS margin over it is only $p<0.1$.
+    confidence: high
+    relevance: low
+  - claim_id: for_a_fixed_discrete_probability_path_a_time_schedule_derived
+    role: supports
+    claim: For a fixed discrete probability path, a time schedule derived from Fisher-Rao geometry (constant information-geometric speed) can replace heuristic schedule search without loss of overall quality.
+    source: §3.2, §7, Table 2, Table 6
+    evidence: The training-free numerical KO schedule improves UTMOS and SIM on all four test sets and English WER on both sets relative to a grid-searched $c\,(t/(1-t))^a$ schedule, while regressing Chinese CER (1.327 vs 1.297; 4.144 vs 3.706).
+    confidence: high
+    relevance: low
+  - claim_id: first_order_ctmc_samplers_for_discrete_flow_matching_leave_measurable
+    role: supports
+    claim: First-order CTMC samplers for discrete flow matching leave measurable path-tracking error at practical step counts, and adjusting only the jump probability to match a moment of the next-time distribution recovers much of it.
+    source: §4.2, §7, Tables 2, 11, 12
+    evidence: Removing the moment corrector lowers Seed-TTS test-en UTMOS from 3.651 to 3.403 and raises CosyVoice 3 zh CER from 4.144% to 5.485%. The gain holds under both schedulers and in nearly all 16/32/64 NFE settings, with an exception for CosyVoice 3 zh SIM at 64 NFE.
+    confidence: high
+    relevance: low
+  - claim_id: the_best_noise_schedule_for_masked_discrete_generation_depends_on
+    role: complicates
+    claim: The best noise schedule for masked discrete generation depends on the decoding formulation, so schedules cannot be transferred between masked flow matching and masked diffusion inference even with the same training objective.
+    source: §7, Table 2, Appendix L
+    evidence: The MaskGCT $\sin(\frac{\pi}{2}t)$ schedule is the worst masked-DFM schedule but the best masked-DD schedule. The closed-form KO schedule gives masked DD high UTMOS (3.634) but WER of 5.808% on Seed-TTS test-en and 18.353% on CosyVoice 3 en.
+    confidence: high
+    relevance: low
+  - claim_id: for_residual_quantized_codec_tokens_under_a_fixed_step_budget
+    role: refines
+    claim: For residual-quantized codec tokens under a fixed step budget, jointly updating all codebooks at each step is more effective for intelligibility and speaker similarity than coarse-to-fine per-layer generation.
+    source: Appendix I, Table 8
+    evidence: With equal or larger NFE, MaskGCT-style per-layer generation reaches 14.366% to 16.988% WER on CosyVoice 3 en against 7.224% for full-codebook generation, with lower SIM throughout, though some per-layer allocations score slightly higher UTMOS.
+    confidence: high
+    relevance: low
+  limitations:
+  - Only one distance (cosine-equivalent, from one $\ell_2$-normalized codec) and one codec are tested. The frozen MaskGCT codec sets a visible ceiling (reconstruction UTMOS 3.407 vs ground truth 3.527 on Seed-TTS test-en), and codebook geometry was not optimized for the metric path.
+  - Chinese UTMOS values (around 2.4 to 2.8, below the English range even for ground truth) come from UTMOS, a predictor trained on English data, so absolute Chinese naturalness comparisons are less informative than within-language rankings.
+  - Validation is limited to zero-shot TTS in two languages, although the methods are presented as general to discrete generation.
+  - The strongest controlled baseline, masked DFM with the closed-form KO schedule, is close on most objective metrics and only marginally worse subjectively ($p<0.1$). The paper's "best overall" verdict relies on a two-of-three-metric-categories rule rather than uniform dominance.
+  caveats:
+  - Target length comes from a rule-based prompt speech-to-phoneme ratio, clipped toward the training-set average ($\gamma = 0.8$).
+- id: '2605.10084'
+  published_date: '2026-05-11'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - codec
+  - TTS
+  architecture:
+  - VAE
+  - GAN
+  - flow-matching
+  relevance: low
+  evidence_role:
+  - core_evidence
+  - architecture_variant
+  current_role: minor
+  method_family:
+  - flow_matching_multilingual_tts
+  - gan_based_multilingual_synthesis
+  - hybrid_multilingual_semantic_acoustic_systems
+  - vae_multilingual_latent_models
+  claims:
+  - claim_id: making_a_continuous_audio_latent_easier_to_model_can_improve
+    role: supports
+    claim: Making a continuous audio latent easier to model can improve downstream speech generation even when it reduces the autoencoder's reconstruction fidelity.
+    source: §5.1, Table 1; §5.2, Table 2
+    evidence: The VAE1 PoDAR autoencoder drops from 4.01 to 3.70 ViSQOL at lambda 0.5, yet the F5-TTS generator trained on it improves speaker similarity from 0.592 to 0.647 and UTMOS from 3.75 to 3.97 on LibriSpeech-PC, with unchanged WER.
+    confidence: high
+    relevance: low
+  - claim_id: explicitly_factoring_a_nuisance_attribute_such_as_signal_power_out
+    role: supports
+    claim: Explicitly factoring a nuisance attribute such as signal power out of a speech latent space speeds up convergence of latent flow-matching TTS generators.
+    source: §5.2, Figure 1
+    evidence: Generators on PoDAR latents reach baseline speaker similarity in roughly half the training steps across LibriSpeech-PC, Seed-TTS test-en, and test-zh for both VAE families.
+    confidence: high
+    relevance: low
+  - claim_id: classifier_free_guidance_in_latent_speech_generation_is_more_robust
+    role: refines
+    claim: Classifier-free guidance in latent speech generation is more robust at high guidance scales when guidance is restricted to content dimensions and excluded from nuisance dimensions such as power.
+    source: §6.1, Figure 2
+    evidence: With partial CFG on PoDAR latents, speaker similarity and UTMOS degrade more slowly from w = 3 to w = 6 than with full-latent CFG, while peak values near w = 2 are similar.
+    confidence: high
+    relevance: low
+  - claim_id: proxy_measures_of_latent_disentanglement_do_not_fully_predict_how
+    role: complicates
+    claim: Proxy measures of latent disentanglement do not fully predict how much a disentangled representation helps downstream generation, and the size of the gain depends on the autoencoder architecture.
+    source: §6.2, Figure 3; §5.2, Table 2
+    evidence: Lambda 0.5 and 0.75 give nearly equal swap-test gains (+0.99 vs +0.97 dB) but 0.75 yields higher generator speaker similarity and UTMOS. Lambda 0.1 gives almost no downstream gain over the baseline for VAE1, and VAE2 shows smaller speaker similarity gains (+0.013 to +0.036) than VAE1 (+0.047 to +0.055).
+    confidence: high
+    relevance: low
+  limitations:
+  - The comparison is limited to one generator (F5-TTS v1 Base) and two Stable Audio VAE families, with no comparison to representation-alignment approaches (for example, WavLM or w2v-BERT alignment). That makes it unclear whether PoDAR is complementary to them or competitive with them, though the authors describe it as potentially combinable.
+  - 'Gains are uneven: large for VAE1 on LibriSpeech-PC, but small or within confidence intervals for several VAE2 and Seed-TTS comparisons. There is one training run per configuration.'
+  - All evaluation is automatic (WER, SIM-o, UTMOS, ViSQOL). There is no subjective listening test, so the UTMOS gains and the ViSQOL losses are both unconfirmed by human raters.
+  - Only global power is disentangled, using a single power channel (k = 1). The authors list a systematic ablation over k and extension to other factors (pitch, voicing) or other modalities as future work (§Limitations).
+  caveats:
+  - 'Multilingual-TTS conclusions inherit this limit: The comparison is limited to one generator (F5-TTS v1 Base) and two Stable Audio VAE families, with no comparison to representation-alignment approaches (for example, WavLM or w2v-BERT alignment). That makes it unclear whether PoDAR is complementary to them or competitive with them, though the authors describe it as potentially combinable.'
+- id: '2605.16964'
+  published_date: '2026-05-16'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  - codec
+  architecture:
+  - autoregressive-LM
+  - diffusion
+  - VAE
+  - GAN
+  relevance: low
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  current_role: minor
+  method_family:
+  - autoregressive_multilingual_codec_models
+  - gan_based_multilingual_synthesis
+  - hybrid_multilingual_semantic_acoustic_systems
+  - vae_multilingual_latent_models
+  - diffusion_multilingual_tts
+  claims:
+  - claim_id: aligning_a_reconstruction_trained_continuous_speech_latent_space_with_self
+    role: supports
+    claim: Aligning a reconstruction-trained continuous speech latent space with self-supervised speech representations improves the intelligibility of autoregressive generation from that space without measurably changing reconstruction quality.
+    source: §5.3, Table 3; §5.4, Table 4
+    evidence: At 15 Hz, WavLM-guided alignment of the σ-VAE lowers Seed-TTS English WER from 3.40% to 2.97% and raises SIM from 0.625 to 0.635, while LibriTTS PESQ (3.175 vs 3.179) and STOI (0.950 vs 0.949) are essentially unchanged.
+    confidence: high
+    relevance: low
+  - claim_id: the_benefit_of_semantic_structure_in_a_continuous_latent_space
+    role: refines
+    claim: The benefit of semantic structure in a continuous latent space grows with the sequence length the autoregressive model must handle, so high-frame-rate latents depend on it most.
+    source: §5.4, Table 4
+    evidence: Under a fixed information rate, the WER gap between unaligned and aligned latents widens from 0.43 points at 15 Hz (3.40 vs 2.97) to 1.96 at 30 Hz (5.20 vs 3.24) and 13.35 at 60 Hz (28.06 vs 14.71), even though reconstruction metrics stay comparable across all three settings.
+    confidence: high
+    relevance: low
+  - claim_id: reconstruction_quality_of_a_continuous_speech_latent_is_a_poor
+    role: complicates
+    claim: Reconstruction quality of a continuous speech latent is a poor predictor of its suitability for autoregressive generation.
+    source: §5.4, Table 4
+    evidence: The 15 Hz, 30 Hz and 60 Hz VAEs have similar PESQ (2.88 to 3.18), STOI (0.944 to 0.953) and UTMOS (3.97 to 4.07), yet aligned generation WER ranges from 2.97% to 14.71%.
+    confidence: high
+    relevance: low
+  - claim_id: in_patch_wise_continuous_autoregressive_tts_with_a_diffusion_head
+    role: supports
+    claim: In patch-wise continuous autoregressive TTS with a diffusion head, conditioning the head on the previously generated patch is critical for stable generation.
+    source: §5.3, Table 3
+    evidence: Removing previous-patch conditioning from LocDiT raises Seed-TTS English WER from 2.97% to 8.46% and lowers SIM from 0.635 to 0.587, a much larger drop than removing SFM alignment.
+    confidence: high
+    relevance: low
+  - claim_id: gains_in_intelligibility_from_continuous_autoregressive_tts_do_not_automatically
+    role: complicates
+    claim: Gains in intelligibility from continuous autoregressive TTS do not automatically carry over to speaker similarity or to hard, complex sentences.
+    source: §5.1, Table 1
+    evidence: SemaVoice has the lowest English WER on Seed-TTS (1.71%) but trails VoxCPM, MaskGCT and IndexTTS 2 on English SIM, and trails CosyVoice 2, IndexTTS 2 and Qwen2.5-Omni on Hard-subset CER (8.09% vs 6.83%, 7.12%, 7.97%).
+    confidence: high
+    relevance: low
+  limitations:
+  - 'Thin evidence for the headline mechanism. The full-scale gain from SFM alignment is never isolated: the alignment ablation exists only at the Emilia-EN scale, where the 15 Hz improvement is modest (0.43 WER points, 0.010 SIM). The large effects appear only at 30 and 60 Hz, which are not the operating point of the final system.'
+  - Baseline fairness. Baseline numbers are drawn from official reports or implementations "under comparable evaluation settings", and the full system uses 50K hours of internal data, so the Table 1 comparisons are not strictly controlled.
+  - Small subjective test. The MOS study uses 12 raters on 20 utterances and two baselines; most differences overlap within the reported confidence intervals.
+  - Reproducibility. No code, checkpoints or demo page are mentioned in the paper, and the VAE and LocDiT parameter counts are not reported.
+  caveats:
+  - 'Multilingual-TTS conclusions inherit this limit: Thin evidence for the headline mechanism. The full-scale gain from SFM alignment is never isolated: the alignment ablation exists only at the Emilia-EN scale, where the 15 Hz improvement is modest (0.43 WER points, 0.010 SIM). The large effects appear only at 30 and 60 Hz, which are not the operating point of the final system.'
+- id: '2605.27258'
+  published_date: '2026-05-27'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - autoregressive-LM
+  - flow-matching
+  - GAN
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  current_role: frontier_probe
+  method_family:
+  - autoregressive_multilingual_codec_models
+  - flow_matching_multilingual_tts
+  - gan_based_multilingual_synthesis
+  - hybrid_multilingual_semantic_acoustic_systems
+  claims:
+  - claim_id: curated_training_data_of_moderate_scale_can_bring_a_compact
+    role: supports
+    claim: Curated training data of moderate scale can bring a compact autoregressive zero-shot TTS model to intelligibility and speaker-similarity levels reported by systems trained on substantially larger corpora.
+    source: §2.3, §4.2, Table 1
+    evidence: Trained on ~200K hours filtered by an open-tool pipeline, the 0.6B-backbone system reports test-en WER 1.50% (lowest in the table) and test-zh CER 0.87% (second to MiniMax-Speech at 0.83%), with SIM above every baseline that reports it. Baseline values come from their papers and the SIM extractor is unspecified.
+    confidence: high
+    relevance: low
+  - claim_id: compressing_a_reference_prompt_into_a_fixed_set_of_learned
+    role: refines
+    claim: Compressing a reference prompt into a fixed set of learned condition tokens, rather than prepending it as token continuation, can preserve content accuracy and speaker similarity in autoregressive TTS. The gains in content accuracy are largest on acoustically hard inputs.
+    source: §4.6, Table 6
+    evidence: Removing the CAMPPlus embedding and the Q-Former tokens together raises test-hc CER from 7.83% to 10.62% and test-en WER from 1.94% to 2.71%. Removing only the speaker embedding lowers SIM on all three sets but slightly lowers test-zh/test-en errors. No setting ablates the Q-Former alone.
+    confidence: high
+    relevance: low
+  - claim_id: in_a_cascaded_lm_plus_decoder_tts_system_speaker_similarity
+    role: complicates
+    claim: In a cascaded LM-plus-decoder TTS system, speaker similarity can be largely determined by the acoustic decoder's own reference conditioning, so ablations of LM-side speaker conditioning may show only small similarity changes.
+    source: §3.4, §4.6, Table 6
+    evidence: The variant with both LM conditioning paths removed (text only) still reaches SIM 0.8617 on test-zh against 0.8626 for the full model, while its content errors rise substantially. The CFM decoder independently receives the reference mel and speaker embedding.
+    confidence: high
+    relevance: low
+  - claim_id: explicit_emotion_control_trades_off_against_timbre_preservation_in_zero
+    role: complicates
+    claim: Explicit emotion control trades off against timbre preservation in zero-shot TTS, and the size of the trade-off varies widely across systems.
+    source: §4.3, Table 3
+    evidence: Speaker similarity falls from 0.8101 to 0.7329 for PilotTTS, 0.7963 to 0.6940 for CosyVoice 3, and 0.7680 to 0.4233 for IndexTTS when emotion control is applied; Fish-Speech S2 is unchanged but at a much lower level (0.573).
+    confidence: high
+    relevance: low
+  - claim_id: pairing_pseudo_parallel_synthetic_prompt_target_data_with_mixed_language
+    role: supports
+    claim: Pairing pseudo-parallel synthetic prompt/target data with mixed-language prompt sampling enables dialect speech generation from prompts in a different variety when dialect data is scarce.
+    source: §3.3.5, §4.5, Table 5
+    evidence: Fine-tuning on 16,000 hours of dialectal ASR data with Mandarin or dialect prompts drawn at equal probability yields 86.46% dialect accuracy from Mandarin prompts and 85.38% cross-dialect, against 91.80% same-dialect. These come from human judgment with no baseline.
+    confidence: high
+    relevance: high
+  limitations:
+  - 'The headline zero-shot comparison rests only on objective CER/WER/SIM: baseline numbers appear to be copied from other papers, the speaker-verification model behind SIM is not named, and two strong baselines report no SIM. No naturalness MOS or CMOS is reported for zero-shot synthesis.'
+  - 'Text/table mismatches: the §4.3 prose gives an all-category emotion average favouring CosyVoice 3 (81.4 vs 80.2) that contradicts Table 2 (82.5 vs 85.7). The Table 4 "Overall" paralinguistic score is not the unweighted mean of its category columns, and the aggregation is not explained.'
+  - 'Controllability tests: all three tests (emotion, paralinguistic, dialect) use in-house test sets with human judges. The number of raters, rater agreement, and confidence intervals are not reported, and dialect synthesis has no baseline.'
+  - 'Ablation design: there is no Q-Former-only ablation, and the ablation is on a 60K-hour subset at a fixed step budget. The authors note that the content-error advantage of removing the speaker embedding narrows with longer training, but do not show it.'
+  caveats:
+  - Dialect accuracy is 91.80% for same-dialect, 86.46% for Mandarin-to-dialect, and 85.38% for cross-dialect prompts.
+- id: '2605.30993'
+  published_date: '2026-05-29'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - flow-matching
+  - VAE
+  - GAN
+  relevance: low
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  - infrastructure
+  current_role: minor
+  method_family:
+  - flow_matching_multilingual_tts
+  - gan_based_multilingual_synthesis
+  - hybrid_multilingual_semantic_acoustic_systems
+  - vae_multilingual_latent_models
+  claims:
+  - claim_id: non_autoregressive_flow_matching_models_can_generate_multi_speaker_dialogue
+    role: supports
+    claim: Non-autoregressive flow-matching models can generate multi-speaker dialogue as a single sequence when speaker identity is supplied as a per-token turn label aligned with the text.
+    source: §3.2, §3.3, §4.5, Table 2
+    evidence: A 2B flow-matching DiT with token-level speaker-turn embeddings synthesizes 2-4-speaker conversations and has the highest judged richness and hierarchy among seven dialogue systems while tying for best timbre consistency (0.92).
+    confidence: high
+    relevance: low
+  - claim_id: training_a_dialogue_capable_speech_generator_benefits_from_staging_data
+    role: refines
+    claim: Training a dialogue-capable speech generator benefits from staging data from monologue to synthetic concatenated conversations before real conversations, rather than training on conversational data directly.
+    source: §3.4, §4.4, Table 1
+    evidence: The authors report that training directly on conversational data from scratch produces unintelligible speech, and use a three-stage curriculum with monologue examples retained at every stage; the resulting model stays at or above the open-source average on timbre, fidelity, and prosody in monologue. No ablation of the curriculum is reported.
+    confidence: high
+    relevance: low
+  - claim_id: gains_in_judged_expressiveness_for_long_form_tts_can_coexist
+    role: complicates
+    claim: Gains in judged expressiveness for long-form TTS can coexist with worse content accuracy than simpler baselines.
+    source: §3.5, §4.4, Table 1
+    evidence: In monologue, SwanVoice has the highest richness (3.81) and hierarchy (3.62) but a content error of 0.172, worse than the 10-baseline average (0.12) and ninth of 11 systems, despite RL post-training on a phone-level WER reward.
+    confidence: high
+    relevance: low
+  - claim_id: rewriting_transcript_punctuation_from_measured_acoustic_pauses_gives_tts_training
+    role: supports
+    claim: Rewriting transcript punctuation from measured acoustic pauses gives TTS training text whose pause symbols correspond to actual silences, which ASR punctuation chosen for readability does not guarantee.
+    source: §2.4.2, Appendix A.1, Table 3
+    evidence: The pipeline maps aligner-measured gaps to `<|sp|>`, comma, or sentence-final punctuation by duration thresholds (0.08/0.18/0.45 s), deletes punctuation where no pause occurs, and uses a dedicated forced aligner whose AAS is lower than released baselines on Chinese and LibriSpeech-Clean. The effect on synthesized pause behaviour is not measured.
+    confidence: high
+    relevance: low
+  - claim_id: expressiveness_comparisons_for_long_form_speech_that_rely_only_on
+    role: complicates
+    claim: Expressiveness comparisons for long-form speech that rely only on an audio-LLM judge are hard to interpret without human listening tests.
+    source: §4.2, Tables 1-2
+    evidence: Richness and hierarchy, the only axes where SwanVoice leads outright in monologue, are both scored by Gemini-3-Pro on 1-5 rubrics, with no human rating reported to validate the judge.
+    confidence: high
+    relevance: low
+  limitations:
+  - Every TTS result is an automatic score (expressiveness from a single Gemini-3-Pro judge, prosody from SpeechJudge) with no human listening test, and no ablation isolates the curriculum, DiffusionNFT post-training, staircase CFG, pinyin substitution, or pause-corrected data, so the attribution of the expressiveness gains to these components is untested.
+  - Benchmark provenance. SwanBench-Speech comes from an author group that overlaps with this paper's, and the dialogue evaluation does not name its subset. Results are not broken out by language, so Chinese and English performance cannot be separated.
+  - Synthetic data dependence. Pronunciation-hard and code-switching coverage comes from MegaTTS 3 renderings, and MegaTTS 3 is also a baseline; the effect of this synthetic subset on content error is not measured.
+  - 'Content accuracy. The authors name content accuracy as the main limitation: monologue content error is worse than most baselines, and speaker switching still fails for acoustically similar voices or short prompts (§5).'
+  caveats:
+  - A synthetic subset, RobustMegaTTS3, renders LLM-generated sentences for every GCIDE word and every Level-1/2 standard Chinese character, plus 40K polyphone/homograph hard cases and 100K Chinese-English code-switching texts, with MegaTTS 3 as a phoneme-based renderer.
+- id: '2605.31530'
+  published_date: '2026-06-02'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - flow-matching
+  - VAE
+  relevance: low
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  current_role: minor
+  method_family:
+  - flow_matching_multilingual_tts
+  - vae_multilingual_latent_models
+  claims:
+  - claim_id: plain_text_transcripts_encoded_by_a_large_frozen_llm_can
+    role: supports
+    claim: Plain-text transcripts encoded by a large frozen LLM can replace phoneme front-ends and explicit duration models in non-autoregressive flow-matching TTS without loss of intelligibility.
+    source: §3.3, §4.3.2, Table 2
+    evidence: With transcripts given only as plain text to a frozen Qwen2.5-Omni-7B and fixed-length padded latents, the D24 model reaches Seed-TTS zero-shot WER 1.50 (EN) and CER 0.89 (ZH), below G2P- or duration-based systems such as MaskGCT (2.62 / 2.27) and F5-TTS (1.83 / 1.56) as reported in the same table.
+    confidence: high
+    relevance: low
+  - claim_id: injecting_hidden_states_from_multiple_depths_of_a_frozen_llm
+    role: supports
+    claim: Injecting hidden states from multiple depths of a frozen LLM into matching layers of a diffusion transformer conditions audio and speech generation better than broadcasting a single late-layer embedding.
+    source: §4.4, Table 8
+    evidence: At 80K steps, per-block deep fusion (D24-O, 732M) gives FD 20.46, CLAP 0.180 and pure EN WER 4.33, against 22.71, 0.175 and 4.44 for penultimate-layer conditioning (975M); replacing the 7B LLM with a 3B one raises WER to 5.61. The WER gain over single-layer conditioning is small and from single runs.
+    confidence: high
+    relevance: low
+  - claim_id: text_conditioning_choices_that_improve_semantic_alignment_for_general_audio
+    role: complicates
+    claim: Text-conditioning choices that improve semantic alignment for general audio can degrade speech intelligibility in a shared model.
+    source: §4.4, Table 8
+    evidence: Combining deep fusion with a persistent penultimate-layer text stream (D24-OL) gives the best ablation FD (20.18) and CLAP (0.187) but raises pure EN WER from 4.33 to 5.52.
+    confidence: high
+    relevance: low
+  - claim_id: unified_audio_models_that_encode_speech_through_a_general_audio
+    role: complicates
+    claim: Unified audio models that encode speech through a general-audio latent may trade sample-rate fidelity against cloning intelligibility, and intelligibility-only evaluation leaves their speaker fidelity unverified.
+    source: §4.3.2, Table 2, §Limitations
+    evidence: The 44.1 kHz D20 variant has higher zero-shot error than the 16 kHz D24 variant (WER 1.80 vs 1.50, CER 1.71 vs 0.89) and trails ZipVoice and CosyVoice 2 on zero-shot CER; no speaker similarity or listening test is reported, and the authors state the MMAudio VAE, designed for environmental sound, may smooth speaker timbre in zero-shot TTS.
+    confidence: high
+    relevance: low
+  limitations:
+  - No speaker-similarity, MOS or other human evaluation is reported for TTS, zero-shot cloning, gender control or speech editing; all speech results are ASR-based intelligibility, gender-classifier accuracy, VAD removal rate, CLAP and LSD.
+  - D20 and D24 differ in both depth and sample rate/VAE, so the paper's attribution of D20's weaker TTS to capacity and 44.1 kHz difficulty is confounded.
+  - There is no single-task TTS control trained on the same data, so the statement that multi-task training does not hurt TTS is not directly tested.
+  - Speech-in-scene editing, mixed speech-and-sound generation and gender-controlled TTS are evaluated on constructed sets built by algorithmic mixing, with no baselines; real scenes with reverberation or Lombard effects are not covered.
+  caveats:
+  - TTS transcripts are given as plain text inside instruction templates such as `[Speech] A {gender} voice saying "{text}"` or `[Speech with voice] {text}` (Appendix B, Table 10).
+- id: '2606.03455'
+  published_date: '2026-06-02'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - flow-matching
+  relevance: low
+  evidence_role:
+  - core_evidence
+  - architecture_variant
+  - infrastructure
+  current_role: minor
+  method_family:
+  - flow_matching_multilingual_tts
+  claims:
+  - claim_id: flow_matching_tts_can_operate_directly_on_raw_waveform_samples
+    role: supports
+    claim: Flow-matching TTS can operate directly on raw waveform samples, without any pretrained autoencoder, codec, or vocoder, and reach intelligibility and predicted naturalness comparable to mel-spectrogram and latent-space systems trained on the same data.
+    source: §5.1.1, Table 1; §5.2.5, Figure 6
+    evidence: WavTTS (673M, Emilia) gets 1.50% WER and 3.92 UTMOS on Seed-TTS test-en, against F5-TTS 1.65 / 3.73 and ZipVoice 1.60 / 3.83 trained on the same 100K-hour Emilia data. In a controlled representation comparison, waveform modeling also beats mel at 200K steps (4.10% vs 9.76% WER).
+    confidence: high
+    relevance: low
+  - claim_id: generating_directly_in_the_waveform_domain_tends_to_cost_speaker
+    role: complicates
+    claim: Generating directly in the waveform domain tends to cost speaker similarity relative to compressed-representation generators, even when intelligibility and naturalness are on par.
+    source: §5.1.1, Table 1
+    evidence: WavTTS SIM-o is 0.65 on test-en and 0.73 on test-zh, below LongCat-AudioDiT (0.76 / 0.81), MaskGCT (0.71 / 0.77), and ZipVoice (0.70 / 0.75). The authors attribute this to capacity being spent on fine-grained phase and ambient detail.
+    confidence: high
+    relevance: low
+  - claim_id: in_waveform_domain_flow_matching_matching_the_target_signal_s
+    role: refines
+    claim: In waveform-domain flow matching, matching the target signal's variance to the Gaussian prior is a precondition for learning, not a minor tuning choice, because the low amplitude of raw speech pushes most timesteps into very low SNR.
+    source: §3.3.1, Figure 3; §5.2.2, Table 4
+    evidence: Without scaling (k = 1), SIM-o falls to 0.32 and UTMOS to 2.40, against 0.65 / 3.93 at k = 9. Raw speech std is about 0.12 on Emilia, which implies a roughly 20 dB log-SNR offset.
+    confidence: high
+    relevance: low
+  - claim_id: auxiliary_multi_resolution_spectral_losses_help_diffusion_style_generators_that
+    role: supports
+    claim: Auxiliary multi-resolution spectral losses help diffusion-style generators that output waveforms directly, but too much weight on them degrades the generative objective.
+    source: §5.2.1, Table 3
+    evidence: Removing the mel loss gives WER 1.92 / SIM-o 0.56 / UTMOS 3.77 versus 1.65 / 0.65 / 3.93 at λ_mel = 0.05. Raising λ_mel to 0.5 degrades results again (1.81 / 0.55 / 3.82). Without the mel loss the model is still unintelligible at 200K steps.
+    confidence: high
+    relevance: low
+  - claim_id: lossless_time_frequency_representations_such_as_stft_or_mdct_are
+    role: complicates
+    claim: Lossless time-frequency representations such as STFT or MDCT are not automatically easier diffusion targets than raw waveforms; their value distributions can slow flow-matching convergence substantially.
+    source: §5.2.5, Figure 6; Appendix C
+    evidence: Under the same DiT flow-matching setup, MDCT produces recognizable speech only after about 400K steps and STFT only after about 600K, while waveform and mel models are already below 10% WER at 200K. The MDCT features are sharply peaked (std about 0.005, max 0.15).
+    confidence: high
+    relevance: low
+  limitations:
+  - Baseline provenance. AR baseline numbers are copied from their original papers, and AR rows have no UTMOS. The end-to-end comparison in Table 2 sets a zero-shot-prompted 95K-hour model against single-speaker LJSpeech-trained baselines, so it reflects data scale as well as architecture.
+  - Speaker similarity gap. SIM-o trails the strongest latent and mel NAR systems on both languages. The authors suggest scaling and speaker-oriented alignment as remedies but do not test them.
+  - Objective-only evaluation. Naturalness is measured with UTMOS, a MOS predictor, and no human listening test is reported. Artifacts mentioned in the ablations (electronic noise, background noise with aggressive PolyShift shifts) are described only qualitatively.
+  - Chinese performance. WavTTS is competitive but does not lead on test-zh in CER, SIM-o, or UTMOS.
+  caveats:
+  - LongCat-AudioDiT is the exception (multilingual data, 1.42B params).
+- id: '2606.05852'
+  published_date: '2026-06-04'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  - singing
+  architecture:
+  - flow-matching
+  - VAE
+  relevance: low
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  current_role: minor
+  method_family:
+  - flow_matching_multilingual_tts
+  - vae_multilingual_latent_models
+  claims:
+  - claim_id: separating_content_melody_and_timbre_conditions_reduces_cross_task_interference
+    role: supports
+    claim: Separating content, melody and timbre conditions reduces cross-task interference when one generator is trained jointly on speech and singing.
+    source: §5.3, Table 2
+    evidence: Removing factorized conditioning raises speech PER from 5.26% to 12.31% and singing PER from 16.22% to 23.45%, with speech N-MOS falling from 3.07 to 2.31, the largest degradation among the ablations.
+    confidence: high
+    relevance: low
+  - claim_id: for_speech_in_a_unified_speech_singing_generator_a_learned
+    role: supports
+    claim: For speech in a unified speech-singing generator, a learned null melody embedding works better than a fixed zero vector for leaving prosody to be inferred from context.
+    source: §5.3, Table 2
+    evidence: Replacing the learned null melody token with a fixed zero vector raises speech PER from 5.26% to 7.86% and singing PER from 16.22% to 18.64%.
+    confidence: high
+    relevance: low
+  - claim_id: explicit_symbolic_melody_conditioning_matters_for_singing_intelligibility_and_quality
+    role: supports
+    claim: Explicit symbolic melody conditioning matters for singing intelligibility and quality but contributes little to speech generation in a joint model.
+    source: §5.3, Table 2
+    evidence: Removing the MIDI melody encoder moves speech PER only from 5.26% to 6.27% but raises singing PER to 23.21% and lowers singing S-MOS from 3.19 to 2.03.
+    confidence: high
+    relevance: low
+  - claim_id: unified_speech_singing_models_can_match_dedicated_tts_on_intelligibility
+    role: complicates
+    claim: Unified speech-singing models can match dedicated TTS on intelligibility while still trailing on speaker similarity and naturalness.
+    source: §5.2, §6, Table 1
+    evidence: UniVoice's speech PER (5.26%) is within 0.1 points of F5-TTS and CosyVoice3, but its speech SIM (67.42) trails 72.73 and 74.94 and its speech N-MOS (3.07) trails 3.41 and 3.19. The authors attribute the gap to unified training and less speech data.
+    confidence: high
+    relevance: low
+  - claim_id: gains_in_singing_intelligibility_from_unified_training_do_not_necessarily
+    role: complicates
+    claim: Gains in singing intelligibility from unified training do not necessarily come with gains in singer similarity.
+    source: §5.2, Table 1
+    evidence: UniVoice has the lowest singing PER (16.22% vs. 26.22% and 45.07%) but the lowest singing SIM of the three singing-capable systems (35.70 vs. 41.71 for Soul-X-Singer and 36.33 for Vevo1.5).
+    confidence: high
+    relevance: low
+  limitations:
+  - The headline comparisons have reporting inconsistencies. The Vevo1.5/Vevo2 singing PER is 24.72% in the abstract and introduction but 45.07% in Table 1. The baseline is labeled Vevo1.5 while citing the Vevo2 paper. The text calls UniVoice's speech S-MOS (3.76) the highest, but Table 1 shows F5-TTS at 3.85. The full-model scores differ slightly between Table 1 and Table 2. Code, checkpoints and UniSinging-Eval are promised but not yet released, so the results cannot currently be reproduced.
+  - 'Speaker similarity is the clearest weakness: speech SIM trails both dedicated TTS baselines, and singing SIM trails both singing-capable baselines (§6, Table 1).'
+  - Evaluation covers only English and Chinese, with no per-language breakdown. The authors note that rap and spoken singing are not explicitly modeled. 32-step ODE sampling is slower than few-step generators (§6).
+  - 'The 35k-hour singing corpus is in-house: separated in-the-wild songs and dry recordings with automatically extracted MIDI. Its composition and licensing are not described in detail.'
+  caveats:
+  - No results are broken down by UniSinging-Eval difficulty level, by style, or by language, and no variance or significance tests are reported.
+- id: '2606.06928'
+  published_date: '2026-06-05'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - autoregressive-LM
+  - diffusion
+  - VAE
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  - infrastructure
+  current_role: frontier_probe
+  method_family:
+  - autoregressive_multilingual_codec_models
+  - hybrid_multilingual_semantic_acoustic_systems
+  - vae_multilingual_latent_models
+  - diffusion_multilingual_tts
+  claims:
+  - claim_id: continuous_latent_autoregressive_tts_without_a_discrete_speech_tokenizer_can
+    role: supports
+    claim: Continuous-latent autoregressive TTS without a discrete speech tokenizer can achieve higher speaker similarity than discrete-token systems across many languages.
+    source: §4.3, Table 7
+    evidence: On MiniMax-MLS-Test, VoxCPM2 has the highest SIM in 21 of 24 languages against MiniMax, ElevenLabs, Qwen3-TTS, and Fish Audio S2 (e.g., English 85.4 vs. 79.7 for Fish Audio S2); the authors attribute this to the continuous-latent paradigm, though model scale and data also differ.
+    confidence: high
+    relevance: medium
+  - claim_id: high_objective_speaker_similarity_in_multilingual_zero_shot_tts_does
+    role: complicates
+    claim: High objective speaker similarity in multilingual zero-shot TTS does not imply comparable intelligibility, especially for lower-resource languages.
+    source: §4.3, Tables 5, 6, 7
+    evidence: The same model that leads SIM in 21 of 24 MiniMax-MLS languages has the lowest WER in only one (Finnish), with WER of 13.05 on Arabic, 19.7 on Hindi, and over 20 on unseen Czech and Romanian; it also trails Fish Audio S2 on 10 of 11 CV3-Eval columns.
+    confidence: high
+    relevance: high
+  - claim_id: providing_the_speaker_reference_both_as_an_isolated_identity_prefix
+    role: refines
+    claim: Providing the speaker reference both as an isolated identity prefix and as a transcribed continuation prompt gives higher speaker similarity than either route alone, while reference-only prompting can improve intelligibility on difficult content.
+    source: §4.2, Table 4
+    evidence: Reference + continuation gives the highest SIM on all three Seed-TTS-Eval subsets (79.5 / 75.2 / 74.9), and reference-only gives the lowest CER on test-ZH (1.81) and test-ZH-Hard (6.85) at reduced SIM (67.0 / 70.0).
+    confidence: high
+    relevance: medium
+  - claim_id: natural_language_voice_design_and_style_controlled_cloning_can_be
+    role: supports
+    claim: Natural-language voice design and style-controlled cloning can be learned as plain text prefixes to a shared TTS backbone, without dedicated style encoders or per-mode modules.
+    source: §3.4, §4.4, §4.7, Tables 9, 14
+    evidence: VoxCPM2 handles voice design and controllable cloning purely through sequence layout and scores 84.2 / 83.2 / 71.4 on English InstructTTSEval, the highest among listed open systems, with the highest I-MOS (4.50) in the voice-design listening test; Chinese DSD and RP still trail Qwen3-TTS and MOSS-VoiceGenerator.
+    confidence: high
+    relevance: medium
+  - claim_id: speaker_embedding_cosine_similarity_and_listener_rated_speaker_similarity_can
+    role: complicates
+    claim: Speaker-embedding cosine similarity and listener-rated speaker similarity can rank TTS systems differently.
+    source: §4.7, Tables 7, 13
+    evidence: VoxCPM2 leads objective SIM in 21 of 24 MiniMax-MLS languages, but in the 8-language listening test its S-MOS (4.66) ranks below OmniVoice (4.72) and Fish Audio S2 (4.70); the authors also note that SIM does not fully reflect perceived cloning quality.
+    confidence: high
+    relevance: medium
+  limitations:
+  - The zero-shot results in Table 3 and Table 4 disagree for what is stated to be the same inference recipe, and the report does not reconcile them. This leaves it unclear which numbers represent the default configuration.
+  - Several headline comparisons rest on internal choices. The 30-language benchmark, its Gemini-based ASR, and the Fish Audio S2 runs on it are not public, and the ASR differs from the Whisper-large-v3 setup on MiniMax-MLS-Test, which makes cross-benchmark intelligibility hard to compare.
+  - 'The text overstates some table results: "best on InstructTTSEval-EN" ignores Gemini-TTS-Pro, "highest SIM on 22 of 24 languages" counts Italian where Qwen3-TTS is higher, and the per-threshold language counts differ from Table 8.'
+  - None of the architectural refinements (concatenation-projection fusion, multi-token LocDiT conditioning, wider FSQ, NoPE RALM) or the self-synthesised style-decoupling data is ablated. Parameters, data scale, sample rate, and architecture all change at once relative to VoxCPM, so the report cannot attribute any gain to a specific design change.
+  caveats:
+  - Internal 30-language benchmark (Table 8).
+- id: '2606.09234'
+  published_date: '2026-06-08'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - autoregressive-LM
+  - flow-matching
+  relevance: low
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - architecture_variant
+  - control_evidence
+  - infrastructure
+  current_role: minor
+  method_family:
+  - autoregressive_multilingual_codec_models
+  - flow_matching_multilingual_tts
+  claims:
+  - claim_id: jointly_optimizing_the_speech_tokenizer_with_downstream_language_modelling_and
+    role: supports
+    claim: Jointly optimizing the speech tokenizer with downstream language-modelling and reconstruction objectives yields better discrete-token TTS than training the tokenizer separately and cascading the components.
+    source: §3.2.1, Table 1
+    evidence: 'With identical data, the full three-stage system beats a pipeline with an independently pretrained tokenizer on every Seed-TTS-Eval column: CER 0.78 vs 0.87 (test-zh), WER 1.56 vs 1.89 (test-en), CER 6.61 vs 7.35 (test-hard), with higher SS on all three sets.'
+    confidence: high
+    relevance: low
+  - claim_id: backpropagating_reconstruction_and_recognition_losses_through_the_language_model_s
+    role: supports
+    claim: Backpropagating reconstruction and recognition losses through the language model's own sampled tokens reduces train-inference mismatch and improves pronunciation accuracy in LLM-based TTS.
+    source: §2.2, §3.2.1, Table 1
+    evidence: Stage 3, which adds the second-order loss through Gumbel-Softmax samples, lowers error rates from Stage 2 (test-zh CER 0.86 to 0.78, test-en WER 1.72 to 1.56, test-hard CER 7.21 to 6.61) and raises test-en SS from 0.696 to 0.705.
+    confidence: high
+    relevance: low
+  - claim_id: speech_tokens_that_are_easier_for_a_language_model_to
+    role: refines
+    claim: 'Speech tokens that are easier for a language model to predict need not lose information: next-token-prediction and reconstruction losses on the tokenizer increase both token entropy and adjacent-token mutual information.'
+    source: §3.2.4, Table 4, Figure 3
+    evidence: On LibriTTS, the RM-only tokenizer gives H(X_n) 10.905 and I(X_{n+1};X_n) 2.50; adding L_FM gives 11.254 and 2.53; adding L_LM as well gives 11.363 and 2.55. Without these losses, token use is heavily long-tailed despite near-full codebook utilization.
+    confidence: high
+    relevance: low
+  - claim_id: end_to_end_joint_training_of_a_tts_pipeline_is
+    role: complicates
+    claim: End-to-end joint training of a TTS pipeline is not stable or beneficial in a single stage; separate per-module fine-tuning after joint tokenizer training is needed to realize the gains.
+    source: §3.2.1, §3.2.3, Tables 1 and 3
+    evidence: Stage 1 joint training alone (CER 1.16, WER 2.09, test-hard CER 7.68) is worse than the separately trained cascade (0.87, 1.89, 7.35), and the RM's ASR and SER accuracy also improve from Stage 1 to Stage 2. The authors attribute this to the LM's inputs and targets both shifting during Stage 1.
+    confidence: high
+    relevance: low
+  - claim_id: gains_in_content_accuracy_from_joint_optimization_of_discrete_token
+    role: complicates
+    claim: Gains in content accuracy from joint optimization of discrete-token TTS do not automatically carry over to speaker similarity.
+    source: §3.2.1, §3.2.2, Tables 1 and 2
+    evidence: Stage 3 posts the lowest test-zh CER and test-en WER in the comparison, but its test-en SS of 0.705 trails Seed-TTS (0.762), OmniVoice (0.741), JoyVoice (0.736) and CosyVoice3-1.5B (0.720). In FM reconstruction, Stage 3 improves WER over Stage 2 while SS stays flat.
+    confidence: high
+    relevance: low
+  limitations:
+  - Emotion conditioning is mentioned (the SER loss is "applied only when emotion conditioning is required") but no emotional TTS evaluation is reported, and the RM's SER accuracy trails dedicated emotion models.
+  - Table 2 reconstruction error rates (e.g. test-zh CER 2.93) are higher than the corresponding TTS error rates in Table 1 (0.78). The paper does not discuss the evaluation setup behind this gap.
+  - All training uses an in-house ~100k-hour corpus with no code, demo or release mentioned, and the only controlled comparison is against one cascaded baseline described in a single sentence; the separate contributions of tokenizer co-training and the second-order loss to the final system are not isolated.
+  - Baseline rows in Table 1 are not re-run under a common setup, and the paper does not state their sources beyond citations.
+  caveats:
+  - 'Multilingual-TTS conclusions inherit this limit: Emotion conditioning is mentioned (the SER loss is "applied only when emotion conditioning is required") but no emotional TTS evaluation is reported, and the RM''s SER accuracy trails dedicated emotion models.'
+- id: '2606.24320'
+  published_date: '2026-06-25'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - autoregressive-LM
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - control_evidence
+  current_role: active_evidence
+  method_family:
+  - autoregressive_multilingual_codec_models
+  claims:
+  - claim_id: mixture_of_experts_routing_is_harder_to_keep_balanced_on
+    role: complicates
+    claim: Mixture-of-experts routing is harder to keep balanced on delayed multi-codebook audio tokens than on text, requiring architectural workarounds for stable training.
+    source: §IV-A, §VII-B, Figure 4
+    evidence: During ZONOS2 pre-training, normalized router entropy of several layers collapsed to as low as 0.6; the authors stabilized training by making the first three and the final layers dense, using top-2 routing on the final MoE layer, and manually adjusting balancing-bias and router learning rates, and report balancing on delayed DAC tokens was much less stable than on text at similar size.
+    confidence: high
+    relevance: low
+  - claim_id: at_sufficient_data_and_model_scale_raw_byte_level_text
+    role: supports
+    claim: At sufficient data and model scale, raw byte-level text input can replace phoneme input for multilingual TTS, avoiding silent G2P frontend failures on code-switched and rare text.
+    source: §II-B, Table I
+    evidence: The authors report a byte-level variant first matched and then surpassed its phoneme-based counterpart as scale increased, and Table I shows silent G2P failures (a Chinese span under an English tag, an overmatched morphology rule, a Spanish inventory dropping "sh"); no numeric comparison is given.
+    confidence: high
+    relevance: high
+  - claim_id: conditioning_on_a_speaker_embedding_computed_from_the_target_utterance
+    role: complicates
+    claim: Conditioning on a speaker embedding computed from the target utterance leaks utterance-specific content and timing, giving the model a shortcut that limits how long cloning can be trained before instability.
+    source: §II-C, §IV-C, §VII-C
+    evidence: The authors observed causal leakage of length, lexical content, and pause distribution that caused silent or babble outputs; an LDA projection of the embedding and a two-stage anneal (cropped embedding with loss masking, then full-target embedding) were the most effective mitigations.
+    confidence: high
+    relevance: low
+  - claim_id: a_single_quality_or_intelligibility_control_token_can_trade_speaker
+    role: complicates
+    claim: A single quality or intelligibility control token can trade speaker similarity for intelligibility and predicted quality, and its effect on intelligibility is not uniform across languages.
+    source: §VI, Tables III and IV
+    evidence: ZONOS2 Quality Mode lowers WER and raises UTMOS in all 17 in-the-wild languages but lowers speaker similarity in all 17 (English 67.0 to 56.9); on the Clean set it lowers WER on every column except English, where WER rises from 2.76 to 3.99.
+    confidence: high
+    relevance: low
+  - claim_id: zero_shot_tts_benchmarks_restricted_to_read_english_and_chinese
+    role: refines
+    claim: Zero-shot TTS benchmarks restricted to read English and Chinese speech with older ASR and speaker scorers under-describe multilingual and spontaneous-prompt performance, and rankings change between read and in-the-wild prompts.
+    source: §V, Table II, Tables III and IV
+    evidence: ZTTS1-Eval adds a 17-language VoxBlink2 in-the-wild set alongside a 9-language FLEURS-R read set and rescoring with Qwen3-ASR, ReDimNet, and MSR-UTMOS; ZONOS2 is second overall in English speaker similarity on the Clean set (78.6) but below VoxCPM2 and Cartesia on English in-the-wild (67.0 vs. 68.1 and 70.2).
+    confidence: high
+    relevance: high
+  limitations:
+  - TTSDS2, DS-WED, and Allosaurus results appear only in plots, so the prosody and diversity advantages cannot be checked numerically from the report.
+  - Table VII has no baseline rows, and the speaker-similarity scorer for CV3-Eval and Seed-TTS-Eval is not stated, so those numbers are not directly comparable to published results.
+  - The training corpus (6.2M hours) is not itemized beyond source types and a language chart, and the speaking-rate and acoustic-attribute control tokens are described but not evaluated.
+  - 'Intelligibility is uneven: base ZONOS2 has high WER on several Clean languages (zh 15.62, ko 18.96, fr 13.18, hard_zh 26.23) and Quality Mode, which fixes much of this, costs speaker similarity.'
+  caveats:
+  - Some baselines fail on specific languages (Qwen3-TTS WER 82.04 on pl and 83.20 on tr; Fish 74.12 on th), and several closed systems do not support all 17 languages.
+- id: '2606.26618'
+  published_date: '2026-06-25'
+  entry_date: '2026-11-30'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - autoregressive-LM
+  - diffusion
+  - VAE
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - control_evidence
+  current_role: frontier_probe
+  method_family:
+  - autoregressive_multilingual_codec_models
+  - hybrid_multilingual_semantic_acoustic_systems
+  - vae_multilingual_latent_models
+  - diffusion_multilingual_tts
+  claims:
+  - claim_id: parameter_efficient_low_rank_adaptation_of_a_large_pretrained_tts
+    role: supports
+    claim: Parameter-efficient low-rank adaptation of a large pretrained TTS model can significantly improve perceived quality for a language that is poorly covered in pretraining, using only a few hours of target-language data.
+    source: §IV-A, Table IV
+    evidence: A single LoRA adapter on VoxCPM2, trained on about 4 h of Khmer (upsampled) pooled with Korean, raises Khmer overall MOS from 3.85 to 4.23 at rank 64 (p<.001), with prosody showing the largest gain (3.76 to 4.36), while training 1.51% of parameters.
+    confidence: high
+    relevance: medium
+  - claim_id: adapting_a_pretrained_tts_model_to_a_language_it_already
+    role: complicates
+    claim: Adapting a pretrained TTS model to a language it already covers well yields little benefit and can degrade quality at higher adapter capacity.
+    source: §IV-A, Table III
+    evidence: The same jointly trained adapter gives no significant Korean overall MOS gain at any rank (best 3.76 vs. 3.65 base, p=.49), and rank 64 is significantly worse (3.48, p=.02), with naturalness falling from 3.67 to 3.23.
+    confidence: high
+    relevance: medium
+  - claim_id: validation_loss_on_the_generative_objective_is_an_unreliable_criterion
+    role: complicates
+    claim: Validation loss on the generative objective is an unreliable criterion for choosing adaptation capacity in TTS, because the loss-optimal setting need not match listener preferences.
+    source: §IV-A, §IV-C, Tables II to IV
+    evidence: Validation flow-matching loss is lowest at rank 128 (0.7094), but Khmer MOS peaks at rank 64 (4.23 vs. 4.08 at rank 128) and Korean MOS is lowest at the higher ranks; loss is also non-monotonic in rank.
+    confidence: high
+    relevance: medium
+  - claim_id: cross_language_comparisons_of_adaptation_gains_are_confounded_when_languages
+    role: complicates
+    claim: Cross-language comparisons of adaptation gains are confounded when languages differ in both pretraining coverage and fine-tuning data source.
+    source: §Limitations
+    evidence: Khmer uses a private in-house corpus while Korean uses KSS and Common Voice/FLEURS, the two MOS panels differ, and inter-rater agreement is low (alpha 0.31 and 0.26), so the authors restrict conclusions to within-language trends.
+    confidence: high
+    relevance: medium
+  limitations:
+  - The listening tests are small and noisy (five raters, 20 sentences per system, Krippendorff's alpha 0.31 for Khmer and 0.26 for Korean), use different panels per language, and the Khmer and Korean fine-tuning data come from different kinds of source, so the central "adaptation helps only where the base is weak" contrast is not a controlled cross-language comparison.
+  - No full fine-tuning upper bound and no per-language adapter at matched parameter budget, so the benefit of sharing one adapter across languages is untested (§Limitations).
+  - Whether the rank-quality relationship generalises to other low-resource languages or base models is left open; the authors propose per-language rank selection as future work.
+  - No objective metrics (WER/CER, speaker similarity, UTMOS) are reported; the only automatic measure is the validation flow-matching loss.
+  caveats:
+  - The two languages used different rater panels, so comparisons are within-language only.
 claim_clusters:
 - id: shared_multilingual_training_improves_low_resource_tts
-  claim: Shared multilingual training improves synthesis for low-resource languages by transferring linguistic and
-    acoustic structure from better-resourced languages.
+  claim: Shared multilingual training improves synthesis for low-resource languages by transferring linguistic and acoustic structure from better-resourced languages.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -8604,12 +9926,13 @@ claim_clusters:
   - '2511.20974'
   - '2603.07513'
   - '2601.13802'
+  - '2604.13288'
   caveats:
   - Transfer depends on linguistic relatedness, data balance, and front-end compatibility.
-  last_reviewed: '2026-11-12'
+  - Q2 2026 adds 1 concept-relevant claims across 1 papers; language, script, data, prompting, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: training_imbalance_biases_multilingual_quality
-  claim: Imbalanced multilingual corpora bias synthesis quality toward high-resource languages and dominant speakers
-    or accents.
+  claim: Imbalanced multilingual corpora bias synthesis quality toward high-resource languages and dominant speakers or accents.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -8640,8 +9963,7 @@ claim_clusters:
   - Reported averages can hide large per-language and demographic gaps.
   last_reviewed: '2026-11-12'
 - id: cross_lingual_cloning_trades_identity_against_language_fidelity
-  claim: Cross-lingual voice cloning must balance speaker identity against target-language pronunciation, accent,
-    and intelligibility.
+  claim: Cross-lingual voice cloning must balance speaker identity against target-language pronunciation, accent, and intelligibility.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -8662,6 +9984,10 @@ claim_clusters:
   - 2026.eacl-short.16
   - '2602.11072'
   - '2602.07803'
+  - '2604.01760'
+  - '2604.15804'
+  - '2602.04160'
+  - '2606.06928'
   contradicting_papers: []
   refining_papers:
   - '2406.04904'
@@ -8670,12 +9996,15 @@ claim_clusters:
   - '2601.16023'
   - 2026.eacl-short.16
   - '2602.11072'
+  - '2604.27607'
+  - '2605.05611'
+  - '2606.06928'
   caveats:
   - Identity and accent are entangled in both listener judgments and speaker-verification embeddings.
-  last_reviewed: '2026-11-12'
+  - Q2 2026 adds 8 concept-relevant claims across 6 papers; language, script, data, prompting, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: explicit_language_conditioning_reduces_confusion
-  claim: Explicit language embeddings, identifiers, prompts, or routing reduce language confusion in shared multilingual
-    models.
+  claim: Explicit language embeddings, identifiers, prompts, or routing reduce language confusion in shared multilingual models.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -8688,6 +10017,7 @@ claim_clusters:
   - '2601.04233'
   - 2026.eacl-short.16
   - '2601.13802'
+  - '2605.05611'
   contradicting_papers: []
   refining_papers:
   - 2025.findings-acl.687
@@ -8695,10 +10025,10 @@ claim_clusters:
   - 2026.eacl-short.16
   caveats:
   - Language labels do not by themselves capture dialect continua or code-switching.
-  last_reviewed: '2026-11-12'
+  - Q2 2026 adds 1 concept-relevant claims across 1 papers; language, script, data, prompting, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: shared_phonetic_representations_enable_transfer
-  claim: Shared phonetic representations such as IPA and universal phone inventories enable cross-lingual transfer
-    beyond orthographic overlap.
+  claim: Shared phonetic representations such as IPA and universal phone inventories enable cross-lingual transfer beyond orthographic overlap.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -8725,8 +10055,7 @@ claim_clusters:
   - Universal inventories can erase language-specific allophony and prosodic distinctions.
   last_reviewed: '2026-11-12'
 - id: code_switching_requires_joint_language_and_context_modeling
-  claim: Natural code-switching requires joint modeling of language identity, linguistic context, pronunciation,
-    and speaker continuity.
+  claim: Natural code-switching requires joint modeling of language identity, linguistic context, pronunciation, and speaker continuity.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -8735,16 +10064,18 @@ claim_clusters:
   - '2510.22588'
   - '2510.25178'
   - '2512.12297'
+  - '2604.27607'
+  - '2606.24320'
   contradicting_papers: []
   refining_papers:
   - interspeech-2025-2573
   - '2511.12347'
   caveats:
   - Code-switching benchmarks are small and often cover only a few language pairs.
-  last_reviewed: '2026-09-26'
+  - Q2 2026 adds 2 concept-relevant claims across 2 papers; language, script, data, prompting, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: text_front_ends_remain_a_low_resource_bottleneck
-  claim: Text normalization, grapheme-to-phoneme conversion, tokenization, and alignment remain bottlenecks for
-    multilingual and low-resource TTS.
+  claim: Text normalization, grapheme-to-phoneme conversion, tokenization, and alignment remain bottlenecks for multilingual and low-resource TTS.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -8784,6 +10115,7 @@ claim_clusters:
   - '2603.07513'
   - '2603.07550'
   - '2601.13802'
+  - '2604.01760'
   contradicting_papers: []
   refining_papers:
   - '2507.16875'
@@ -8793,12 +10125,13 @@ claim_clusters:
   - '2510.07881'
   - '2603.07513'
   - '2603.07550'
+  - '2605.05611'
   caveats:
   - End-to-end models can shift rather than eliminate errors caused by sparse linguistic coverage.
-  last_reviewed: '2026-11-12'
+  - Q2 2026 adds 2 concept-relevant claims across 2 papers; language, script, data, prompting, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: zero_shot_models_generalize_to_unseen_languages_imperfectly
-  claim: Large multilingual models show zero-shot transfer to unseen languages, but pronunciation and intelligibility
-    remain sensitive to language coverage.
+  claim: Large multilingual models show zero-shot transfer to unseen languages, but pronunciation and intelligibility remain sensitive to language coverage.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -8838,8 +10171,7 @@ claim_clusters:
   - Unseen-language demonstrations often use related languages or external phonetic resources.
   last_reviewed: '2026-11-12'
 - id: continued_pretraining_and_fine_tuning_extend_language_coverage
-  claim: Continued pretraining and language-specific fine-tuning efficiently extend multilingual TTS to new low-resource
-    languages.
+  claim: Continued pretraining and language-specific fine-tuning efficiently extend multilingual TTS to new low-resource languages.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -8855,17 +10187,23 @@ claim_clusters:
   - 2026.loreslm-1.54
   - '2603.07513'
   - '2601.13802'
+  - '2604.25441'
+  - '2604.13288'
+  - '2604.27607'
   contradicting_papers: []
   refining_papers:
   - '2508.08715'
   - 2026.loreslm-1.54
   - '2601.13802'
+  - '2604.15804'
+  - '2604.25441'
+  - '2606.26618'
   caveats:
   - Adaptation can cause forgetting or reduce performance on the original language set.
-  last_reviewed: '2026-11-12'
+  - Q2 2026 adds 7 concept-relevant claims across 5 papers; language, script, data, prompting, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: parameter_efficient_modules_support_language_extension
-  claim: Adapters, LoRA, vocabulary expansion, and lightweight language modules support parameter-efficient multilingual
-    extension.
+  claim: Adapters, LoRA, vocabulary expansion, and lightweight language modules support parameter-efficient multilingual extension.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -8873,11 +10211,14 @@ claim_clusters:
   - interspeech-2025-raju25_interspeech
   - '2509.22727'
   - '2512.12297'
+  - '2606.26618'
   contradicting_papers: []
-  refining_papers: []
+  refining_papers:
+  - '2606.26618'
   caveats:
   - Small modules may not supply missing acoustic or phonetic coverage in the base model.
-  last_reviewed: '2026-09-26'
+  - Q2 2026 adds 2 concept-relevant claims across 1 papers; language, script, data, prompting, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: multilingual_data_scale_improves_generalization
   claim: Larger and more diverse multilingual corpora improve language coverage, robustness, and cross-lingual generalization.
   status: strongly_supported
@@ -8907,9 +10248,11 @@ claim_clusters:
   - '2511.20974'
   - '2512.22491'
   - 2026.abjadnlp-1.6
+  - '2604.15804'
   caveats:
   - Scale gains are confounded by filtering, transcription quality, and proprietary data.
-  last_reviewed: '2026-11-12'
+  - Q2 2026 adds 1 concept-relevant claims across 1 papers; language, script, data, prompting, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: language_and_accent_leakage_persist
   claim: Shared multilingual models can leak source-language accent or average language-specific speaking styles.
   status: strongly_supported
@@ -8932,8 +10275,7 @@ claim_clusters:
   - Accent judgments depend strongly on listener language background and reference choice.
   last_reviewed: '2026-11-12'
 - id: duration_and_alignment_are_language_sensitive
-  claim: Duration modeling and text–speech alignment behave differently across languages, scripts, and prosodic
-    systems.
+  claim: Duration modeling and text–speech alignment behave differently across languages, scripts, and prosodic systems.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -8954,6 +10296,8 @@ claim_clusters:
   - '2601.04233'
   - '2603.07550'
   - '2601.13802'
+  - '2604.01760'
+  - '2604.13288'
   contradicting_papers: []
   refining_papers:
   - '2507.16875'
@@ -8962,12 +10306,15 @@ claim_clusters:
   - '2510.07881'
   - '2603.07550'
   - '2603.16924'
+  - '2604.01760'
+  - '2602.04160'
+  - '2604.27607'
   caveats:
   - Many comparisons change tokenization and acoustic modeling alongside alignment.
-  last_reviewed: '2026-11-13'
+  - Q2 2026 adds 5 concept-relevant claims across 4 papers; language, script, data, prompting, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: multilingual_evaluation_requires_per_language_reporting
-  claim: Multilingual TTS evaluation requires per-language subjective and objective reporting because aggregate
-    metrics conceal language-specific failures.
+  claim: Multilingual TTS evaluation requires per-language subjective and objective reporting because aggregate metrics conceal language-specific failures.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -9000,12 +10347,17 @@ claim_clusters:
   - '2603.07534'
   - '2603.07550'
   - '2601.13802'
+  - '2604.25441'
+  - '2604.13288'
+  - '2606.06928'
+  - '2606.24320'
+  - '2606.26618'
   caveats:
   - Listener proficiency and uneven test-set difficulty limit cross-language score comparability.
-  last_reviewed: '2026-11-12'
+  - Q2 2026 adds 5 concept-relevant claims across 5 papers; language, script, data, prompting, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: codec_language_models_enable_multilingual_generation
-  claim: Codec-token language models provide a shared generative interface for multilingual and cross-lingual speech
-    synthesis.
+  claim: Codec-token language models provide a shared generative interface for multilingual and cross-lingual speech synthesis.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -9026,12 +10378,15 @@ claim_clusters:
   - '2601.04233'
   - '2601.16023'
   - '2602.11072'
+  - '2604.01760'
+  - iclr-2026-5o0ZvYzh6B
   contradicting_papers: []
   refining_papers:
   - '2602.11072'
   caveats:
   - Tokenizers may encode unequal phonetic and acoustic detail across languages.
-  last_reviewed: '2026-11-12'
+  - Q2 2026 adds 3 concept-relevant claims across 2 papers; language, script, data, prompting, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: flow_and_diffusion_support_multilingual_scaling
   claim: Flow-matching and diffusion models provide scalable parallel acoustic generation for multilingual TTS.
   status: strongly_supported
@@ -9073,8 +10428,7 @@ claim_clusters:
   - Matched multilingual comparisons against autoregressive systems remain scarce.
   last_reviewed: '2026-11-12'
 - id: dialect_identity_requires_explicit_modeling
-  claim: Dialect identity and regional prosody require explicit representations or routing to avoid averaging in
-    shared multilingual models.
+  claim: Dialect identity and regional prosody require explicit representations or routing to avoid averaging in shared multilingual models.
   status: strongly_supported
   confidence: high
   supporting_papers:
@@ -9086,6 +10440,7 @@ claim_clusters:
   - '2603.07534'
   - '2603.07550'
   - '2601.13802'
+  - '2605.27258'
   contradicting_papers: []
   refining_papers:
   - '2501.06282'
@@ -9096,25 +10451,26 @@ claim_clusters:
   - '2601.13802'
   caveats:
   - Dialect boundaries are socially and linguistically continuous rather than fixed labels.
-  last_reviewed: '2026-11-12'
+  - Q2 2026 adds 1 concept-relevant claims across 1 papers; language, script, data, prompting, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: synthetic_parallel_data_enables_low_resource_cross_lingual_generation
-  claim: Synthetic or pseudo-parallel speech constructed through TTS or text translation can make low-resource cross-lingual
-    generation viable without recorded parallel speech.
+  claim: Synthetic or pseudo-parallel speech constructed through TTS or text translation can make low-resource cross-lingual generation viable without recorded parallel speech.
   status: strongly_supported
   confidence: medium
   supporting_papers:
   - '2510.09061'
   - '2511.12690'
   - '2511.20974'
+  - iclr-2026-5o0ZvYzh6B
+  - '2605.05611'
   contradicting_papers: []
   refining_papers: []
   caveats:
-  - Synthetic targets inherit translation, pronunciation, speaker, and acoustic biases from the systems that generated
-    them.
-  last_reviewed: '2026-09-26'
+  - Synthetic targets inherit translation, pronunciation, speaker, and acoustic biases from the systems that generated them.
+  - Q2 2026 adds 2 concept-relevant claims across 2 papers; language, script, data, prompting, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: cross_lingual_prosody_and_style_control_remain_uneven
-  claim: Explicit emotion, emphasis, and paralinguistic conditioning improves multilingual expressive control, but
-    transfer remains uneven across languages and can trade off against identity, intelligibility, or naturalness.
+  claim: Explicit emotion, emphasis, and paralinguistic conditioning improves multilingual expressive control, but transfer remains uneven across languages and can trade off against identity, intelligibility, or naturalness.
   status: strongly_supported
   confidence: medium
   supporting_papers:
@@ -9131,6 +10487,9 @@ claim_clusters:
   - '2603.07534'
   - '2603.07550'
   - '2602.07803'
+  - iclr-2026-5o0ZvYzh6B
+  - '2604.25441'
+  - '2606.06928'
   contradicting_papers: []
   refining_papers:
   - '2601.04233'
@@ -9138,12 +10497,14 @@ claim_clusters:
   - '2602.11072'
   - '2603.07534'
   - '2603.07550'
+  - iclr-2026-5o0ZvYzh6B
+  - '2605.05611'
   caveats:
   - Evidence is concentrated in a few bilingual datasets, style categories, and expert or automated evaluation protocols.
-  last_reviewed: '2026-11-12'
+  - Q2 2026 adds 5 concept-relevant claims across 4 papers; language, script, data, prompting, and evaluation differences still limit shared effect sizes.
+  last_reviewed: '2026-11-30'
 - id: accent_control_without_accented_training_data_is_feasible
-  claim: Multilingual TTS can induce controllable non-native accents without target accented recordings through
-    parameter-space or phonological interventions.
+  claim: Multilingual TTS can induce controllable non-native accents without target accented recordings through parameter-space or phonological interventions.
   status: emerging
   confidence: medium
   supporting_papers:
@@ -9152,14 +10513,12 @@ claim_clusters:
   contradicting_papers: []
   refining_papers: []
   caveats:
-  - Evidence covers a small set of language pairs; ASR bias confounds accent strength, and segmental rules alone
-    do not capture all rhythm and duration cues.
+  - Evidence covers a small set of language pairs; ASR bias confounds accent strength, and segmental rules alone do not capture all rhythm and duration cues.
   last_reviewed: '2026-11-12'
 method_families:
 - id: autoregressive_multilingual_codec_models
   name: Autoregressive multilingual codec models
-  summary: Autoregressive language models generate codec or acoustic tokens across languages using shared parameters,
-    language prompts, and speaker references.
+  summary: Autoregressive language models generate codec or acoustic tokens across languages using shared parameters, language prompts, and speaker references.
   papers:
   - '2303.03926'
   - '2306.12925'
@@ -9219,12 +10578,24 @@ method_families:
   - '2603.08823'
   - '2602.09823'
   - '2603.18090'
+  - '2604.01760'
+  - '2604.15804'
+  - iclr-2026-5o0ZvYzh6B
+  - '2604.25441'
+  - '2604.27393'
+  - '2604.13288'
+  - '2604.27607'
+  - '2605.16964'
+  - '2605.27258'
+  - '2606.06928'
+  - '2606.09234'
+  - '2606.24320'
+  - '2606.26618'
   open_questions:
   - How can shared token modeling avoid language confusion while retaining cross-lingual speaker and prosodic transfer?
 - id: flow_matching_multilingual_tts
   name: Flow-matching multilingual TTS
-  summary: Flow-matching systems generate multilingual acoustic representations in parallel with language, speaker,
-    and phonetic conditioning.
+  summary: Flow-matching systems generate multilingual acoustic representations in parallel with language, speaker, and phonetic conditioning.
   papers:
   - '2407.05407'
   - '2412.02612'
@@ -9277,12 +10648,26 @@ method_families:
   - '2603.14853'
   - '2601.13802'
   - '2603.29339'
+  - '2604.25441'
+  - '2604.27393'
+  - '2604.13288'
+  - '2602.04160'
+  - '2602.05207'
+  - '2604.27607'
+  - '2605.05611'
+  - '2605.09386'
+  - '2605.10084'
+  - '2605.27258'
+  - '2605.30993'
+  - '2605.31530'
+  - '2606.03455'
+  - '2606.05852'
+  - '2606.09234'
   open_questions:
   - Do flow-matching advantages persist for low-resource languages when data scale and front-end quality are controlled?
 - id: transformer_encoder_decoder_multilingual_tts
   name: Transformer encoder–decoder multilingual TTS
-  summary: Encoder–decoder models share text and acoustic representations across languages through multilingual
-    encoders, language embeddings, and adapters.
+  summary: Encoder–decoder models share text and acoustic representations across languages through multilingual encoders, language embeddings, and adapters.
   papers:
   - '2212.04356'
   - iclr-2025-hQvX9MBowC
@@ -9310,8 +10695,7 @@ method_families:
   - Which encoder sharing pattern best balances positive transfer against high-resource-language dominance?
 - id: gan_based_multilingual_synthesis
   name: GAN-based multilingual synthesis
-  summary: Adversarial acoustic models and vocoders share waveform generation across languages while conditioning
-    on language, speaker, or phonetic features.
+  summary: Adversarial acoustic models and vocoders share waveform generation across languages while conditioning on language, speaker, or phonetic features.
   papers:
   - '2206.04658'
   - '2312.01479'
@@ -9339,12 +10723,15 @@ method_families:
   - '2603.16924'
   - '2602.09823'
   - '2603.14853'
+  - '2605.10084'
+  - '2605.16964'
+  - '2605.27258'
+  - '2605.30993'
   open_questions:
   - How much language-specific vocoder adaptation is needed for unseen phonation, prosody, and recording domains?
 - id: hybrid_multilingual_semantic_acoustic_systems
   name: Hybrid multilingual semantic–acoustic systems
-  summary: Hybrid systems combine linguistic, semantic, acoustic, codec, speaker, and language pathways for multilingual
-    generation.
+  summary: Hybrid systems combine linguistic, semantic, acoustic, codec, speaker, and language pathways for multilingual generation.
   papers:
   - '2407.05407'
   - '2501.06282'
@@ -9370,12 +10757,19 @@ method_families:
   - '2602.09823'
   - '2603.14853'
   - '2603.18090'
+  - '2604.27393'
+  - '2602.04160'
+  - '2605.10084'
+  - '2605.16964'
+  - '2605.27258'
+  - '2605.30993'
+  - '2606.06928'
+  - '2606.26618'
   open_questions:
   - Can semantic and acoustic sharing be separated without losing language-specific rhythm, tone, and speaker identity?
 - id: vae_multilingual_latent_models
   name: VAE multilingual latent models
-  summary: VAE-based systems learn continuous or factorized latent spaces for multilingual speaker, style, and acoustic
-    transfer.
+  summary: VAE-based systems learn continuous or factorized latent spaces for multilingual speaker, style, and acoustic transfer.
   papers:
   - '2312.01479'
   - '2505.07916'
@@ -9387,13 +10781,18 @@ method_families:
   - '2512.04720'
   - '2601.12205'
   - '2603.29339'
+  - '2605.10084'
+  - '2605.16964'
+  - '2605.30993'
+  - '2605.31530'
+  - '2606.05852'
+  - '2606.06928'
+  - '2606.26618'
   open_questions:
-  - How should latent regularization separate language from speaker and style without suppressing cross-lingual
-    transfer?
+  - How should latent regularization separate language from speaker and style without suppressing cross-lingual transfer?
 - id: diffusion_multilingual_tts
   name: Diffusion multilingual TTS
-  summary: Diffusion systems synthesize multilingual acoustic targets conditioned on language, reference speech,
-    and shared text representations.
+  summary: Diffusion systems synthesize multilingual acoustic targets conditioned on language, reference speech, and shared text representations.
   papers:
   - iclr-2025-hQvX9MBowC
   - '2507.15272'
@@ -9401,15 +10800,15 @@ method_families:
   - 2025.vlsp-1.15
   - neurips-2025-RTjr4DnS79
   - 2026.eacl-short.16
+  - '2605.16964'
+  - '2606.06928'
+  - '2606.26618'
   open_questions:
-  - Can diffusion systems maintain intelligibility and speaker similarity for unseen languages at practical inference
-    cost?
+  - Can diffusion systems maintain intelligibility and speaker similarity for unseen languages at practical inference cost?
 reassessment_queue:
 - id: cross_lingual_cloning_trades_identity_against_language_fidelity
   type: claim_status
-  reason: Speaker, accent, and language fidelity are measured with inconsistent listener and embedding protocols.
-    Q1 adds relevant evidence but does not satisfy the matched, balanced, or cross-family trigger; this item is
-    overdue as of 2026-11-12.
+  reason: Speaker, accent, and language fidelity are measured with inconsistent listener and embedding protocols. Q1 adds relevant evidence but does not satisfy the matched, balanced, or cross-family trigger; this item is overdue as of 2026-11-12.
   trigger: Matched multilingual cloning studies jointly calibrate identity, accent, and intelligibility with listeners.
   due: 2026-10
   current_assessment: strongly_supported
@@ -9418,8 +10817,7 @@ reassessment_queue:
   - Accent-aware speaker metrics
 - id: zero_shot_models_generalize_to_unseen_languages_imperfectly
   type: claim_status
-  reason: Unseen-language evidence often uses related languages or external phonetic resources. Q1 adds relevant
-    evidence but does not satisfy the matched, balanced, or cross-family trigger; this item is overdue as of 2026-11-12.
+  reason: Unseen-language evidence often uses related languages or external phonetic resources. Q1 adds relevant evidence but does not satisfy the matched, balanced, or cross-family trigger; this item is overdue as of 2026-11-12.
   trigger: Independent tests cover typologically distant languages without target-language supervision.
   due: 2026-10
   current_assessment: strongly_supported
@@ -9428,8 +10826,7 @@ reassessment_queue:
   - No-resource language transfer
 - id: shared_phonetic_representations_enable_transfer
   type: claim_status
-  reason: IPA and universal inventories may obscure language-specific phones and prosody. Q1 adds relevant evidence
-    but does not satisfy the matched, balanced, or cross-family trigger; this item is overdue as of 2026-11-12.
+  reason: IPA and universal inventories may obscure language-specific phones and prosody. Q1 adds relevant evidence but does not satisfy the matched, balanced, or cross-family trigger; this item is overdue as of 2026-11-12.
   trigger: Matched studies separate inventory sharing from model and data scale across diverse scripts.
   due: 2026-10
   current_assessment: strongly_supported
@@ -9438,8 +10835,7 @@ reassessment_queue:
   - Tone-language evaluations
 - id: multilingual_evaluation_requires_per_language_reporting
   type: benchmark_validity
-  reason: Listener proficiency and test-set difficulty differ across languages. Q1 adds relevant evidence but does
-    not satisfy the matched, balanced, or cross-family trigger; this item is overdue as of 2026-11-12.
+  reason: Listener proficiency and test-set difficulty differ across languages. Q1 adds relevant evidence but does not satisfy the matched, balanced, or cross-family trigger; this item is overdue as of 2026-11-12.
   trigger: Balanced multilingual benchmarks standardize listener qualification and per-language difficulty.
   due: 2026-10
   current_assessment: strongly_supported
@@ -9448,8 +10844,7 @@ reassessment_queue:
   - Per-language benchmark calibration
 - id: dialect_identity_requires_explicit_modeling
   type: claim_status
-  reason: Dialect evidence remains concentrated in a small set of language families. Q1 adds relevant evidence but
-    does not satisfy the matched, balanced, or cross-family trigger; this item is overdue as of 2026-11-12.
+  reason: Dialect evidence remains concentrated in a small set of language families. Q1 adds relevant evidence but does not satisfy the matched, balanced, or cross-family trigger; this item is overdue as of 2026-11-12.
   trigger: Explicit routing or representation gains replicate across unrelated dialect continua.
   due: 2026-10
   current_assessment: strongly_supported
@@ -9458,10 +10853,8 @@ reassessment_queue:
   - Dialect routing ablations
 - id: code_switching_requires_joint_language_and_context_modeling
   type: claim_status
-  reason: Q4 adds several supporting systems, but evidence remains concentrated in Mandarin-English and orchestrated
-    segment-level settings. Q1 adds no matched spontaneous code-switching study across the required language breadth.
-  trigger: Independent systems reproduce gains across at least three typologically distinct language pairs with
-    native-listener pronunciation and speaker-continuity evaluation.
+  reason: Q4 adds several supporting systems, but evidence remains concentrated in Mandarin-English and orchestrated segment-level settings. Q1 adds no matched spontaneous code-switching study across the required language breadth.
+  trigger: Independent systems reproduce gains across at least three typologically distinct language pairs with native-listener pronunciation and speaker-continuity evaluation.
   due: 2027-04
   current_assessment: strongly_supported
   watch_for:
@@ -9469,11 +10862,8 @@ reassessment_queue:
   - Joint pronunciation, naturalness, and speaker-continuity listening tests
 - id: synthetic_parallel_data_enables_low_resource_cross_lingual_generation
   type: claim_status
-  reason: Three Q4 systems converge on synthetic or pseudo-parallel data, but all inherit errors from upstream translation
-    or synthesis models. Q1 adds synthetic dialect data and alignment-free translation, but no matched generator
-    comparison with quantified upstream error propagation.
-  trigger: Matched studies compare synthetic-data generators and quantify how upstream errors propagate into downstream
-    speech quality.
+  reason: Three Q4 systems converge on synthetic or pseudo-parallel data, but all inherit errors from upstream translation or synthesis models. Q1 adds synthetic dialect data and alignment-free translation, but no matched generator comparison with quantified upstream error propagation.
+  trigger: Matched studies compare synthetic-data generators and quantify how upstream errors propagate into downstream speech quality.
   due: 2027-04
   current_assessment: strongly_supported
   watch_for:
@@ -9481,11 +10871,8 @@ reassessment_queue:
   - Error propagation across translation, TTS, and direct S2ST
 - id: cross_lingual_prosody_and_style_control_remain_uneven
   type: claim_status
-  reason: Q4 support spans emotion, emphasis, dialogue style, and low-resource prosody, but protocols and language
-    pairs are heterogeneous. Q1 broadens accent, timbre, and style evidence but does not provide two matched studies
-    over the same languages and outcome set.
-  trigger: Two matched multilingual studies jointly evaluate prosody transfer, speaker identity, intelligibility,
-    and naturalness across the same language set.
+  reason: Q4 support spans emotion, emphasis, dialogue style, and low-resource prosody, but protocols and language pairs are heterogeneous. Q1 broadens accent, timbre, and style evidence but does not provide two matched studies over the same languages and outcome set.
+  trigger: Two matched multilingual studies jointly evaluate prosody transfer, speaker identity, intelligibility, and naturalness across the same language set.
   due: 2027-04
   current_assessment: strongly_supported
   watch_for:
@@ -9497,34 +10884,24 @@ open_questions:
 - How can cross-lingual cloning preserve speaker identity without importing source-language accent?
 - When should a new language use zero-shot prompting, continued pretraining, adapters, or full fine-tuning?
 - How should multilingual evaluation normalize listener proficiency and test-set difficulty across languages?
-- Can shared multilingual models preserve dialect continua and code-switching without discrete, potentially reductive
-  labels?
-- How can synthetic and pseudo-parallel speech be quality-controlled so translation and TTS errors do not become
-  learned multilingual biases?
-- Which code-switching architecture best preserves pronunciation, contextual language choice, and a consistent speaker
-  within the same utterance?
-- Can emotion, emphasis, and style transfer across languages without sacrificing speaker identity or target-language
-  intelligibility?
-- How well do training-free accent interventions transfer beyond the tested language pairs when native listeners
-  jointly rate accent, intelligibility, rhythm, and speaker identity?
-- Which script-aware representation best extends multilingual TTS to diacritic-rich and underrepresented writing
-  systems without language-specific front-end engineering?
+- Can shared multilingual models preserve dialect continua and code-switching without discrete, potentially reductive labels?
+- How can synthetic and pseudo-parallel speech be quality-controlled so translation and TTS errors do not become learned multilingual biases?
+- Which code-switching architecture best preserves pronunciation, contextual language choice, and a consistent speaker within the same utterance?
+- Can emotion, emphasis, and style transfer across languages without sacrificing speaker identity or target-language intelligibility?
+- How well do training-free accent interventions transfer beyond the tested language pairs when native listeners jointly rate accent, intelligibility, rhythm, and speaker identity?
+- Which script-aware representation best extends multilingual TTS to diacritic-rich and underrepresented writing systems without language-specific front-end engineering?
+- Can multilingual voice cloning preserve identity, native pronunciation, intelligibility, prosody, and long-form stability under one matched listener protocol?
+- When do raw bytes, subwords, universal phones, or language-specific phonemes provide the best extension path across scripts and low-resource language families?
 trend_notes:
 - Multilingual TTS has shifted from language-specific models toward shared zero-shot and few-shot foundation systems.
 - Codec language models and flow matching became prominent multilingual generation backbones in 2024–2025.
 - Recent systems increasingly combine shared representations with explicit language, speaker, and dialect conditioning.
 - Parameter-efficient language extension through adapters, LoRA, and vocabulary expansion is growing.
-- Evaluation is moving toward per-language reporting, cross-lingual speaker identity, accent fidelity, and low-resource
-  fairness.
-- Q4 work expands multilingual synthesis from sentence-level language coverage toward code-switching, dialect, conversational
-  overlap, dubbing, and explicit cross-lingual prosody.
-- Synthetic and pseudo-parallel speech becomes a recurring strategy for low-resource language pairs that lack recorded
-  parallel data.
-- Frozen-backbone adapters and language-specific input hierarchies increasingly extend large pretrained systems
-  while exposing persistent accent and pronunciation trade-offs.
-- Q1 2026 multilingual systems increasingly treated script coverage, dialect identity, accent, and language-specific
-  timing as explicit control problems rather than assuming that shared scale would absorb them.
-- Low-resource extension combined synthetic dialect data, related-language staging, vocabulary expansion, and script-aware
-  flow matching, while evaluation repeatedly exposed ASR and speaker-metric bias.
-- Cross-lingual generation expanded from voice cloning toward simultaneous translation, anonymization, singing timbre
-  transfer, and training-free accent control, but language and identity fidelity remained coupled trade-offs.
+- Evaluation is moving toward per-language reporting, cross-lingual speaker identity, accent fidelity, and low-resource fairness.
+- Q4 work expands multilingual synthesis from sentence-level language coverage toward code-switching, dialect, conversational overlap, dubbing, and explicit cross-lingual prosody.
+- Synthetic and pseudo-parallel speech becomes a recurring strategy for low-resource language pairs that lack recorded parallel data.
+- Frozen-backbone adapters and language-specific input hierarchies increasingly extend large pretrained systems while exposing persistent accent and pronunciation trade-offs.
+- Q1 2026 multilingual systems increasingly treated script coverage, dialect identity, accent, and language-specific timing as explicit control problems rather than assuming that shared scale would absorb them.
+- Low-resource extension combined synthetic dialect data, related-language staging, vocabulary expansion, and script-aware flow matching, while evaluation repeatedly exposed ASR and speaker-metric bias.
+- Cross-lingual generation expanded from voice cloning toward simultaneous translation, anonymization, singing timbre transfer, and training-free accent control, but language and identity fidelity remained coupled trade-offs.
+- Q2 2026 multilingual TTS expands byte-level and subword front ends, language-conditioned flow models, continuous-latent and codec language models, pseudo-parallel dialect training, and parameter-efficient adaptation, while language imbalance, identity-pronunciation trade-offs, and per-language evaluation gaps remain persistent.

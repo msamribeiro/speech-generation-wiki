@@ -5,19 +5,19 @@ render_type: overview
 title: Flow Matching
 aliases: [conditional flow matching, CFM, OT-CFM, rectified flow, flow-based speech generation]
 status: established
-last_reviewed: 2026-11-28
-source_digest_date: 2026-11-12
-paper_count: 148
+last_reviewed: 2026-12-16
+source_digest_date: 2026-11-29
+paper_count: 196
 generation:
   schema_version: 2
-  date: "2026-11-28"
+  date: "2026-12-16"
   stage: render
   mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
   model: "gpt-6.2-sol"
-  commit: "bcacb49"
+  commit: "275c3ba"
 ---
 
 > [!abstract]
@@ -26,6 +26,8 @@ generation:
 > papers, it often reaches high quality with fewer sampling steps than conventional diffusion.
 
 ## Current State
+
+**Q2 2026 update.** Q2 2026 flow-matching work broadens discrete-state paths, direct-waveform generation, continuous latents, conditional guidance, and one-step objectives, while representation choice and aggressive acceleration continue to expose intelligibility, speaker-fidelity, and prosody trade-offs. Reassessment changed the strength of evidence for: Discrete flow matching defined directly over factorized speech-attribute token subspaces, using multi-head velocity prediction with a separate head per subspace, can achieve competitive naturalness and superior prosody reconstruction compared to continuous-space flow-matching and diffusion TTS baselines trained on comparable data, while matching the inference latency of single-step continuous flow-matching systems at higher NFE; Conditioning a flow-matching trajectory on the original speech density path can support end-to-end speech editing while preserving unedited context. Representative evidence includes [[2605.06407|WavCube: Unifying Speech Representation for Understanding and Generation via Semantic-Acoustic Joint Modeling]], [[2606.03455|WavTTS: Towards High-Quality Zero-Shot TTS via Direct Raw Waveform Modeling]] and [[2606.09048|BareWave: Waveform-Native Flow-Matching Text-to-Speech]].
 
 Flow matching retains its speed advantage in several reviewed settings, with solver, target representation, and streaming constraints shaping the usable step budget ([[2602.09041]], [[2602.11477]]).
 
@@ -112,5 +114,5 @@ record is in
 
 ---
 
-_This page is generated from `wiki/_claims/flow-matching.yaml` (digest date: 2026-09-26).
+_This page is generated from `wiki/_claims/flow-matching.yaml` (digest date: 2026-11-29).
 Complete structured claims and paper-level provenance remain in the source YAML._

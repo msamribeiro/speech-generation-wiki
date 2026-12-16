@@ -2,28 +2,30 @@
 slug: prosody-control
 aliases: [expressive prosody control, pitch and duration control, style transfer]
 status: established
-last_reviewed: 2026-11-28
+last_reviewed: 2026-12-16
 concept: prosody-control
 render_type: overview
 title: "Prosody Control"
-source_digest_date: 2026-11-13
-paper_count: 128
+source_digest_date: 2026-11-30
+paper_count: 146
 generation:
   schema_version: 2
-  date: "2026-11-28"
+  date: "2026-12-16"
   stage: render
   mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
   model: "gpt-6.2-sol"
-  commit: "bcacb49"
+  commit: "275c3ba"
 ---
 
 > [!abstract]
 > Prosody control governs pitch, energy, duration, rhythm, stress, phrasing, and expressive delivery beyond the words themselves. Explicit predictors, stochastic latent models, prompts, and structured plans make speech more editable, but local control, attribute leakage, language specificity, and perceptual evaluation remain unresolved.
 
 ## Current State
+
+**Q2 2026 update.** Q2 2026 prosody control expands numeric timing residuals, text-derived plans, contrastive prompt directions, internal feature steering, reward-optimized acoustic shifts, and explicit singing controls; local precision, identity preservation, multilingual transfer, and perceptual evaluation remain limiting factors. Representative evidence includes [[2603.19798|Borderless Long Speech Synthesis]], [[2604.19055|ATRIE: Adaptive Tuning for Robust Inference and Emotion in Persona-Driven Speech Synthesis]] and [[2605.27376|Unlocking Fine-Grained and Within-Utterance Speaking Style Control in Prompt-Based Text-to-Speech Models]].
 
 Duration, pauses, and alignment provide direct rhythm controls, with local precision and attribute leakage remaining difficult ([[2603.07550|Rule-based L2 accent synthesis]], [[2603.11683|Causal prosody mediation]]).
 
@@ -73,4 +75,4 @@ The review covers 128 papers through Q1 2026. The claim graph contains 20 cluste
 
 ---
 
-_This page is generated from `wiki/_claims/prosody-control.yaml` (digest date: 2026-09-26). For complete structured claims and paper-level provenance, use the source YAML._
+_This page is generated from `wiki/_claims/prosody-control.yaml` (digest date: 2026-11-30). For complete structured claims and paper-level provenance, use the source YAML._

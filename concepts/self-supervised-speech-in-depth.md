@@ -2,18 +2,18 @@
 concept: self-supervised-speech
 render_type: in-depth
 title: "Self-Supervised Speech Representations: In Depth"
-source_digest_date: 2026-11-12
-paper_count: 193
+source_digest_date: 2026-11-30
+paper_count: 219
 generation:
   schema_version: 2
-  date: "2026-11-28"
+  date: "2026-12-16"
   stage: render
   mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
   model: "gpt-6.2-sol"
-  commit: "bcacb49"
+  commit: "275c3ba"
 ---
 
 For the short view, see [[concepts/self-supervised-speech|Self-Supervised Speech Representations]].
@@ -329,6 +329,8 @@ while tokens optimize modelability and compression.
 
 ## How the Field Is Changing
 
+**Q2 2026 update.** Q2 2026 increasingly uses SSL models as semantic teachers for compact continuous latents, low-rate codecs, waveform generators, and multimodal conditioning, while matched studies expose persistent trade-offs among linguistic accessibility, acoustic fidelity, speaker identity, prosody, privacy, and robustness. Reassessment changed the strength of evidence for: Task-trained predictors built on self-supervised audio features can support perceptual speech evaluation within matched domains, but general-purpose judges and out-of-domain predictors remain unreliable for fine-grained prosody and naturalness. Representative evidence includes [[2602.05443|Wave-Trainer-Fit: Neural Vocoder with Trainable Prior and Fixed-Point Iteration towards High-Quality Speech Generation from SSL features]], [[2606.04418|CleanCodec: Efficient and Robust Speech Tokenization via Perceptually Guided Encoding]] and [[iclr-2026-Tf4Lfw85lS|TVTSyn: Content-Synchronous Time-Varying Timbre for Streaming Voice Conversion and Anonymization]].
+
 Pretrained speech features support generation and low-bitrate coding, while task-matched adaptation remains important for transfer. The newer codec studies use learned speech units for compact linguistic representations ([[2601.09239]], [[2602.06180]]). Frozen-backbone speech interfaces illustrate a distinct challenge: training the interface for one conditioning regime can leave it brittle under another ([[2603.09627]]). The useful layer, unit rate, and adaptation method depend on what the task needs to retain.
 
 SSL shifted from recognition-oriented encoders toward core interfaces for generation and
@@ -380,4 +382,4 @@ Complete structured claims and provenance are in
 
 ---
 
-_This page is generated from `wiki/_claims/self-supervised-speech.yaml` (digest date: 2026-09-26)._
+_This page is generated from `wiki/_claims/self-supervised-speech.yaml` (digest date: 2026-11-30)._

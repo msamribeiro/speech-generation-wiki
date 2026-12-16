@@ -2,28 +2,30 @@
 slug: instruction-conditioned-tts
 aliases: [prompt-conditioned TTS, instruction-following speech synthesis, descriptive style control]
 status: emerging
-last_reviewed: 2026-11-28
+last_reviewed: 2026-12-16
 concept: instruction-conditioned-tts
 render_type: overview
 title: "Instruction-Conditioned Text-to-Speech"
-source_digest_date: 2026-11-13
-paper_count: 68
+source_digest_date: 2026-12-01
+paper_count: 78
 generation:
   schema_version: 2
-  date: "2026-11-28"
+  date: "2026-12-16"
   stage: render
-  mode: light
+  mode: full
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
   model: "gpt-6.2-sol"
-  commit: "bcacb49"
+  commit: "275c3ba"
 ---
 
 > [!abstract]
 > Instruction-conditioned TTS turns natural-language requests into controllable speech attributes such as emotion, accent, rate, prosody, and identity. Rich prompting and modular control plans are effective, while local composition, speaker preservation, synthetic supervision, bias, and judge reliability remain uneven.
 
 ## Current State
+
+**Q2 2026 update.** Q2 2026 evidence shifts instruction-conditioned TTS toward hierarchical plans, caption-defined reusable voices, inference-time local control, and preference-based post-training. Evaluation also becomes more explicit about separating content accuracy, instruction adherence, diversity, and identity consistency. The expanded graph now directly represents these claims: An auxiliary caption-reconstruction objective does not by itself guarantee stronger instruction following in caption-conditioned TTS; Voice-design diversity is distinct from instruction adherence and should be evaluated as a separate property. Representative evidence includes [[2604.08363|CapTalk: Unified Voice Design for Single-Utterance and Dialogue Speech Generation]], [[2604.17958|MINT-Bench: A Comprehensive Multilingual Benchmark for Instruction-Following Text-to-Speech]] and [[2603.19798|Borderless Long Speech Synthesis]].
 
 Natural-language instructions can steer several attributes, while text-only descriptions leave details of timbre and local timing underdetermined ([[2601.01459]], [[2601.10629]]).
 
@@ -76,4 +78,4 @@ The review covers 68 papers through Q1 2026. The claim graph contains 17 cluster
 
 ---
 
-_This page is generated from `wiki/_claims/instruction-conditioned-tts.yaml` (digest date: 2026-09-26). For complete structured claims and paper-level provenance, use the source YAML._
+_This page is generated from `wiki/_claims/instruction-conditioned-tts.yaml` (digest date: 2026-12-01). For complete structured claims and paper-level provenance, use the source YAML._

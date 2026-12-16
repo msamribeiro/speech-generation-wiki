@@ -2,18 +2,18 @@
 concept: diffusion-tts
 render_type: in-depth
 title: "Diffusion Text-to-Speech: In Depth"
-source_digest_date: 2026-11-13
-paper_count: 62
+source_digest_date: 2026-11-30
+paper_count: 74
 generation:
   schema_version: 2
-  date: "2026-11-28"
+  date: "2026-12-16"
   stage: render
   mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
   model: "gpt-6.2-sol"
-  commit: "bcacb49"
+  commit: "275c3ba"
 ---
 
 For the concise view, see [[concepts/diffusion-tts|Diffusion Text-to-Speech]]. Complete provenance remains in `wiki/_claims/diffusion-tts.yaml`.
@@ -103,6 +103,8 @@ Finally, objective families are difficult to compare fairly. Flow matching and c
 
 ## How the Field Is Changing
 
+**Q2 2026 update.** Q2 2026 diffusion speech generation expands hardware-aware low-precision serving, score composition, multimodal latent diffusion, next-token diffusion heads, and hierarchical masked codec generation. Structured per-step denoisers now have enough independent few-step vocoder evidence for strong support, while representation choice and iterative latency remain central constraints. Reassessment changed the strength of evidence for: Starting diffusion vocoding from a structurally related signal or injecting a fixed spectral correction can shorten sampling and improve robustness relative to Gaussian-noise initialization. Representative evidence includes [[2605.25506|WaveNeXt 2: ConvNeXt-Based Fast Neural Vocoders With Residual Denoising and Sub-Modeling for GAN and Diffusion Models]], [[iclr-2026-eLsEjjFODE|SpeechOp: Inference-Time Task Composition for Generative Speech Processing]] and [[2602.02591|VividVoice: A Unified Framework for Scene-Aware Visually-Driven Speech Synthesis]].
+
 Masked discrete diffusion extends parallel generation to codec tokens. Its length and masking choices remain part of the quality and latency comparison. [[2601.22889]] and [[2603.26364]] extend the reviewed masked discrete generation evidence. They make length handling and the representation being denoised important comparison variables. [[2603.29339]] adds zero-shot evidence for diffusion-based voice transfer. Compare high-fidelity generation, speaker matching, and inference cost under the same representation and timing protocol.
 
 Diffusion TTS moved from iterative score-based acoustic generation in 2021–2022 toward latent, transformer, and hybrid formulations by 2023–2025.
@@ -142,4 +144,4 @@ Complete structured claims and provenance are in [`wiki/_claims/diffusion-tts.ya
 
 ---
 
-_This page is generated from `wiki/_claims/diffusion-tts.yaml` (digest date: 2026-07-26)._
+_This page is generated from `wiki/_claims/diffusion-tts.yaml` (digest date: 2026-11-30)._

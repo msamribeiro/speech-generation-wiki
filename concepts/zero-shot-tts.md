@@ -5,19 +5,19 @@ render_type: overview
 title: Zero-Shot Text-to-Speech
 aliases: [voice cloning, zero-shot voice cloning, reference-conditioned TTS, one-shot TTS]
 status: established
-last_reviewed: 2026-11-28
-source_digest_date: 2026-11-11
-paper_count: 303
+last_reviewed: 2026-12-16
+source_digest_date: 2026-11-29
+paper_count: 354
 generation:
   schema_version: 2
-  date: "2026-11-28"
+  date: "2026-12-16"
   stage: render
   mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
   model: "gpt-6.2-sol"
-  commit: "bcacb49"
+  commit: "275c3ba"
 ---
 
 > [!abstract]
@@ -27,6 +27,8 @@ generation:
 > tension between intelligibility, identity, prosody, and speed.
 
 ## Current State
+
+**Q2 2026 update.** Q2 2026 zero-shot TTS broadens continuous-latent, direct-waveform, and hybrid semantic-acoustic generation while prompt curation, cross-lingual leakage, in-the-wild robustness, and intelligibility–identity trade-offs remain persistent constraints. Representative evidence includes [[2605.27258|PilotTTS: A Disciplined Modular Recipe for Competitive Speech Synthesis]], [[2606.06928|VoxCPM2 Technical Report]] and [[2602.00594|Kanade: A Simple Disentangled Tokenizer for Spoken Language Modeling]].
 
 Zero-shot voice cloning increasingly supports style and prosody control, with consistency across languages, references, and identities still uneven ([[2601.01568]], [[2601.16023]]).
 
@@ -128,5 +130,5 @@ organizations and architectures, not where successor systems share a lineage.
 
 ---
 
-_This page is generated from `wiki/_claims/zero-shot-tts.yaml` (digest date: 2026-09-20).
+_This page is generated from `wiki/_claims/zero-shot-tts.yaml` (digest date: 2026-11-29).
 For complete structured claims and paper-level provenance, use the source YAML._

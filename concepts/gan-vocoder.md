@@ -2,28 +2,30 @@
 slug: gan-vocoder
 aliases: [adversarial vocoder, neural waveform generator, GAN waveform decoder]
 status: mature-infrastructure
-last_reviewed: 2026-11-28
+last_reviewed: 2026-12-16
 concept: gan-vocoder
 render_type: overview
 title: "GAN Vocoders"
-source_digest_date: 2026-11-13
-paper_count: 92
+source_digest_date: 2026-11-30
+paper_count: 117
 generation:
   schema_version: 2
-  date: "2026-11-28"
+  date: "2026-12-16"
   stage: render
   mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
   model: "gpt-6.2-sol"
-  commit: "bcacb49"
+  commit: "275c3ba"
 ---
 
 > [!abstract]
 > GAN vocoders reconstruct waveforms from acoustic features or compressed audio representations with predominantly one-pass generation. They are mature speech-generation infrastructure, but their perceptual quality depends as much on discriminator design, conditioning fidelity, data coverage, and evaluation protocol as on the generator itself.
 
 ## Current State
+
+**Q2 2026 update.** Q2 2026 vocoder work expands complex-valued spectral generation, one-step and few-step iterative decoding, explicit pitch and timbre conditioning, low-bitrate refinement, and causal conversion, while metric disagreement and upstream-representation sensitivity remain persistent limitations. Representative evidence includes [[2601.14472|Prosody-Guided Harmonic Attention for Phase-Coherent Neural Vocoding in the Complex Spectrum]], [[2605.12310|Poly-SVC: Polyphony-Aware Singing Voice Conversion with Harmonic Modeling]] and [[2601.03892|Lightweight and perceptually-guided voice conversion for electro-laryngeal speech]].
 
 Frequency structure and codec-aware decoding matter when the vocoder must recover detail from compressed or limited-bandwidth inputs ([[2601.14960]], [[2602.06180]]).
 
@@ -73,4 +75,4 @@ The review covers 92 papers through Q1 2026. The claim graph contains 18 cluster
 
 ---
 
-_This page is generated from `wiki/_claims/gan-vocoder.yaml` (digest date: 2026-10-31). For complete structured claims and paper-level provenance, use the source YAML._
+_This page is generated from `wiki/_claims/gan-vocoder.yaml` (digest date: 2026-11-30). For complete structured claims and paper-level provenance, use the source YAML._

@@ -2,18 +2,18 @@
 concept: prosody-control
 render_type: in-depth
 title: "Prosody Control: In Depth"
-source_digest_date: 2026-11-13
-paper_count: 128
+source_digest_date: 2026-11-30
+paper_count: 146
 generation:
   schema_version: 2
-  date: "2026-11-28"
+  date: "2026-12-16"
   stage: render
   mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
   model: "gpt-6.2-sol"
-  commit: "bcacb49"
+  commit: "275c3ba"
 ---
 
 For the concise view, see [[concepts/prosody-control|Prosody Control]]. Complete provenance remains in `wiki/_claims/prosody-control.yaml`.
@@ -167,6 +167,8 @@ Reward-guided post-training provides a complementary route. [[2510.05758|EMORL-T
 
 ## How the Field Is Changing
 
+**Q2 2026 update.** Q2 2026 prosody control expands numeric timing residuals, text-derived plans, contrastive prompt directions, internal feature steering, reward-optimized acoustic shifts, and explicit singing controls; local precision, identity preservation, multilingual transfer, and perceptual evaluation remain limiting factors. Representative evidence includes [[2603.19798|Borderless Long Speech Synthesis]], [[2604.19055|ATRIE: Adaptive Tuning for Robust Inference and Emotion in Persona-Driven Speech Synthesis]] and [[2605.27376|Unlocking Fine-Grained and Within-Utterance Speaking Style Control in Prompt-Based Text-to-Speech Models]].
+
 Duration, pauses, and alignment provide direct rhythm controls, with local precision and attribute leakage remaining difficult. [[2603.07550|Rule-based L2 accent synthesis]] varies timing independently of phoneme substitutions, making the rhythm contribution to perceived accent measurable. [[2603.11683|Causal prosody mediation]] shows that duration, pitch, and energy miss some voice-quality cues. Evaluate the chosen prosody controls at the span where they act and track changes in other attributes.
 
 Prosody control moves from explicit pitch, energy, and duration predictors toward stochastic latent generators and flow matching by 2024–2025.
@@ -206,4 +208,4 @@ Complete structured claims and provenance are in [`wiki/_claims/prosody-control.
 
 ---
 
-_This page is generated from `wiki/_claims/prosody-control.yaml` (digest date: 2026-09-26)._
+_This page is generated from `wiki/_claims/prosody-control.yaml` (digest date: 2026-11-30)._

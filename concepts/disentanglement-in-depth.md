@@ -2,18 +2,18 @@
 concept: disentanglement
 render_type: in-depth
 title: "Disentanglement: In Depth"
-source_digest_date: 2026-11-12
-paper_count: 130
+source_digest_date: 2026-11-30
+paper_count: 141
 generation:
   schema_version: 2
-  date: "2026-11-28"
+  date: "2026-12-16"
   stage: render
   mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
   model: "gpt-6.2-sol"
-  commit: "bcacb49"
+  commit: "275c3ba"
 ---
 
 ## Findings at a Glance
@@ -324,6 +324,8 @@ on different trade-off surfaces.
 
 ## How the Field Is Changing
 
+**Q2 2026 update.** Q2 2026 disentanglement expands temporally smoothed bottlenecks, conflict-aware data recipes, language-invariant speaker embeddings, attribute-reserving quantization, supervised global/local codecs, and signal-level singing controls. Results continue to show that cleaner separation on one probe can reduce intelligibility, reconstruction, identity, or downstream generation quality. Representative evidence includes [[2601.19781|Phonological Tokenizer: Prosody-Aware Phonetic Token via Multi-Objective Fine-Tuning with Differentiable K-Means]], [[2605.23373|AffectCodec: Emotion-Preserving Neural Speech Codec with Block-Diagonal Residual FSQ]] and [[2602.00594|Kanade: A Simple Disentangled Tokenizer for Spoken Language Modeling]].
+
 Targeted interventions improve separability, while reconstruction quality and intelligibility constrain how aggressively factors can be split. [[2603.11683|Counterfactual prosody mediation]] tests a training constraint that changes how emotion reaches the output and finds gains in preserving identity. Its limited set of prosody mediators leaves some emotion cues unexplained. The data-level evidence from [[2601.00303]] and [[2603.22252]] broadens the design space beyond adding a separate network for every attribute.
 
 The early trajectory moved from observing useful separation in SSL units toward deliberately
@@ -400,4 +402,4 @@ complete evidence inventory.
 
 ---
 
-_This page is generated from `wiki/_claims/disentanglement.yaml` (digest date: 2026-09-26)._
+_This page is generated from `wiki/_claims/disentanglement.yaml` (digest date: 2026-11-30)._

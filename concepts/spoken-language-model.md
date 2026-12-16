@@ -5,19 +5,19 @@ render_type: overview
 title: Spoken Language Models
 aliases: [speech language model, spoken conversational model, speech-native language model, audio language model]
 status: established
-last_reviewed: 2026-11-28
-source_digest_date: 2026-11-11
-paper_count: 207
+last_reviewed: 2026-12-16
+source_digest_date: 2026-11-29
+paper_count: 246
 generation:
   schema_version: 2
-  date: "2026-11-28"
+  date: "2026-12-16"
   stage: render
   mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
   model: "gpt-6.2-sol"
-  commit: "bcacb49"
+  commit: "275c3ba"
 ---
 
 > [!abstract]
@@ -28,6 +28,8 @@ generation:
 > gaps relative to fluent demonstrations.
 
 ## Current State
+
+**Q2 2026 update.** Q2 2026 work shifts spoken-language modeling toward full-duplex control, streaming and interleaved reasoning, multilingual speech-to-speech translation, and explicit affect conditioning, while semantic state revision, paralinguistic grounding, and speech-native evaluation remain persistent weaknesses. Reassessment changed the strength of evidence for: Generating an explicit intermediate reasoning trace before or alongside speech can improve the factual accuracy of spoken responses. Representative evidence includes [[iclr-2026-CcmDDh070o|ParaS2S: Benchmarking and Aligning Spoken Language Models for Paralinguistic-aware Speech-to-Speech Interaction]], [[2604.06356|In-Context Learning in Speech Language Models: Analyzing the Role of Acoustic Features, Linguistic Structure, and Induction Heads]] and [[2604.15804|Qwen3.5-Omni Technical Report]].
 
 Unified speech models are gaining more ways to share representations, while paralinguistic reasoning and long-context behavior still lag simpler semantic tasks ([[2601.17761]], [[2602.04683]]).
 
@@ -129,5 +131,5 @@ That distinction governs the deployment guidance here.
 
 ---
 
-_This page is generated from `wiki/_claims/spoken-language-model.yaml` (digest date: 2026-09-20).
+_This page is generated from `wiki/_claims/spoken-language-model.yaml` (digest date: 2026-11-29).
 For complete structured claims and paper-level provenance, use the source YAML._

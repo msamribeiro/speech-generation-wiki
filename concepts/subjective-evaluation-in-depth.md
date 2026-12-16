@@ -2,18 +2,18 @@
 concept: subjective-evaluation
 render_type: in-depth
 title: "Subjective Evaluation of Generated Speech: In Depth"
-source_digest_date: 2026-11-11
-paper_count: 307
+source_digest_date: 2026-11-29
+paper_count: 384
 generation:
   schema_version: 2
-  date: "2026-11-28"
+  date: "2026-12-16"
   stage: render
   mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
   model: "gpt-6.2-sol"
-  commit: "bcacb49"
+  commit: "275c3ba"
 ---
 
 For the short version, see [[concepts/subjective-evaluation|Subjective Evaluation of Generated
@@ -187,6 +187,8 @@ They reduce scale-mapping difficulty and improve discrimination, but remain sens
 
 ## How the Field Is Changing
 
+**Q2 2026 update.** Q2 2026 work increasingly pairs human listening with reasoning-based audio judges, multidimensional rubrics, and explicit checks for metric-human disagreement, while reward-driven synthesis repeatedly exposes intelligibility, identity, and expressiveness trade-offs. Representative evidence includes [[2601.21886|Speech Quality-Based Localization of Low-Quality Speech and Text-to-Speech Synthesis Artefacts]], [[2604.12456|X-VC: Zero-shot Streaming Voice Conversion in Codec Space]] and [[2605.25506|WaveNeXt 2: ConvNeXt-Based Fast Neural Vocoders With Residual Denoising and Sub-Modeling for GAN and Diffusion Models]].
+
 Listener tests need to separate the attributes most likely to change, especially when comparing expressive or interactive systems. Recent evaluations separate fine-grained prosody and style from general naturalness ([[2026.iwsds-1.3]], [[2601.10629]]). Identity judgments are sensitive to confounds such as the reference and target attribute ([[2601.01568]], [[2603.11683]]). Domain and language coverage matter when a result is used to guide deployment ([[2026.africanlp-main.23]]).
 
 Subjective evaluation has expanded from aggregate naturalness MOS toward multidimensional tests of identity, prosody, emotion, interaction, synchronization, voice quality, accent, and social perception. Pairwise preference and ranking became central both for measurement and for preference-based training during 2024–2025.
@@ -221,4 +223,4 @@ This page selects citations for human readability. The complete claim graph, pap
 
 ---
 
-_This page is generated from `wiki/_claims/subjective-evaluation.yaml` (digest date: 2026-10-31)._
+_This page is generated from `wiki/_claims/subjective-evaluation.yaml` (digest date: 2026-11-29)._

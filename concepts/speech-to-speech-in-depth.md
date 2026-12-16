@@ -2,18 +2,18 @@
 concept: speech-to-speech
 render_type: in-depth
 title: "Speech-to-Speech Systems: In Depth"
-source_digest_date: 2026-11-11
-paper_count: 124
+source_digest_date: 2026-11-29
+paper_count: 151
 generation:
   schema_version: 2
-  date: "2026-11-28"
+  date: "2026-12-16"
   stage: render
   mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
   model: "gpt-6.2-sol"
-  commit: "bcacb49"
+  commit: "275c3ba"
 ---
 
 This review asks what the 124 papers currently encoded for speech-to-speech systems collectively
@@ -288,6 +288,8 @@ memory. Systems should evaluate those functions separately rather than report a 
 
 ## How the Field Is Changing
 
+**Q2 2026 update.** Q2 2026 speech-to-speech work expands explicit turn policies, unified dialogue-state tokens, expressive translation, affect conditioning, and streaming decoders, while interruptions, paralinguistic transfer, multilingual reliability, and speech-native evaluation remain persistent weaknesses. Representative evidence includes [[2606.30944|Preserving Speech-to-Text LLM Capabilities in Speech-to-Speech Generation]], [[2601.16618|PROST-LLM: Progressively Enhancing the Speech-to-Speech Translation Capability in LLMs]] and [[2605.16026|From Flat Language Labels to Typological Priors: Structured Language Conditioning for Multilingual Speech-to-Speech Translation]].
+
 Full-duplex systems need to decide when to keep speaking, pause, or yield as well as how quickly to respond. The interaction evidence distinguishes genuine interruptions, listener feedback, and the need to maintain a turn ([[2026.iwsds-1.10]], [[2603.09180]], [[2603.14877]]). Incremental reasoning can move work into listening time, yet premature decisions can create coherence errors. Measure floor control and semantic recovery alongside latency.
 
 The historical trajectory is not simply a shift from cascades to end-to-end models. Early systems
@@ -381,5 +383,5 @@ not exhaustive at the level of records.
 
 ---
 
-_This page is generated from `wiki/_claims/speech-to-speech.yaml` (digest date: 2026-09-20).
+_This page is generated from `wiki/_claims/speech-to-speech.yaml` (digest date: 2026-11-29).
 Citations are selected for human readability; complete provenance remains in the source YAML._
