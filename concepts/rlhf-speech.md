@@ -5,19 +5,19 @@ render_type: overview
 title: RLHF for Speech
 aliases: [RLAIF speech, preference optimization for TTS, reinforcement learning from human feedback, DPO for speech, direct preference optimization TTS]
 status: emerging
-last_reviewed: 2026-11-28
-source_digest_date: 2026-11-13
-paper_count: 57
+last_reviewed: 2026-12-16
+source_digest_date: 2026-11-30
+paper_count: 77
 generation:
   schema_version: 2
-  date: "2026-11-28"
+  date: "2026-12-16"
   stage: render
   mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
   model: "gpt-6.2-sol"
-  commit: "bcacb49"
+  commit: "275c3ba"
 ---
 
 > [!abstract]
@@ -27,6 +27,8 @@ generation:
 > or another quality that the reward does not measure.
 
 ## Current State
+
+**Q2 2026 update.** Q2 2026 speech alignment expands preference optimization, policy-gradient timing control, decoded-speech rewards, learned AI feedback, localized trajectory rewards, and continuous-generator adaptation, while reward hacking, critic brittleness, capability bounds, and multi-objective balancing remain persistent limitations. Representative evidence includes [[2606.18323|Reliable Neural-Codec Text-to-Speech by ASR Self-Verification and Distillation: Near-Zero Catastrophic Failures Across Models and Codecs]], [[iclr-2026-wbttgzp7MT|EmotionThinker: Prosody-Aware Reinforcement Learning for Explainable Speech Emotion Reasoning]] and [[2601.16618|PROST-LLM: Progressively Enhancing the Speech-to-Speech Translation Capability in LLMs]].
 
 Speech reward models can improve the targeted attribute, with mixed evidence about training the evaluator itself through reinforcement learning ([[2602.13891|GSRM]]).
 
@@ -107,5 +109,5 @@ also much less developed than acoustic TTS alignment. The full record is in
 
 ---
 
-_This page is generated from `wiki/_claims/rlhf-speech.yaml` (digest date: 2026-09-26).
+_This page is generated from `wiki/_claims/rlhf-speech.yaml` (digest date: 2026-11-30).
 Complete structured claims and paper-level provenance remain in the source YAML._

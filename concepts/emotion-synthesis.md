@@ -2,28 +2,30 @@
 slug: emotion-synthesis
 aliases: [emotion TTS, expressive speech synthesis, affective speech generation]
 status: established
-last_reviewed: 2026-11-28
+last_reviewed: 2026-12-16
 concept: emotion-synthesis
 render_type: overview
 title: "Emotional and Expressive Speech Synthesis"
-source_digest_date: 2026-11-12
-paper_count: 119
+source_digest_date: 2026-11-30
+paper_count: 139
 generation:
   schema_version: 2
-  date: "2026-11-28"
+  date: "2026-12-16"
   stage: render
   mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
   model: "gpt-6.2-sol"
-  commit: "bcacb49"
+  commit: "275c3ba"
 ---
 
 > [!abstract]
 > Emotion synthesis controls affect, style, intensity, and paralinguistic behavior in generated speech. Explicit conditioning is effective, but the practical frontier has shifted toward compositional control, within-utterance dynamics, contextual appropriateness, reward robustness, and preserving naturalness, intelligibility, and identity together.
 
 ## Current State
+
+**Q2 2026 update.** Q2 2026 emotion synthesis expands natural-language planning, reference curation, activation and embedding steering, multimodal affect conditioning, preference optimization, and fine-grained temporal control, while identity trade-offs, multilingual gaps, and metric reliability remain persistent limitations. Representative evidence includes [[2603.19798|Borderless Long Speech Synthesis]], [[2604.08709|Enhancing Conversational TTS with Cascaded Prompting and ICL-Based Online Reinforcement Learning]] and [[2604.20842|SpeechParaling-Bench: A Comprehensive Benchmark for Paralinguistic-Aware Speech Generation]].
 
 Conversational context and explicit emotion conditioning help with different parts of the problem. Context guides when an expression fits, and conditioning guides how it sounds ([[2026.iwsds-1.9]], [[2601.18281]]).
 
@@ -77,4 +79,4 @@ The review covers 119 papers through Q1 2026. The claim graph contains 19 cluste
 
 ---
 
-_This page is generated from `wiki/_claims/emotion-synthesis.yaml` (digest date: 2026-10-31). For complete structured claims and paper-level provenance, use the source YAML._
+_This page is generated from `wiki/_claims/emotion-synthesis.yaml` (digest date: 2026-11-30). For complete structured claims and paper-level provenance, use the source YAML._

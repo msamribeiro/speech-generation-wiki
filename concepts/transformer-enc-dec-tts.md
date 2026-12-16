@@ -2,28 +2,30 @@
 slug: transformer-enc-dec-tts
 aliases: [sequence-to-sequence TTS, transformer acoustic model, duration-based TTS]
 status: established
-last_reviewed: 2026-11-28
+last_reviewed: 2026-12-16
 concept: transformer-enc-dec-tts
 render_type: overview
 title: "Transformer Encoder–Decoder TTS"
-source_digest_date: 2026-11-13
-paper_count: 35
+source_digest_date: 2026-11-30
+paper_count: 46
 generation:
   schema_version: 2
-  date: "2026-11-28"
+  date: "2026-12-16"
   stage: render
   mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
   model: "gpt-6.2-sol"
-  commit: "bcacb49"
+  commit: "275c3ba"
 ---
 
 > [!abstract]
 > Transformer encoder–decoder TTS maps text representations into acoustic or latent sequences through attention, duration, and contextual conditioning. The family remains foundational even as flow, diffusion, GAN, and token decoders replace deterministic mel prediction; alignment, prosody, generalization, and realizable efficiency are its active concerns.
 
 ## Current State
+
+**Q2 2026 update.** Q2 2026 transformer encoder-decoder evidence expands multilingual autoregressive backbones, block-wise codec decoding, pretrained text front ends, interpretable prosody prediction, and low-resource dialect intermediates. Explicit duration and cross-attention remain effective, while codec compression, data scarcity, and language-specific front ends continue to bound robustness. Reassessment changed the strength of evidence for: Discretized self-supervised speech features provide stable, transferable prosody-control signals; End-to-end sequence-to-sequence TTS can match conventional pipelines without hand-engineered linguistic features. Representative evidence includes [[2604.01760|T5Gemma-TTS Technical Report]], [[2607.01238|SPARCLE: SPeaker-aware Aligned Representations via Contrastive Language Embeddings]] and [[2604.12438|An Ultra-Low Latency, End-to-End Streaming Speech Synthesis Architecture via Block-Wise Generation and Depth-Wise Codec Decoding]].
 
 Fine-grained controls remain limited by how the model represents prosody and by lexical coverage at test time ([[2603.11683|Causal prosody mediation]], [[2603.21078]]).
 
@@ -81,4 +83,4 @@ languages, speakers, and hardware.
 
 ---
 
-_This page is generated from `wiki/_claims/transformer-enc-dec-tts.yaml` (digest date: 2026-09-26). For complete structured claims and paper-level provenance, use the source YAML._
+_This page is generated from `wiki/_claims/transformer-enc-dec-tts.yaml` (digest date: 2026-11-30). For complete structured claims and paper-level provenance, use the source YAML._

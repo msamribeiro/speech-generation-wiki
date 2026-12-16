@@ -2,18 +2,18 @@
 concept: transformer-enc-dec-tts
 render_type: in-depth
 title: "Transformer Encoder–Decoder TTS: In Depth"
-source_digest_date: 2026-11-13
-paper_count: 35
+source_digest_date: 2026-11-30
+paper_count: 46
 generation:
   schema_version: 2
-  date: "2026-11-28"
+  date: "2026-12-16"
   stage: render
   mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
   model: "gpt-6.2-sol"
-  commit: "bcacb49"
+  commit: "275c3ba"
 ---
 
 For the concise view, see [[concepts/transformer-enc-dec-tts|Transformer Encoder–Decoder TTS]]. Complete provenance remains in `wiki/_claims/transformer-enc-dec-tts.yaml`.
@@ -135,6 +135,8 @@ Frequency-aware and local adversarial objectives are now strongly supported with
 
 ## How the Field Is Changing
 
+**Q2 2026 update.** Q2 2026 transformer encoder-decoder evidence expands multilingual autoregressive backbones, block-wise codec decoding, pretrained text front ends, interpretable prosody prediction, and low-resource dialect intermediates. Explicit duration and cross-attention remain effective, while codec compression, data scarcity, and language-specific front ends continue to bound robustness. Reassessment changed the strength of evidence for: Discretized self-supervised speech features provide stable, transferable prosody-control signals; End-to-end sequence-to-sequence TTS can match conventional pipelines without hand-engineered linguistic features. Representative evidence includes [[2604.01760|T5Gemma-TTS Technical Report]], [[2607.01238|SPARCLE: SPeaker-aware Aligned Representations via Contrastive Language Embeddings]] and [[2604.12438|An Ultra-Low Latency, End-to-End Streaming Speech Synthesis Architecture via Block-Wise Generation and Depth-Wise Codec Decoding]].
+
 Fine-grained controls remain limited by how the model represents prosody and by lexical coverage at test time. [[2603.11683|Causal prosody mediation]] adds evidence for separating prosody and identity with complementary training constraints. Its duration, pitch, and energy representation leaves some emotion cues unmodeled. A separate lexical generalization study identifies an emerging boundary for segmental prosody control on unseen items ([[2603.21078]]).
 
 Encoder–decoder TTS has shifted from autoregressive attention toward explicit duration and monotonic alignment mechanisms.
@@ -174,4 +176,4 @@ Complete structured claims and provenance are in [`wiki/_claims/transformer-enc-
 
 ---
 
-_This page is generated from `wiki/_claims/transformer-enc-dec-tts.yaml` (digest date: 2026-09-26)._
+_This page is generated from `wiki/_claims/transformer-enc-dec-tts.yaml` (digest date: 2026-11-30)._

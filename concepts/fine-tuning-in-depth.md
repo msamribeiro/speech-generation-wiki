@@ -2,18 +2,18 @@
 concept: fine-tuning
 render_type: in-depth
 title: "Fine-Tuning Foundation Models for Speech Generation: In Depth"
-source_digest_date: 2026-08-02
-paper_count: 1
+source_digest_date: 2026-12-01
+paper_count: 3
 generation:
   schema_version: 2
-  date: "2026-11-07"
+  date: "2026-12-16"
   stage: render
   mode: full
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
   model: "gpt-5"
-  commit: "0e1aff0"
+  commit: "275c3ba"
 ---
 
 For the concise view, see [[concepts/fine-tuning|Fine-Tuning Foundation Models for Speech Generation]]. This page interprets the complete but very small fine-tuning graph. Citations are necessarily concentrated in one study; complete provenance remains in `wiki/_claims/fine-tuning.yaml`.
@@ -133,6 +133,8 @@ The metrics provide reproducible diagnostics and consistent within-study compari
 
 ## How the Field Is Changing
 
+**Q2 2026 update.** Q2 2026 fine-tuning evidence adds low-rank language adaptation and exposes limits of transferring weight-space task vectors into codec language models. Gains depend on pretraining coverage, adapter capacity, data source, and perceptual rather than loss-only model selection. The expanded graph now directly represents these claims: Generative validation loss does not reliably select the parameter-efficient adaptation capacity preferred by listeners; Weight-space task vectors do not transfer uniformly across TTS architectures whose control variables are represented differently. Representative evidence includes [[2606.26618|Closing the Quality Gap in Low-Resource Text-to-Speech: LoRA Fine-Tuning of VoxCPM2 for Khmer and Korean]] and [[2606.05367|Task-Vector Arithmetic for Emotional Expressivity Control in Language-Model-Based Text-to-Speech]].
+
 Within this graph, the 2025 evidence introduces parameter-efficient adapters as an alternative to full multilingual TTS fine-tuning. The shift is practically important because speech generators increasingly need targeted updates for new voices, languages, domains, and devices without repeating expensive pretraining or erasing established behavior.
 
 The represented work also moves adaptation analysis from a single model-level choice toward component-level decisions. Acoustic-model and vocoder adapters are evaluated separately, showing that “fine-tuning” is not one operation. Which component changes, how much capacity it receives, and which parameters remain frozen determine the transferred behavior.
@@ -163,4 +165,4 @@ This page selects the decision-relevant conclusions and limitations for human re
 
 ---
 
-_This page is generated from `wiki/_claims/fine-tuning.yaml` (digest date: 2026-08-02)._
+_This page is generated from `wiki/_claims/fine-tuning.yaml` (digest date: 2026-12-01)._

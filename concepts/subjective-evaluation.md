@@ -5,25 +5,27 @@ render_type: overview
 title: Subjective Evaluation of Generated Speech
 aliases: [listening tests, perceptual evaluation, MOS evaluation, human evaluation]
 status: established
-last_reviewed: 2026-11-28
-source_digest_date: 2026-11-11
-paper_count: 307
+last_reviewed: 2026-12-16
+source_digest_date: 2026-11-29
+paper_count: 384
 generation:
   schema_version: 2
-  date: "2026-11-28"
+  date: "2026-12-16"
   stage: render
   mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
   model: "gpt-6.2-sol"
-  commit: "bcacb49"
+  commit: "275c3ba"
 ---
 
 > [!abstract]
 > Subjective evaluation measures how listeners perceive generated speech across naturalness, intelligibility, identity, prosody, emotion, interaction, and social suitability. Human judgment remains necessary because these dimensions can move independently and automatic judges remain condition- and attribute-dependent.
 
 ## Current State
+
+**Q2 2026 update.** Q2 2026 work increasingly pairs human listening with reasoning-based audio judges, multidimensional rubrics, and explicit checks for metric-human disagreement, while reward-driven synthesis repeatedly exposes intelligibility, identity, and expressiveness trade-offs. Representative evidence includes [[2601.21886|Speech Quality-Based Localization of Low-Quality Speech and Text-to-Speech Synthesis Artefacts]], [[2604.12456|X-VC: Zero-shot Streaming Voice Conversion in Codec Space]] and [[2605.25506|WaveNeXt 2: ConvNeXt-Based Fast Neural Vocoders With Residual Denoising and Sub-Modeling for GAN and Diffusion Models]].
 
 Listener tests need to separate the attributes most likely to change, especially when comparing expressive or interactive systems ([[2026.iwsds-1.3]], [[2601.10629]]).
 
@@ -78,4 +80,4 @@ The review covers 307 papers through Q1 2026 across TTS, voice conversion, spoke
 
 ---
 
-_This page is generated from `wiki/_claims/subjective-evaluation.yaml` (digest date: 2026-10-31). For complete structured claims and paper-level provenance, use the source YAML._
+_This page is generated from `wiki/_claims/subjective-evaluation.yaml` (digest date: 2026-11-29). For complete structured claims and paper-level provenance, use the source YAML._

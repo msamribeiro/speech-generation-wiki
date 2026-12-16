@@ -2,18 +2,18 @@
 concept: singing
 render_type: in-depth
 title: "Singing Voice Synthesis and Conversion: In Depth"
-source_digest_date: 2026-11-13
-paper_count: 24
+source_digest_date: 2026-12-01
+paper_count: 28
 generation:
   schema_version: 2
-  date: "2026-11-28"
+  date: "2026-12-16"
   stage: render
-  mode: light
+  mode: full
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
   model: "gpt-6.2-sol"
-  commit: "bcacb49"
+  commit: "275c3ba"
 ---
 
 For the concise view, see [[concepts/singing|Singing Voice Synthesis and Conversion]]. Complete provenance remains in `wiki/_claims/singing.yaml`.
@@ -108,6 +108,8 @@ The correct synthesis is conditional. Use explicit musical controls when they ar
 
 ## How the Field Is Changing
 
+**Q2 2026 update.** Q2 2026 singing evidence expands polyphonic pitch conditioning, scenario-routed unified conversion, factorized speech–singing generation, and independently adjustable vibrato control. Real-world separation artifacts, residual source timbre, octave errors, and identity–style trade-offs remain central limitations. The expanded graph now directly represents these claims: Scenario-specific experts and routing can let one conversion backbone cover speech, expressive speech, and singing without fully separate architectures. Representative evidence includes [[2605.12310|Poly-SVC: Polyphony-Aware Singing Voice Conversion with Harmonic Modeling]], [[2606.05852|UniVoice: A Unified Model for Speech and Singing Voice Generation]] and [[2606.17126|Vibrato Expression Control for Singing Voice Conversion with Improving Independent Control]].
+
 Explicit timing, pitch, and energy remain useful controls. Early weak-alignment results reduce annotation demands in a narrow setting. [[2602.07803]] supplies early evidence for learning timing from coarser supervision. Its language and supervision setting limit conclusions about replacing detailed phoneme-duration and note labels elsewhere. Q1 work on shared speech and singing interfaces also makes it important to test long notes and musical structure explicitly ([[2602.04683]]).
 
 Early work established that speech and singing could share latent spaces and that diffusion could synthesize long, non-autoregressive vocal sequences. The 2025 corpus shifts toward singing-specific pitch pathways, explicit energy or melody control, and cross-modal identity alignment rather than applying speech models unchanged.
@@ -151,4 +153,4 @@ This page selects citations for human readability. The complete claim graph, pap
 
 ---
 
-_This page is generated from `wiki/_claims/singing.yaml` (digest date: 2026-10-31). For claim-level provenance, contradicting or refining evidence, and complete paper membership, use the source YAML._
+_This page is generated from `wiki/_claims/singing.yaml` (digest date: 2026-12-01). For claim-level provenance, contradicting or refining evidence, and complete paper membership, use the source YAML._

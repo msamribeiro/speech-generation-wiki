@@ -2,18 +2,18 @@
 concept: spoken-language-model
 render_type: in-depth
 title: "Spoken Language Models: In Depth"
-source_digest_date: 2026-11-11
-paper_count: 207
+source_digest_date: 2026-11-29
+paper_count: 246
 generation:
   schema_version: 2
-  date: "2026-11-28"
+  date: "2026-12-16"
   stage: render
   mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
   model: "gpt-6.2-sol"
-  commit: "bcacb49"
+  commit: "275c3ba"
 ---
 
 For the concise view, see [[concepts/spoken-language-model|Spoken Language Models]]. Complete
@@ -357,6 +357,8 @@ not be interpreted as deployment readiness.
 
 ## How the Field Is Changing
 
+**Q2 2026 update.** Q2 2026 work shifts spoken-language modeling toward full-duplex control, streaming and interleaved reasoning, multilingual speech-to-speech translation, and explicit affect conditioning, while semantic state revision, paralinguistic grounding, and speech-native evaluation remain persistent weaknesses. Reassessment changed the strength of evidence for: Generating an explicit intermediate reasoning trace before or alongside speech can improve the factual accuracy of spoken responses. Representative evidence includes [[iclr-2026-CcmDDh070o|ParaS2S: Benchmarking and Aligning Spoken Language Models for Paralinguistic-aware Speech-to-Speech Interaction]], [[2604.06356|In-Context Learning in Speech Language Models: Analyzing the Role of Acoustic Features, Linguistic Structure, and Induction Heads]] and [[2604.15804|Qwen3.5-Omni Technical Report]].
+
 Unified speech models are gaining more ways to share representations, while paralinguistic reasoning and long-context behavior still lag simpler semantic tasks. Q1 adds evidence for joint understanding and generation through a shared backbone ([[2601.17761]], [[2602.04683]]). A frozen backbone with trained speech interfaces offers another way to preserve text capabilities ([[2603.09627]]). Multidimensional tests still reveal gaps that successful transcription or text-mediated reasoning can conceal ([[2026.iwsds-1.9]], [[2602.00443]]).
 
 The field progressed from offline codec language modeling in 2022–2023 to streaming, duplex, and
@@ -405,4 +407,4 @@ Complete structured claims and provenance are in
 
 ---
 
-_This page is generated from `wiki/_claims/spoken-language-model.yaml` (digest date: 2026-09-20)._
+_This page is generated from `wiki/_claims/spoken-language-model.yaml` (digest date: 2026-11-29)._

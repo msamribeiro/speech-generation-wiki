@@ -2,28 +2,30 @@
 slug: voice-conversion
 aliases: [VC, any-to-any voice conversion, zero-shot voice conversion]
 status: established
-last_reviewed: 2026-11-28
+last_reviewed: 2026-12-16
 concept: voice-conversion
 render_type: overview
 title: "Voice Conversion"
-source_digest_date: 2026-11-12
-paper_count: 132
+source_digest_date: 2026-11-30
+paper_count: 144
 generation:
   schema_version: 2
-  date: "2026-11-28"
+  date: "2026-12-16"
   stage: render
-  mode: light
+  mode: full
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
   model: "gpt-6.2-sol"
-  commit: "bcacb49"
+  commit: "275c3ba"
 ---
 
 > [!abstract]
 > Voice conversion changes speaker identity or vocal attributes while preserving linguistic content. Zero-shot any-to-any conversion is established in the reviewed evidence, but reliable identity–content separation, reference control, accent handling, robustness, privacy, and perceptually valid evaluation remain active problems.
 
 ## Current State
+
+**Q2 2026 update.** Q2 2026 voice conversion expands one-step codec-latent conversion, low-latency anonymization, factorized speech tokens, mean-flow training, token-slot editing, and unified speech-singing conversion. Synthetic parallel supervision now has enough independent support for a strong claim, while identity, intelligibility, accent, privacy, and prosody remain tightly coupled evaluation axes. The expanded graph now directly represents these claims: Streaming voice conversion requires explicit causal-context management to balance latency, quality, and robustness. Representative evidence includes [[2601.18094|OneVoice: One Model, Triple Scenarios-Towards Unified Zero-shot Voice Conversion]], [[2601.03892|Lightweight and perceptually-guided voice conversion for electro-laryngeal speech]] and [[2602.18104|MeanVoiceFlow: One-step Nonparallel Voice Conversion with Mean Flows]].
 
 Factorizing prosody and timbre improves targeted control in reviewed systems. Fidelity depends on what the converter preserves at each stage ([[2603.09120|Emotion-Aware Prefix]], [[2602.14686]]).
 
@@ -76,4 +78,4 @@ The review covers 132 papers through Q1 2026. The claim graph contains 20 cluste
 
 ---
 
-_This page is generated from `wiki/_claims/voice-conversion.yaml` (digest date: 2026-10-31). For complete structured claims and paper-level provenance, use the source YAML._
+_This page is generated from `wiki/_claims/voice-conversion.yaml` (digest date: 2026-11-30). For complete structured claims and paper-level provenance, use the source YAML._

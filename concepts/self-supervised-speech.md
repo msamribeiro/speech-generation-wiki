@@ -5,19 +5,19 @@ render_type: overview
 title: Self-Supervised Speech Representations
 aliases: [speech SSL, self-supervised speech learning, discrete speech units, pretrained speech representations]
 status: mature-infrastructure
-last_reviewed: 2026-11-28
-source_digest_date: 2026-11-12
-paper_count: 193
+last_reviewed: 2026-12-16
+source_digest_date: 2026-11-30
+paper_count: 219
 generation:
   schema_version: 2
-  date: "2026-11-28"
+  date: "2026-12-16"
   stage: render
   mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
   model: "gpt-6.2-sol"
-  commit: "bcacb49"
+  commit: "275c3ba"
 ---
 
 > [!abstract]
@@ -27,6 +27,8 @@ generation:
 > between content invariance and speaker or prosodic detail remain task-dependent.
 
 ## Current State
+
+**Q2 2026 update.** Q2 2026 increasingly uses SSL models as semantic teachers for compact continuous latents, low-rate codecs, waveform generators, and multimodal conditioning, while matched studies expose persistent trade-offs among linguistic accessibility, acoustic fidelity, speaker identity, prosody, privacy, and robustness. Reassessment changed the strength of evidence for: Task-trained predictors built on self-supervised audio features can support perceptual speech evaluation within matched domains, but general-purpose judges and out-of-domain predictors remain unreliable for fine-grained prosody and naturalness. Representative evidence includes [[2602.05443|Wave-Trainer-Fit: Neural Vocoder with Trainable Prior and Fixed-Point Iteration towards High-Quality Speech Generation from SSL features]], [[2606.04418|CleanCodec: Efficient and Robust Speech Tokenization via Perceptually Guided Encoding]] and [[iclr-2026-Tf4Lfw85lS|TVTSyn: Content-Synchronous Time-Varying Timbre for Streaming Voice Conversion and Anonymization]].
 
 Pretrained speech features support generation and low-bitrate coding, while task-matched adaptation remains important for transfer ([[2601.09239]], [[2602.06180]]).
 
@@ -124,5 +126,5 @@ These limits are central to method selection.
 
 ---
 
-_This page is generated from `wiki/_claims/self-supervised-speech.yaml` (digest date: 2026-09-26).
+_This page is generated from `wiki/_claims/self-supervised-speech.yaml` (digest date: 2026-11-30).
 For complete structured claims and paper-level provenance, use the source YAML._

@@ -2,28 +2,30 @@
 slug: singing
 aliases: [singing voice synthesis, SVS, singing voice conversion, SVC, song synthesis]
 status: emerging
-last_reviewed: 2026-11-28
+last_reviewed: 2026-12-16
 concept: singing
 render_type: overview
 title: "Singing Voice Synthesis and Conversion"
-source_digest_date: 2026-11-13
-paper_count: 24
+source_digest_date: 2026-12-01
+paper_count: 28
 generation:
   schema_version: 2
-  date: "2026-11-28"
+  date: "2026-12-16"
   stage: render
-  mode: light
+  mode: full
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
   model: "gpt-6.2-sol"
-  commit: "bcacb49"
+  commit: "275c3ba"
 ---
 
 > [!abstract]
 > Singing generation adapts speech synthesis and voice conversion to signals whose pitch range, note timing, sustained vowels, ornamentation, and performance style are unusually explicit. The reviewed evidence favors direct pitch and energy controls, specialized alignment, and factorized representations, but most findings remain emerging because datasets, singer coverage, listening panels, and evaluation protocols are small or inconsistent.
 
 ## Current State
+
+**Q2 2026 update.** Q2 2026 singing evidence expands polyphonic pitch conditioning, scenario-routed unified conversion, factorized speech–singing generation, and independently adjustable vibrato control. Real-world separation artifacts, residual source timbre, octave errors, and identity–style trade-offs remain central limitations. The expanded graph now directly represents these claims: Scenario-specific experts and routing can let one conversion backbone cover speech, expressive speech, and singing without fully separate architectures. Representative evidence includes [[2605.12310|Poly-SVC: Polyphony-Aware Singing Voice Conversion with Harmonic Modeling]], [[2606.05852|UniVoice: A Unified Model for Speech and Singing Voice Generation]] and [[2606.17126|Vibrato Expression Control for Singing Voice Conversion with Improving Independent Control]].
 
 Explicit timing, pitch, and energy remain useful controls. Early weak-alignment results reduce annotation demands in a narrow setting ([[2602.07803]], [[2602.04683]]).
 
@@ -69,4 +71,4 @@ The review covers 24 papers through Q1 2026. The claim graph contains 25 cluster
 
 ---
 
-_This page is generated from `wiki/_claims/singing.yaml` (digest date: 2026-10-31). For complete structured claims and paper-level provenance, use the source YAML._
+_This page is generated from `wiki/_claims/singing.yaml` (digest date: 2026-12-01). For complete structured claims and paper-level provenance, use the source YAML._

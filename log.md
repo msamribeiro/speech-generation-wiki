@@ -4,6 +4,11 @@ title: "Changelog"
 
 Append-only chronological log of changes to the wiki. Entry types: `ingest` (new paper page), `review` (quality review of existing paper page), `integrate` (concept YAML updated from paper pages), `reconcile` (cross-concept relationships reviewed), `snapshot` (bounded assessment frozen), `render` (current synthesis regenerated), `report` (snapshot-backed report generated), `query` (research question answered and filed back), `misc` (structural fixes, metadata corrections, and other changes that don't fit the above). Most recent entries are at the top.
 
+## 2026-12-16
+
+- report | 2026-Q2 | published quarterly synthesis from immutable snapshot | 159 activity papers, 942 total | 573 activity concept memberships across 23 concepts | snapshot digest: sha256:2997480452954408e67c83329787243c48b9a4caed0dc4d8c9b00dc2cb2c4b11 | evidence cutoff: 2026-06-30 | assessed: 2026-12-15 | runtime: codex | provider: openai | model: gpt-5
+- render | Q2 current synthesis | 23 concept Overview/In Depth pairs, field overview, concept index, and report navigation refreshed | 19 concept pairs light-rendered; fine-tuning, instruction-conditioned TTS, singing, and voice conversion fully rendered because Q2 added claim clusters | 942 unique papers, 3,918 concept memberships, 470 local clusters, and 11 reviewed broader claims | source infra 275c3ba | runtime: codex | provider: openai | model: gpt-5
+
 ## 2026-12-15
 
 - snapshot | 2026-Q2 | published retrospective snapshot | 942 unique papers, 783 baseline and 159 activity | 23 concepts, 470 local clusters, 11 reviewed broader claims | source infra 275c3ba, content 4f262bd | evidence cutoff: 2026-06-30 | assessed: 2026-12-15 | runtime: codex | provider: openai | model: gpt-5

@@ -2,18 +2,18 @@
 concept: rlhf-speech
 render_type: in-depth
 title: "RLHF for Speech: In Depth"
-source_digest_date: 2026-11-13
-paper_count: 57
+source_digest_date: 2026-11-30
+paper_count: 77
 generation:
   schema_version: 2
-  date: "2026-11-28"
+  date: "2026-12-16"
   stage: render
   mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
   model: "gpt-6.2-sol"
-  commit: "bcacb49"
+  commit: "275c3ba"
 ---
 
 This page explains what the reviewed speech-alignment research supports. For the short version,
@@ -317,6 +317,8 @@ treated as an important frontier probe, not an established alternative to learne
 
 ## How the Field Is Changing
 
+**Q2 2026 update.** Q2 2026 speech alignment expands preference optimization, policy-gradient timing control, decoded-speech rewards, learned AI feedback, localized trajectory rewards, and continuous-generator adaptation, while reward hacking, critic brittleness, capability bounds, and multi-objective balancing remain persistent limitations. Representative evidence includes [[2606.18323|Reliable Neural-Codec Text-to-Speech by ASR Self-Verification and Distillation: Near-Zero Catastrophic Failures Across Models and Codecs]], [[iclr-2026-wbttgzp7MT|EmotionThinker: Prosody-Aware Reinforcement Learning for Explainable Speech Emotion Reasoning]] and [[2601.16618|PROST-LLM: Progressively Enhancing the Speech-to-Speech Translation Capability in LLMs]].
+
 Speech reward models can improve the targeted attribute, with mixed evidence about training the evaluator itself through reinforcement learning. [[2602.13891|GSRM]] validates naturalness gains with a listener panel. An evaluator trained with a different reward in the same study collapsed to nearly constant predictions. Q1 therefore supports checking the evaluator and the resulting generator separately. A promising reward-model recipe cannot establish that every reward or training setup is stable.
 
 The literature is unusually recent. The first integrated papers appear in mid-2024; by Q4 2025,
@@ -388,5 +390,5 @@ available in `wiki/_claims/rlhf-speech.yaml`.
 
 ---
 
-_This page is generated from `wiki/_claims/rlhf-speech.yaml` (digest date: 2026-09-26).
+_This page is generated from `wiki/_claims/rlhf-speech.yaml` (digest date: 2026-11-30).
 Citations are selected for human readability; complete provenance remains in the source YAML._

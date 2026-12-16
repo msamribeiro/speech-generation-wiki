@@ -2,28 +2,30 @@
 slug: streaming-tts
 aliases: [incremental TTS, real-time speech generation, full-duplex speech]
 status: established
-last_reviewed: 2026-11-28
+last_reviewed: 2026-12-16
 concept: streaming-tts
 render_type: overview
 title: "Streaming Text-to-Speech"
-source_digest_date: 2026-11-12
-paper_count: 91
+source_digest_date: 2026-12-01
+paper_count: 101
 generation:
   schema_version: 2
-  date: "2026-11-28"
+  date: "2026-12-16"
   stage: render
   mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
   model: "gpt-6.2-sol"
-  commit: "bcacb49"
+  commit: "275c3ba"
 ---
 
 > [!abstract]
 > Streaming TTS produces speech incrementally to reduce response delay and support interactive systems. Causal components, compact tokens, parallel decoding, and duplex training make low latency practical, while chunking, lookahead, reasoning, turn-taking, and inconsistent measurement remain central constraints.
 
 ## Current State
+
+**Q2 2026 update.** Q2 2026 streaming evidence expands low-frame-rate non-autoregressive decoding, causal state-space conditioning, hardware-aware codec decoders, streaming text front ends, multi-token speech emission, and interference-robust full-duplex training. Latency gains remain coupled to lookahead, chunk recomputation, language coverage, task-specific intelligibility, and retained offline capabilities. Representative evidence includes [[2604.12438|An Ultra-Low Latency, End-to-End Streaming Speech Synthesis Architecture via Block-Wise Generation and Depth-Wise Codec Decoding]], [[2604.15804|Qwen3.5-Omni Technical Report]] and [[2606.06559|IRAF: Interference-Resilient Adaptive Fusion for Noise-Robust End-to-End Full-Duplex Spoken Dialogue Systems]].
 
 First-packet latency measures only one part of responsiveness. Chunking, reasoning, interruption policy, and system orchestration can each determine perceived delay ([[2602.00269]], [[2603.05413]]).
 
@@ -75,4 +77,4 @@ The review covers 91 papers through Q1 2026. The claim graph contains 20 cluster
 
 ---
 
-_This page is generated from `wiki/_claims/streaming-tts.yaml` (digest date: 2026-09-26). For complete structured claims and paper-level provenance, use the source YAML._
+_This page is generated from `wiki/_claims/streaming-tts.yaml` (digest date: 2026-12-01). For complete structured claims and paper-level provenance, use the source YAML._

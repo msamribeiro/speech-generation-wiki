@@ -5,19 +5,19 @@ render_type: overview
 title: "Fine-Tuning Foundation Models for Speech Generation"
 aliases: [speech model adaptation, parameter-efficient fine-tuning, TTS adapters, PEFT for speech generation]
 status: emerging
-last_reviewed: 2026-11-07
-source_digest_date: 2026-08-02
-paper_count: 1
+last_reviewed: 2026-12-16
+source_digest_date: 2026-12-01
+paper_count: 3
 generation:
   schema_version: 2
-  date: "2026-11-07"
+  date: "2026-12-16"
   stage: render
   mode: full
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
   model: "gpt-5"
-  commit: "0e1aff0"
+  commit: "275c3ba"
 ---
 
 > [!abstract]
@@ -26,6 +26,8 @@ generation:
 > GAN-TTS study. Its adapter results are promising, but they have not been independently replicated.
 
 ## Current State
+
+**Q2 2026 update.** Q2 2026 fine-tuning evidence adds low-rank language adaptation and exposes limits of transferring weight-space task vectors into codec language models. Gains depend on pretraining coverage, adapter capacity, data source, and perceptual rather than loss-only model selection. The expanded graph now directly represents these claims: Generative validation loss does not reliably select the parameter-efficient adaptation capacity preferred by listeners; Weight-space task vectors do not transfer uniformly across TTS architectures whose control variables are represented differently. Representative evidence includes [[2606.26618|Closing the Quality Gap in Low-Resource Text-to-Speech: LoRA Fine-Tuning of VoxCPM2 for Khmer and Korean]] and [[2606.05367|Task-Vector Arithmetic for Emotional Expressivity Control in Language-Model-Based Text-to-Speech]].
 
 **Adapter tuning may preserve prior TTS capability better than updating the full model.** The sole
 integrated study adds about 200K trainable adapter parameters to a frozen 2M-parameter GAN-TTS
@@ -86,4 +88,4 @@ This rendering covers one medium-relevance 2025 paper and two emerging, medium-c
 
 ---
 
-_This page is generated from `wiki/_claims/fine-tuning.yaml` (digest date: 2026-08-02). For complete structured claims and paper-level provenance, use the source YAML._
+_This page is generated from `wiki/_claims/fine-tuning.yaml` (digest date: 2026-12-01). For complete structured claims and paper-level provenance, use the source YAML._

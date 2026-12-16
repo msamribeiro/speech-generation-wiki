@@ -5,19 +5,19 @@ render_type: overview
 title: Evaluation Metrics
 aliases: [speech quality metrics, TTS evaluation metrics, objective evaluation, automatic evaluation]
 status: mature-infrastructure
-last_reviewed: 2026-11-28
-source_digest_date: 2026-11-11
-paper_count: 396
+last_reviewed: 2026-12-16
+source_digest_date: 2026-11-29
+paper_count: 449
 generation:
   schema_version: 2
-  date: "2026-11-28"
+  date: "2026-12-16"
   stage: render
   mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
   model: "gpt-6.2-sol"
-  commit: "bcacb49"
+  commit: "275c3ba"
 ---
 
 > [!abstract]
@@ -27,6 +27,8 @@ generation:
 > detail, and intended use.
 
 ## Current State
+
+**Q2 2026 update.** Q2 2026 evaluation increasingly combines multidimensional metric batteries, distributional comparisons, task-specific diagnostics, and calibrated audio-language judges; the same evidence strengthens the need to report domain, language, recognizer, and listener-population confounds explicitly. Reassessment changed the strength of evidence for: Deception-rate (Turing-test-style) evaluation, asking listeners to judge whether speech is human or synthetic, surfaces gaps between synthetic and human speech that standard naturalness/preference scales do not. Representative evidence includes [[2602.05770|Zero-Shot TTS With Enhanced Audio Prompts: BSc Submission For The 2026 Wildspoof Challenge TTS Track]], [[2603.19798|Borderless Long Speech Synthesis]] and [[2604.22225|TTS-PRISM: A Perceptual Reasoning and Interpretable Speech Model for Fine-Grained Diagnosis]].
 
 Multiturn, full-duplex, and multilingual systems need tests that expose failures hidden by aggregate speech scores ([[2026.iwsds-1.10]], [[2601.13742]]).
 
@@ -109,4 +111,4 @@ complete evidence remains in `wiki/_claims/evaluation-metrics.yaml`.
 
 ---
 
-_This page is generated from `wiki/_claims/evaluation-metrics.yaml` (digest date: 2026-09-20). For complete structured claims and paper-level provenance, use the source YAML._
+_This page is generated from `wiki/_claims/evaluation-metrics.yaml` (digest date: 2026-11-29). For complete structured claims and paper-level provenance, use the source YAML._

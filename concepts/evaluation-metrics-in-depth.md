@@ -2,18 +2,18 @@
 concept: evaluation-metrics
 render_type: in-depth
 title: "Evaluation Metrics: In Depth"
-source_digest_date: 2026-11-11
-paper_count: 396
+source_digest_date: 2026-11-29
+paper_count: 449
 generation:
   schema_version: 2
-  date: "2026-11-28"
+  date: "2026-12-16"
   stage: render
   mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
   model: "gpt-6.2-sol"
-  commit: "bcacb49"
+  commit: "275c3ba"
 ---
 
 This page explains what the reviewed evaluation research supports. For the short version, see
@@ -305,6 +305,8 @@ for timing, emotion, fairness, clinical use, or downstream codec performance.
 
 ## How the Field Is Changing
 
+**Q2 2026 update.** Q2 2026 evaluation increasingly combines multidimensional metric batteries, distributional comparisons, task-specific diagnostics, and calibrated audio-language judges; the same evidence strengthens the need to report domain, language, recognizer, and listener-population confounds explicitly. Reassessment changed the strength of evidence for: Deception-rate (Turing-test-style) evaluation, asking listeners to judge whether speech is human or synthetic, surfaces gaps between synthetic and human speech that standard naturalness/preference scales do not. Representative evidence includes [[2602.05770|Zero-Shot TTS With Enhanced Audio Prompts: BSc Submission For The 2026 Wildspoof Challenge TTS Track]], [[2603.19798|Borderless Long Speech Synthesis]] and [[2604.22225|TTS-PRISM: A Perceptual Reasoning and Interpretable Speech Model for Fine-Grained Diagnosis]].
+
 Multiturn, full-duplex, and multilingual systems need tests that expose failures hidden by aggregate speech scores. Multiturn studies score interaction and continuity separately from single-response quality ([[2026.iwsds-1.10]], [[2601.13742]]). The reviewed full-duplex evidence includes automatic timing measurements, with behavioral interpretation still dependent on the test protocol ([[2602.23266]]). Domain and language shifts require separate checks, particularly in underrepresented settings ([[2026.africanlp-main.23]]).
 
 Earlier evaluation centered on acoustic TTS quality: MOS, intelligibility proxies, speaker
@@ -367,4 +369,4 @@ available in `wiki/_claims/evaluation-metrics.yaml`.
 
 ---
 
-_This page is generated from `wiki/_claims/evaluation-metrics.yaml` (digest date: 2026-09-20). For complete structured claims and paper-level provenance, use the source YAML._
+_This page is generated from `wiki/_claims/evaluation-metrics.yaml` (digest date: 2026-11-29). For complete structured claims and paper-level provenance, use the source YAML._
