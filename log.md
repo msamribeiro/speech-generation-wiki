@@ -6,6 +6,11 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 
 ## 2026-12-16
 
+- ingest | 2301.13662 | InstructTTS: Modelling Expressive TTS in Discrete Latent Space with Natural Language Style Prompt | arXiv 2024 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2305.13516 | Scaling Speech Technology to 1,000+ Languages | JMLR 2024 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2306.07691 | StyleTTS 2: Towards Human-Level Text-to-Speech through Style Diffusion and Adversarial Training with Large Speech Language Models | NeurIPS 2023 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2305.18975 | Voice Conversion With Just Nearest Neighbors | Interspeech 2023 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2005.11129 | Glow-TTS: A Generative Flow for Text-to-Speech via Monotonic Alignment Search | NeurIPS 2020 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - misc | paper-date rule | Q3 quarter-close venue check: 14 paper pages re-dated Q3 -> Q4 to their verified proceedings (EMNLP 2026, 2026-10-24: 2605.29948, 2606.02739, 2606.10581, 2606.31247, 2607.19810, 2608.23791, 2608.27848, 2608.28970, 2609.01016, 2609.01246, 2609.08390, 2609.10765, 2609.23729; AACL-IJCNLP 2026 Findings, 2026-11-06: 2609.12563) and 2 re-dated within Q3 (ICME 2026-07-06: 2608.03021; IWAENC 2026-09-07: 2607.24323): venue, dates, url_peer_reviewed, abstract card, italic note and papers/index.md venue updated, stale acceptance sentences removed; page content otherwise unchanged | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 
 ## 2026-12-14
