@@ -1225,7 +1225,7 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2609.11725]] | [Continuous-Time Acoustic Modelling with Neural Controll](papers/2609.11725.md) | University of Sheffield | arXiv | 2026 | TTS | transformer-enc-dec, diffusion, GAN, hybrid | 2026-11-25 |
 | [[2607.05276]] | [ProPS: Prompted Profile Synthesis for Natural Language-](papers/2607.05276.md) | Johns Hopkins University / AMIAD / Universidad Carlos III de Madrid | arXiv | 2026 | TTS |  | 2026-11-25 |
 | [[2609.12432]] | [VoxTubeS: Distributable Speaker-Anonymized Synthetic Sp](papers/2609.12432.md) | National Institute of Informatics / University of Science and Technology of China | arXiv | 2026 | VC, TTS | GAN, flow-matching | 2026-11-25 |
-| [[2609.12563]] | [TokenMapper: A Step Toward Interoperable Speech Token T](papers/2609.12563.md) | Ben-Gurion University of the Negev | AACL | 2026 | codec | transformer-enc-dec | 2026-11-25 |
+| [[2609.12563]] | [TokenMapper: A Step Toward Interoperable Speech Token T](papers/2609.12563.md) | Ben-Gurion University of the Negev | IJCNLP-AACL | 2026 | codec | transformer-enc-dec | 2026-11-25 |
 | [[2609.12728]] | [X-Pred MeanFlow for Streaming Token-to-Mel Speech Decod](papers/2609.12728.md) | Northwestern Polytechnical University / Shenzhen Pimei Technology Co., Ltd. | arXiv | 2026 | TTS | flow-matching | 2026-11-25 |
 | [[2609.12855]] | [AlignDPO: Preference-Gated Alignment for Reducing Hallu](papers/2609.12855.md) | ConnexAI | arXiv | 2026 | TTS | autoregressive-LM | 2026-11-25 |
 | [[2609.12918]] | [PhaseGAN: High-Fidelity Vocoder via Decoupled Amplitude](papers/2609.12918.md) | Inner Mongolia University | arXiv | 2026 | TTS | GAN | 2026-11-25 |

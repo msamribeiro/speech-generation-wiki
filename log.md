@@ -4,6 +4,11 @@ title: "Changelog"
 
 Append-only chronological log of changes to the wiki. Entry types: `ingest` (new paper page), `review` (quality review of existing paper page), `integrate` (concept YAML updated from paper pages), `reconcile` (cross-concept relationships reviewed), `snapshot` (bounded assessment frozen), `render` (current synthesis regenerated), `report` (snapshot-backed report generated), `query` (research question answered and filed back), `misc` (structural fixes, metadata corrections, and other changes that don't fit the above). Most recent entries are at the top.
 
+## 2026-12-17
+
+- misc | EMNLP 2026 / IJCNLP-AACL 2026 proceedings versions | 14 frozen pages gained the peer-reviewed link and italic note, dates unchanged (2508.02013, 2510.10774, 2510.22588, 2512.04720, 2601.19952, 2603.16783, 2603.17231, 2604.16287, 2605.27984, 2605.29859, 2605.31530, 2606.03241, 2606.09295, 2606.19453) | existing pages continue to summarize their ingested versions
+- misc | 2609.12563 | venue name `AACL` corrected to `IJCNLP-AACL`
+
 ## 2026-12-16
 
 - ingest | 2105.01051 | SUPERB: Speech processing Universal PERformance Benchmark | Interspeech 2021 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
