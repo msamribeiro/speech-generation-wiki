@@ -1468,3 +1468,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2611.32795]] | [Is Prosody Encoded in the Neural Audio Codec Mimi?](papers/2611.32795.md) | Université Paris Cité / SCIAM / University of Richmond | Speech Prosody | 2026 | codec |  | 2026-12-19 |
 | [[2610.00063]] | [Pushing CPU Speech Synthesis to the Wall: Extreme Infer](papers/2610.00063.md) | Paxa Labs | arXiv | 2026 | TTS |  | 2026-12-19 |
 | [[2610.06057]] | [A Comprehensive Objective Evaluation of Modern Text-to-](papers/2610.06057.md) | Sestek | arXiv | 2026 | TTS, evaluation |  | 2026-12-19 |
+| [[2610.01952]] | [Shared-State Local Translations for Training-Free Voice](papers/2610.01952.md) | EURECOM | arXiv | 2026 | VC | GAN | 2026-12-19 |
