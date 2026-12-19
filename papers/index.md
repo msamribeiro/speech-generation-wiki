@@ -1464,3 +1464,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2301.13662]] | [InstructTTS: Modelling Expressive TTS in Discrete Laten](papers/2301.13662.md) | The Chinese University of Hong Kong / Tencent AI Lab / Zhejiang University | arXiv | 2024 | TTS | diffusion | 2026-12-16 |
 | [[2110.01763]] | [DNSMOS P.835: A Non-Intrusive Perceptual Objective Spee](papers/2110.01763.md) | Microsoft | arXiv | 2022 | evaluation |  | 2026-12-16 |
 | [[2105.01051]] | [SUPERB: Speech processing Universal PERformance Benchma](papers/2105.01051.md) | National Taiwan University / Massachusetts Institute of Technology / Facebook AI Research / Johns Hopkins University / Amazon AI / Carnegie Mellon University | Interspeech | 2021 |  |  | 2026-12-16 |
+| [[2507.02115]] | [Pronunciation Editing for Finnish Speech using Phonetic](papers/2507.02115.md) | Aalto University | SSW | 2025 | TTS | flow-matching | 2026-12-19 |
