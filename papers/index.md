@@ -1466,3 +1466,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2105.01051]] | [SUPERB: Speech processing Universal PERformance Benchma](papers/2105.01051.md) | National Taiwan University / Massachusetts Institute of Technology / Facebook AI Research / Johns Hopkins University / Amazon AI / Carnegie Mellon University | Interspeech | 2021 |  |  | 2026-12-16 |
 | [[2507.02115]] | [Pronunciation Editing for Finnish Speech using Phonetic](papers/2507.02115.md) | Aalto University | SSW | 2025 | TTS | flow-matching | 2026-12-19 |
 | [[2611.32795]] | [Is Prosody Encoded in the Neural Audio Codec Mimi?](papers/2611.32795.md) | Université Paris Cité / SCIAM / University of Richmond | Speech Prosody | 2026 | codec |  | 2026-12-19 |
+| [[2610.00063]] | [Pushing CPU Speech Synthesis to the Wall: Extreme Infer](papers/2610.00063.md) | Paxa Labs | arXiv | 2026 | TTS |  | 2026-12-19 |
