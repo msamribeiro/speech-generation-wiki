@@ -6,6 +6,7 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 
 ## 2026-12-20
 
+- ingest | 2608.16235 | Speaker-Normalized Semantic Speech Tokens via Iterative S2U-T2U Refinement | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2610.10415 | Steerspeech: Activation Steering For Emotion Control In Generated Speech | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2610.09831 | Training-Free Instruction TTS Gender Bias Calibration Using Model-Adaptive Steering | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2610.09448 | Beyond Token Revision: Investigating Mask-and-Replace Diffusion for Zero-Shot Text-to-Speech | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
