@@ -6,6 +6,7 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 
 ## 2026-12-20
 
+- ingest | 2610.04488 | Can LLM Agents Automate Reinforcement Learning for Text-to-Speech? | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2610.04235 | Learning to Watermark Speech Synthesis Against Model-Driven Reconstruction | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2610.03390 | DriftTTS: Few-Step Text-to-Speech Without Distillation via Distribution-Matching Drift | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2610.03058 | Unsupervised Instantaneous Phase and Frequency Tracking by Inverse Voice Synthesis | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
