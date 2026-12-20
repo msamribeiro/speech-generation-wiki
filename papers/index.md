@@ -1471,3 +1471,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2610.01952]] | [Shared-State Local Translations for Training-Free Voice](papers/2610.01952.md) | EURECOM | arXiv | 2026 | VC | GAN | 2026-12-19 |
 | [[2610.01961]] | [Multi-sample Synthetic Supervision for Accent Conversio](papers/2610.01961.md) | EURECOM | arXiv | 2026 | VC | autoregressive-LM, flow-matching | 2026-12-20 |
 | [[2610.03058]] | [Unsupervised Instantaneous Phase and Frequency Tracking](papers/2610.03058.md) | Queen Mary University of London | arXiv | 2026 | singing |  | 2026-12-20 |
+| [[2610.03390]] | [DriftTTS: Few-Step Text-to-Speech Without Distillation ](papers/2610.03390.md) | University of Massachusetts Amherst / Worcester Polytechnic Institute | arXiv | 2026 | TTS | transformer-enc-dec | 2026-12-20 |
