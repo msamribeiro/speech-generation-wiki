@@ -1476,3 +1476,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2610.04488]] | [Can LLM Agents Automate Reinforcement Learning for Text](papers/2610.04488.md) | National Taiwan University / Shanda Group / National Institute of Informatics / Tsinghua University | arXiv | 2026 | TTS | autoregressive-LM, flow-matching | 2026-12-20 |
 | [[2610.04757]] | [Prompt-Consistency Inference for Zero-Shot Flow-Matchin](papers/2610.04757.md) | Microsoft | arXiv | 2026 | TTS | flow-matching | 2026-12-20 |
 | [[2610.05215]] | [NeuMark-Native: Robust Text-to-Speech-Native Watermarki](papers/2610.05215.md) | Nagoya University | arXiv | 2026 | TTS | autoregressive-LM | 2026-12-20 |
+| [[2610.05575]] | [Can Prosodic Style Be Inferred from Text Alone? Evidenc](papers/2610.05575.md) | Bournemouth University | arXiv | 2026 | TTS |  | 2026-12-20 |
