@@ -6,6 +6,7 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 
 ## 2026-12-20
 
+- ingest | 2610.07727 | HiPLEX: Hierarchical Policy Factorization for Full Duplex Speech Language Models | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2610.07647 | Loud and Clear: Dynamic Activation Steering for Improving Speech Intelligibility in Noisy Environments | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2609.27599 | EmphTTS: an emphasis-control TTS with reinforcement learning | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2609.18677 | Voice of Reason: Reinforcement Learning for Spoken Math | COLM 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
