@@ -6,6 +6,7 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 
 ## 2026-12-20
 
+- ingest | 2610.05215 | NeuMark-Native: Robust Text-to-Speech-Native Watermarking Through Full Utilization of Neural Audio Codec Latent Space | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2610.04757 | Prompt-Consistency Inference for Zero-Shot Flow-Matching Text-to-Speech Models | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2610.04488 | Can LLM Agents Automate Reinforcement Learning for Text-to-Speech? | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2610.04235 | Learning to Watermark Speech Synthesis Against Model-Driven Reconstruction | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
