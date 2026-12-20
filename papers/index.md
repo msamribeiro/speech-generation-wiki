@@ -1490,3 +1490,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2610.14056]] | [Hearing's Blind Spots: Toward Perceptual Compute Alloca](papers/2610.14056.md) | Deployment Inc. | arXiv | 2026 | TTS | VAE, GAN | 2026-12-20 |
 | [[2610.20181]] | [Noise-Aware Lombard Speech Synthesis via Flow-GRPO for ](papers/2610.20181.md) | Institute of Acoustics, Chinese Academy of Sciences / University of Chinese Academy of Sciences | arXiv | 2026 | TTS | flow-matching | 2026-12-20 |
 | [[2610.09448]] | [Beyond Token Revision: Investigating Mask-and-Replace D](papers/2610.09448.md) | KAIST / The University of Tokyo / National Institute of Advanced Industrial Science and Technology (AIST) | arXiv | 2026 | TTS | diffusion | 2026-12-20 |
+| [[2610.09831]] | [Training-Free Instruction TTS Gender Bias Calibration U](papers/2610.09831.md) | Inventec Corporation / National Taiwan University | arXiv | 2026 | TTS | autoregressive-LM, hybrid | 2026-12-20 |

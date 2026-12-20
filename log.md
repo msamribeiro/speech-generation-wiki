@@ -6,6 +6,7 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 
 ## 2026-12-20
 
+- ingest | 2610.09831 | Training-Free Instruction TTS Gender Bias Calibration Using Model-Adaptive Steering | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2610.09448 | Beyond Token Revision: Investigating Mask-and-Replace Diffusion for Zero-Shot Text-to-Speech | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2610.20181 | Noise-Aware Lombard Speech Synthesis via Flow-GRPO for Intelligibility Optimization | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2610.14056 | Hearing's Blind Spots: Toward Perceptual Compute Allocation in Neural Text-to-Speech | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
