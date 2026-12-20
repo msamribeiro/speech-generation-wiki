@@ -6,6 +6,7 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 
 ## 2026-12-20
 
+- ingest | 2610.06817 | Paradee: Distilling Kokoro-82M into an 8M-Parameter Single-Voice Text-to-Speech Model | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2607.03666 | TRACE-EVC: Text-Guided Relative Affective Control for Zero-Shot Emotional Voice Conversion | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2610.05575 | Can Prosodic Style Be Inferred from Text Alone? Evidence from Unsupervised Acoustic Clusters | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2610.05215 | NeuMark-Native: Robust Text-to-Speech-Native Watermarking Through Full Utilization of Neural Audio Codec Latent Space | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
