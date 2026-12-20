@@ -1484,3 +1484,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2609.27599]] | [EmphTTS: an emphasis-control TTS with reinforcement lea](papers/2609.27599.md) | Aalto University | arXiv | 2026 | TTS | flow-matching | 2026-12-20 |
 | [[2610.07647]] | [Loud and Clear: Dynamic Activation Steering for Improvi](papers/2610.07647.md) | KIT / KIT Campus Transfer / CMU | arXiv | 2026 | TTS | autoregressive-LM | 2026-12-20 |
 | [[2610.07727]] | [HiPLEX: Hierarchical Policy Factorization for Full Dupl](papers/2610.07727.md) | Qualcomm AI Research / KAIST AI | arXiv | 2026 | SCA | autoregressive-LM | 2026-12-20 |
+| [[2610.08276]] | [Voice Anonymization Made Simple: Training-Free Anonymiz](papers/2610.08276.md) | Duke Kunshan University / Xiaomi Corporation / The Chinese University of Hong Kong, Shenzhen | arXiv | 2026 | VC | autoregressive-LM, flow-matching | 2026-12-20 |
