@@ -6,6 +6,7 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 
 ## 2026-12-20
 
+- ingest | 2610.08887 | Steering Follows Geometry, Not Labels: Emotion Directions in a Full-Duplex Speech Model | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2610.08276 | Voice Anonymization Made Simple: Training-Free Anonymization with Projected Classifier-Free Guidance | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2610.07727 | HiPLEX: Hierarchical Policy Factorization for Full Duplex Speech Language Models | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2610.07647 | Loud and Clear: Dynamic Activation Steering for Improving Speech Intelligibility in Noisy Environments | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
