@@ -1481,3 +1481,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2610.06817]] | [Paradee: Distilling Kokoro-82M into an 8M-Parameter Sin](papers/2610.06817.md) | Independent Researcher | arXiv | 2026 | TTS | transformer-enc-dec, GAN | 2026-12-20 |
 | [[2610.07524]] | [Region-Aware Masking for Accent-Robust Cross-Lingual Te](papers/2610.07524.md) | Netflix | arXiv | 2026 | TTS | flow-matching | 2026-12-20 |
 | [[2609.18677]] | [Voice of Reason: Reinforcement Learning for Spoken Math](papers/2609.18677.md) | Kyutai / Gradium | COLM | 2026 | SCA | autoregressive-LM | 2026-12-20 |
+| [[2609.27599]] | [EmphTTS: an emphasis-control TTS with reinforcement lea](papers/2609.27599.md) | Aalto University | arXiv | 2026 | TTS | flow-matching | 2026-12-20 |
