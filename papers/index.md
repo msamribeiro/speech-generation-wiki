@@ -1495,3 +1495,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2608.16235]] | [Speaker-Normalized Semantic Speech Tokens via Iterative](papers/2608.16235.md) | City University of Hong Kong / Huawei / Chinese University of Hong Kong | arXiv | 2026 | codec, TTS, VC | autoregressive-LM, flow-matching | 2026-12-20 |
 | [[2610.11437]] | [Edit Who Speaks, Control How They Speak: Global Timbre ](papers/2610.11437.md) | National University of Singapore / LIGHTSPEED / Nanyang Technological University / Independent Researcher | arXiv | 2026 | TTS | autoregressive-LM | 2026-12-20 |
 | [[2610.11461]] | [Beyond Speech Captions: Speech-Rewarded Style Planning ](papers/2610.11461.md) | Institute of Science Tokyo / Independent Researcher | arXiv | 2026 | TTS | autoregressive-LM | 2026-12-20 |
+| [[2607.29125]] | [M3-DuplexBench: A Multi-Turn, Multilingual, Multidomain](papers/2607.29125.md) | NTT, Inc. | arXiv | 2026 | SCA, evaluation |  | 2026-12-20 |
