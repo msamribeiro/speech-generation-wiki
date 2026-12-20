@@ -1488,3 +1488,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2610.08887]] | [Steering Follows Geometry, Not Labels: Emotion Directio](papers/2610.08887.md) | Independent Researcher | arXiv | 2026 | SCA | autoregressive-LM | 2026-12-20 |
 | [[2610.09211]] | [BanglaBox: A Phonetically-Balanced Corpus and Data-Effi](papers/2610.09211.md) | Independent Researcher | arXiv | 2026 | TTS | autoregressive-LM, flow-matching, GAN | 2026-12-20 |
 | [[2610.14056]] | [Hearing's Blind Spots: Toward Perceptual Compute Alloca](papers/2610.14056.md) | Deployment Inc. | arXiv | 2026 | TTS | VAE, GAN | 2026-12-20 |
+| [[2610.20181]] | [Noise-Aware Lombard Speech Synthesis via Flow-GRPO for ](papers/2610.20181.md) | Institute of Acoustics, Chinese Academy of Sciences / University of Chinese Academy of Sciences | arXiv | 2026 | TTS | flow-matching | 2026-12-20 |
