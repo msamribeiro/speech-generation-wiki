@@ -1474,3 +1474,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2610.03390]] | [DriftTTS: Few-Step Text-to-Speech Without Distillation ](papers/2610.03390.md) | University of Massachusetts Amherst / Worcester Polytechnic Institute | arXiv | 2026 | TTS | transformer-enc-dec | 2026-12-20 |
 | [[2610.04235]] | [Learning to Watermark Speech Synthesis Against Model-Dr](papers/2610.04235.md) | East China Normal University / Huaqiao University | arXiv | 2026 | TTS | autoregressive-LM | 2026-12-20 |
 | [[2610.04488]] | [Can LLM Agents Automate Reinforcement Learning for Text](papers/2610.04488.md) | National Taiwan University / Shanda Group / National Institute of Informatics / Tsinghua University | arXiv | 2026 | TTS | autoregressive-LM, flow-matching | 2026-12-20 |
+| [[2610.04757]] | [Prompt-Consistency Inference for Zero-Shot Flow-Matchin](papers/2610.04757.md) | Microsoft | arXiv | 2026 | TTS | flow-matching | 2026-12-20 |
