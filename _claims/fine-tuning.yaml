@@ -1,6 +1,6 @@
 concept: fine-tuning
-last_updated: '2026-12-01'
-paper_count: 3
+last_updated: '2026-12-20'
+paper_count: 21
 papers:
 - id: '2508.18006'
   published_date: '2025-08-25'
@@ -166,6 +166,1078 @@ papers:
   - No objective metrics (WER/CER, speaker similarity, UTMOS) are reported; the only automatic measure is the validation flow-matching loss.
   caveats:
   - All base weights stay frozen.
+- id: '2607.04515'
+  published_date: '2026-09-27'
+  entry_date: '2026-12-20'
+  year: 2026
+  venue: Interspeech
+  task:
+  - TTS
+  architecture:
+  - VAE
+  - GAN
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - control_evidence
+  - negative_evidence
+  current_role: active_evidence
+  method_family:
+  - full_model_cross_lingual_domain_adaptation
+  claims:
+  - claim_id: for_a_tonal_language_with_only_a_few_hours_of_single_speaker_data_adapting_a_tts_model_pretrained_across_many_la
+    role: supports
+    claim: For a tonal language with only a few hours of single-speaker data, adapting a TTS model pretrained across many languages can yield more natural output than fine-tuning other off-the-shelf systems on the same data.
+    source: §6.1, Table 2
+    evidence: MMS-TTS initialized from a Yoruba checkpoint reached MOS 3.80 ± 0.63 and Nat-MOS 3.60 ± 0.56 from 5 native Efik raters, against VITS at 1.08 ± 0.27 and 1.04 ± 0.19, all fine-tuned on the same 1,975 training utterances. No ablation isolates the effect of pretraining.
+    confidence: high
+    relevance: high
+  - claim_id: low_resource_fine_tuning_leaves_characters_that_are_rare_in_pretraining_data_poorly_pronounced_even_in_the_best_
+    role: complicates
+    claim: Low-resource fine-tuning leaves characters that are rare in pretraining data poorly pronounced, even in the best-adapted system.
+    source: §6
+    evidence: All four fine-tuned models struggled with Efik words containing ñ despite vocabulary and embedding extensions. ọ was intelligible for three of the four models (informal observation, not measured).
+    confidence: high
+    relevance: high
+  - claim_id: short_utterance_listening_scores_do_not_capture_long_form_stability_in_low_resource_tts
+    role: complicates
+    claim: Short-utterance listening scores do not capture long-form stability in low-resource TTS.
+    source: §6, §6.1
+    evidence: The authors observe that VITS, SpeechT5 and Orpheus-TTS often became incoherent after 20 to 30 seconds while MMS-TTS stayed coherent up to about three minutes. The MOS test used only short clips, so this difference appears only as an informal observation.
+    confidence: high
+    relevance: medium
+  - claim_id: a_model_that_produces_intelligible_speech_in_a_new_language_can_still_carry_an_accent_from_its_pretraining_data_
+    role: complicates
+    claim: A model that produces intelligible speech in a new language can still carry an accent from its pretraining data, so naturalness and accent need separate ratings.
+    source: §7, Table 2
+    evidence: Orpheus-TTS reached MOS 3.08 but A-MOS only 2.21, and native listeners noted a foreign accent resembling a European male speaker. MMS-TTS scored higher on both (3.80 and 3.04).
+    confidence: high
+    relevance: medium
+  limitations:
+  - One speaker and about three hours of audio limit prosodic variety and say nothing about multi-speaker or zero-shot Efik synthesis *(§9)*.
+  - Training budgets and initializations differ across models, so the ranking compares adaptation recipes as much as architectures. VITS's result in particular may reflect the setup rather than the architecture.
+  - Tone is the language's central difficulty, but no tone-specific measure (for example, F0 contour accuracy or tone-error rate) is reported.
+  - The corpus and models are promised under a restricted non-commercial licence but were not yet released at the time of the paper.
+  - 'Future work named by the authors: more data, multiple speakers, and phoneme-level or tone-aware conditioning *(§7)*.'
+  caveats: []
+- id: '2609.33362'
+  published_date: '2026-09-27'
+  entry_date: '2026-12-20'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - autoregressive-LM
+  relevance: low
+  evidence_role:
+  - historical_context
+  - control_evidence
+  - negative_evidence
+  current_role: minor
+  method_family: []
+  claims:
+  - claim_id: training_an_autoregressive_tts_model_to_edit_expressive_attributes_of_an_existing_utterance_from_a_natural_langu
+    role: supports
+    claim: Training an autoregressive TTS model to edit expressive attributes of an existing utterance from a natural-language instruction lets a critique loop fix expressive mismatches more effectively than repeated full resynthesis.
+    source: §Utterance-level Control, Table 1; §Effectiveness of Edit-based Refinement, Figure 4
+    evidence: With identical critique and resynthesis routing, enabling edit mode raises the utterance-level Yes rate from 87.0 % to 95.5 % at unchanged speaker similarity (0.776/0.791 vs 0.777/0.791), and on 17 hard cases cuts residual issues by 45.6 % by round 4 vs 26.5 % for resynthesis only.
+    confidence: high
+    relevance: low
+  - claim_id: dialogue_level_quality_in_multi_speaker_tts_is_not_recovered_by_utterance_level_correction_alone_critiquing_the_
+    role: supports
+    claim: Dialogue-level quality in multi-speaker TTS is not recovered by utterance-level correction alone; critiquing the assembled scene and repairing specific turns or gaps improves perceived cross-turn coherence.
+    source: §Dialogue-Level Preference, Table 2, Figure 3
+    evidence: Against the variant that stops after utterance-level refinement, the full system wins 0.849 (ZH) and 0.872 (EN) of automatic pairwise comparisons and 81.1 % of human judgments with 6.7 % losses.
+    confidence: high
+    relevance: low
+  - claim_id: when_an_llm_serves_both_as_the_critic_inside_a_generation_loop_and_as_the_evaluation_judge_automatic_instruction
+    role: complicates
+    claim: When an LLM serves both as the critic inside a generation loop and as the evaluation judge, automatic instruction-following gains partly measure optimization against that judge rather than independent quality.
+    source: §Implementation details; §Evaluation protocol; §S4.1
+    evidence: Utterance-level scores come from Gemini 2.5 Pro, the model that critiques utterances inside the loop, and dialogue-level automatic preference comes from Gemini 3.1 Pro Preview, the scene critic; the only independent check is a five-rater pairwise test with no significance testing.
+    confidence: high
+    relevance: low
+  - claim_id: iterative_critique_driven_refinement_shows_diminishing_and_eventually_reversing_returns_because_correcting_one_a
+    role: complicates
+    claim: Iterative critique-driven refinement shows diminishing and eventually reversing returns, because correcting one attribute can degrade another.
+    source: §Effectiveness of Edit-based Refinement, Figure 4
+    evidence: Both the edit-enabled and edit-disabled loops rebound between rounds 4 and 5 (full system total issues 5.30 to 5.55, voice issues 3.74 to 4.04), which case analysis links to a trade-off between style alignment and speaker consistency.
+    confidence: high
+    relevance: low
+  - claim_id: high_reference_voice_similarity_in_dialogue_tts_does_not_imply_good_utterance_level_expressive_control_the_two_n
+    role: refines
+    claim: High reference-voice similarity in dialogue TTS does not imply good utterance-level expressive control; the two need to be measured separately.
+    source: §Utterance-level Control, Table 1
+    evidence: SoulX-Podcast has the highest speaker similarity of all systems (0.827 ZH, 0.861 EN) but the lowest Yes rate (75.0 %), while the full system has lower similarity (0.776/0.791) and a 95.5 % Yes rate; the direct models, however, were judged against instructions they never received.
+    confidence: high
+    relevance: low
+  limitations:
+  - The training data for both stages is largely self-generated by the Qwen3-TTS backbone, and the benchmark's reference voices are generated by Qwen3-TTS VoiceDesign, the same model family. Effects of this shared origin on speaker similarity and on the baselines are not analysed.
+  - The human test is small (five raters, 30 pairs per opponent, three ratings per pair), reports no significance tests, and does not state the raters' language background for a bilingual test set.
+  - Direct dialogue baselines (SoulX-Podcast, VibeVoice) receive no utterance-level instructions but are scored on instruction adherence; the paper states this, and their Table 1 instruction-following numbers are not like-for-like.
+  - The issue-detection agreement check (Table S9) counts confirmed flags and false positives only, so the critic's miss rate is unknown.
+  - Editing covers only emotion, speaking rate and loudness; content edits and speaker changes go to resynthesis.
+  - The stated benchmark size differs between the main text (58 Chinese stories) and the supplement (57 Chinese cases); the release status of the benchmark, code and weights is not stated (a demo page is provided).
+  - The planner and both critics are proprietary Gemini models, and the refinement loop runs up to 10 rounds; inference cost and latency are not reported.
+  caveats: []
+- id: interspeech-2026-1227
+  published_date: '2026-09-27'
+  entry_date: '2026-12-20'
+  year: 2026
+  venue: Interspeech
+  task:
+  - TTS
+  architecture:
+  - autoregressive-LM
+  - flow-matching
+  - hybrid
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - control_evidence
+  - acceleration_evidence
+  - negative_evidence
+  - evaluation_caution
+  current_role: active_evidence
+  method_family:
+  - data_centric_adaptation
+  claims:
+  - claim_id: free_form_llm_rewriting_of_structured_style_labels_into_natural_language_instructions_introduces_semantic_drift_
+    role: supports
+    claim: Free-form LLM rewriting of structured style labels into natural-language instructions introduces semantic drift often enough to corrupt instruction-TTS training data.
+    source: §4.2, Table 2
+    evidence: Of 400 hand-annotated unconstrained rewrites, 40.4% drift (instruction-to-execution 18.3%, role-assumption 12.7%, entity/label 9.4%); constraining persona, syntactic pattern and required attribute slots lowers total drift to 15.4%.
+    confidence: high
+    relevance: medium
+  - claim_id: filtering_drifted_instructions_out_of_synthetic_instruction_tts_training_data_improves_instruction_following_mor
+    role: supports
+    claim: Filtering drifted instructions out of synthetic instruction-TTS training data improves instruction following more than adding unfiltered data does.
+    source: §4.3, Table 3; §4.5, Table 5
+    evidence: Removing the LLM drift-filtering stage from the full recipe lowers average InstructTTSEval (Chinese) accuracy from 56.4% to 48.9% despite a larger training set, the largest drop of the three ablations; on DSD, combined confidence-threshold and voting filtering reaches 65.4% vs 57.3% unfiltered while keeping 61.5% of the data.
+    confidence: high
+    relevance: high
+  - claim_id: pairing_signal_level_pitch_speed_and_volume_perturbations_with_templated_text_prompts_strengthens_low_level_pros
+    role: supports
+    claim: Pairing signal-level pitch, speed and volume perturbations with templated text prompts strengthens low-level prosody control in instruction-conditioned TTS.
+    source: §4.3, Table 3; §4.4, Table 4
+    evidence: Removing attribute-aligned supervision drops APS accuracy from 49.5% to 42.7%; the full recipe beats naive fine-tuning on pitch (56.7 vs 50.1), speed (58.2 vs 52.4) and volume (40.5 vs 28.3) accuracy.
+    confidence: high
+    relevance: medium
+  - claim_id: rebalancing_instruction_tts_training_data_toward_low_level_acoustic_attributes_can_reduce_accuracy_on_high_level
+    role: complicates
+    claim: Rebalancing instruction-TTS training data toward low-level acoustic attributes can reduce accuracy on high-level attributes such as emotion.
+    source: §4.4, Table 4
+    evidence: Naive fine-tuning on unfiltered rewrites scores higher on APS emotion accuracy than the full recipe (50.0 vs 42.6), the only attribute where the full recipe is behind.
+    confidence: high
+    relevance: medium
+  - claim_id: llm_judged_instruction_following_accuracy_and_human_ratings_of_instruction_conditioned_tts_can_differ_widely_in_
+    role: complicates
+    claim: LLM-judged instruction-following accuracy and human ratings of instruction-conditioned TTS can differ widely in effect size.
+    source: §4.3, Table 1
+    evidence: Over naive fine-tuning, the full recipe gains 5.4 points of Gemini-judged average accuracy (51.0 to 56.4) but 0.70 NMOS and 0.94 controllability MOS on a 1-5 scale, from 20 listeners rating 20 utterances per setting.
+    confidence: high
+    relevance: low
+  limitations: []
+  caveats: []
+- id: interspeech-2026-1443
+  published_date: '2026-09-27'
+  entry_date: '2026-12-20'
+  year: 2026
+  venue: Interspeech
+  task:
+  - TTS
+  architecture: []
+  relevance: medium
+  evidence_role:
+  - core_evidence
+  - control_evidence
+  - negative_evidence
+  - evaluation_caution
+  current_role: frontier_probe
+  method_family:
+  - data_centric_adaptation
+  claims:
+  - claim_id: for_low_resource_indigenous_language_tts_specialist_review_of_training_text_and_recordings_is_a_substantial_ongo
+    role: supports
+    claim: For low-resource Indigenous-language TTS, specialist review of training text and recordings is a substantial, ongoing part of the data pipeline, because automatic text conversion introduces orthographic and segmentation errors.
+    source: §3.0.1, §3.0.3
+    evidence: Every automatically split sentence is hand-edited by language specialists to fix words split by typewriter formatting, decimal points read as full stops, missing or misplaced macrons and unverified proper nouns; each recording is then reviewed and approved, re-recorded, fixed or its text amended.
+    confidence: high
+    relevance: medium
+  - claim_id: evaluation_sets_for_low_resource_language_tts_can_be_designed_around_the_language_s_full_sound_inventory_and_its
+    role: supports
+    claim: Evaluation sets for low-resource-language TTS can be designed around the language's full sound inventory and its real code-switching patterns, rather than taken from general benchmarks.
+    source: §3.0.5
+    evidence: The team built a 90-sentence Māori benchmark covering every sound in the language, including rare sounds found mostly in proper nouns, and a 100-sentence Māori/English code-switching benchmark from an archival transcript, reviewed for vowel and consonant pronunciation, pitch, prosody, intonation, rhythm, clarity and naturalness.
+    confidence: high
+    relevance: low
+  - claim_id: proper_nouns_remain_a_persistent_failure_mode_for_low_resource_language_tts_since_no_curated_recording_set_can_c
+    role: complicates
+    claim: Proper nouns remain a persistent failure mode for low-resource-language TTS, since no curated recording set can cover the language's proper-noun inventory.
+    source: §3.0.2, §3.0.5
+    evidence: Specialists found the model struggled with Māori proper nouns, and numbers and acronyms also needed targeted additional recordings.
+    confidence: high
+    relevance: low
+  - claim_id: quality_claims_for_low_resource_language_tts_that_rest_only_on_in_house_expert_listening_with_no_scored_test_or_
+    role: complicates
+    claim: Quality claims for low-resource-language TTS that rest only on in-house expert listening, with no scored test or system comparison, cannot be checked independently.
+    source: §4, §5
+    evidence: Quality is judged only through qualitative specialist review of current versus proposed model outputs; the authors call their "high-quality" assertion subjective and say a sentence-level scoring scheme is still to be defined, yet the conclusion states the voice outperforms all alternatives without a reported comparison.
+    confidence: high
+    relevance: low
+  limitations:
+  - Model training, architecture and size are not described here; they are deferred to the authors' earlier work [12].
+  - The recordings and benchmarks are in-house and the paper does not say whether they will be released.
+  - The authors list data scarcity, the lack of a closely related training language (Spanish was used as a base), and the cost and time of curation, recording and evaluation as limitations, and note that relying on in-house specialists may be hard for others to replicate (§4).
+  - The current voices carry no emotional nuance, by design, pending work on Māori emotion recognition (§4).
+  - The voice talents were instructed to use a general Māori accent rather than their regional accent; regional voices are left for future work (§4).
+  - 'Open questions the authors raise: who should assess the voice, how community and public feedback should be gathered, and what criteria a per-sentence scoring scheme should use (§4).'
+  caveats: []
+- id: interspeech-2026-1798
+  published_date: '2026-09-27'
+  entry_date: '2026-12-20'
+  year: 2026
+  venue: Interspeech
+  task:
+  - TTS
+  architecture:
+  - flow-matching
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - control_evidence
+  - acceleration_evidence
+  - negative_evidence
+  current_role: active_evidence
+  method_family:
+  - parameter_efficient_tts_adaptation
+  - preference_reward_posttraining
+  claims:
+  - claim_id: parameter_efficient_adapters_on_a_frozen_pretrained_flow_matching_tts_backbone_can_learn_continuous_time_varying
+    role: supports
+    claim: Parameter-efficient adapters on a frozen pretrained flow-matching TTS backbone can learn continuous, time-varying emotion control from a few tens of hours of emotional speech.
+    source: §3.1, §3.3, Table 1
+    evidence: EO-LoRA (about 10M trainable parameters, trained on about 50 h of EmoVoice-DB and ESD English) beats an F5-TTS fine-tuned with VAD as an input stream on every objective column of both test sets. On EMO-Change it reaches Emo SIM 0.753 and Aro-Val SIM 0.905, against 0.685 and 0.822 reported for EmoCtrl-TTS trained on about 87k hours.
+    confidence: high
+    relevance: high
+  - claim_id: injecting_a_continuous_control_signal_by_scaling_adapter_weights_inside_the_backbone_gives_stronger_control_and_
+    role: supports
+    claim: Injecting a continuous control signal by scaling adapter weights inside the backbone gives stronger control and intelligibility than fusing the same signal with the model's inputs.
+    source: §3.1, §3.3, Tables 1-2
+    evidence: With the same data and backbone, input-fused VAD conditioning gives WER 8.4 and 7.1 and Aro-Val SIM 0.601 and 0.837 on JVNV S2ST and EMO-Change. EO-LoRA's in-weight VAD modulation gives WER 4.9 and 0.6 and Aro-Val SIM 0.679 and 0.905. Listener EMOS rises from 2.85 to 3.57 and from 2.82 to 3.41, outside the 95% confidence intervals.
+    confidence: high
+    relevance: high
+  - claim_id: separating_emotion_dimensions_into_distinct_adapter_branches_helps_controllability_mainly_when_the_branches_are_
+    role: refines
+    claim: Separating emotion dimensions into distinct adapter branches helps controllability mainly when the branches are explicitly regularized to be orthogonal, and the choice of adapted projection layers matters.
+    source: §3.3, Tables 1 and 3
+    evidence: Removing the orthogonality loss lowers EMO-Change Emo SIM from 0.753 to 0.708 and Aro-Val SIM from 0.905 to 0.843, although JVNV S2ST WER improves from 4.9 to 4.2. Adapting value, output and feed-forward layers beats configurations that include query and key projections (AutoPCP 3.51 vs 3.34 and 3.39), and the q/k configurations train less stably.
+    confidence: high
+    relevance: high
+  - claim_id: group_preference_reinforcement_learning_on_the_flow_matching_loss_with_a_composite_emotion_speaker_similarity_an
+    role: supports
+    claim: Group-preference reinforcement learning on the flow-matching loss with a composite emotion, speaker-similarity and WER reward can improve emotion controllability in TTS without degrading intelligibility or speaker similarity.
+    source: §2.2, §3.3, Table 1
+    evidence: Flow-DGPO (group size 8, β 20, reward weights 3/1/1) improves all five objective metrics over EO-LoRA on both sets, for example JVNV S2ST WER from 4.9 to 4.1 and EMO-Change Emo SIM from 0.753 to 0.778.
+    confidence: high
+    relevance: high
+  - claim_id: objective_gains_from_reward_model_rl_alignment_in_tts_can_be_too_small_to_separate_in_a_listening_test_of_modest
+    role: complicates
+    claim: Objective gains from reward-model RL alignment in TTS can be too small to separate in a listening test of modest size.
+    source: §2.2, §3.2, Table 2
+    evidence: With 20 listeners and 20 utterances, Flow-DGPO's gains over EO-LoRA in SMOS, NMOS and EMOS fall inside overlapping 95% confidence intervals on both sets (for example JVNV S2ST EMOS 3.63 ± 0.12 vs 3.57 ± 0.13). Its objective emotion reward is also built from VAD similarity, the quantity that the Aro-Val SIM metric measures.
+    confidence: high
+    relevance: medium
+  limitations:
+  - '**Possible metric-reward overlap.** The RL reward''s emotion term is VAD-trajectory similarity. The only VAD predictor the paper describes is the wav2vec2 model that also produces the VAD conditioning and the Aro-Val SIM metric, so that metric may partly measure the reward signal. The reward''s speaker and ASR models are not named, so their overlap with the SIM-o (WavLM) and WER (Whisper-large-v3) evaluators is unknown.'
+  - '**No human test of the RL gain or of time-varying control.** The listening test rates only the authors'' three systems, and Flow-DGPO''s gains in it are within the confidence intervals. Listeners do not judge whether an emotion change happens at the intended point in time.'
+  - '**Narrow data and evaluation.** Training covers about 50 hours of English emotional speech, and output is English only. The cross-lingual test uses only a Japanese prompt, and the backbone has no Japanese training, which the authors give as the reason for the speaker-similarity and WER gap. EMO-Change synthesizes a fixed text from constructed RAVDESS prompts.'
+  - '**Disentanglement is not measured directly.** The orthogonality loss is justified by downstream emotion scores, not by a test that varies one VAD dimension and measures the other two.'
+  - '**Missing details.** The paper gives no information about code release, total training steps, or the size of the RL training set. An audio demo page is linked.'
+  caveats: []
+- id: interspeech-2026-1942
+  published_date: '2026-09-27'
+  entry_date: '2026-12-20'
+  year: 2026
+  venue: Interspeech
+  task:
+  - VC
+  architecture:
+  - diffusion
+  - flow-matching
+  - VAE
+  - GAN
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - control_evidence
+  - negative_evidence
+  current_role: active_evidence
+  method_family:
+  - full_model_cross_lingual_domain_adaptation
+  - data_centric_adaptation
+  claims:
+  - claim_id: pretrained_zero_shot_voice_conversion_models_do_not_transfer_to_pathological_or_device_generated_source_speech_w
+    role: complicates
+    claim: Pretrained zero-shot voice conversion models do not transfer to pathological or device-generated source speech without a domain-specific restoration stage.
+    source: §3.2.1, Table 1
+    evidence: Applied directly to electrolaryngeal input, Seed-VC, Vevo, and FreeVC give SER of 85.03%, 91.35%, and 101.48%, all worse than the unprocessed EL input (79.48%). Seed-VC still reaches 0.78 speaker similarity.
+    confidence: high
+    relevance: high
+  - claim_id: separating_intelligibility_restoration_from_timbre_transfer_is_more_effective_than_training_a_single_conversion_
+    role: supports
+    claim: Separating intelligibility restoration from timbre transfer is more effective than training a single conversion model on synthetic pseudo-targets when only one reference utterance of the target voice exists.
+    source: §3.2.1, Table 1
+    evidence: With all three backbones, the waveform cascade beats the pseudo-target strategy on speaker similarity (Seed-VC 0.82 vs 0.74) and UTMOS (1.91 vs 1.64). It is worse on SER (69.65% vs 65.70% with Seed-VC).
+    confidence: high
+    relevance: medium
+  - claim_id: passing_intermediate_features_instead_of_vocoded_waveforms_between_cascaded_speech_conversion_stages_helps_only_
+    role: complicates
+    claim: Passing intermediate features instead of vocoded waveforms between cascaded speech-conversion stages helps only when the features match what the downstream model handles robustly.
+    source: §3.2.2, Table 1
+    evidence: Feature-level cascading lowers SER from 69.65% to 60.08% with Seed-VC. It raises SER with Vevo (69.98% to 72.00%) and FreeVC (79.70% to 82.20%), and lowers UTMOS with both.
+    confidence: high
+    relevance: low
+  - claim_id: fine_tuning_a_pretrained_zero_shot_voice_conversion_model_to_one_speaker_on_pseudo_target_data_can_match_or_exce
+    role: supports
+    claim: Fine-tuning a pretrained zero-shot voice conversion model to one speaker on pseudo-target data can match or exceed a supervised system trained on hundreds of genuine target utterances in speaker similarity, without losing intelligibility.
+    source: §3.2.2, §3.2.4, Table 1, Table 2
+    evidence: The refined feature cascade with Seed-VC reaches SER 59.65% and similarity 0.84. The supervised LLE-ELVC baseline with 240 target NL utterances reaches 61.98% and 0.75. In the ABX test, listeners preferred the refined cascade in 77.71% of responses and the baseline in 9.38%.
+    confidence: high
+    relevance: high
+  limitations:
+  - Only four speaker pairs (three male, one female) and the TMHINT ten-character Mandarin sentences are used. Other languages and spontaneous speech are untested.
+  - Intelligibility remains poor in absolute terms. The best SER is 59.65%, and intelligibility MOS is around 3 on a 1-5 scale.
+  - Supervised refinement is applied only to Seed-VC. The DTW-aligned pseudo targets come from Seed-VC itself.
+  - The listening test uses 13 listeners and compares only two systems. The ABX "significant" preference has no reported test statistic.
+  - The authors list latency, robustness on larger speaker populations, alternative evaluation methods, and other ELVC front ends as future work.
+  caveats: []
+- id: interspeech-2026-2018
+  published_date: '2026-09-27'
+  entry_date: '2026-12-20'
+  year: 2026
+  venue: Interspeech
+  task:
+  - TTS
+  architecture:
+  - autoregressive-LM
+  - flow-matching
+  - hybrid
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - control_evidence
+  - negative_evidence
+  - evaluation_caution
+  current_role: active_evidence
+  method_family:
+  - preference_reward_posttraining
+  - staged_selective_speech_model_tuning
+  claims:
+  - claim_id: preference_data_for_local_prosody_control_can_be_built_without_human_annotation_by_having_an_llm_assign_span_lev
+    role: supports
+    claim: Preference data for local prosody control can be built without human annotation by having an LLM assign span-level prosody tags and a separate teacher TTS realize them, with the untagged synthesis of the target model serving as the rejected sample.
+    source: §2.2, §3.1
+    evidence: DeepSeek-V3 inserts strong/weak/fast/slow tags; IndexTTS2 synthesizes each tagged segment with a matching style prompt and best-of-N selection on speaker similarity and token length, producing 9,330 preference utterances used to train CosyVoice 2
+    confidence: high
+    relevance: medium
+  - claim_id: supervised_fine_tuning_on_tag_conditioned_targets_maximizes_tag_adherence_for_stress_but_reduces_perceived_natur
+    role: complicates
+    claim: Supervised fine-tuning on tag-conditioned targets maximizes tag adherence for stress but reduces perceived naturalness, so imitation alone does not give stable local control.
+    source: §3.4, Table 1
+    evidence: The +SFT stage has the highest STMOS (3.43) but its NMOS drops from the baseline's 3.67 to 3.57
+    confidence: high
+    relevance: high
+  - claim_id: a_reinforcement_stage_with_decoupled_intelligibility_emotion_and_tempo_rewards_after_preference_optimization_can
+    role: supports
+    claim: A reinforcement stage with decoupled intelligibility, emotion and tempo rewards after preference optimization can recover naturalness lost while learning local prosody tags.
+    source: §3.4, Table 1
+    evidence: Going from Stage 2 (SFT+DPO) to full CraftTTS, NMOS rises from 3.57 to 3.87, SPMOS from 3.22 to 3.35 and CER falls from 7.38% to 7.01%
+    confidence: high
+    relevance: high
+  - claim_id: aligning_an_llm_tts_toward_fine_grained_prosodic_control_costs_some_objective_intelligibility_and_speaker_simila
+    role: complicates
+    claim: Aligning an LLM TTS toward fine-grained prosodic control costs some objective intelligibility and speaker similarity relative to the unaligned backbone, even with an ASR reward in the loop.
+    source: §3.4, Table 1
+    evidence: CER rises from 6.36% to 7.01% and speaker similarity falls from 0.6999 to 0.682 for the full model versus CosyVoice 2; the authors attribute the CER change to the pause-aware reward
+    confidence: high
+    relevance: high
+  - claim_id: discrete_tempo_tags_realized_by_a_token_level_llm_tts_change_pitch_and_intensity_statistics_alongside_speaking_r
+    role: refines
+    claim: Discrete tempo tags realized by a token-level LLM TTS change pitch and intensity statistics alongside speaking rate, rather than acting as pure duration scaling.
+    source: §3.4, Table 2
+    evidence: Paired synthesis with and without tags shows `fast` (+0.54 CPS) and `slow` (−0.39 CPS) also shifting pitch range (+12.61, +18.67) and intensity range (+15.12, +12.42)
+    confidence: high
+    relevance: medium
+  limitations:
+  - '**Single language and backbone.** All data are Chinese and only CosyVoice 2 is adapted; transfer to other languages or LLM TTS backbones is untested.'
+  - '**Small tag inventory.** Only four tags (two intensity, two tempo) are supported; the authors name richer prosodic attributes as future work.'
+  - '**Teacher dependence.** Positive samples come from IndexTTS2 with StoryTTS style prompts and best-of-N selection, so the learned behaviour is bounded by what that teacher produces; the teacher''s own tag adherence is not measured.'
+  - '**Evaluation tagging is automatic.** The test texts are tagged by the same LLM pipeline as the training data, so the evaluation does not test whether the tags match human emphasis judgments.'
+  - '**Acoustic deltas lack units and checks.** Table 2 does not state units, reports means only (no variance), and the mean intensity falls under the `strong` tag without discussion.'
+  - '**No ablation of individual rewards.** The three GRPO reward terms and their weights (0.6/0.15/0.25) are not ablated individually, so the contribution of the emotion reward in particular is not isolated.'
+  - Code and demo availability are not stated on the paper.
+  caveats: []
+- id: interspeech-2026-2055
+  published_date: '2026-09-27'
+  entry_date: '2026-12-20'
+  year: 2026
+  venue: Interspeech
+  task:
+  - TTS
+  architecture:
+  - flow-matching
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - control_evidence
+  - negative_evidence
+  - evaluation_caution
+  current_role: active_evidence
+  method_family:
+  - full_model_cross_lingual_domain_adaptation
+  claims:
+  - claim_id: explicit_pronunciation_information_in_the_text_input_reduces_intelligibility_errors_when_a_pretrained_tts_model_
+    role: supports
+    claim: Explicit pronunciation information in the text input reduces intelligibility errors when a pretrained TTS model is adapted to a new language with limited data.
+    source: §4.2, Table 4; §4.3, Table 6
+    evidence: Fine-tuning F5-TTS on 12.75 h of KSS, phoneme input lowers CER from 4.74 (graphemes) to 3.74, and nasal-coda allophone tags lower it to 3.30. With 1 h of data, only SALT-N stays below 10% CER (8.19 vs 12.21 for graphemes).
+    confidence: high
+    relevance: high
+  - claim_id: finer_phonetic_detail_in_the_input_token_inventory_does_not_reliably_improve_tts_because_a_larger_vocabulary_cre
+    role: complicates
+    claim: Finer phonetic detail in the input token inventory does not reliably improve TTS, because a larger vocabulary creates rare tokens that limited training data cannot cover.
+    source: §3.2, Table 3; §4.2, Table 4; §4.3, Table 6
+    evidence: Tagging all five allophone phenomena (SALT-VCP, 56 unigram tokens) gives a CER of 6.03 at 12.75 h, worse than grapheme input (4.74). At 1 h it ties graphemes at 12.21, while the nasal-coda-only variant reaches 8.19.
+    confidence: high
+    relevance: medium
+  - claim_id: corpus_level_token_distribution_statistics_do_not_reliably_predict_which_input_tokenization_will_give_the_best_s
+    role: complicates
+    claim: Corpus-level token-distribution statistics do not reliably predict which input tokenization will give the best synthesis quality.
+    source: §3.2, Table 3; Table 4
+    evidence: SALT-NL has higher Rényi efficiency than SALT-N at the unigram, bigram and trigram levels (e.g. 0.798 vs 0.790), yet its CER is 5.32 against 3.30. SALT-C has the second-highest bigram efficiency (0.750) but a CER of 6.03.
+    confidence: high
+    relevance: medium
+  - claim_id: automatic_naturalness_predictors_can_rank_tts_systems_differently_from_human_listeners_when_the_systems_differ_m
+    role: supports
+    claim: Automatic naturalness predictors can rank TTS systems differently from human listeners when the systems differ mainly in pronunciation accuracy.
+    source: §4.2, Tables 4 and 5
+    evidence: SALT-VCP has a higher UTMOS than SALT-N (3.00 vs 2.96), but listeners give SALT-N the higher NMOS (3.10 vs 3.01). This difference is not significant (p = 0.0523), but SALT-N's lead over the grapheme and phoneme baselines is (p < .05).
+    confidence: high
+    relevance: low
+  limitations:
+  - '**ASR-based intelligibility ceiling.** SALT-N''s CER (3.30) is lower than that of the ground-truth recordings (3.88) under Whisper-large-v3. On this test set, CER therefore partly reflects how well Whisper handles the audio, not only pronunciation correctness. The WER values are also inflated by flexible Korean spacing, as the paper notes (§4.2).'
+  - '**Checkpoint selection on CER.** Each system''s test checkpoint has the lowest validation CER on a 50-sentence validation set. This favours the headline metric and can amplify small differences between tokenizations.'
+  - '**Hand-written rules.** The tag rules encode Standard Korean pronunciation and rely on an upstream G2P. The paper does not measure G2P or rule errors, and it does not test dialects or spontaneous speech.'
+  - '**Quality trade-off at 1 h.** At 1 h, SALT-N has the lowest UTMOS and SIM of the four systems. No listening test was run in this setting, so the naturalness cost of the CER gain is not known.'
+  - '**Partial explanation.** Rényi efficiency is the stated rationale, but it does not rank the variants by CER (SALT-NL scores higher yet performs worse). Why nasal-coda tagging in particular helps remains open.'
+  - '**Missing details.** The paper does not report model size or the speaker reference used at inference, and it releases no code or samples.'
+  caveats: []
+- id: interspeech-2026-2284
+  published_date: '2026-09-27'
+  entry_date: '2026-12-20'
+  year: 2026
+  venue: Interspeech
+  task:
+  - TTS
+  architecture:
+  - flow-matching
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - control_evidence
+  - negative_evidence
+  - evaluation_caution
+  current_role: active_evidence
+  method_family:
+  - preference_reward_posttraining
+  claims:
+  - claim_id: preference_optimisation_and_online_reinforcement_learning_on_top_of_supervised_fine_tuning_can_strengthen_fine_g
+    role: supports
+    claim: Preference optimisation and online reinforcement learning on top of supervised fine-tuning can strengthen fine-grained prosodic control in flow-matching TTS when annotated data is scarce.
+    source: §3.1, §3.3, Table 1
+    evidence: Starting from SFT on 2.5 h of annotated Chinese emphasis speech, Flow-DPO and Flow-CPS GRPO raise WPT prominence from 1.22 to 1.42 and 1.45, against 0.86 for vanilla F5-TTS.
+    confidence: high
+    relevance: high
+  - claim_id: optimising_a_tts_model_for_prosodic_intensity_with_an_automatic_reward_trades_a_small_amount_of_intelligibility_
+    role: complicates
+    claim: Optimising a TTS model for prosodic intensity with an automatic reward trades a small amount of intelligibility and speaker similarity for the targeted gain.
+    source: §3.3, Table 1
+    evidence: Relative to vanilla F5-TTS, the final GRPO model's WER rises from 1.56% to 1.63% and its WavLM speaker similarity falls from 0.74 to 0.71 on Seed test-zh.
+    confidence: high
+    relevance: high
+  - claim_id: online_reinforcement_learning_adds_most_over_offline_preference_optimisation_on_cases_that_are_underrepresented_
+    role: refines
+    claim: Online reinforcement learning adds most over offline preference optimisation on cases that are underrepresented in the supervised and preference training data.
+    source: §3.3, §3.5, Tables 1 and 3
+    evidence: GRPO adds only 0.03 prominence over DPO on the general test set, but on 100 noun-emphasis sentences (nouns are rare in the SFT and DPO data) it raises control accuracy from 37% to 63% and prominence from 0.96 to 1.28.
+    confidence: high
+    relevance: high
+  - claim_id: when_the_same_automatic_acoustic_measure_serves_as_the_preference_ranker_the_rl_reward_and_the_evaluation_metric
+    role: complicates
+    claim: When the same automatic acoustic measure serves as the preference ranker, the RL reward and the evaluation metric, objective gains in prosodic control partly reflect reward optimisation rather than independent evidence.
+    source: §2.4, §2.5, §3.3, §3.4
+    evidence: WPT prominence scores rank the DPO preference pairs and provide the GRPO reward, and WPT prominence is the main objective metric; the only human test compares the final model with one external baseline.
+    confidence: high
+    relevance: medium
+  limitations:
+  - '**Single language and backbone.** All data and tests are Chinese, and only F5-TTS is adapted; transfer to other languages or architectures is untested.'
+  - '**Small and partly automatic data.** The SFT data is 2.5 hours; DPO and GRPO texts and the 200-text prominence test set carry emphasis tags generated by DeepSeek, not humans. Only the 100-sentence noun set is manually annotated.'
+  - '**Weak baseline coverage.** CosyVoice (v1) is the only external system. The stronger instruction-following and commercial systems mentioned as tested in preliminary work have no reported results.'
+  - '**Thin subjective test.** 15 listeners rate 10 samples per system; the N-MOS scale is not stated, and the noun-emphasis "control accuracy" is not defined.'
+  - '**Separate test sets.** Prominence is measured on the emphasis-tagged texts, while WER and SIM are reported only on Seed test-zh; intelligibility and similarity on emphasis-tagged inputs are not reported.'
+  - '**Reproducibility.** The annotated corpus and code availability are not stated; a demo page is provided.'
+  caveats: []
+- id: interspeech-2026-2481
+  published_date: '2026-09-27'
+  entry_date: '2026-12-20'
+  year: 2026
+  venue: Interspeech
+  task:
+  - TTS
+  architecture:
+  - autoregressive-LM
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - control_evidence
+  - acceleration_evidence
+  - negative_evidence
+  current_role: active_evidence
+  method_family:
+  - parameter_efficient_tts_adaptation
+  - data_centric_adaptation
+  claims:
+  - claim_id: stochastically_paraphrased_natural_language_style_descriptions_used_as_conditioning_for_description_driven_tts_c
+    role: complicates
+    claim: Stochastically paraphrased natural-language style descriptions, used as conditioning for description-driven TTS, can destabilize speaker identity and intelligibility when the model is adapted to a single speaker, whereas fixed, discretized descriptions keep the voice stable.
+    source: §3.2, §5.1, §5.2, Table 3, Table 4
+    evidence: With the speaker LoRA stage, LLM-generated prompts give WER 21.1% and MOS-C 3.56, against WER 10.7% and MOS-C 4.24 with deterministic binned prompts and a single canonical inference prompt; the MOS-C comparisons against LLM + LoRA are marginal after Holm correction (p_adj = 0.076).
+    confidence: high
+    relevance: medium
+  - claim_id: the_benefit_of_a_conditioning_design_choice_in_tts_can_depend_on_the_adaptation_stage_a_choice_that_is_worse_bef
+    role: refines
+    claim: 'The benefit of a conditioning-design choice in TTS can depend on the adaptation stage: a choice that is worse before speaker specialization can become better after it.'
+    source: §5.1, Table 3
+    evidence: Without LoRA, LLM prompts give lower WER than deterministic prompts (15.2% vs. 18.8%); after LoRA the ordering reverses (21.1% vs. 10.7%).
+    confidence: high
+    relevance: high
+  - claim_id: parameter_efficient_adapter_training_on_a_few_hours_of_a_single_speaker_can_counteract_the_speaker_averaged_voic
+    role: supports
+    claim: Parameter-efficient adapter training on a few hours of a single speaker can counteract the speaker-averaged voice produced by fine-tuning a pretrained multilingual TTS model on fragmented multi-speaker data in a new language.
+    source: §3.2, §5.1, Table 2, Table 4
+    evidence: LoRA on ~5% of the 500M-parameter decoder, trained 2 epochs on 3.5 h of one speaker (about 2 h on a T4 versus about 20 h on an A100 for full fine-tuning), gives MOS-C 4.24 versus 4.30 for human reference pairs, and sharply reduces hallucinated syllables and punctuation-prosody mismatch.
+    confidence: high
+    relevance: high
+  - claim_id: in_low_resource_tts_data_curation_transcription_accuracy_can_matter_more_than_additional_automatically_aligned_h
+    role: complicates
+    claim: In low-resource TTS data curation, transcription accuracy can matter more than additional automatically aligned hours.
+    source: §2
+    evidence: An automatically filtered 7.5 h audiobook corpus was excluded because residual ASR errors propagated into training and increased hallucinated syllables; only the hand-corrected 3.5 h corpus was kept. This is a development observation, not a reported controlled comparison.
+    confidence: high
+    relevance: medium
+  - claim_id: mean_mos_differences_between_tts_systems_from_small_listening_panels_and_comparisons_against_crowd_sourced_groun
+    role: complicates
+    claim: Mean MOS differences between TTS systems from small listening panels, and comparisons against crowd-sourced ground truth, can be misleading without significance testing and attention to reference recording quality.
+    source: §5.2, Table 4
+    evidence: All synthetic systems have higher mean MOS-N than the Common Voice ground truth (3.47), attributed to its variable recording conditions, and a Friedman test finds no naturalness differences across systems (p = 0.43) with n = 25 listeners.
+    confidence: high
+    relevance: low
+  limitations:
+  - The drift attributed to LLM-generated prompts is first reported as an observation from early development; the formal evidence is the LLM + LoRA versus Det. + LoRA comparison, and the cause is not decomposed (§1, §6).
+  - Absolute speaker similarity is modest (SIM-S about 0.60) and the best-WER system has the worse MCD, so target-speaker matching and spectral fidelity remain limited; the subjective speaker evaluation therefore measures intra-system consistency (MOS-C), not similarity to the target speaker (§5.1).
+  - The deterministic and LLM prompt conditions are evaluated with different prompt distributions at both training and inference, so training-time and inference-time effects of the prompt are confounded.
+  - Lexical-stress errors persist across all configurations, and ASR-based WER may misestimate perceptual errors for morphologically complex Greek (§5.1, §6).
+  - The curated audiobook data are privately licensed and cannot be redistributed; only the preparation scripts are public (§2).
+  - The VITS baseline is reported only qualitatively, so the gain from the multilingual foundation model over a Greek-only model is not quantified (§3.1).
+  - Non-significant differences from human recordings are, as the authors note, not evidence of equivalence without a non-inferiority margin (§6).
+  caveats: []
+- id: interspeech-2026-2584
+  published_date: '2026-09-27'
+  entry_date: '2026-12-20'
+  year: 2026
+  venue: Interspeech
+  task:
+  - SCA
+  architecture:
+  - autoregressive-LM
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - control_evidence
+  - negative_evidence
+  current_role: active_evidence
+  method_family:
+  - preference_reward_posttraining
+  - data_centric_adaptation
+  - staged_selective_speech_model_tuning
+  claims:
+  - claim_id: synthetic_instruction_data_built_by_machine_translation_and_tts_can_improve_multilingual_spoken_question_answeri
+    role: supports
+    claim: Synthetic instruction data built by machine translation and TTS can improve multilingual spoken question answering in speech LMs without real recorded speech in the target languages.
+    source: §5.1, Figure 6
+    evidence: LoRA finetuning Qwen2.5-Omni on MULTISPEECHQA (translated VA 400K questions synthesized with XTTS, MMS or SeamlessM4T) wins 60.6% vs 28.0% against the unfinetuned model under an LLM judge across 23 languages.
+    confidence: high
+    relevance: high
+  - claim_id: gains_from_synthetic_multilingual_instruction_data_are_uneven_across_languages_and_track_the_quality_of_the_tts_
+    role: complicates
+    claim: Gains from synthetic multilingual instruction data are uneven across languages and track the quality of the TTS and translation used to build it.
+    source: §3.2, Table 2; §5.1, Figure 5, Table 3
+    evidence: Rated naturalness ranges from 1.8 to 4.0 and is lowest for the MMS and SeamlessM4T fallback languages. After finetuning, the original model still wins more often in Czech, Greek, Farsi, Hebrew and Hindi, and Vietnamese ASR WER rises from 50.9 to 169.3.
+    confidence: high
+    relevance: medium
+  - claim_id: cascades_of_a_strong_multilingual_asr_model_and_a_multilingual_text_llm_outperform_open_weight_end_to_end_speech
+    role: supports
+    claim: Cascades of a strong multilingual ASR model and a multilingual text LLM outperform open-weight end-to-end speech LMs on multilingual spoken question answering and ASR.
+    source: §4.4, Figures 3, 4 and 6, Table 3
+    evidence: The Whisper Large v3 + Aya Expanse 8B cascade wins 85.7% to 93.3% of SQA comparisons against Qwen2-Audio, Phi-4-MM and Qwen2.5-Omni, still wins 59.8% against the MULTISPEECHQA-finetuned Qwen2.5-Omni, and has an average ASR error of 17.8 against 49.7 to 98.7 for the speech LMs. Commercial models other than Gemini 2.5 Flash Lite beat the cascade.
+    confidence: high
+    relevance: low
+  - claim_id: instruction_tuning_a_speech_lm_on_spoken_qa_can_add_question_answering_ability_while_leaving_average_recognition
+    role: refines
+    claim: Instruction-tuning a speech LM on spoken QA can add question-answering ability while leaving average recognition and translation performance roughly unchanged.
+    source: §5.1, Table 3
+    evidence: After MULTISPEECHQA finetuning, Qwen2.5-Omni's average ASR error moves from 49.7 to 50.4 and average AST BLEU from 22.7 to 21.0, despite large per-language swings in both directions.
+    confidence: high
+    relevance: high
+  - claim_id: llm_as_a_judge_preference_scores_for_multilingual_spoken_qa_agree_only_modestly_with_native_speaker_judgments_es
+    role: complicates
+    claim: LLM-as-a-judge preference scores for multilingual spoken QA agree only modestly with native-speaker judgments, especially when the compared systems are close in quality.
+    source: §4.5
+    evidence: On eight languages with three native-speaker annotations per pair, agreement with the Command A judge is 75.6% (κ = 0.186) for Qwen2.5-Omni vs the cascade and 52.4% (κ = 0.185) for GPT-Audio vs the cascade.
+    confidence: high
+    relevance: medium
+  limitations:
+  - Every question is synthetic speech in a cloned or single-speaker TTS voice, translated from one English source (VA 400K). Benchmark questions come from the same pipeline, so the SQA gains may not transfer to natural, spontaneous multilingual speech. Real speech appears only in the ASR and AST tasks.
+  - 'Translation quality is a known weakness: 72% of benchmark translations needed human correction, and the training split was not corrected (§3.3, §Limitations).'
+  - The listening test uses 20 pairs per language with at least two raters. Czech has no ratings, and English, which was not synthesized for this work, is not rated.
+  - Finetuning is tested on one model with one LoRA configuration. The from-scratch study compares ten and 23 languages only with AST data in both arms, and the AST ablation covers one mixture ratio (20%).
+  - The benchmark measures win rates against a single cascade reference. That gives no absolute quality scale and makes results depend on the strength of Whisper + Aya in each language.
+  caveats: []
+- id: interspeech-2026-2658
+  published_date: '2026-09-27'
+  entry_date: '2026-12-20'
+  year: 2026
+  venue: Interspeech
+  task:
+  - TTS
+  architecture:
+  - transformer-enc-dec
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - control_evidence
+  - negative_evidence
+  - evaluation_caution
+  current_role: active_evidence
+  method_family:
+  - full_model_cross_lingual_domain_adaptation
+  - data_centric_adaptation
+  claims:
+  - claim_id: adding_a_small_amount_of_training_speech_that_deliberately_covers_a_language_s_hard_pronunciation_phenomena_gemi
+    role: supports
+    claim: Adding a small amount of training speech that deliberately covers a language's hard pronunciation phenomena (gemination, homographs) can improve perceived pronunciation and overall quality of low-resource TTS beyond what generic data provides.
+    source: §2.3, §4.1, §4.2
+    evidence: Adding a 13 h Amharic set built around homographs, geminated words and context-dependent pronunciations raised overall MOS from 4.12 to 4.65 and lowered validation loss from 0.3710 to 0.3675; the 4.12 condition has no reported confidence interval or per-dimension scores.
+    confidence: high
+    relevance: medium
+  - claim_id: a_transformer_encoder_decoder_tts_model_pre_trained_on_english_can_be_fine_tuned_to_a_new_low_resource_language_
+    role: supports
+    claim: A Transformer encoder-decoder TTS model pre-trained on English can be fine-tuned to a new low-resource language with a non-Latin script by romanizing the text and reusing the original tokenizer, yielding high listener ratings.
+    source: §2.3, §3, Table 1
+    evidence: Amharic text was transliterated from Ge'ez to Latin and both languages used the stock SpeechT5 tokenizer on a checkpoint fine-tuned on English LibriTTS; overall MOS was 4.65 for Amharic and 4.43 for Afan Oromo from ten native-speaker raters.
+    confidence: high
+    relevance: high
+  - claim_id: in_low_resource_tts_high_naturalness_and_intelligibility_ratings_can_hide_a_clear_pronunciation_accuracy_deficit
+    role: complicates
+    claim: In low-resource TTS, high naturalness and intelligibility ratings can hide a clear pronunciation-accuracy deficit, so pronunciation should be rated as its own dimension.
+    source: §4.2, Table 1
+    evidence: The Afan Oromo system scored 4.58 naturalness and 4.72 intelligibility but 3.98 pronunciation, with non-overlapping 95% confidence intervals between pronunciation and the other two dimensions.
+    confidence: high
+    relevance: medium
+  - claim_id: increasing_in_domain_studio_data_from_tens_to_around_a_hundred_hours_per_language_still_gives_measurable_general
+    role: refines
+    claim: Increasing in-domain studio data from tens to around a hundred hours per language still gives measurable generalization gains for single-language fine-tuning of a pretrained TTS model.
+    source: §4.1
+    evidence: Doubling training data from 50 h to 100 h reduced validation MSE from 0.3996 to 0.3662 for Afan Oromo and from 0.3915 to 0.3710 for Amharic; no listener or intelligibility metric was reported for the 50 h models.
+    confidence: high
+    relevance: high
+  limitations:
+  - The evaluation has no objective synthesis metrics (no WER/CER from an ASR model, no speaker similarity); the only objective numbers are validation losses.
+  - The 4.12 to 4.65 Amharic gain from the targeted set is reported in prose only, without confidence intervals, per-dimension scores, or a statement that the same utterances and raters were used.
+  - Each language has two speakers, so "multi-speaker" synthesis is limited to the training voices selected by x-vector; generalization to unseen speakers is not tested.
+  - The neural vocoder is not named, and model size and training duration are not reported.
+  - At inference the system assumes standardized input text; automatic homograph disambiguation (a linguistic front end) is left for future work, so the pronunciation gains depend on input text in which the intended reading is already resolved.
+  - Afan Oromo pronunciation (3.98) lags its other scores, and the paper does not analyse which errors remain or record a targeted set for this language.
+  - Corpus release is promised only "subject to institutional policy approval"; code, samples and model weights are not mentioned.
+  caveats: []
+- id: interspeech-2026-2944
+  published_date: '2026-09-27'
+  entry_date: '2026-12-20'
+  year: 2026
+  venue: Interspeech
+  task:
+  - TTS
+  architecture:
+  - diffusion
+  relevance: low
+  evidence_role:
+  - historical_context
+  - control_evidence
+  - negative_evidence
+  - evaluation_caution
+  current_role: minor
+  method_family: []
+  claims:
+  - claim_id: universal_anti_cloning_perturbations_that_need_no_per_utterance_optimization_can_still_substantially_disrupt_zer
+    role: supports
+    claim: Universal anti-cloning perturbations that need no per-utterance optimization can still substantially disrupt zero-shot voice cloning on speakers unseen during training, when trained against a distribution over target-group speaker embeddings rather than a single target speaker.
+    source: §2.3, §3.2, Table 1
+    evidence: LoRA modules trained per gender with a Bhattacharyya-distance loss toward the opposite-gender embedding distribution reach 78.0 / 83.6 / 79.8% DSR (Resemblyzer / ECAPA-TDNN / ResNet) on 42 held-out speakers, versus 25.2 / 60.6 / 45.5% for the universal-perturbation baseline Enkidu.
+    confidence: high
+    relevance: low
+  - claim_id: adversarial_protections_trained_against_an_ensemble_of_open_speaker_encoders_can_transfer_to_black_box_and_comme
+    role: supports
+    claim: Adversarial protections trained against an ensemble of open speaker encoders can transfer to black-box and commercial zero-shot cloning systems.
+    source: §3.2, Table 3
+    evidence: Trained on an ensemble of the GE2E (SV2TTS) and CAM++ (CosyVoice) encoders, the Raindrop modules reach 92.9–97.1% DSR against ElevenLabs and 77.1–94.4% against Tortoise for both genders. Unprotected speech scores 0.0–13.6%.
+    confidence: high
+    relevance: low
+  - claim_id: the_effectiveness_of_a_universal_anti_cloning_perturbation_depends_strongly_on_the_acoustic_content_of_the_maski
+    role: complicates
+    claim: The effectiveness of a universal anti-cloning perturbation depends strongly on the acoustic content of the masking signal, and also on the attacked cloning system.
+    source: §3.2, Tables 2–3
+    evidence: Against ElevenLabs, male Music modules give only 32.9–42.9% DSR, while male Raindrop modules give 92.9–97.1%. In the white-box setting, DSR against CosyVoice (39.7–62.1%) is consistently lower than against SV2TTS (56.4–97.9%).
+    confidence: high
+    relevance: low
+  - claim_id: prompt_alignment_scores_of_an_added_background_signal_do_not_establish_that_protected_speech_keeps_its_perceptua
+    role: complicates
+    claim: Prompt-alignment scores of an added background signal do not establish that protected speech keeps its perceptual quality, so naturalness claims for mixing-based voice protection need listener or speech-quality evidence.
+    source: §3.1, Table 2
+    evidence: Quality is assessed only by CLAP similarity between the text prompt and the generated ambient sound, with no MOS, PESQ, STOI or intelligibility measure on the 17 dB mixed speech. The authors justify this choice by saying DNN-based quality predictors penalize any mixed audio. Several LoRA modules drop CLAP well below the unmodified backbone (e.g. 0.1300 against 0.3604).
+    confidence: high
+    relevance: low
+  - claim_id: signal_processing_purification_does_not_necessarily_remove_mixed_in_adversarial_ambient_audio_it_can_further_deg
+    role: refines
+    claim: Signal-processing purification does not necessarily remove mixed-in adversarial ambient audio. It can further degrade speaker cues and raise defense success instead of restoring cloning quality.
+    source: §3.2, Figure 3
+    evidence: Under filtering, downsampling and spectral masking, the plotted DSR is mostly above the unpurified (Clean) bar for Babble, Rain and Music modules, while quantization is at or below Clean for Babble and Music. The figure prints no numeric values.
+    confidence: high
+    relevance: low
+  limitations:
+  - '**Real-time claim without timings:** Real-time, single-pass protection is a main motivation, but the paper reports no latency or throughput figures for NaVo or for Enkidu.'
+  - '**Table 1 setting unspecified:** The paper does not say which cloning system(s), gender(s) or ambient style(s) the Table 1 comparison with Enkidu aggregates over. Enkidu is the only baseline, and the optimization-based defenses criticized in the introduction (AntiFake, SafeSpeech) are not compared.'
+  - '**Headline number:** The abstract''s 76% black-box DSR against a commercial system is not given as a single entry in Table 3, so its aggregation is not stated.'
+  - '**Category sets differ:** The white-box styles are Raindrop, Babble and Office (Table 2), while the black-box styles are Raindrop, Babble and Music (Table 3). In Table 3 the Default (no-LoRA backbone) CLAP for Music is 0.3750 for female and 0.4642 for male, and the paper does not explain the difference.'
+  - '**Gender-binary target:** The defense assumes the user''s gender is known and that a binary opposite-gender target exists. How it behaves for speakers whose embeddings fall between the clusters is not studied.'
+  - '**No ablations:** There is no ablation of the Bhattacharyya loss against the ℓ2 centroid loss, of the low-noise timestep gating, or of the SNR.'
+  - '**Adaptive attacks:** The purification experiment (Figure 3) prints no numbers and does not say which cloning system, gender or SV model it uses. The DNN-based speech enhancement mentioned in the text does not appear in the figure legend. Attackers who know about NaVo and adapt to it (e.g. fine-tuning a speaker encoder on mixed audio) are not tested.'
+  - '**Hyperparameters not reported:** The LoRA rank, λ_diff, λ_emb, *t*max and τ are not given. Code availability is not stated, although demo samples are linked.'
+  caveats: []
+- id: interspeech-2026-2960
+  published_date: '2026-09-27'
+  entry_date: '2026-12-20'
+  year: 2026
+  venue: Interspeech
+  task:
+  - evaluation
+  architecture: []
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  current_role: active_evidence
+  method_family:
+  - parameter_efficient_tts_adaptation
+  claims:
+  - claim_id: in_speech_foundation_model_mos_predictors_the_most_informative_encoder_layer_depends_on_both_the_backbone_and_th
+    role: supports
+    claim: In speech-foundation-model MOS predictors, the most informative encoder layer depends on both the backbone and the rating dataset, so the final layer is not a reliable default.
+    source: §4, Figure 1, Figure 2, Table 2
+    evidence: Normalized per-layer SRCC heatmaps for five backbones show top layers often in the early-to-mid encoder but shifting across BRSpeech, BVCC, SingMOS and TMHINT-QI; choosing the best layer cuts average utterance MSE from 0.469 to 0.417 for XLS-R 300M and from 0.466 to 0.395 for w2v-BERT 2.0, while WavLM-L and HuBERT-L barely change.
+    confidence: high
+    relevance: medium
+  - claim_id: learnable_scalar_weighting_of_all_encoder_layers_is_not_a_uniformly_safe_way_to_exploit_multi_layer_representati
+    role: complicates
+    claim: Learnable scalar weighting of all encoder layers is not a uniformly safe way to exploit multi-layer representations for quality prediction and can do worse than using the last layer alone.
+    source: §4, Table 1, Table 2
+    evidence: In 20-epoch screening the weighted sum raises average utterance MSE over the last layer for WavLM-L (0.782 vs. 0.489), HuBERT-L (0.846 vs. 0.493) and Whisper Large-v3 (0.555 vs. 0.454); at 100 epochs it remains the weakest regime on average utterance metrics for WavLM-L and HuBERT-L.
+    confidence: high
+    relevance: medium
+  - claim_id: calibrating_each_encoder_layer_with_a_lightweight_adapter_before_pooling_makes_frozen_backbone_multi_layer_mos_p
+    role: supports
+    claim: Calibrating each encoder layer with a lightweight adapter before pooling makes frozen-backbone multi-layer MOS prediction competitive with full fine-tuning.
+    source: §3, §4, Table 2
+    evidence: Adapter + Mean is better than full fine-tuning on all four averaged metrics for w2v-BERT 2.0 (utterance SRCC 0.749 vs. 0.716, system SRCC 0.932 vs. 0.906), WavLM-L and HuBERT-L, and w2v-BERT 2.0 A+M is the best configuration on all four averages in the 100-epoch comparison.
+    confidence: high
+    relevance: high
+  - claim_id: gains_from_layer_selection_or_layer_calibration_in_mos_prediction_can_improve_rank_correlation_while_worsening_a
+    role: complicates
+    claim: Gains from layer selection or layer calibration in MOS prediction can improve rank correlation while worsening absolute error, so SRCC-only reporting can hide calibration losses.
+    source: §4, Table 2
+    evidence: For MMS-300M, best-layer selection raises average utterance SRCC from 0.684 to 0.734 but worsens average utterance MSE from 0.444 to 0.483, and Adapter + Mean beats fine-tuning on SRCC but has higher system-level MSE (0.142 vs. 0.074).
+    confidence: high
+    relevance: low
+  limitations:
+  - No established MOS predictor (UTMOS, MOSNet-style models or challenge systems) is evaluated on the same splits, so the absolute performance of the proposed configuration relative to published systems is unknown.
+  - The paper gives no dataset statistics (utterance and system counts, splits). The BRSpeech system-level SRCC takes only a few discrete values (0.771 to 1.000) across Table 2, which suggests a small number of systems, so system-level results on that dataset are coarse.
+  - Each model is trained and tested in-domain on each dataset; cross-dataset or out-of-domain generalization is left to future work.
+  - Adapter dimensions, trainable parameter counts and compute costs of A+M versus fine-tuning are not reported, which weakens the efficiency argument for the frozen-backbone route.
+  - Only five of the ten backbones reach the 100-epoch comparison with BL and A+M; Whisper Large-v3 and data2vec Large are evaluated only in the 20-epoch screening.
+  - No code release is mentioned.
+  caveats: []
+- id: interspeech-2026-3366
+  published_date: '2026-09-27'
+  entry_date: '2026-12-20'
+  year: 2026
+  venue: Interspeech
+  task:
+  - TTS
+  architecture:
+  - flow-matching
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - control_evidence
+  - negative_evidence
+  - evaluation_caution
+  current_role: active_evidence
+  method_family:
+  - full_model_cross_lingual_domain_adaptation
+  - data_centric_adaptation
+  claims:
+  - claim_id: initialising_from_a_large_english_pretrained_tts_model_enables_high_quality_synthesis_in_low_resource_languages_
+    role: supports
+    claim: Initialising from a large English-pretrained TTS model enables high-quality synthesis in low-resource languages that training from scratch on the same data cannot reach.
+    source: §4.1, Table 1
+    evidence: On 1417 hours of IN11 data, direct fine-tuning of the 100K-hour English F5-TTS checkpoint reaches an overall MUSHRA of 73.4 (human 77.4). The same architecture trained from scratch on the same data reaches 43.2.
+    confidence: high
+    relevance: high
+  - claim_id: continuing_to_train_on_high_resource_language_data_during_multilingual_adaptation_improves_quality_in_the_target
+    role: contradicts
+    claim: Continuing to train on high-resource-language data during multilingual adaptation improves quality in the target low-resource languages.
+    source: §2.2, §4.1, Table 1
+    evidence: Fine-tuning on an equal English/IN11 mixture gives an overall MUSHRA of 66.2, against 73.4 for fine-tuning on IN11 alone. The mixture is worse in all nine evaluation columns, including voice-cloning naturalness (69.7 vs 78.0, seen speakers). Only one 50/50 mixing ratio is tested.
+    confidence: high
+    relevance: high
+  - claim_id: a_multilingual_tts_model_adapted_from_a_monolingual_foundation_model_can_transfer_a_speaker_s_voice_across_langu
+    role: supports
+    claim: A multilingual TTS model adapted from a monolingual foundation model can transfer a speaker's voice across language families and synthesise languages absent from its training data.
+    source: §4.2, Tables 1–2, §4.4, Figure 1
+    evidence: With native-speaker prompts used to generate the other 10 languages, polyglot naturalness reaches 68.2 against 70.6 for human recordings in natural environments. Code-mixed intelligibility averages 76.68 against 81.50 for human speech. Simulated zero-resource Bhojpuri, using an unseen Maithili prompt speaker, scores a mean MUSHRA of 86 against 74 for human recordings.
+    confidence: high
+    relevance: medium
+  - claim_id: listening_tests_in_which_synthetic_voice_cloning_output_scores_above_human_recordings_may_reflect_recording_arte
+    role: complicates
+    claim: Listening tests in which synthetic voice-cloning output scores above human recordings may reflect recording artefacts or prompt-speaker choice rather than human parity.
+    source: §4.2, Tables 1, 3, 5, §4.4
+    evidence: IN-F5 exceeds human recordings in naturalness and similarity for seen and unseen speakers. The authors attribute this to noise, breaths and microphone artefacts in real recordings. Against studio-quality human recordings, IN-F5 is 12 naturalness points behind in polyglot synthesis (77.6 vs 89.7), 6 to 10.5 points behind on every expressive style, and 11.3 points behind on the Rasa test set (80.5 vs 91.8).
+    confidence: high
+    relevance: low
+  - claim_id: in_low_resource_tts_adaptation_cutting_fine_tuning_data_per_language_costs_little_quality_down_to_about_10_hours
+    role: refines
+    claim: In low-resource TTS adaptation, cutting fine-tuning data per language costs little quality down to about 10 hours, but quality collapses near 1 hour, while speaker similarity stays high throughout.
+    source: §4.3, Table 4
+    evidence: From 100 to 10 hours per language, MUSHRA goes from 64.3 to 61.5 and monoglot WER from 32.6% to 31.3%. At 1 hour, MUSHRA is 33.7 and WER 59.4%, yet speaker similarity stays at 92.7 (seen) and 93.5 (unseen).
+    confidence: high
+    relevance: high
+  limitations:
+  - The paper does not evaluate English quality after fine-tuning. It also tests only one English/IN11 mixing ratio, so the result against continued English exposure covers a narrow setting.
+  - No model size, code or demo link is given in the paper. Training uses 32 H100 GPUs, which is a heavy compute budget for a paper framed around constrained settings.
+  - MUSHRA-S and MUSHRA-I are new rating scales. The paper does not validate them against established similarity or intelligibility measures.
+  - Scores differ across evaluation setups without explanation. The 100-hour model scores 64.3 MUSHRA in Table 4, while the full model scores 73.4 overall in Table 1. The test conditions behind Table 4 are not specified separately.
+  - Zero-resource results are limited to listening scores for synthesised speech. The Bhojpuri comparison favours the model by design (expressive prompt speaker against a less expressive ground truth). Tulu has no human reference. No TTS model trained on the validated 1-hour synthetic data is reported.
+  - The code-mixing test uses 30 hand-curated sentences, and only some language pairs are reported individually.
+  caveats: []
+- id: '2609.34461'
+  published_date: '2026-09-28'
+  entry_date: '2026-12-20'
+  year: 2026
+  venue: arXiv
+  task:
+  - SCA
+  architecture:
+  - autoregressive-LM
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - negative_evidence
+  - evaluation_caution
+  current_role: active_evidence
+  method_family:
+  - preference_reward_posttraining
+  - data_centric_adaptation
+  - staged_selective_speech_model_tuning
+  claims:
+  - claim_id: fine_tuning_a_full_duplex_speech_lm_on_persona_conditioned_synthetic_dialogues_substantially_improves_role_play_
+    role: supports
+    claim: Fine-tuning a full-duplex speech LM on persona-conditioned synthetic dialogues substantially improves role-play consistency while keeping general spoken QA ability.
+    source: §5.1, Table 1; §5.2, Table 2
+    evidence: CharDuplex-SFT averages 0.777 on SpeechRole-Eval against 0.651 for PersonaPlex, and the final model exceeds its GLM-4-Voice base on all five factual and multiple-choice QA sets (e.g. LLaMA-Questions 74.7 vs 65.7).
+    confidence: high
+    relevance: high
+  - claim_id: reinforcement_learning_with_simulated_users_who_react_to_the_policy_s_own_output_yields_small_consistent_gains_i
+    role: refines
+    claim: Reinforcement learning with simulated users who react to the policy's own output yields small, consistent gains in character consistency, on top of a strong supervised model, without disturbing most interaction and general-ability metrics.
+    source: §5.2, §5.3, Table 4
+    evidence: FDGym raises all four SpeechRole-Eval metrics (average 0.777 to 0.785). Nine of ten Full-Duplex-Bench metrics and eight of ten general metrics change by at most 2.26% and 1.11% relative, respectively.
+    confidence: high
+    relevance: medium
+  - claim_id: specializing_a_speech_lm_for_character_role_play_can_lower_open_ended_response_quality_relative_to_its_base_mode
+    role: complicates
+    claim: Specializing a speech LM for character role-play can lower open-ended response quality relative to its base model, even when factual QA accuracy rises.
+    source: §5.2, Table 2
+    evidence: Relative to GLM-4-Voice, CharDuplex scores lower on AlpacaEval (3.63 vs 3.97), CommonEval (3.09 vs 3.42) and WildVoice (2.29 vs 3.18), and on BBH (51.2 vs 52.8).
+    confidence: high
+    relevance: medium
+  - claim_id: full_duplex_models_trained_mostly_on_synthetic_two_channel_dialogue_can_handle_interruptions_well_but_still_take
+    role: complicates
+    claim: Full-duplex models trained mostly on synthetic two-channel dialogue can handle interruptions well but still take the turn during user thinking pauses.
+    source: §5.3, Table 3
+    evidence: CharDuplex reaches a 0.990 interruption TOR and a 4.071 interruption GPT-4o score, but its synthetic-pause TOR (lower is better) is 0.927, against 0.642 for Freeze-Omni and 0.255 for Gemini Live.
+    confidence: high
+    relevance: medium
+  - claim_id: a_verifier_llm_that_checks_and_repairs_generated_dialogues_greatly_improves_the_quality_of_synthetic_training_co
+    role: supports
+    claim: A verifier LLM that checks and repairs generated dialogues greatly improves the quality of synthetic training conversations for spoken agents.
+    source: §Appendix G
+    evidence: Without verification, 65.6% of generated dialogues pass an independent GPT-5.6-Sol judge, against 93.7% with the full generator-verifier pipeline.
+    confidence: high
+    relevance: low
+  limitations:
+  - The RL gain is small (+0.008 SpeechRole-Eval average), and results come from a single run with no variance reported. The timing-reward ablation gives no numbers.
+  - The FDGym user simulator prompt is a customer-service phone-call template (Figure 9), so the simulated users may cover only a narrow range of role-play behaviour.
+  - All character training data are synthesized with one TTS system (Qwen3-TTS), and FDGym also uses it for simulated users. Robustness to real user speech in character dialogue is not tested.
+  - The paper evaluates response content and turn-taking only. The voice, prosody or vocal persona of the generated speech is never measured, and the speech-generation module is not evaluated on its own.
+  - Pause handling stays weak (synthetic-pause TOR 0.927), and backchannel TOR degrades by 11.48% after RL.
+  - Table 2 baselines are copied from prior papers and some cells are missing, so the comparisons may not use identical setups.
+  - No code, model or data release is mentioned.
+  caveats: []
+- id: '2609.37818'
+  published_date: '2026-09-29'
+  entry_date: '2026-12-20'
+  year: 2026
+  venue: arXiv
+  task:
+  - SCA
+  architecture:
+  - autoregressive-LM
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - acceleration_evidence
+  - negative_evidence
+  current_role: active_evidence
+  method_family:
+  - preference_reward_posttraining
+  - staged_selective_speech_model_tuning
+  claims:
+  - claim_id: supervising_speech_lms_with_explicit_chain_of_thought_about_paralinguistic_cues_can_improve_cue_perception_while
+    role: complicates
+    claim: Supervising speech LMs with explicit chain-of-thought about paralinguistic cues can improve cue perception while degrading the model's use of those cues in response reasoning.
+    source: §4.1, Table 1
+    evidence: On Qwen2.5-Omni, Kimi-Audio and Audio-Flamingo-3, CoT-SFT on the same speech-grounded CoT data raises EchoMind understanding accuracy and C4 speech-information relevance but lowers reasoning accuracy (for example Qwen2.5-Omni 57.59/56.60 to 43.77/42.46 on synthetic/human speech); the native-thinking Qwen3-Omni-Thinking is the exception.
+    confidence: high
+    relevance: medium
+  - claim_id: recurrent_reuse_of_decoder_layers_trained_with_reasoning_supervision_can_replace_emitted_chain_of_thought_in_spe
+    role: supports
+    claim: Recurrent reuse of decoder layers, trained with reasoning supervision, can replace emitted chain-of-thought in speech LMs and give stronger reasoning with far shorter outputs.
+    source: §4.1, §4.3, Table 1, Figure 2
+    evidence: LoopSLM-R4 reaches 63.90/63.38 reasoning accuracy with 34.4 mean tokens versus 43.77/42.46 and 96.9 tokens for matched CoT-SFT on the same base model and data; a fixed-depth control shows stock (untrained) repeated blocks add little C4, while trained recurrent blocks add progressively more.
+    confidence: high
+    relevance: medium
+  - claim_id: transferring_reasoning_supervision_into_latent_computation_in_speech_lms_works_best_when_learning_to_reason_and_
+    role: refines
+    claim: Transferring reasoning supervision into latent computation in speech LMs works best when learning to reason and learning to respond are separated into distinct training stages over distinct parameter subsets.
+    source: §4.2, Table 2
+    evidence: Joint CoT+response training gives 51.5/49.6 reasoning accuracy and response-only Stage 1 gives 56.8/54.3, versus 63.9/63.4 for the two-stage recipe; leaving the loop trainable in Stage 2 lowers understanding and C1-C3 scores.
+    confidence: high
+    relevance: high
+  - claim_id: re_injecting_audio_encoder_features_at_intermediate_decoder_depths_helps_speech_lms_retain_paralinguistic_inform
+    role: supports
+    claim: Re-injecting audio-encoder features at intermediate decoder depths helps speech LMs retain paralinguistic information that otherwise fades across decoder layers.
+    source: §4.2, Table 1
+    evidence: Removing the ReCue multi-scale audio memory lowers EchoMind understanding from 70.10/64.97 to 65.52/61.41, C3 from 4.21/4.54 to 3.93/4.45 and SD-Eval from 5.22 to 4.73, while reasoning changes little.
+    confidence: high
+    relevance: medium
+  - claim_id: more_latent_recurrence_is_not_monotonically_better_excessive_recurrent_depth_can_collapse_output_format_and_accu
+    role: complicates
+    claim: More latent recurrence is not monotonically better; excessive recurrent depth can collapse output format and accuracy.
+    source: §4.3, Table 2
+    evidence: Training with R = 6 passes raises C4 to 2.51 but drops understanding accuracy to 47.5/23.4 and lowers reasoning to 57.5/49.8, attributed partly to degraded format adherence; R = 4 gives the strongest overall reasoning.
+    confidence: high
+    relevance: medium
+  limitations:
+  - The training traces and responses are generated by Gemini-3.5-Flash, and 71% of the training audio is synthetic; human-speech scores are consistently lower than synthetic-speech scores, and LoopSLM trails Qwen3-Omni-Thinking on human-speech understanding and reasoning.
+  - The perception-reasoning gap and the main gains are measured on a single paralinguistic benchmark (EchoMind); SD-Eval, MMSU and MMAU-Pro provide only one aggregate number each.
+  - CoT-SFT keeps a higher C4 (speech information relevance) than LoopSLM, so explicit CoT still makes replies more explicit about acoustic cues.
+  - Only one backbone (Qwen2.5-Omni-7B) is trained with LoopSLM, and the loop placement (layers 9-11) and depth (R = 4) are tuned for it; transfer to other architectures is not shown.
+  - Latency claims are relative (half of CoT-SFT, 34× lower than Qwen3-Omni-Thinking) and absolute numbers appear only in Fig. 2(a); the recurrence still raises per-step compute from 28 to 37 layer calls.
+  - The size of the ReCue module, code and demo availability are not reported.
+  caveats: []
+- id: '2610.00658'
+  published_date: '2026-09-30'
+  entry_date: '2026-12-20'
+  year: 2026
+  venue: arXiv
+  task:
+  - TTS
+  architecture:
+  - autoregressive-LM
+  - flow-matching
+  relevance: high
+  evidence_role:
+  - core_evidence
+  - control_evidence
+  - negative_evidence
+  current_role: active_evidence
+  method_family:
+  - full_model_cross_lingual_domain_adaptation
+  - data_centric_adaptation
+  claims:
+  - claim_id: fine_tuning_autoregressive_tts_on_long_continuous_targets_instead_of_short_windows_of_the_same_recordings_sharpl
+    role: supports
+    claim: Fine-tuning autoregressive TTS on long continuous targets instead of short windows of the same recordings sharply reduces word errors in single-pass long-form synthesis.
+    source: §4.1, §4.2, Table 2, Table 3
+    evidence: At about 1,200 words, Long-minus-Short all-attempt WER changes are -52.7 pp for CosyVoice3, -52.7 pp for Qwen3-TTS and -41.5 pp for VoxCPM2, with paired work-cluster bootstrap intervals excluding zero; on the two-voice set, CosyVoice3 Long-SFT gains 45.0 completion points over Short-SFT under matched exposure.
+    confidence: high
+    relevance: high
+  - claim_id: short_window_fine_tuning_can_degrade_a_pretrained_autoregressive_tts_model_s_long_form_reading_below_its_base_ch
+    role: complicates
+    claim: Short-window fine-tuning can degrade a pretrained autoregressive TTS model's long-form reading below its base checkpoint, because the model learns to stop near the training window length.
+    source: §4.2, Table 3
+    evidence: Qwen3-TTS Short-SFT reaches 88.0% WER at about 1,200 words versus 66.9% for Base, stopping after a median of 60 s; every CosyVoice3 Base and Short-SFT attempt emits end-of-sequence early (median 9.7 s and 5.3 s of audio).
+    confidence: high
+    relevance: high
+  - claim_id: long_target_training_benefits_are_length_specific_and_do_not_carry_over_uniformly_to_short_inputs_or_to_non_auto
+    role: complicates
+    claim: Long-target training benefits are length-specific and do not carry over uniformly to short inputs or to non-autoregressive models with planned durations.
+    source: §4.2, §4.3, Table 3
+    evidence: Qwen3-TTS Long-SFT-Punct is 4.4 pp worse than Base at about 75 words; F5-TTS gains only -4.6 pp at about 1,200 words and its absolute WER stays above 90% in every arm.
+    confidence: high
+    relevance: medium
+  - claim_id: gains_attributed_to_punctuated_transcripts_in_long_form_tts_fine_tuning_can_reflect_a_match_between_training_and
+    role: refines
+    claim: Gains attributed to punctuated transcripts in long-form TTS fine-tuning can reflect a match between training and inference text formats rather than punctuation content.
+    source: §4.1, Table 2
+    evidence: Long-SFT given lowercased, unpunctuated input matching its training format reaches 88.3% completion and 10.07% WER, which Long-SFT-Punct (83.3%, 14.36%) does not improve on.
+    confidence: high
+    relevance: medium
+  - claim_id: automatic_quality_and_speaker_similarity_proxies_can_rate_truncated_or_unfaithful_long_form_outputs_favourably_s
+    role: complicates
+    claim: Automatic quality and speaker-similarity proxies can rate truncated or unfaithful long-form outputs favourably, so content-fidelity measures that keep every failed attempt are needed.
+    source: §4.4, Figure 1
+    evidence: F5-TTS Long-SFT-Punct has higher windowed DistillMOS than Base despite WER above 90%, and the authors note that truncated outputs can score well on these proxies.
+    confidence: high
+    relevance: medium
+  limitations:
+  - The two-voice results are single-seed and repeated decoding moves bucket percentages by up to about 20 points, so they are descriptive.
+  - Transcript source and formatting are confounded in Long-SFT-Punct; VoxCPM2's long arm loses the 144 longest units, mixing duration with corpus composition.
+  - One community F5-TTS checkpoint does not represent all non-autoregressive systems, and the protocol deliberately excludes chunked synthesis, which remains much stronger in practice (3.84% WER for the CosyVoice3 sentence-split control; 3.58% for F5-TTS Base with sentence chunking on an earlier recorded-text set).
+  - Corpus transcripts and speaker labels are automatic, and the Creative Commons uploader flag is licence evidence rather than a rights audit or proof of speaker consent.
+  - Hours are concentrated in seven channels, and model sizes are not reported.
+  caveats: []
 claim_clusters:
 - id: adapter_tuning_preserves_tts_capability_better_than_full_fine_tuning
   claim: Adapter-based fine-tuning can preserve existing TTS capability while improving target-speaker and target-language adaptation relative to full fine-tuning.
@@ -174,6 +1246,9 @@ claim_clusters:
   supporting_papers:
   - '2508.18006'
   - '2606.26618'
+  - interspeech-2026-1798
+  - interspeech-2026-2481
+  - interspeech-2026-2960
   contradicting_papers: []
   refining_papers:
   - '2606.26618'
@@ -181,21 +1256,26 @@ claim_clusters:
   - Current support comes from one GAN-based multilingual TTS system, so the result is not yet architecture-independent.
   - The comparison does not establish which adapter placement or capacity transfers best across tasks.
   - Q2 2026 adds 2 concept-relevant claims across 1 papers; backbone, language coverage, adaptation data, and perceptual evaluation differences limit generalization.
-  last_reviewed: '2026-12-01'
+  - Q3 broadens adapter evidence across flow-matching generation, single-speaker stabilization, and frozen speech-quality encoders, but still lacks a matched multi-architecture comparison with equal adaptation compute and data.
+  last_reviewed: '2026-12-20'
 - id: diverse_target_language_pretraining_supports_cross_lingual_adaptation
   claim: Cross-lingual speaker adaptation depends strongly on the number and diversity of speakers represented during target-language pre-training.
   status: emerging
   confidence: medium
   supporting_papers:
   - '2508.18006'
+  - interspeech-2026-3366
   contradicting_papers: []
   refining_papers:
   - '2606.26618'
+  - '2607.04515'
+  - interspeech-2026-2658
   caveats:
   - The evidence does not yet separate speaker diversity from total target-language data volume.
   - Generalization beyond the evaluated language and speaker distributions remains untested.
   - Q2 2026 adds 1 concept-relevant claims across 1 papers; backbone, language coverage, adaptation data, and perceptual evaluation differences limit generalization.
-  last_reviewed: '2026-12-01'
+  - Q3 confirms that high-resource continuation, targeted phonetic coverage, and a practical minimum number of target-language hours matter, but speaker diversity remains confounded with hours and corpus composition.
+  last_reviewed: '2026-12-20'
 - id: weight_space_task_vectors_do_not_transfer_uniformly_across_tts_architectures
   claim: Weight-space task vectors do not transfer uniformly across TTS architectures whose control variables are represented differently.
   status: emerging
@@ -212,23 +1292,189 @@ claim_clusters:
   claim: Generative validation loss does not reliably select the parameter-efficient adaptation capacity preferred by listeners.
   status: emerging
   confidence: medium
-  supporting_papers: []
+  supporting_papers:
+  - interspeech-2026-2960
   contradicting_papers: []
   refining_papers:
   - '2606.26618'
+  - interspeech-2026-1798
+  - interspeech-2026-2284
   caveats:
   - Q2 2026 evidence comes from one model family and requires independent replication.
   - Q2 2026 adds 1 concept-relevant claims across 1 papers; backbone, language coverage, adaptation data, and perceptual evaluation differences limit generalization.
-  last_reviewed: '2026-12-01'
+  - Q3 layer-calibration and reward-optimization studies further show that rank correlation, absolute error, automatic rewards, and listener preference can select different adaptation choices.
+  last_reviewed: '2026-12-20'
+- id: pretrained_backbones_enable_low_resource_language_adaptation
+  claim: Pretrained speech-generation backbones enable useful adaptation to low-resource languages and domains that training from scratch on the same limited data cannot match.
+  status: strongly_supported
+  confidence: high
+  supporting_papers:
+  - '2607.04515'
+  - interspeech-2026-2055
+  - interspeech-2026-2658
+  - interspeech-2026-3366
+  contradicting_papers: []
+  refining_papers: []
+  caveats: []
+  last_reviewed: '2026-12-20'
+- id: adaptation_data_coverage_and_text_quality_govern_transfer
+  claim: Adaptation quality depends on targeted phonetic coverage, transcription and instruction quality, and sufficient examples of rare text units, not only on total fine-tuning hours.
+  status: strongly_supported
+  confidence: high
+  supporting_papers:
+  - interspeech-2026-1227
+  - interspeech-2026-1443
+  - interspeech-2026-2055
+  - interspeech-2026-2481
+  - interspeech-2026-2658
+  contradicting_papers: []
+  refining_papers:
+  - '2607.04515'
+  - interspeech-2026-3366
+  caveats: []
+  last_reviewed: '2026-12-20'
+- id: preference_and_reward_posttraining_improves_targeted_control
+  claim: Preference optimization and reward-based post-training can improve targeted speech control beyond supervised fine-tuning when rewards constrain intelligibility, identity, and naturalness.
+  status: strongly_supported
+  confidence: high
+  supporting_papers:
+  - interspeech-2026-1798
+  - interspeech-2026-2018
+  - interspeech-2026-2284
+  contradicting_papers: []
+  refining_papers:
+  - '2609.34461'
+  caveats:
+  - Several Q3 gains are measured with the same automatic signal used for preference ranking or reward, so independent listening and content-fidelity evaluation remain necessary.
+  last_reviewed: '2026-12-20'
+- id: synthetic_training_data_enables_specialization_but_quality_limits_transfer
+  claim: Synthetic targets, instructions, dialogues, and pseudo-pairs can enable speech-model specialization with little real target data, but upstream generation errors and semantic drift limit transfer.
+  status: strongly_supported
+  confidence: high
+  supporting_papers:
+  - interspeech-2026-1227
+  - interspeech-2026-1942
+  - interspeech-2026-2584
+  - '2609.34461'
+  contradicting_papers: []
+  refining_papers: []
+  caveats: []
+  last_reviewed: '2026-12-20'
+- id: staged_and_parameter_selective_tuning_reduces_interference
+  claim: Staging adaptation objectives or updating distinct parameter subsets reduces interference between target behavior and retained speech capabilities.
+  status: strongly_supported
+  confidence: medium
+  supporting_papers:
+  - interspeech-2026-1942
+  - interspeech-2026-2018
+  - interspeech-2026-2584
+  - '2609.34461'
+  - '2609.37818'
+  contradicting_papers: []
+  refining_papers: []
+  caveats: []
+  last_reviewed: '2026-12-20'
+- id: deployment_matched_context_and_format_are_critical_for_adaptation
+  claim: Fine-tuning must match deployment context length, text format, conditioning design, and tokenization; mismatches can erase gains or create new failure modes.
+  status: strongly_supported
+  confidence: high
+  supporting_papers:
+  - interspeech-2026-2055
+  - interspeech-2026-2658
+  - interspeech-2026-3366
+  - '2610.00658'
+  contradicting_papers: []
+  refining_papers:
+  - interspeech-2026-2481
+  caveats:
+  - 'The strongest Q3 long-form result is architecture-specific: long-target adaptation helps an autoregressive model but does not transfer uniformly to non-autoregressive systems with planned durations.'
+  last_reviewed: '2026-12-20'
+- id: targeted_specialization_can_erode_untargeted_capabilities
+  claim: Fine-tuning for a targeted speaker, control attribute, persona, or reasoning behavior can degrade untargeted naturalness, identity, response quality, or long-form stability.
+  status: strongly_supported
+  confidence: high
+  supporting_papers:
+  - interspeech-2026-1798
+  - interspeech-2026-2481
+  - interspeech-2026-2584
+  - '2609.34461'
+  contradicting_papers: []
+  refining_papers:
+  - '2607.04515'
+  - interspeech-2026-1227
+  - interspeech-2026-2018
+  - interspeech-2026-2284
+  - '2609.37818'
+  - '2610.00658'
+  caveats: []
+  last_reviewed: '2026-12-20'
+- id: atypical_speech_requires_domain_specific_adaptation
+  claim: Pretrained zero-shot conversion systems require domain-specific restoration or adaptation for pathological and device-generated source speech.
+  status: emerging
+  confidence: medium
+  supporting_papers:
+  - interspeech-2026-1942
+  contradicting_papers: []
+  refining_papers: []
+  caveats: []
+  last_reviewed: '2026-12-20'
 method_families:
 - id: parameter_efficient_tts_adaptation
   name: Parameter-efficient TTS adaptation
-  summary: Adapters and low-rank updates specialize pretrained TTS models for target speakers or languages while limiting changes to the shared backbone.
+  summary: Adapters and low-rank updates specialize pretrained TTS models for target speakers or languages while limiting changes to the shared backbone. Q3 extends this pattern to continuous emotion adapters, single-speaker stabilization, and layer-calibrated quality prediction.
   papers:
   - '2508.18006'
   - '2606.26618'
+  - interspeech-2026-1798
+  - interspeech-2026-2481
+  - interspeech-2026-2960
   open_questions:
   - When do adapters or LoRA preserve base-model capability better than full fine-tuning under matched data and optimization budgets?
+- id: full_model_cross_lingual_domain_adaptation
+  name: Full-model cross-lingual and domain adaptation
+  summary: The pretrained generator is updated broadly for a new language, speaker, domain, or context-length regime; results depend strongly on data coverage and deployment match.
+  papers:
+  - '2607.04515'
+  - interspeech-2026-1942
+  - interspeech-2026-2055
+  - interspeech-2026-2658
+  - interspeech-2026-3366
+  - '2610.00658'
+  open_questions: []
+- id: preference_reward_posttraining
+  name: Preference and reward post-training
+  summary: Supervised adaptation is followed by preference optimization or reinforcement learning to improve control, instruction following, persona consistency, or reasoning while constraining non-target attributes.
+  papers:
+  - interspeech-2026-1798
+  - interspeech-2026-2018
+  - interspeech-2026-2284
+  - interspeech-2026-2584
+  - '2609.34461'
+  - '2609.37818'
+  open_questions: []
+- id: data_centric_adaptation
+  name: Data-centric adaptation
+  summary: Targeted phonetic coverage, filtered synthetic supervision, pseudo-pairs, verified dialogues, and deployment-matched long targets shape adaptation without requiring one shared model architecture.
+  papers:
+  - interspeech-2026-1227
+  - interspeech-2026-1443
+  - interspeech-2026-1942
+  - interspeech-2026-2481
+  - interspeech-2026-2584
+  - interspeech-2026-2658
+  - interspeech-2026-3366
+  - '2609.34461'
+  - '2610.00658'
+  open_questions: []
+- id: staged_selective_speech_model_tuning
+  name: Staged and selective speech-model tuning
+  summary: Different objectives update separate stages or parameter subsets so that specialization interferes less with retained recognition, generation, interaction, or reasoning capability.
+  papers:
+  - interspeech-2026-2018
+  - interspeech-2026-2584
+  - '2609.34461'
+  - '2609.37818'
+  open_questions: []
 reassessment_queue:
 - id: adapter_tuning_preserves_tts_capability_better_than_full_fine_tuning
   type: claim_status
@@ -255,7 +1501,13 @@ open_questions:
 - How can target-language speaker diversity be separated from total data volume in adaptation studies?
 - How should adapter rank or capacity be selected when generative validation loss and listener preference disagree?
 - Which TTS control representations make weight-space task-vector arithmetic transferable across architectures?
+- Which adaptation comparisons remain favorable to adapters after matching updated parameters, optimization steps, data, and inference cost?
+- How should adaptation datasets balance targeted phonetic coverage, rare text units, speaker diversity, and long-context examples under a fixed recording budget?
+- Which independent perceptual and content-fidelity tests best detect reward over-optimization during speech preference or reinforcement post-training?
 trend_notes:
 - The Q3 evidence introduces parameter-efficient adapters as an alternative to full multilingual TTS fine-tuning.
 - The available evidence suggests adaptation quality depends on pre-training speaker coverage as well as the tuning method itself.
 - Q2 2026 fine-tuning evidence adds low-rank language adaptation and exposes limits of transferring weight-space task vectors into codec language models. Gains depend on pretraining coverage, adapter capacity, data source, and perceptual rather than loss-only model selection.
+- Q3 2026 expands fine-tuning from speaker and language adapters into preference and reward post-training, staged speech-model specialization, and deployment-matched long-context tuning.
+- 'Data selection is becoming part of the adaptation method: filtered synthetic instructions, verified dialogues, targeted pronunciation coverage, pseudo-targets, and long continuous examples materially change outcomes.'
+- Q3 evidence repeatedly separates target-task gains from retained capability, with naturalness, identity, general response quality, paralinguistic reasoning, and long-form stability acting as distinct regression axes.
