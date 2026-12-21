@@ -6,6 +6,7 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 
 ## 2026-12-21
 
+- ingest | 2610.16276 | What Matters in Preference Post-Training of Continuous Autoregressive Speech Language Models | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2610.16036 | Prime-EVC: One-Step Expressive Emotional Voice Conversion via Emotion-Primed Flow Matching | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2609.29889 | EditVoice: Variable-Length Non-Autoregressive Zero-Shot TTS and Speech Editing with Edit Flows | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2608.07462 | SemBridge: Semantic Token Anchoring for Continuous-Latent Autoregressive Speech Generation | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
