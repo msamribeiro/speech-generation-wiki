@@ -6,6 +6,7 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 
 ## 2026-12-21
 
+- ingest | 2607.18317 | A Situational Speech Synthesizer for Yoruba: System Design, Phonological Rule Architecture, and Orthographic Extensions for Contour | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2610.21452 | Full-Duplex Interaction with Speech, Expressions and Gestures | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2610.21143 | CoSTA: Compressed Speech Token Adaptation for Efficient Spoken Dialogue Models | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2610.20955 | Probing Neural Audio Codecs with Speaker Traits and Speech Characteristics | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
