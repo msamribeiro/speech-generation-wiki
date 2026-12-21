@@ -6,6 +6,7 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 
 ## 2026-12-21
 
+- ingest | 2610.17716 | Multimodal Contrastive Representation Learning Based Voice Conversion for Electrolaryngeal Speech Enhancement | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2609.08703 | TontaubeV1: Streaming Text-to-Speech with Hierarchical Codec Modeling and Bounded Context | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2607.04140 | DELTA-TTS: Adapting Autoregressive Model into Diffusion Language Model for Text-to-Speech | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2610.17461 | Distilling Text LMs into Speech-to-Speech LMs by Matching Internal Text Predictions | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5

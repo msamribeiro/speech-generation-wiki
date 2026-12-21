@@ -1512,3 +1512,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2610.17461]] | [Distilling Text LMs into Speech-to-Speech LMs by Matchi](papers/2610.17461.md) | TTI-Chicago / Stony Brook University | arXiv | 2026 | SCA | autoregressive-LM, flow-matching | 2026-12-21 |
 | [[2607.04140]] | [DELTA-TTS: Adapting Autoregressive Model into Diffusion](papers/2607.04140.md) | Sungkyunkwan University / University of Seoul | arXiv | 2026 | TTS | diffusion, flow-matching, hybrid | 2026-12-21 |
 | [[2609.08703]] | [TontaubeV1: Streaming Text-to-Speech with Hierarchical ](papers/2609.08703.md) | Independent Researcher | arXiv | 2026 | TTS | autoregressive-LM | 2026-12-21 |
+| [[2610.17716]] | [Multimodal Contrastive Representation Learning Based Vo](papers/2610.17716.md) | Nagoya University / Alibaba Group / TARVO, Inc. | arXiv | 2026 | VC | transformer-enc-dec, GAN | 2026-12-21 |
