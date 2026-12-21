@@ -6,6 +6,7 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 
 ## 2026-12-21
 
+- ingest | 2607.04140 | DELTA-TTS: Adapting Autoregressive Model into Diffusion Language Model for Text-to-Speech | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2610.17461 | Distilling Text LMs into Speech-to-Speech LMs by Matching Internal Text Predictions | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2610.16276 | What Matters in Preference Post-Training of Continuous Autoregressive Speech Language Models | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2610.16036 | Prime-EVC: One-Step Expressive Emotional Voice Conversion via Emotion-Primed Flow Matching | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
