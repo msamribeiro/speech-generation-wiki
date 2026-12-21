@@ -1519,3 +1519,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2610.19553]] | [Speaking Longer Than Learned: Training-Free Long-Form G](papers/2610.19553.md) | University of Seoul | arXiv | 2026 | TTS | autoregressive-LM | 2026-12-21 |
 | [[2610.19774]] | [Long-Prompt Zero-Shot TTS: Benchmarking Prosody Reprodu](papers/2610.19774.md) | The Chinese University of Hong Kong, Shenzhen / Amphion Technology Co., Ltd. | arXiv | 2026 | TTS, evaluation | autoregressive-LM | 2026-12-21 |
 | [[2610.20172]] | [MultiPartyTurnBench: Benchmarking Floor Control in Mult](papers/2610.20172.md) | University of Maryland, College Park | arXiv | 2026 | SCA, evaluation |  | 2026-12-21 |
+| [[2610.20955]] | [Probing Neural Audio Codecs with Speaker Traits and Spe](papers/2610.20955.md) | University of Southern California / Johns Hopkins University | arXiv | 2026 | codec, evaluation |  | 2026-12-21 |

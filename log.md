@@ -6,6 +6,7 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 
 ## 2026-12-21
 
+- ingest | 2610.20955 | Probing Neural Audio Codecs with Speaker Traits and Speech Characteristics | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2610.20172 | MultiPartyTurnBench: Benchmarking Floor Control in Multi-Party Spoken Dialogue | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2610.19774 | Long-Prompt Zero-Shot TTS: Benchmarking Prosody Reproduction Beyond Voice Cloning | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2610.19553 | Speaking Longer Than Learned: Training-Free Long-Form Generation for Full-Stream Text-to-Speech | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
