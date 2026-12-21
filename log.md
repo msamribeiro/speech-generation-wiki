@@ -6,6 +6,7 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 
 ## 2026-12-21
 
+- ingest | 2610.15082 | GAMW: Generation-Aware Mel-Domain Watermarking for TTS Traceability | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2610.14776 | Training a Compact, Strong, and Realistic Text-to-Speech Model | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2610.14694 | VoTSpeech: Decoupling Voice Design from Speech Generation in Instruction-Following TTS | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2610.14479 | AphaVoice: Text-to-Speech Model for Aphasia Patient Simulation | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
