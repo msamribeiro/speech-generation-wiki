@@ -1514,3 +1514,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2609.08703]] | [TontaubeV1: Streaming Text-to-Speech with Hierarchical ](papers/2609.08703.md) | Independent Researcher | arXiv | 2026 | TTS | autoregressive-LM | 2026-12-21 |
 | [[2610.17716]] | [Multimodal Contrastive Representation Learning Based Vo](papers/2610.17716.md) | Nagoya University / Alibaba Group / TARVO, Inc. | arXiv | 2026 | VC | transformer-enc-dec, GAN | 2026-12-21 |
 | [[2610.17838]] | [Beyond Fixed Targets: On-Policy One-Shot Speaker Person](papers/2610.17838.md) | Seoul National University / University of Seoul | arXiv | 2026 | TTS | autoregressive-LM | 2026-12-21 |
+| [[2610.18247]] | [PACT: A Pragmatic Prompting Framework for Expressive an](papers/2610.18247.md) | The Chinese University of Hong Kong, Shenzhen / Shenzhen Loop Area Institute | arXiv | 2026 | SCA | autoregressive-LM, flow-matching | 2026-12-21 |
