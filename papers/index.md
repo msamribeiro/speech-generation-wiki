@@ -1500,3 +1500,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2610.12993]] | [E3-System: Expressive EmoData, Explicitly Controllable,](papers/2610.12993.md) | Harvard University / Baidu Inc. / The Chinese University of Hong Kong, Shenzhen | arXiv | 2026 | TTS | autoregressive-LM | 2026-12-21 |
 | [[2609.11523]] | [Post-Training Zero-Shot TTS for Fine-Grained Emotion an](papers/2609.11523.md) | Nankai University | arXiv | 2026 | TTS | autoregressive-LM | 2026-12-21 |
 | [[2610.14479]] | [AphaVoice: Text-to-Speech Model for Aphasia Patient Sim](papers/2610.14479.md) | Imperial College London | arXiv | 2026 | TTS | flow-matching, transformer-enc-dec | 2026-12-21 |
+| [[2610.14694]] | [VoTSpeech: Decoupling Voice Design from Speech Generati](papers/2610.14694.md) | Beijing University of Posts and Telecommunications / Hello Group | arXiv | 2026 | TTS | autoregressive-LM, flow-matching, VAE | 2026-12-21 |
