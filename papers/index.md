@@ -1497,3 +1497,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2610.11461]] | [Beyond Speech Captions: Speech-Rewarded Style Planning ](papers/2610.11461.md) | Institute of Science Tokyo / Independent Researcher | arXiv | 2026 | TTS | autoregressive-LM | 2026-12-20 |
 | [[2607.29125]] | [M3-DuplexBench: A Multi-Turn, Multilingual, Multidomain](papers/2607.29125.md) | NTT, Inc. | arXiv | 2026 | SCA, evaluation |  | 2026-12-20 |
 | [[2609.29217]] | [AdaptDuplex: From Static to Adaptive Full-Duplex Spoken](papers/2609.29217.md) | Zuoyebang Education Technology (Beijing) Co., Ltd. | arXiv | 2026 | SCA | autoregressive-LM | 2026-12-21 |
+| [[2610.12993]] | [E3-System: Expressive EmoData, Explicitly Controllable,](papers/2610.12993.md) | Harvard University / Baidu Inc. / The Chinese University of Hong Kong, Shenzhen | arXiv | 2026 | TTS | autoregressive-LM | 2026-12-21 |
