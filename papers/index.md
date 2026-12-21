@@ -1517,3 +1517,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2610.18247]] | [PACT: A Pragmatic Prompting Framework for Expressive an](papers/2610.18247.md) | The Chinese University of Hong Kong, Shenzhen / Shenzhen Loop Area Institute | arXiv | 2026 | SCA | autoregressive-LM, flow-matching | 2026-12-21 |
 | [[2610.19499]] | [Revise-TTS: A Non-Masking Refinement Framework for Mask](papers/2610.19499.md) | University of Sheffield / HojoAI | arXiv | 2026 | TTS | diffusion | 2026-12-21 |
 | [[2610.19553]] | [Speaking Longer Than Learned: Training-Free Long-Form G](papers/2610.19553.md) | University of Seoul | arXiv | 2026 | TTS | autoregressive-LM | 2026-12-21 |
+| [[2610.19774]] | [Long-Prompt Zero-Shot TTS: Benchmarking Prosody Reprodu](papers/2610.19774.md) | The Chinese University of Hong Kong, Shenzhen / Amphion Technology Co., Ltd. | arXiv | 2026 | TTS, evaluation | autoregressive-LM | 2026-12-21 |
