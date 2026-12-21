@@ -1506,3 +1506,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2610.15353]] | [KOMOS: Automatic Mean Opinion Score Estimation for Kore](papers/2610.15353.md) | Independent Researcher / Sungkyunkwan University | arXiv | 2026 | TTS, evaluation |  | 2026-12-21 |
 | [[2607.23027]] | [Singlish, Can or Not? Fine-Tuning and Evaluating Zero-S](papers/2607.23027.md) | KLASS Engineering & Solutions | arXiv | 2026 | TTS | autoregressive-LM, flow-matching | 2026-12-21 |
 | [[2608.07462]] | [SemBridge: Semantic Token Anchoring for Continuous-Late](papers/2608.07462.md) | Northwestern Polytechnical University / Soul AI Lab | arXiv | 2026 | TTS, singing | autoregressive-LM, flow-matching, VAE, hybrid | 2026-12-21 |
+| [[2609.29889]] | [EditVoice: Variable-Length Non-Autoregressive Zero-Shot](papers/2609.29889.md) | Xiamen University | arXiv | 2026 | TTS | flow-matching | 2026-12-21 |
