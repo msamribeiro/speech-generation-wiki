@@ -1504,3 +1504,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2610.14776]] | [Training a Compact, Strong, and Realistic Text-to-Speec](papers/2610.14776.md) | AutoArk | arXiv | 2026 | TTS | autoregressive-LM | 2026-12-21 |
 | [[2610.15082]] | [GAMW: Generation-Aware Mel-Domain Watermarking for TTS ](papers/2610.15082.md) | Zhejiang University | arXiv | 2026 | TTS | autoregressive-LM, flow-matching | 2026-12-21 |
 | [[2610.15353]] | [KOMOS: Automatic Mean Opinion Score Estimation for Kore](papers/2610.15353.md) | Independent Researcher / Sungkyunkwan University | arXiv | 2026 | TTS, evaluation |  | 2026-12-21 |
+| [[2607.23027]] | [Singlish, Can or Not? Fine-Tuning and Evaluating Zero-S](papers/2607.23027.md) | KLASS Engineering & Solutions | arXiv | 2026 | TTS | autoregressive-LM, flow-matching | 2026-12-21 |
