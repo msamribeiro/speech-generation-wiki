@@ -6,6 +6,7 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 
 ## 2026-12-21
 
+- ingest | 2610.14479 | AphaVoice: Text-to-Speech Model for Aphasia Patient Simulation | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2609.11523 | Post-Training Zero-Shot TTS for Fine-Grained Emotion and Duration Control via Natural Language | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2610.12993 | E3-System: Expressive EmoData, Explicitly Controllable, Easy-to-Use TTS | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2609.29217 | AdaptDuplex: From Static to Adaptive Full-Duplex Spoken Dialogue | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
