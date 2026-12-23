@@ -1,5 +1,5 @@
 schema_version: 1
-last_updated: '2026-12-15'
+last_updated: '2026-12-23'
 relationships:
 - id: rel_00345695a268d456
   source: speaker-adaptation#automatic_similarity_metrics_do_not_replace_listener_judgments
@@ -8590,6 +8590,96 @@ relationships:
   review_status: human_approved
   reviewed_on: '2026-12-15'
   accepted_in: 2026-Q2
+- id: rel_48303ebf457e4d4b
+  source: subjective-evaluation#codec_and_vocoder_choices_set_perceptual_ceilings
+  target: voice-conversion#automatic_metrics_do_not_fully_capture_vc_quality
+  type: related
+  rationale: Codec and vocoder design affects perceptual reconstruction, while voice-conversion metrics cover only selected
+    attributes. Listening tests can reveal artifacts missed by the automatic measures.
+  reviewed_on: '2026-12-23'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_69b22123f87182d6
+  source: flow-matching#fm_inference_acceleration
+  target: streaming-tts#continuous_generators_trade_steps_for_streaming_quality
+  type: related
+  rationale: Flow-matching acceleration techniques reduce solver steps while streaming decoders must balance step count and
+    caching against perceived quality and algorithmic delay. Nominal steps alone do not establish end-to-end speed.
+  reviewed_on: '2026-12-23'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_7113120ace2412d5
+  source: rlhf-speech#iterative_human_preference_optimization_recovers_rl_induced_degradation
+  target: subjective-evaluation#automatic_metrics_diverge_from_human_perception
+  type: supports
+  rationale: The narrow iterative preference-recovery result illustrates how optimizing a proxy reward can degrade an unmeasured
+    perceptual quality, supporting independent listener assessment of reported optimization gains.
+  reviewed_on: '2026-12-23'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_726c758e998d3fdd
+  source: flow-matching#fm_postfilter_matches_gan_quality
+  target: subjective-evaluation#codec_and_vocoder_choices_set_perceptual_ceilings
+  type: related
+  rationale: The codec postfilter result provides a specific example of decoder design affecting perceived reconstruction
+    quality. Its single-system, noncausal comparison limits generalization to other codec and vocoder choices.
+  reviewed_on: '2026-12-23'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_8e9466d4b3122e18
+  source: fine-tuning#deployment_matched_context_and_format_are_critical_for_adaptation
+  target: subjective-evaluation#evaluation_must_cover_domain_and_language_shift
+  type: related
+  rationale: Adapting to deployment context and evaluating under deployment domain and language shifts address complementary
+    limits on the transfer of reported speech-generation improvements.
+  reviewed_on: '2026-12-23'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_92fcf338791c4d7e
+  source: flow-matching#fm_streaming_chunked_generation
+  target: subjective-evaluation#perceptual_tests_validate_quality_speed_tradeoffs
+  type: supports
+  rationale: Chunked flow-matching generation exposes latency and perceptual quality trade-offs from chunk size, context,
+    and refinement, providing a concrete setting for listening-based efficiency validation.
+  reviewed_on: '2026-12-23'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_99f4d5d507e80664
+  source: zero-shot-tts#automatic_metrics_do_not_fully_capture_cloning_quality
+  target: flow-matching#fm_velocity_space_alignment
+  type: refines
+  rationale: 'Cloning metric limitations qualify reported WER and speaker-similarity gains from flow-matching preference alignment:
+    those gains require complementary perceptual tests before concluding overall cloning quality improved.'
+  reviewed_on: '2026-12-23'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_a9cfede041435056
+  source: evaluation-metrics#pairwise_relative_judgments_need_order_and_margin_controls
+  target: subjective-evaluation#pairwise_and_ranking_designs_increase_discrimination
+  type: refines
+  rationale: Order balancing, meaningful preference margins, and calibrated ties or abstentions qualify the discrimination
+    advantages of pairwise and ranking evaluation.
+  reviewed_on: '2026-12-23'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_f6ac312922339e90
+  source: subjective-evaluation#codec_and_vocoder_choices_set_perceptual_ceilings
+  target: zero-shot-tts#automatic_metrics_do_not_fully_capture_cloning_quality
+  type: related
+  rationale: Codec and vocoder artifacts can affect perceived cloning quality in ways that intelligibility and similarity
+    scores omit. Both claims motivate checking the full speech pipeline with listener evaluations.
+  reviewed_on: '2026-12-23'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_fe4fcc4f8f3bc7d5
+  source: singing#ssl_dimension_reduction_reduces_timbre_leakage
+  target: voice-conversion#ssl_units_improve_content_representation
+  type: related
+  rationale: Singing SSL dimension reduction and speaker-reduced conversion units both address unwanted identity information
+    in content representations. The mechanisms and their effects on phonetic fidelity remain task-specific.
+  reviewed_on: '2026-12-23'
+  accepted_in: 2026-Q3
+  review_status: human_approved
 broader_claims:
 - id: broader_automatic_judges_require_scoped_human_validation
   proposition: Automatic speech evaluators—including LLM or audio-language-model judges and learned task- or quality-specific
@@ -8652,19 +8742,54 @@ broader_claims:
     relationship: specialization
     rationale: Fine-grained prosody failures of SSL-based judges specialize the broader limits on evaluator transfer across
       attributes and granularity.
+  - claim: evaluation-metrics#ssl_features_effective_basis_for_mos_prediction
+    relationship: supports
+    rationale: Task-trained SSL quality predictors demonstrate that automatic evaluation can be useful under appropriate validation
+      conditions.
+  - claim: neural-codec#codec_evaluation_lacks_metric_consensus
+    relationship: specialization
+    rationale: Codec evaluation illustrates why an automatic metric requires validation for the exact perceptual or downstream
+      property it is intended to assess.
+  - claim: voice-conversion#automatic_metrics_do_not_fully_capture_vc_quality
+    relationship: specialization
+    rationale: Voice-conversion quality requires listener validation of automatic intelligibility, signal, and speaker metrics
+      in the relevant task and domain.
+  - claim: subjective-evaluation#evaluation_must_cover_domain_and_language_shift
+    relationship: refines
+    rationale: Listener judgments themselves can change across languages, domains, and evaluation populations, so the human
+      reference protocol must match the intended application.
   supporting_papers:
   - '1609.03499'
   - 2025.acl-industry.42
+  - 2025.acl-long.598
+  - 2025.chipsal-1.18
+  - 2025.computel-main.6
   - 2025.emnlp-main.1160
   - 2025.emnlp-main.1447
   - 2025.emnlp-main.180
   - 2025.findings-emnlp.933
   - 2025.icnlsp-1.34
+  - 2025.iwclul-1.3
+  - 2025.naacl-short.69
   - 2025.sigdial-1.27
+  - 2025.vlsp-1.13
+  - 2025.vlsp-1.14
+  - 2025.vlsp-1.15
+  - 2026.africanlp-main.23
+  - 2026.dialres-1.18
+  - 2026.eacl-short.16
+  - 2026.findings-acl.1004
   - 2026.iwsds-1.9
+  - 2026.lrec-1.465
   - 2026.lrec-1.48
   - 2026.lrec-1.859
   - 2026.propor-1.81
+  - 2026.swisstext-1.7
+  - '2204.02152'
+  - '2204.07228'
+  - '2206.04658'
+  - '2305.02765'
+  - '2308.16692'
   - '2312.15821'
   - '2402.01912'
   - '2403.16973'
@@ -8673,8 +8798,10 @@ broader_claims:
   - '2406.18009'
   - '2407.15828'
   - '2409.18512'
+  - '2410.00037'
   - '2503.01710'
   - '2503.04721'
+  - '2503.05085'
   - '2503.14345'
   - '2504.12867'
   - '2504.20581'
@@ -8687,6 +8814,7 @@ broader_claims:
   - '2506.18296'
   - '2506.21619'
   - '2506.21875'
+  - '2507.01348'
   - '2507.14534'
   - '2507.16632'
   - '2507.16835'
@@ -8695,24 +8823,36 @@ broader_claims:
   - '2507.21138'
   - '2508.00317'
   - '2508.02013'
+  - '2508.02849'
   - '2508.04195'
   - '2508.07273'
   - '2508.07375'
   - '2508.07711'
   - '2508.08095'
+  - '2508.08715'
+  - '2508.08957'
+  - '2508.08961'
   - '2508.09600'
+  - '2508.13028'
+  - '2508.16332'
+  - '2508.16790'
   - '2508.17623'
   - '2508.18240'
   - '2508.19098'
   - '2508.20916'
+  - '2509.02244'
+  - '2509.03292'
   - '2509.03940'
   - '2509.04072'
   - '2509.04093'
+  - '2509.05863'
   - '2509.08379'
   - '2509.09716'
   - '2509.13989'
   - '2509.14270'
+  - '2509.15629'
   - '2509.17021'
+  - '2509.17988'
   - '2509.18470'
   - '2509.18531'
   - '2509.18823'
@@ -8722,52 +8862,149 @@ broader_claims:
   - '2509.20485'
   - '2509.24457'
   - '2510.00743'
+  - '2510.01903'
   - '2510.06927'
   - '2510.07096'
   - '2510.07838'
+  - '2510.08392'
+  - '2510.09245'
+  - '2510.10774'
+  - '2510.10785'
+  - '2510.13194'
+  - '2510.19509'
   - '2510.20513'
+  - '2510.20677'
+  - '2510.21209'
+  - '2510.21685'
+  - '2510.22241'
   - '2510.22588'
+  - '2510.23312'
+  - '2510.25178'
   - '2510.25577'
   - '2510.26190'
+  - '2511.00256'
   - '2511.00850'
+  - '2511.01056'
   - '2511.01261'
+  - '2511.05143'
+  - '2511.06246'
+  - '2511.07135'
+  - '2511.08496'
+  - '2511.10112'
+  - '2511.11104'
+  - '2511.12347'
+  - '2511.19734'
+  - '2511.22687'
+  - '2512.01537'
+  - '2512.04552'
+  - '2512.04779'
+  - '2512.04793'
+  - '2512.06304'
+  - '2512.12129'
+  - '2512.12297'
+  - '2512.14653'
+  - '2512.20211'
+  - '2512.20944'
+  - '2512.21653'
   - '2601.01459'
+  - '2601.02073'
+  - '2601.04233'
   - '2601.05554'
   - '2601.05564'
   - '2601.13742'
+  - '2601.13758'
+  - '2601.13802'
   - '2601.14472'
   - '2601.16618'
   - '2601.18281'
   - '2601.18694'
   - '2601.19063'
+  - '2601.19786'
   - '2601.21886'
   - '2601.22661'
+  - '2602.00443'
   - '2602.00594'
   - '2602.03420'
   - '2602.09823'
+  - '2602.11072'
   - '2602.11172'
   - '2602.12135'
   - '2602.13891'
   - '2603.01467'
+  - '2603.05373'
+  - '2603.07513'
   - '2603.07599'
+  - '2603.08574'
+  - '2603.11678'
+  - '2603.12342'
+  - '2603.12565'
   - '2603.14267'
+  - '2603.14853'
+  - '2603.15352'
   - '2603.16483'
+  - '2603.18359'
   - '2603.22267'
   - '2603.24116'
+  - '2604.00688'
   - '2604.06327'
   - '2604.08562'
   - '2604.14548'
   - '2604.16056'
+  - '2604.16211'
   - '2604.17958'
   - '2604.20842'
   - '2604.22225'
+  - '2604.26347'
+  - '2604.27607'
+  - '2605.02496'
+  - '2605.24618'
   - '2605.26136'
   - '2605.27258'
+  - '2605.27376'
+  - '2605.27383'
+  - '2605.30748'
+  - '2606.01677'
   - '2606.03241'
   - '2606.05889'
+  - '2606.06928'
+  - '2606.07080'
   - '2606.07397'
+  - '2606.09295'
+  - '2606.09553'
+  - '2606.09962'
+  - '2606.11681'
+  - '2606.12940'
+  - '2606.13989'
+  - '2606.14750'
+  - '2606.15267'
+  - '2606.16668'
+  - '2606.21157'
+  - '2606.21343'
+  - '2606.25424'
   - '2606.25529'
+  - '2606.26534'
+  - '2606.31729'
+  - '2606.31947'
+  - '2607.04515'
+  - '2607.05276'
+  - '2607.20951'
+  - '2608.00011'
+  - '2608.05727'
+  - '2608.10606'
+  - '2608.13613'
+  - '2608.17492'
+  - '2609.03283'
+  - '2609.04455'
+  - '2609.13792'
+  - '2609.20124'
+  - '2609.24310'
+  - '2609.24688'
+  - '2609.27230'
+  - '2609.28906'
+  - '2609.34524'
+  - iclr-2025-uxDFlPGRLX
   - iclr-2026-0oXyMbPMtP
+  - iclr-2026-5o0ZvYzh6B
   - iclr-2026-CcmDDh070o
   - iclr-2026-FihSkzyxdv
   - iclr-2026-I9ED9VWZq6
@@ -8778,9 +9015,16 @@ broader_claims:
   - interspeech-2025-0047
   - interspeech-2025-0166
   - interspeech-2025-0383
+  - interspeech-2025-0469
+  - interspeech-2025-0656
   - interspeech-2025-0706
   - interspeech-2025-0754
   - interspeech-2025-0756
+  - interspeech-2025-0816
+  - interspeech-2025-0854
+  - interspeech-2025-0948
+  - interspeech-2025-0973
+  - interspeech-2025-0984
   - interspeech-2025-1066
   - interspeech-2025-1084
   - interspeech-2025-1101
@@ -8788,9 +9032,36 @@ broader_claims:
   - interspeech-2025-1229
   - interspeech-2025-1434
   - interspeech-2025-1440
+  - interspeech-2025-1550
+  - interspeech-2025-2151
+  - interspeech-2025-2283
   - interspeech-2025-2536
   - interspeech-2025-2573
   - interspeech-2025-bokkahallisatish25_interspeech
+  - interspeech-2026-0048
+  - interspeech-2026-0131
+  - interspeech-2026-0378
+  - interspeech-2026-0616
+  - interspeech-2026-0878
+  - interspeech-2026-0930
+  - interspeech-2026-0998
+  - interspeech-2026-1242
+  - interspeech-2026-1521
+  - interspeech-2026-1613
+  - interspeech-2026-1798
+  - interspeech-2026-1882
+  - interspeech-2026-2050
+  - interspeech-2026-2055
+  - interspeech-2026-2150
+  - interspeech-2026-2304
+  - interspeech-2026-2384
+  - interspeech-2026-2412
+  - interspeech-2026-2481
+  - interspeech-2026-2584
+  - interspeech-2026-2658
+  - interspeech-2026-2941
+  - interspeech-2026-2960
+  - interspeech-2026-3366
   contradicting_papers:
   - '2504.12867'
   - '2508.18240'
@@ -8798,8 +9069,12 @@ broader_claims:
   - '2509.19928'
   - '2509.26514'
   - '2604.08562'
+  - '2604.26347'
+  - '2609.13150'
+  - interspeech-2025-2283
   refining_papers:
   - 2025.acl-long.346
+  - 2025.acl-long.87
   - 2025.chipsal-1.18
   - 2025.emnlp-main.1160
   - 2025.emnlp-main.1447
@@ -8807,27 +9082,52 @@ broader_claims:
   - 2025.emnlp-main.40
   - 2025.findings-emnlp.933
   - 2025.icnlsp-1.34
+  - 2025.iwclul-1.3
   - 2025.naacl-long.242
+  - 2025.naacl-long.464
+  - 2025.naacl-long.619
   - 2025.naacl-srw.6
+  - 2025.vlsp-1.13
   - 2025.vlsp-1.15
   - 2026.abjadnlp-1.6
+  - 2026.acl-long.6
+  - 2026.acl-long.998
   - 2026.africanlp-main.23
+  - 2026.americasnlp-6.1
+  - 2026.dialres-1.18
+  - 2026.dravidianlangtech-1.3
+  - 2026.eacl-short.16
+  - 2026.findings-acl.114
+  - 2026.findings-acl.1622
+  - 2026.findings-acl.570
+  - 2026.findings-acl.740
+  - 2026.findings-acl.940
   - 2026.iwsds-1.16
   - 2026.iwsds-1.9
+  - 2026.loreslm-1.54
   - 2026.lrec-1.375
   - 2026.lrec-1.771
   - 2026.lrec-1.859
+  - 2026.sigdial-1.14
   - 2026.swisstext-1.7
+  - '2204.02152'
+  - '2204.07228'
   - '2206.04658'
+  - '2407.05361'
   - '2409.09098'
+  - '2411.19770'
   - '2412.16846'
   - '2502.11128'
+  - '2503.05085'
   - '2505.07916'
   - '2505.17320'
+  - '2506.12537'
+  - '2506.18296'
   - '2506.23367'
   - '2507.00808'
   - '2507.01611'
   - '2507.06235'
+  - '2507.10985'
   - '2507.12197'
   - '2507.16632'
   - '2507.16875'
@@ -8841,27 +9141,34 @@ broader_claims:
   - '2509.00675'
   - '2509.05863'
   - '2509.06074'
+  - '2509.09201'
   - '2509.09631'
   - '2509.14946'
   - '2509.15253'
   - '2509.16589'
+  - '2509.19231'
   - '2509.19668'
   - '2509.19812'
   - '2509.19928'
+  - '2509.22167'
   - '2509.22718'
   - '2509.24457'
   - '2509.24650'
   - '2509.26514'
+  - '2510.00264'
   - '2510.00743'
+  - '2510.03735'
   - '2510.05619'
   - '2510.06927'
   - '2510.07096'
   - '2510.07838'
   - '2510.07979'
   - '2510.08392'
+  - '2510.09016'
   - '2510.09245'
   - '2510.10774'
   - '2510.10785'
+  - '2510.13194'
   - '2510.15364'
   - '2510.18308'
   - '2510.19509'
@@ -8873,71 +9180,118 @@ broader_claims:
   - '2510.23312'
   - '2510.23541'
   - '2510.25577'
+  - '2511.00256'
   - '2511.00850'
+  - '2511.01056'
   - '2511.01261'
   - '2511.02104'
   - '2511.03601'
+  - '2511.05143'
   - '2511.07116'
+  - '2511.07135'
   - '2511.08496'
   - '2511.10262'
   - '2511.11104'
   - '2511.14249'
+  - '2511.18487'
   - '2511.19734'
   - '2511.21270'
   - '2512.00451'
   - '2512.02523'
   - '2512.04552'
+  - '2512.06304'
   - '2512.12129'
+  - '2512.12297'
+  - '2512.14653'
   - '2512.14865'
   - '2512.18699'
   - '2512.20211'
   - '2512.20944'
+  - '2512.23808'
+  - '2601.00217'
   - '2601.02073'
+  - '2601.02753'
   - '2601.03892'
+  - '2601.04029'
+  - '2601.05329'
   - '2601.05554'
   - '2601.05564'
+  - '2601.09239'
+  - '2601.10629'
   - '2601.11141'
+  - '2601.12205'
   - '2601.12966'
+  - '2601.13055'
   - '2601.13742'
   - '2601.13802'
+  - '2601.14960'
   - '2601.16618'
   - '2601.18281'
+  - '2601.18438'
   - '2601.19063'
+  - '2601.19786'
   - '2601.22661'
   - '2601.22873'
   - '2602.05207'
   - '2602.05443'
   - '2602.06053'
+  - '2602.09823'
   - '2602.11172'
   - '2602.11477'
   - '2602.12135'
+  - '2602.13891'
   - '2602.14664'
+  - '2603.01467'
   - '2603.01476'
+  - '2603.02022'
+  - '2603.05373'
+  - '2603.05887'
   - '2603.07513'
   - '2603.07534'
   - '2603.07550'
   - '2603.07551'
   - '2603.07599'
+  - '2603.10371'
   - '2603.10904'
+  - '2603.11678'
   - '2603.11947'
+  - '2603.12565'
+  - '2603.14035'
+  - '2603.14432'
   - '2603.14853'
+  - '2603.14889'
   - '2603.15981'
   - '2603.16483'
   - '2603.16783'
+  - '2603.17231'
+  - '2603.17837'
   - '2603.19798'
   - '2603.21078'
+  - '2603.22252'
   - '2603.23938'
   - '2603.24116'
+  - '2603.24430'
   - '2604.01247'
   - '2604.08363'
+  - '2604.10580'
+  - '2604.11096'
   - '2604.12456'
+  - '2604.15710'
+  - '2604.16211'
   - '2604.16287'
   - '2604.16456'
+  - '2604.17435'
+  - '2604.17852'
   - '2604.17958'
   - '2604.19055'
+  - '2604.19330'
+  - '2604.21481'
+  - '2604.22209'
   - '2604.22225'
+  - '2604.26347'
   - '2604.27607'
   - '2605.00777'
+  - '2605.02496'
   - '2605.05611'
   - '2605.09386'
   - '2605.16964'
@@ -8948,21 +9302,110 @@ broader_claims:
   - '2605.25669'
   - '2605.25930'
   - '2605.26136'
+  - '2605.26812'
+  - '2605.27383'
+  - '2605.27772'
+  - '2605.28618'
   - '2605.30792'
   - '2606.00851'
   - '2606.03241'
+  - '2606.04418'
   - '2606.05367'
+  - '2606.05876'
+  - '2606.05892'
+  - '2606.06743'
   - '2606.06928'
+  - '2606.07015'
   - '2606.07397'
   - '2606.09019'
   - '2606.09048'
   - '2606.09234'
   - '2606.09295'
   - '2606.09553'
+  - '2606.09717'
+  - '2606.11611'
+  - '2606.11681'
+  - '2606.12902'
+  - '2606.13006'
+  - '2606.14922'
+  - '2606.15266'
+  - '2606.16668'
   - '2606.17126'
   - '2606.19453'
+  - '2606.19951'
+  - '2606.20218'
+  - '2606.21053'
+  - '2606.21343'
+  - '2606.21888'
+  - '2606.21893'
+  - '2606.21970'
+  - '2606.22811'
+  - '2606.23285'
+  - '2606.24648'
+  - '2606.26534'
   - '2606.26618'
   - '2606.28249'
+  - '2606.31105'
+  - '2606.31365'
+  - '2606.31729'
+  - '2606.31947'
+  - '2607.04515'
+  - '2607.05250'
+  - '2607.05365'
+  - '2607.06027'
+  - '2607.09134'
+  - '2607.09530'
+  - '2607.14310'
+  - '2607.20951'
+  - '2607.22658'
+  - '2607.23938'
+  - '2607.27768'
+  - '2608.00998'
+  - '2608.02235'
+  - '2608.03011'
+  - '2608.06718'
+  - '2608.08362'
+  - '2608.08432'
+  - '2608.08638'
+  - '2608.10606'
+  - '2608.11590'
+  - '2608.13613'
+  - '2608.13831'
+  - '2608.15910'
+  - '2608.24168'
+  - '2608.27360'
+  - '2608.31037'
+  - '2609.03283'
+  - '2609.03992'
+  - '2609.04250'
+  - '2609.07200'
+  - '2609.08936'
+  - '2609.09866'
+  - '2609.09903'
+  - '2609.11725'
+  - '2609.12918'
+  - '2609.12945'
+  - '2609.13045'
+  - '2609.13413'
+  - '2609.13792'
+  - '2609.13814'
+  - '2609.14231'
+  - '2609.14740'
+  - '2609.16614'
+  - '2609.20124'
+  - '2609.21683'
+  - '2609.22697'
+  - '2609.24163'
+  - '2609.24688'
+  - '2609.24771'
+  - '2609.25176'
+  - '2609.25707'
+  - '2609.27378'
+  - '2609.30416'
+  - '2609.33362'
+  - '2609.36951'
+  - '2610.00662'
+  - '2610.08834'
   - iclr-2026-CcmDDh070o
   - iclr-2026-FihSkzyxdv
   - iclr-2026-I9ED9VWZq6
@@ -8973,19 +9416,25 @@ broader_claims:
   - iclr-2026-eLsEjjFODE
   - iclr-2026-l5re5ppqrX
   - iclr-2026-uGai5lYHlV
+  - icml-2026-hgKQemfVbS
+  - interspeech-2025-0305
   - interspeech-2025-0438
   - interspeech-2025-0469
   - interspeech-2025-0739
   - interspeech-2025-0756
   - interspeech-2025-0779
+  - interspeech-2025-0854
   - interspeech-2025-1081
   - interspeech-2025-1084
+  - interspeech-2025-1101
+  - interspeech-2025-1106
   - interspeech-2025-1192
   - interspeech-2025-1229
   - interspeech-2025-1236
   - interspeech-2025-1434
   - interspeech-2025-1478
   - interspeech-2025-1531
+  - interspeech-2025-1538
   - interspeech-2025-1638
   - interspeech-2025-1639
   - interspeech-2025-1726
@@ -8993,6 +9442,30 @@ broader_claims:
   - interspeech-2025-2679
   - interspeech-2025-2787
   - interspeech-2025-bokkahallisatish25_interspeech
+  - interspeech-2026-0048
+  - interspeech-2026-0131
+  - interspeech-2026-0390
+  - interspeech-2026-0449
+  - interspeech-2026-0616
+  - interspeech-2026-0709
+  - interspeech-2026-0796
+  - interspeech-2026-0803
+  - interspeech-2026-0894
+  - interspeech-2026-0919
+  - interspeech-2026-1227
+  - interspeech-2026-1338
+  - interspeech-2026-1521
+  - interspeech-2026-1579
+  - interspeech-2026-1881
+  - interspeech-2026-1882
+  - interspeech-2026-1942
+  - interspeech-2026-2090
+  - interspeech-2026-2150
+  - interspeech-2026-2304
+  - interspeech-2026-2584
+  - interspeech-2026-2658
+  - interspeech-2026-2749
+  - interspeech-2026-3366
   caveats:
   - Reliability depends on the evaluated attribute, score separation, evaluator modality, and test domain; the claim does
     not reject automatic evaluators for validated coarse screening or comparisons between clearly separated systems.
@@ -9000,10 +9473,11 @@ broader_claims:
     but degrade for fine-grained prosody, emotion, non-verbal cues, near ties, domain shifts, and automatic MOS transfer.
     Q1 adds MOS-predictor and SSL-prosody specializations without broadening the claim beyond matched human validation. The
     Q2 carry-forward audit refreshed member-derived evidence through 2026-06-30 and preserved the proposition, membership,
-    status, and confidence.
-  evidence_cutoff: '2026-06-30'
-  assessment_date: '2026-12-01'
-  reviewed_in: 2026-Q2
+    status, and confidence. Q3 review confirms the scoped validation requirement across learned MOS prediction, codec and
+    voice-conversion metrics, and domain- or language-shifted listener evaluations. Local metric reliability remains conditional.
+  evidence_cutoff: '2026-09-30'
+  assessment_date: '2026-12-23'
+  reviewed_in: 2026-Q3
   review_status: human_approved
 - id: broader_disentanglement_improves_multiattribute_control
   proposition: 'Architectures that encode linguistic content, speaker identity or timbre, prosody, emotion, and style in separately
@@ -9794,6 +10268,10 @@ broader_claims:
     relationship: supports
     rationale: Codec metric non-consensus supports the conclusion that no learned or classical proxy reliably predicts both
       listener quality and downstream utility across architectures.
+  - claim: self-supervised-speech#automatic_judges_are_unreliable_for_fine_grained_prosody
+    relationship: refines
+    rationale: Task-trained SSL predictors can agree with listeners in matched domains, while general-purpose judges and out-of-domain
+      predictors struggle with fine-grained prosody.
   supporting_papers:
   - 2025.findings-emnlp.933
   - 2026.lrec-1.48
@@ -9804,6 +10282,7 @@ broader_claims:
   - '2506.18296'
   - '2507.01611'
   - '2507.06116'
+  - '2507.16632'
   - '2508.00317'
   - '2508.02849'
   - '2508.07711'
@@ -9837,14 +10316,30 @@ broader_claims:
   - '2512.21653'
   - '2601.05554'
   - '2601.13758'
+  - '2601.18438'
   - '2601.22661'
+  - '2602.00594'
   - '2602.05770'
   - '2602.13891'
   - '2603.01467'
+  - '2603.05373'
   - '2603.16483'
+  - '2603.18359'
+  - '2603.20638'
+  - '2604.06327'
   - '2604.08562'
   - '2604.16056'
   - '2606.03241'
+  - '2606.07080'
+  - '2606.12940'
+  - '2606.19951'
+  - '2606.21157'
+  - '2606.25424'
+  - '2606.31105'
+  - '2608.05727'
+  - '2609.03283'
+  - '2609.13792'
+  - '2609.34524'
   - iclr-2025-uxDFlPGRLX
   - iclr-2026-FihSkzyxdv
   - iclr-2026-U4GXPqm3Va
@@ -9853,19 +10348,28 @@ broader_claims:
   - interspeech-2025-0984
   - interspeech-2025-1066
   - interspeech-2025-2536
+  - interspeech-2026-0878
+  - interspeech-2026-1521
+  - interspeech-2026-2730
+  - interspeech-2026-2941
+  - interspeech-2026-2960
   contradicting_papers:
+  - '2509.19928'
   - '2511.19734'
+  - '2609.13150'
   refining_papers:
   - 2025.emnlp-main.1160
   - 2025.emnlp-main.1447
   - 2025.findings-emnlp.933
   - 2026.africanlp-main.23
+  - 2026.findings-acl.1622
   - 2026.lrec-1.48
   - 2026.lrec-1.771
   - '2204.02152'
   - '2506.12537'
   - '2507.01611'
   - '2507.06116'
+  - '2507.16632'
   - '2509.05863'
   - '2509.18823'
   - '2509.22167'
@@ -9895,6 +10399,7 @@ broader_claims:
   - '2601.14472'
   - '2601.14960'
   - '2601.16618'
+  - '2601.18438'
   - '2601.19786'
   - '2602.05443'
   - '2602.09823'
@@ -9903,26 +10408,59 @@ broader_claims:
   - '2603.02022'
   - '2603.05887'
   - '2603.08574'
+  - '2603.10371'
   - '2603.10904'
+  - '2603.11678'
   - '2603.14035'
   - '2603.14853'
+  - '2603.17837'
   - '2603.19798'
   - '2603.21078'
   - '2603.24116'
   - '2604.03279'
   - '2604.08562'
+  - '2604.16211'
+  - '2604.17852'
   - '2604.19330'
   - '2604.25476'
+  - '2605.00777'
   - '2605.16964'
   - '2605.17085'
   - '2605.18001'
   - '2605.20830'
   - '2605.25506'
   - '2605.26812'
+  - '2605.28618'
   - '2606.03241'
   - '2606.04418'
+  - '2606.05876'
+  - '2606.05892'
+  - '2606.06743'
   - '2606.06928'
+  - '2606.09048'
   - '2606.09553'
+  - '2606.11611'
+  - '2606.19951'
+  - '2606.21343'
+  - '2606.21888'
+  - '2606.21893'
+  - '2606.31105'
+  - '2606.31365'
+  - '2606.31729'
+  - '2606.31947'
+  - '2607.05250'
+  - '2607.09134'
+  - '2607.24323'
+  - '2608.08432'
+  - '2608.31037'
+  - '2609.03283'
+  - '2609.09866'
+  - '2609.09903'
+  - '2609.12918'
+  - '2609.13150'
+  - '2609.22697'
+  - '2609.28974'
+  - '2609.36951'
   - iclr-2026-CcmDDh070o
   - iclr-2026-FihSkzyxdv
   - iclr-2026-MFrJ3NzA5H
@@ -9931,6 +10469,15 @@ broader_claims:
   - iclr-2026-uGai5lYHlV
   - interspeech-2025-1538
   - interspeech-2025-1747
+  - interspeech-2026-0446
+  - interspeech-2026-0449
+  - interspeech-2026-0709
+  - interspeech-2026-0803
+  - interspeech-2026-1086
+  - interspeech-2026-1338
+  - interspeech-2026-1881
+  - interspeech-2026-1882
+  - interspeech-2026-2304
   caveats:
   - Relative performance depends on predictor training data and evaluation scale; system-level correlation does not guarantee
     utterance-level reliability.
@@ -9938,18 +10485,16 @@ broader_claims:
     in matched domains while rankings remain sensitive to language, domain, granularity, quality ceiling, codec or vocoder
     architecture, and downstream task. Q1 adds codec consensus and vocoder misranking evidence while retaining the need for
     matched listening tests. The Q2 carry-forward audit refreshed member-derived evidence through 2026-06-30 and preserved
-    the proposition, membership, status, and confidence.
-  evidence_cutoff: '2026-06-30'
-  assessment_date: '2026-12-01'
-  reviewed_in: 2026-Q2
+    the proposition, membership, status, and confidence. Q3 review connects matched-domain SSL quality prediction with the
+    limitations of out-of-domain or general-purpose fine-grained prosody assessment. The conclusion remains strongly supported.
+  evidence_cutoff: '2026-09-30'
+  assessment_date: '2026-12-23'
+  reviewed_in: 2026-Q3
   review_status: human_approved
 - id: broader_preference_posttraining_improves_targeted_speech_attributes
-  proposition: 'Across the reviewed TTS, singing-generation, and spoken-language-model evidence, preference- or reward-based
-    post-training has improved attributes explicitly represented in the training signal—such as intelligibility, speaker similarity,
-    naturalness, melody, emotional alignment, or instruction following—relative to the reported supervised or metric-only
-    baselines. These gains do not imply overall perceptual improvement: outcomes depend on base-model capability, preference-pair
-    or reward construction, multi-objective weighting, and optimization stability, while aggressive proxy optimization can
-    degrade untargeted qualities.'
+  proposition: Preference or reward-based post-training can improve the speech qualities it directly rewards, including intelligibility,
+    speaker similarity, naturalness, melody, emotion, and instruction following. Results depend on the base model, preference
+    data, reward design, and training stability. Optimizing one proxy too aggressively can damage other qualities.
   status: strongly_supported
   confidence: high
   members:
@@ -10040,14 +10585,39 @@ broader_claims:
     relationship: refines
     rationale: Evaluator domain shift, ranking errors, long-context degradation, and adversarial exploitation bound the reliability
       of reported reward- or preference-based post-training gains.
+  - claim: rlhf-speech#iterative_human_preference_optimization_recovers_rl_induced_degradation
+    relationship: refines
+    rationale: Human-preference rounds can recover quality lost during proxy-reward training, but the gains can saturate or
+      reverse across repeated rounds.
+  - claim: instruction-conditioned-tts#reward_posttraining_improves_instruction_adherence_but_needs_quality_constraints
+    relationship: specialization
+    rationale: Instruction-conditioned TTS provides a specific case where reward post-training improves adherence while quality,
+      intelligibility, and identity constraints remain necessary.
+  - claim: evaluation-metrics#metric_optimization_invites_reward_hacking
+    relationship: refines
+    rationale: Optimizing a learned quality metric can improve its score without improving independent metrics or listener
+      judgments, so held-out human validation remains necessary.
+  - claim: rlhf-speech#rlhf_training_instability_requires_regularization_or_early_stopping
+    relationship: refines
+    rationale: Preference training can become unstable or degrade held-out quality without regularization or early stopping.
+  - claim: subjective-evaluation#preference_alignment_has_cross_dimension_tradeoffs
+    relationship: refines
+    rationale: Improving one rewarded quality can reduce untargeted qualities such as naturalness, identity, or prosodic diversity.
   supporting_papers:
+  - '1609.03499'
   - 2025.acl-long.598
   - 2025.acl-long.682
   - 2025.acl-long.997
   - 2025.coling-industry.29
   - 2025.coling-main.352
+  - 2025.emnlp-main.1730
+  - 2025.emnlp-main.180
   - 2025.findings-acl.631
   - 2025.icnlsp-1.34
+  - 2026.acl-long.6
+  - 2026.findings-acl.114
+  - 2026.findings-acl.199
+  - 2026.findings-acl.242
   - 2026.lrec-1.771
   - '2105.06337'
   - '2406.00654'
@@ -10061,6 +10631,7 @@ broader_claims:
   - '2505.09558'
   - '2505.17589'
   - '2506.21864'
+  - '2507.00808'
   - '2507.14988'
   - '2507.16632'
   - '2507.17527'
@@ -10071,24 +10642,42 @@ broader_claims:
   - '2509.04093'
   - '2509.05863'
   - '2509.14946'
+  - '2509.15629'
   - '2509.18531'
   - '2509.18928'
   - '2509.19928'
   - '2509.25416'
   - '2510.00743'
+  - '2510.05619'
   - '2510.05758'
   - '2510.05799'
+  - '2510.10785'
   - '2510.13293'
+  - '2510.16841'
   - '2510.20210'
+  - '2510.20677'
+  - '2510.21685'
+  - '2510.25566'
+  - '2511.00256'
   - '2511.03601'
+  - '2511.10112'
+  - '2511.14249'
   - '2511.15848'
+  - '2511.18487'
   - '2511.21270'
   - '2512.04552'
   - '2512.04779'
   - '2512.04793'
+  - '2512.05126'
+  - '2512.08006'
+  - '2512.09504'
+  - '2512.12129'
+  - '2512.12297'
   - '2512.14291'
+  - '2512.14653'
   - '2512.19090'
   - '2512.20156'
+  - '2512.20944'
   - '2601.03888'
   - '2601.15621'
   - '2601.16618'
@@ -10098,39 +10687,91 @@ broader_claims:
   - '2602.11072'
   - '2602.13891'
   - '2603.08823'
+  - '2603.12565'
+  - '2603.14889'
   - '2603.15981'
   - '2603.22267'
+  - '2603.24589'
   - '2604.08709'
   - '2604.10065'
   - '2605.19541'
   - '2605.20946'
+  - '2605.24618'
   - '2605.25930'
   - '2605.27190'
+  - '2605.27383'
   - '2606.05889'
+  - '2606.07080'
+  - '2606.13006'
+  - '2606.13121'
   - '2606.14528'
   - '2606.18323'
+  - '2606.21053'
+  - '2606.23190'
+  - '2606.26534'
   - '2606.28249'
+  - '2606.31105'
+  - '2608.00998'
+  - '2608.01119'
+  - '2608.03215'
+  - '2608.11593'
+  - '2608.25218'
+  - '2608.30325'
+  - '2608.31035'
+  - '2609.04222'
+  - '2609.12855'
+  - '2609.12945'
+  - '2609.13150'
+  - '2609.14740'
+  - '2609.24163'
+  - '2609.24771'
+  - '2609.25176'
+  - '2609.25707'
+  - '2609.27372'
+  - '2609.27399'
+  - '2609.37028'
+  - '2609.39088'
   - iclr-2026-CcmDDh070o
   - iclr-2026-F7GmbfyVg9
   - iclr-2026-I9ED9VWZq6
   - iclr-2026-wbttgzp7MT
   - interspeech-2025-0063
   - interspeech-2025-0704
+  - interspeech-2025-1397
   - interspeech-2025-2189
+  - interspeech-2025-2573
+  - interspeech-2026-0803
+  - interspeech-2026-1069
+  - interspeech-2026-1613
+  - interspeech-2026-1798
+  - interspeech-2026-1881
+  - interspeech-2026-2018
+  - interspeech-2026-2284
+  - interspeech-2026-2412
   - neurips-2025-4iehXI36QG
   - neurips-2025-AsRB5nmlOD
-  contradicting_papers: []
+  - neurips-2025-SYcggdxX6W
+  contradicting_papers:
+  - '2608.31035'
   refining_papers:
   - 2025.acl-long.598
   - 2025.acl-long.682
   - 2025.acl-long.997
   - 2025.coling-industry.29
   - 2025.icnlsp-1.34
+  - 2026.acl-long.6
+  - 2026.findings-acl.114
+  - 2026.findings-acl.199
+  - 2026.findings-acl.740
+  - '2507.04817'
   - '2508.07375'
   - '2508.20916'
   - '2509.05863'
+  - '2509.14684'
+  - '2509.16010'
   - '2509.18531'
   - '2509.18928'
+  - '2509.19928'
   - '2509.25416'
   - '2510.00743'
   - '2510.05799'
@@ -10147,25 +10788,68 @@ broader_claims:
   - '2601.19063'
   - '2601.22661'
   - '2602.13891'
+  - '2603.12565'
+  - '2603.14889'
   - '2603.15981'
+  - '2603.17837'
   - '2603.22267'
+  - '2603.24430'
   - '2604.08709'
   - '2604.10065'
+  - '2604.10580'
+  - '2604.11096'
   - '2604.11424'
+  - '2604.26347'
+  - '2605.11098'
   - '2605.19541'
   - '2605.20946'
   - '2605.25930'
   - '2605.27190'
+  - '2605.27383'
+  - '2605.27772'
   - '2606.05889'
+  - '2606.07240'
+  - '2606.13006'
+  - '2606.13121'
+  - '2606.15267'
   - '2606.18323'
+  - '2606.21053'
+  - '2606.21970'
+  - '2606.23190'
+  - '2606.24648'
+  - '2606.26534'
   - '2606.26618'
   - '2606.28249'
+  - '2607.23938'
+  - '2608.03215'
+  - '2608.30325'
+  - '2608.31035'
+  - '2609.12855'
+  - '2609.12945'
+  - '2609.13150'
+  - '2609.14740'
+  - '2609.15759'
+  - '2609.21683'
+  - '2609.22697'
+  - '2609.24163'
+  - '2609.24771'
+  - '2609.25707'
+  - '2609.32777'
+  - '2609.34461'
+  - '2609.37028'
+  - '2610.08834'
   - iclr-2026-CcmDDh070o
   - iclr-2026-F7GmbfyVg9
   - iclr-2026-FihSkzyxdv
   - iclr-2026-I9ED9VWZq6
   - iclr-2026-wbttgzp7MT
   - interspeech-2025-0063
+  - interspeech-2026-1798
+  - interspeech-2026-1881
+  - interspeech-2026-2018
+  - interspeech-2026-2284
+  - interspeech-2026-2412
+  - neurips-2025-SYcggdxX6W
   caveats:
   - Reported improvements are relative to each study's supervised or metric-only baseline and are not necessarily comparable
     across architectures, datasets, reward definitions, or perceptual tests.
@@ -10173,16 +10857,12 @@ broader_claims:
     dependence on reward weighting and validation coverage.
   - Post-training cannot reliably create capabilities absent from the base model, and repeated alignment rounds can show diminishing
     returns or unstable held-out quality.
-  review_rationale: After deduplicating shared papers, the evidence spans autoregressive, diffusion, flow-matching, non-autoregressive
-    CTC, singing, prosody-control, and spoken-language generators and multiple targeted attributes. It consistently supports
-    improvement on attributes represented in the preference or reward signal, while the reviewed synthesis retains distinctions
-    between acoustic and conversational objectives and limits imposed by baseline choice, localized supervision, preference-pair
-    construction, evaluator reliability, proxy optimization, multi-objective balance, training stability, and base-model capability.
-    The Q2 carry-forward audit refreshed member-derived evidence through 2026-06-30 and preserved the proposition, membership,
-    status, and confidence.
-  evidence_cutoff: '2026-06-30'
-  assessment_date: '2026-12-01'
-  reviewed_in: 2026-Q2
+  review_rationale: Q3 review confirms the conclusion across autoregressive, diffusion, flow-matching, instruction-conditioned,
+    singing, prosody-control, and spoken-language generators. The evidence supports gains on directly rewarded qualities while
+    preserving clear limits from reward design, preference data, training stability, and base-model capability.
+  evidence_cutoff: '2026-09-30'
+  assessment_date: '2026-12-21'
+  reviewed_in: 2026-Q3
   review_status: human_approved
 - id: broader_reference_conditioning_enables_unseen_voice_transfer
   proposition: 'Reference-audio conditioning enables a synthesis or voice-conversion system to produce speech in the identity
@@ -10774,13 +11454,51 @@ broader_claims:
     relationship: supports
     rationale: Context-dependent emotional appropriateness supports evaluation protocols that preserve dialogue history and
       cross-turn behavior.
+  - claim: evaluation-metrics#wer_cer_unreliable_intelligibility_proxy
+    relationship: refines
+    rationale: Word and character error rates can miss listener-perceived intelligibility, so transcript accuracy needs complementary
+      perceptual tests.
+  - claim: zero-shot-tts#intelligibility_and_speaker_similarity_trade_off
+    relationship: supports
+    rationale: Zero-shot voice cloning demonstrates that intelligibility and identity can move in different directions.
+  - claim: autoregressive-codec-tts#automatic_metrics_do_not_fully_predict_perceived_quality
+    relationship: specialization
+    rationale: Autoregressive codec speech illustrates the need to measure perceived naturalness independently of intelligibility
+      and distortion.
+  - claim: speech-to-speech#cascade_outperforms_e2e_on_benchmarks
+    relationship: supports
+    rationale: Architecture comparisons show that semantic task accuracy and paralinguistic fidelity require separate assessments.
+  - claim: evaluation-metrics#clean_indomain_benchmarks_understate_wild_performance_gap
+    relationship: refines
+    rationale: Evaluation coverage must include relevant deployment conditions because clean-domain results can conceal failures
+      in particular qualities.
+  - claim: instruction-conditioned-tts#reward_posttraining_improves_instruction_adherence_but_needs_quality_constraints
+    relationship: supports
+    rationale: Instruction adherence gains can coexist with losses in intelligibility, identity, or naturalness.
+  - claim: evaluation-metrics#demographic_fairness_evaluation_requires_dedicated_methodology
+    relationship: specialization
+    rationale: Fairness requires dedicated group-level and task-specific tests because aggregate quality can conceal disparities.
+  - claim: zero-shot-tts#automatic_metrics_do_not_fully_capture_cloning_quality
+    relationship: specialization
+    rationale: Voice-cloning metrics cover only some perceptual dimensions; listener agreement varies by evaluation protocol.
+  - claim: rlhf-speech#composite_multiobjective_rewards_outperform_single_metric_but_need_balancing
+    relationship: supports
+    rationale: Single-objective reward gains can degrade complementary qualities, demonstrating the need to evaluate those
+      qualities separately.
   supporting_papers:
   - '1609.03499'
+  - 2025.acl-industry.42
   - 2025.acl-long.1471
+  - 2025.acl-long.1498
+  - 2025.acl-long.313
   - 2025.acl-long.388
   - 2025.acl-long.598
+  - 2025.acl-long.65
+  - 2025.acl-long.654
+  - 2025.acl-long.790
   - 2025.acl-long.911
   - 2025.acl-long.912
+  - 2025.acl-long.997
   - 2025.americasnlp-1.1
   - 2025.ccl-1.77
   - 2025.coling-industry.29
@@ -10793,8 +11511,10 @@ broader_claims:
   - 2025.emnlp-main.1730
   - 2025.emnlp-main.180
   - 2025.findings-acl.101
+  - 2025.findings-acl.1051
   - 2025.findings-acl.470
   - 2025.findings-acl.534
+  - 2025.findings-emnlp.241
   - 2025.findings-emnlp.933
   - 2025.findings-naacl.130
   - 2025.findings-naacl.298
@@ -10803,30 +11523,53 @@ broader_claims:
   - 2025.iwsds-1.11
   - 2025.iwsds-1.27
   - 2025.naacl-demo.12
+  - 2025.naacl-demo.21
   - 2025.naacl-long.242
+  - 2025.naacl-srw.6
   - 2025.sigdial-1.27
   - 2025.vlsp-1.14
   - 2025.vlsp-1.15
+  - 2026.abjadnlp-1.6
+  - 2026.acl-long.6
+  - 2026.acl-long.998
   - 2026.africanlp-main.23
+  - 2026.findings-acl.1004
+  - 2026.findings-acl.114
+  - 2026.findings-acl.1622
+  - 2026.findings-acl.570
+  - 2026.findings-acl.940
   - 2026.iwsds-1.10
   - 2026.iwsds-1.16
   - 2026.iwsds-1.3
   - 2026.iwsds-1.4
   - 2026.iwsds-1.9
+  - 2026.loreslm-1.54
   - 2026.lrec-1.465
   - 2026.lrec-1.48
   - 2026.lrec-1.859
   - 2026.nlpaics-1.18
   - 2026.propor-1.81
+  - 2026.sigdial-1.14
   - 2026.swisstext-1.7
   - '2209.03143'
+  - '2303.03926'
   - '2305.02765'
+  - '2310.00704'
+  - '2312.15821'
+  - '2401.07333'
   - '2402.01912'
   - '2402.05755'
   - '2402.13236'
+  - '2403.03100'
   - '2403.16973'
   - '2406.00654'
+  - '2406.02430'
+  - '2406.04904'
+  - '2406.05370'
+  - '2406.05551'
   - '2406.18009'
+  - '2407.05361'
+  - '2407.08551'
   - '2407.15828'
   - '2409.00750'
   - '2409.05377'
@@ -10835,46 +11578,73 @@ broader_claims:
   - '2409.18512'
   - '2409.20007'
   - '2410.00037'
+  - '2410.17196'
+  - '2411.09943'
   - '2411.13577'
   - '2411.17607'
+  - '2412.16846'
   - '2412.17048'
   - '2501.06282'
+  - '2502.04128'
   - '2502.06490'
+  - '2502.07243'
+  - '2502.11128'
   - '2502.11946'
   - '2502.17239'
+  - '2502.18924'
+  - '2503.01710'
   - '2503.04721'
+  - '2503.05085'
+  - '2503.14345'
+  - '2504.02407'
   - '2504.08528'
   - '2504.12867'
+  - '2504.20581'
+  - '2505.07916'
   - '2505.09558'
   - '2505.10599'
+  - '2505.13000'
   - '2505.14648'
+  - '2505.15670'
   - '2505.15727'
   - '2505.15772'
   - '2505.17320'
+  - '2505.17589'
   - '2506.09874'
   - '2506.10274'
+  - '2506.18296'
   - '2506.21619'
   - '2506.21875'
   - '2506.23049'
+  - '2506.23367'
   - '2507.00808'
+  - '2507.03887'
   - '2507.04349'
   - '2507.04598'
   - '2507.04817'
   - '2507.09310'
+  - '2507.09318'
+  - '2507.13563'
+  - '2507.14534'
   - '2507.14988'
   - '2507.16632'
   - '2507.16835'
+  - '2507.16875'
   - '2507.18119'
   - '2507.20091'
   - '2507.20140'
+  - '2507.21138'
+  - '2507.22746'
   - '2507.23159'
   - '2508.00317'
   - '2508.02013'
   - '2508.02038'
   - '2508.02849'
   - '2508.03543'
+  - '2508.04141'
   - '2508.04195'
   - '2508.04585'
+  - '2508.06262'
   - '2508.06870'
   - '2508.06890'
   - '2508.07302'
@@ -10884,12 +11654,15 @@ broader_claims:
   - '2508.09600'
   - '2508.09702'
   - '2508.11273'
+  - '2508.12001'
   - '2508.13028'
   - '2508.15827'
   - '2508.16188'
+  - '2508.16332'
   - '2508.17494'
   - '2508.17623'
   - '2508.18240'
+  - '2508.19098'
   - '2508.19205'
   - '2508.20660'
   - '2508.20916'
@@ -10902,16 +11675,22 @@ broader_claims:
   - '2509.04685'
   - '2509.06074'
   - '2509.06502'
+  - '2509.07376'
+  - '2509.08379'
   - '2509.09174'
   - '2509.09716'
   - '2509.12171'
+  - '2509.13068'
   - '2509.13989'
   - '2509.14946'
+  - '2509.15462'
   - '2509.15626'
   - '2509.15629'
   - '2509.15845'
+  - '2509.15969'
   - '2509.16010'
   - '2509.16589'
+  - '2509.17021'
   - '2509.17143'
   - '2509.17765'
   - '2509.18470'
@@ -10919,17 +11698,24 @@ broader_claims:
   - '2509.18823'
   - '2509.18928'
   - '2509.19231'
+  - '2509.19592'
+  - '2509.19668'
+  - '2509.19883'
   - '2509.19928'
   - '2509.20378'
   - '2509.20485'
   - '2509.20802'
+  - '2509.22167'
+  - '2509.22727'
   - '2509.24457'
   - '2509.25416'
   - '2510.01722'
   - '2510.02352'
+  - '2510.03111'
   - '2510.03735'
   - '2510.04738'
   - '2510.05619'
+  - '2510.05758'
   - '2510.06927'
   - '2510.07096'
   - '2510.07838'
@@ -10946,6 +11732,7 @@ broader_claims:
   - '2510.21685'
   - '2510.22588'
   - '2510.23312'
+  - '2510.23541'
   - '2510.25178'
   - '2510.25566'
   - '2510.25577'
@@ -10958,19 +11745,25 @@ broader_claims:
   - '2511.10112'
   - '2511.10262'
   - '2511.11104'
+  - '2511.11124'
   - '2511.12347'
   - '2511.14249'
+  - '2511.15848'
   - '2511.18487'
   - '2511.19734'
   - '2511.21270'
   - '2512.00451'
+  - '2512.01537'
   - '2512.02523'
+  - '2512.04552'
   - '2512.04779'
+  - '2512.04793'
   - '2512.05126'
   - '2512.08006'
   - '2512.09504'
   - '2512.12129'
   - '2512.12297'
+  - '2512.13251'
   - '2512.14291'
   - '2512.14653'
   - '2512.14865'
@@ -10978,6 +11771,7 @@ broader_claims:
   - '2512.18699'
   - '2512.20156'
   - '2512.20211'
+  - '2512.20296'
   - '2512.20944'
   - '2512.23808'
   - '2601.00217'
@@ -10985,10 +11779,12 @@ broader_claims:
   - '2601.01568'
   - '2601.02073'
   - '2601.03170'
+  - '2601.03632'
   - '2601.05554'
   - '2601.05564'
   - '2601.09239'
   - '2601.10629'
+  - '2601.12205'
   - '2601.12480'
   - '2601.12966'
   - '2601.13742'
@@ -10997,14 +11793,18 @@ broader_claims:
   - '2601.13835'
   - '2601.14417'
   - '2601.14472'
+  - '2601.15621'
   - '2601.16225'
   - '2601.16618'
   - '2601.17086'
   - '2601.18281'
+  - '2601.18438'
+  - '2601.18694'
   - '2601.19063'
   - '2601.19781'
   - '2601.19786'
   - '2601.19952'
+  - '2601.20230'
   - '2601.21886'
   - '2601.22661'
   - '2602.00269'
@@ -11014,28 +11814,42 @@ broader_claims:
   - '2602.05770'
   - '2602.06053'
   - '2602.09823'
+  - '2602.10934'
   - '2602.11172'
   - '2602.12135'
   - '2602.13891'
   - '2602.14664'
   - '2602.23266'
   - '2603.01467'
+  - '2603.04219'
+  - '2603.05299'
+  - '2603.05413'
   - '2603.07534'
   - '2603.07550'
   - '2603.07551'
   - '2603.07599'
+  - '2603.08574'
+  - '2603.08823'
   - '2603.09120'
   - '2603.09180'
+  - '2603.10904'
+  - '2603.11678'
   - '2603.11683'
   - '2603.11947'
+  - '2603.12342'
+  - '2603.12565'
   - '2603.14267'
+  - '2603.14328'
+  - '2603.14432'
   - '2603.14853'
   - '2603.14877'
+  - '2603.15352'
   - '2603.15981'
   - '2603.16280'
   - '2603.16483'
   - '2603.16783'
   - '2603.17231'
+  - '2603.19798'
   - '2603.19831'
   - '2603.21078'
   - '2603.22252'
@@ -11043,63 +11857,182 @@ broader_claims:
   - '2603.23938'
   - '2603.24116'
   - '2603.24144'
+  - '2603.24430'
+  - '2603.24589'
   - '2603.25750'
+  - '2604.00688'
   - '2604.01247'
   - '2604.03279'
   - '2604.06327'
   - '2604.08363'
+  - '2604.08558'
   - '2604.08562'
   - '2604.08709'
+  - '2604.10413'
+  - '2604.11096'
   - '2604.11424'
   - '2604.15804'
   - '2604.15923'
   - '2604.16056'
+  - '2604.16211'
   - '2604.16456'
+  - '2604.17435'
+  - '2604.18159'
   - '2604.19055'
   - '2604.20842'
+  - '2604.21481'
+  - '2604.22209'
   - '2604.22225'
+  - '2604.25476'
+  - '2604.26347'
   - '2605.00861'
+  - '2605.05611'
   - '2605.05927'
   - '2605.12310'
+  - '2605.16026'
   - '2605.20830'
+  - '2605.24618'
   - '2605.25504'
   - '2605.25506'
   - '2605.25669'
+  - '2605.25930'
   - '2605.26136'
   - '2605.27258'
+  - '2605.27383'
+  - '2605.27772'
+  - '2605.28618'
   - '2605.29209'
+  - '2605.30748'
   - '2605.31521'
   - '2606.00851'
+  - '2606.01479'
+  - '2606.01677'
   - '2606.01905'
   - '2606.03241'
+  - '2606.03455'
   - '2606.05852'
   - '2606.05889'
+  - '2606.07015'
+  - '2606.07080'
+  - '2606.08843'
   - '2606.09098'
+  - '2606.09553'
+  - '2606.09717'
+  - '2606.09962'
+  - '2606.10317'
+  - '2606.11681'
+  - '2606.13006'
+  - '2606.13121'
+  - '2606.13450'
+  - '2606.13989'
   - '2606.14528'
+  - '2606.15266'
+  - '2606.15267'
+  - '2606.18072'
   - '2606.18323'
+  - '2606.19209'
+  - '2606.20218'
+  - '2606.20650'
+  - '2606.21343'
+  - '2606.21882'
+  - '2606.22811'
+  - '2606.24714'
+  - '2606.25369'
+  - '2606.25424'
   - '2606.25529'
   - '2606.31055'
+  - '2606.31365'
+  - '2606.31947'
+  - '2607.01965'
+  - '2607.02214'
+  - '2607.05365'
+  - '2607.06461'
+  - '2607.06986'
+  - '2607.09530'
+  - '2607.13278'
+  - '2607.14310'
+  - '2607.19033'
+  - '2607.22658'
+  - '2607.27768'
+  - '2608.00011'
+  - '2608.00722'
+  - '2608.00998'
+  - '2608.02235'
+  - '2608.06409'
+  - '2608.10606'
+  - '2608.11590'
+  - '2608.11650'
+  - '2608.13613'
+  - '2608.15690'
+  - '2608.17492'
+  - '2608.27360'
+  - '2608.30325'
+  - '2608.31035'
+  - '2609.03992'
+  - '2609.07200'
+  - '2609.08936'
+  - '2609.09947'
+  - '2609.11725'
+  - '2609.12945'
+  - '2609.13045'
+  - '2609.13150'
+  - '2609.13792'
+  - '2609.14231'
+  - '2609.14740'
+  - '2609.14817'
+  - '2609.15759'
+  - '2609.16614'
+  - '2609.17234'
+  - '2609.20124'
+  - '2609.21683'
+  - '2609.22697'
+  - '2609.24163'
+  - '2609.24310'
+  - '2609.24771'
+  - '2609.25707'
+  - '2609.28906'
+  - '2609.29123'
+  - '2609.31588'
+  - '2609.32777'
+  - '2609.33362'
+  - '2609.33810'
+  - '2609.33899'
+  - '2609.34461'
+  - '2609.38157'
+  - '2609.39088'
+  - '2610.00658'
+  - '2610.00735'
+  - iclr-2025-cuFzE8Jlvb
   - iclr-2025-dGSOn7sdWg
   - iclr-2025-uxDFlPGRLX
   - iclr-2026-0oXyMbPMtP
   - iclr-2026-5o0ZvYzh6B
   - iclr-2026-CcmDDh070o
   - iclr-2026-FihSkzyxdv
+  - iclr-2026-GNo1qMqgPD
+  - iclr-2026-I9ED9VWZq6
   - iclr-2026-Pv5l6cvfno
   - iclr-2026-eLsEjjFODE
   - iclr-2026-l5re5ppqrX
   - iclr-2026-uGai5lYHlV
   - iclr-2026-wbttgzp7MT
+  - icml-2026-hgKQemfVbS
+  - interspeech-2025-0047
   - interspeech-2025-0063
   - interspeech-2025-0166
   - interspeech-2025-0203
   - interspeech-2025-0310
+  - interspeech-2025-0319
   - interspeech-2025-0355
   - interspeech-2025-0383
+  - interspeech-2025-0406
   - interspeech-2025-0408
   - interspeech-2025-0438
+  - interspeech-2025-0455
   - interspeech-2025-0464
+  - interspeech-2025-0596
   - interspeech-2025-0648
+  - interspeech-2025-0704
   - interspeech-2025-0706
   - interspeech-2025-0739
   - interspeech-2025-0754
@@ -11107,32 +12040,76 @@ broader_claims:
   - interspeech-2025-0762
   - interspeech-2025-0902
   - interspeech-2025-0948
+  - interspeech-2025-0984
+  - interspeech-2025-0989
   - interspeech-2025-1081
   - interspeech-2025-1084
   - interspeech-2025-1098
   - interspeech-2025-1101
   - interspeech-2025-1115
   - interspeech-2025-1210
+  - interspeech-2025-1229
+  - interspeech-2025-1236
+  - interspeech-2025-1344
   - interspeech-2025-1394
   - interspeech-2025-1434
+  - interspeech-2025-1440
+  - interspeech-2025-1536
   - interspeech-2025-1638
   - interspeech-2025-1639
   - interspeech-2025-1684
+  - interspeech-2025-1726
+  - interspeech-2025-1779
   - interspeech-2025-1873
   - interspeech-2025-1940
   - interspeech-2025-2151
   - interspeech-2025-2189
   - interspeech-2025-2283
+  - interspeech-2025-2447
   - interspeech-2025-2573
   - interspeech-2025-2586
   - interspeech-2025-2765
+  - interspeech-2025-2787
   - interspeech-2025-bokkahallisatish25_interspeech
+  - interspeech-2026-0131
+  - interspeech-2026-0390
+  - interspeech-2026-0446
+  - interspeech-2026-0449
+  - interspeech-2026-0616
+  - interspeech-2026-0894
+  - interspeech-2026-0919
+  - interspeech-2026-0930
+  - interspeech-2026-0998
+  - interspeech-2026-1069
+  - interspeech-2026-1242
+  - interspeech-2026-1407
+  - interspeech-2026-1479
+  - interspeech-2026-1513
+  - interspeech-2026-1521
+  - interspeech-2026-1579
+  - interspeech-2026-1613
+  - interspeech-2026-1798
+  - interspeech-2026-1942
+  - interspeech-2026-2018
+  - interspeech-2026-2055
+  - interspeech-2026-2090
+  - interspeech-2026-2384
+  - interspeech-2026-2412
+  - interspeech-2026-2784
+  - interspeech-2026-2941
+  - interspeech-2026-2942
+  - interspeech-2026-3075
+  - interspeech-2026-3079
+  - interspeech-2026-3088
   - neurips-2025-4iehXI36QG
   - neurips-2025-SYcggdxX6W
   - neurips-2025-SoRe80Tg48
   - neurips-2025-vhPy3NMsO5
-  contradicting_papers: []
+  contradicting_papers:
+  - '2509.19928'
+  - '2604.26347'
   refining_papers:
+  - 2025.acl-long.346
   - 2025.acl-long.388
   - 2025.americasnlp-1.1
   - 2025.chipsal-1.18
@@ -11150,12 +12127,24 @@ broader_claims:
   - 2025.iwclul-1.3
   - 2025.iwsds-1.11
   - 2025.naacl-demo.21
+  - 2025.naacl-long.242
+  - 2025.naacl-short.65
+  - 2025.naacl-srw.6
   - 2025.sigdial-1.27
   - 2025.vlsp-1.13
   - 2025.vlsp-1.14
   - 2025.vlsp-1.15
+  - 2026.abjadnlp-1.6
+  - 2026.acl-long.6
+  - 2026.acl-long.998
   - 2026.africanlp-main.23
   - 2026.dialres-1.18
+  - 2026.dravidianlangtech-1.3
+  - 2026.findings-acl.114
+  - 2026.findings-acl.1622
+  - 2026.findings-acl.570
+  - 2026.findings-acl.740
+  - 2026.findings-acl.940
   - 2026.iwsds-1.16
   - 2026.iwsds-1.4
   - 2026.iwsds-1.9
@@ -11165,34 +12154,56 @@ broader_claims:
   - 2026.lrec-1.48
   - 2026.lrec-1.771
   - 2026.lrec-1.859
+  - 2026.propor-1.81
+  - 2026.sigdial-1.14
+  - 2026.sigdial-1.18
   - 2026.swisstext-1.7
+  - '2204.07228'
+  - '2206.04658'
   - '2402.05755'
   - '2407.05361'
   - '2407.15828'
+  - '2409.09098'
+  - '2409.16681'
   - '2409.18512'
   - '2409.20007'
   - '2411.13577'
+  - '2412.16846'
+  - '2502.04128'
+  - '2502.11128'
+  - '2503.05085'
   - '2504.08528'
   - '2504.12867'
+  - '2505.07916'
   - '2505.10599'
   - '2505.15727'
   - '2505.15772'
   - '2505.17320'
+  - '2505.22765'
+  - '2506.12311'
+  - '2506.12537'
   - '2506.21875'
   - '2506.23367'
   - '2507.01611'
+  - '2507.02380'
   - '2507.04349'
   - '2507.04817'
   - '2507.06235'
+  - '2507.09282'
+  - '2507.12197'
+  - '2507.13563'
   - '2507.14988'
+  - '2507.15272'
   - '2507.16632'
   - '2507.16875'
   - '2507.18119'
   - '2508.00317'
   - '2508.02849'
   - '2508.07375'
+  - '2508.07426'
   - '2508.07711'
   - '2508.13028'
+  - '2508.16332'
   - '2508.17494'
   - '2508.17623'
   - '2508.18240'
@@ -11202,20 +12213,35 @@ broader_claims:
   - '2509.04702'
   - '2509.05863'
   - '2509.06074'
+  - '2509.07376'
+  - '2509.08379'
+  - '2509.09631'
   - '2509.12171'
+  - '2509.13068'
+  - '2509.14784'
   - '2509.14946'
   - '2509.15253'
+  - '2509.15462'
+  - '2509.15845'
   - '2509.16010'
   - '2509.16589'
   - '2509.17143'
+  - '2509.17516'
   - '2509.18531'
   - '2509.18928'
+  - '2509.19231'
+  - '2509.19668'
   - '2509.19812'
+  - '2509.19883'
   - '2509.19928'
   - '2509.20802'
+  - '2509.22062'
+  - '2509.22718'
   - '2509.24457'
+  - '2509.24650'
   - '2509.26514'
   - '2509.26542'
+  - '2510.00499'
   - '2510.00743'
   - '2510.01722'
   - '2510.02352'
@@ -11225,9 +12251,12 @@ broader_claims:
   - '2510.07096'
   - '2510.07838'
   - '2510.07979'
+  - '2510.08392'
   - '2510.09016'
+  - '2510.09245'
   - '2510.10774'
   - '2510.10785'
+  - '2510.11646'
   - '2510.13194'
   - '2510.13293'
   - '2510.15364'
@@ -11236,9 +12265,12 @@ broader_claims:
   - '2510.19509'
   - '2510.20513'
   - '2510.20677'
+  - '2510.21209'
   - '2510.21685'
+  - '2510.22241'
   - '2510.22588'
   - '2510.23312'
+  - '2510.23541'
   - '2510.25178'
   - '2510.25566'
   - '2510.25577'
@@ -11249,6 +12281,7 @@ broader_claims:
   - '2511.02104'
   - '2511.05143'
   - '2511.07116'
+  - '2511.07135'
   - '2511.08496'
   - '2511.10112'
   - '2511.10262'
@@ -11256,12 +12289,15 @@ broader_claims:
   - '2511.11124'
   - '2511.12074'
   - '2511.12347'
+  - '2511.13732'
   - '2511.14249'
   - '2511.15848'
   - '2511.18487'
   - '2511.19734'
+  - '2512.00451'
   - '2512.02523'
   - '2512.04552'
+  - '2512.04720'
   - '2512.05126'
   - '2512.08006'
   - '2512.09504'
@@ -11270,18 +12306,26 @@ broader_claims:
   - '2512.14653'
   - '2512.14865'
   - '2512.16519'
+  - '2512.18699'
   - '2512.18706'
   - '2512.20156'
   - '2512.20211'
   - '2512.20296'
   - '2512.20944'
   - '2601.01459'
+  - '2601.01568'
   - '2601.02073'
   - '2601.02753'
   - '2601.02776'
+  - '2601.03632'
   - '2601.03892'
+  - '2601.04029'
+  - '2601.04233'
   - '2601.05329'
+  - '2601.08450'
   - '2601.10629'
+  - '2601.11141'
+  - '2601.12480'
   - '2601.12966'
   - '2601.13055'
   - '2601.13742'
@@ -11290,20 +12334,26 @@ broader_claims:
   - '2601.13835'
   - '2601.14417'
   - '2601.14960'
+  - '2601.15596'
+  - '2601.16023'
   - '2601.16618'
   - '2601.18094'
   - '2601.18281'
   - '2601.19063'
   - '2601.19781'
   - '2601.19786'
+  - '2601.19952'
+  - '2601.20481'
   - '2601.21886'
   - '2601.22661'
   - '2601.22873'
   - '2602.02591'
   - '2602.03420'
+  - '2602.05207'
   - '2602.05443'
   - '2602.05770'
   - '2602.06053'
+  - '2602.07803'
   - '2602.09041'
   - '2602.09823'
   - '2602.11072'
@@ -11311,85 +12361,281 @@ broader_claims:
   - '2602.11477'
   - '2602.13891'
   - '2602.14664'
+  - '2602.23068'
+  - '2603.01467'
   - '2603.01476'
+  - '2603.04219'
+  - '2603.05373'
   - '2603.05413'
+  - '2603.05977'
+  - '2603.06444'
   - '2603.07513'
   - '2603.07534'
   - '2603.07550'
+  - '2603.07551'
   - '2603.07599'
+  - '2603.08216'
+  - '2603.08977'
+  - '2603.09120'
+  - '2603.10904'
+  - '2603.11678'
   - '2603.11683'
   - '2603.11947'
+  - '2603.12565'
+  - '2603.13518'
+  - '2603.14032'
+  - '2603.14328'
+  - '2603.14432'
   - '2603.14853'
+  - '2603.14889'
+  - '2603.15352'
   - '2603.15981'
   - '2603.16280'
   - '2603.16483'
   - '2603.16783'
+  - '2603.16924'
   - '2603.17231'
+  - '2603.17837'
   - '2603.19798'
   - '2603.19831'
+  - '2603.20743'
   - '2603.21078'
   - '2603.23938'
   - '2603.24116'
   - '2603.24144'
+  - '2603.24430'
+  - '2603.24589'
+  - '2603.25750'
   - '2604.01247'
   - '2604.06327'
   - '2604.06356'
   - '2604.08363'
   - '2604.08709'
+  - '2604.09111'
+  - '2604.10413'
+  - '2604.10580'
+  - '2604.11096'
   - '2604.11424'
   - '2604.12456'
+  - '2604.12928'
+  - '2604.13288'
   - '2604.14548'
+  - '2604.15710'
   - '2604.15923'
+  - '2604.16056'
+  - '2604.16211'
   - '2604.16287'
   - '2604.16456'
+  - '2604.17435'
+  - '2604.17852'
   - '2604.17958'
+  - '2604.18159'
   - '2604.19055'
   - '2604.20842'
   - '2604.21406'
+  - '2604.21481'
+  - '2604.22209'
+  - '2604.22225'
+  - '2604.22821'
+  - '2604.26347'
   - '2604.27607'
   - '2605.00777'
   - '2605.00861'
   - '2605.05611'
   - '2605.05927'
+  - '2605.09386'
   - '2605.10084'
+  - '2605.11098'
   - '2605.12310'
+  - '2605.16026'
   - '2605.16964'
+  - '2605.17085'
   - '2605.18001'
   - '2605.20830'
   - '2605.23373'
+  - '2605.24618'
   - '2605.25504'
   - '2605.25506'
   - '2605.25669'
   - '2605.25930'
   - '2605.26136'
+  - '2605.26978'
   - '2605.27258'
+  - '2605.27383'
+  - '2605.27772'
   - '2605.27984'
+  - '2605.28618'
+  - '2605.29209'
   - '2605.29859'
   - '2605.30792'
+  - '2605.30965'
   - '2606.00851'
+  - '2606.01479'
+  - '2606.01677'
   - '2606.01905'
   - '2606.03241'
   - '2606.05367'
+  - '2606.05739'
   - '2606.05852'
+  - '2606.05892'
   - '2606.06928'
+  - '2606.07015'
   - '2606.07397'
+  - '2606.08843'
   - '2606.09019'
+  - '2606.09048'
   - '2606.09098'
+  - '2606.09141'
+  - '2606.09234'
   - '2606.09553'
+  - '2606.09717'
+  - '2606.10317'
+  - '2606.11611'
+  - '2606.11681'
+  - '2606.12902'
+  - '2606.12940'
+  - '2606.13006'
+  - '2606.13121'
+  - '2606.13450'
+  - '2606.13507'
+  - '2606.14750'
+  - '2606.15266'
+  - '2606.15267'
+  - '2606.16417'
   - '2606.16668'
   - '2606.17126'
   - '2606.18323'
+  - '2606.19209'
   - '2606.19453'
+  - '2606.19951'
+  - '2606.20650'
+  - '2606.21053'
+  - '2606.21157'
+  - '2606.21343'
+  - '2606.21882'
+  - '2606.21888'
+  - '2606.21970'
+  - '2606.22811'
+  - '2606.23176'
+  - '2606.23190'
+  - '2606.23285'
+  - '2606.24320'
+  - '2606.24648'
   - '2606.24714'
+  - '2606.25369'
+  - '2606.25403'
+  - '2606.25424'
   - '2606.25529'
+  - '2606.26534'
   - '2606.26618'
   - '2606.28249'
   - '2606.30944'
   - '2606.31055'
+  - '2606.31105'
+  - '2606.31729'
+  - '2606.31947'
+  - '2607.01345'
+  - '2607.02214'
+  - '2607.02633'
+  - '2607.04515'
+  - '2607.05365'
+  - '2607.06027'
+  - '2607.06986'
+  - '2607.09134'
+  - '2607.09530'
+  - '2607.13278'
+  - '2607.14310'
+  - '2607.17544'
+  - '2607.17615'
+  - '2607.20951'
+  - '2607.22658'
+  - '2607.23938'
+  - '2607.27768'
+  - '2608.00011'
+  - '2608.00545'
+  - '2608.00722'
+  - '2608.00998'
+  - '2608.01119'
+  - '2608.02235'
+  - '2608.03253'
+  - '2608.06718'
+  - '2608.08286'
+  - '2608.08362'
+  - '2608.08432'
+  - '2608.08638'
+  - '2608.10405'
+  - '2608.10606'
+  - '2608.11590'
+  - '2608.13831'
+  - '2608.15690'
+  - '2608.15910'
+  - '2608.18661'
+  - '2608.27360'
+  - '2608.30325'
+  - '2608.31035'
+  - '2609.03283'
+  - '2609.03992'
+  - '2609.04222'
+  - '2609.04250'
+  - '2609.04455'
+  - '2609.07200'
+  - '2609.08936'
+  - '2609.08956'
+  - '2609.09263'
+  - '2609.11725'
+  - '2609.12918'
+  - '2609.12945'
+  - '2609.13045'
+  - '2609.13413'
+  - '2609.13792'
+  - '2609.13814'
+  - '2609.13909'
+  - '2609.14231'
+  - '2609.14740'
+  - '2609.14817'
+  - '2609.15184'
+  - '2609.15313'
+  - '2609.16614'
+  - '2609.16989'
+  - '2609.17234'
+  - '2609.20124'
+  - '2609.21683'
+  - '2609.22697'
+  - '2609.24163'
+  - '2609.24688'
+  - '2609.25176'
+  - '2609.25707'
+  - '2609.27372'
+  - '2609.27378'
+  - '2609.28906'
+  - '2609.29123'
+  - '2609.30416'
+  - '2609.30773'
+  - '2609.32777'
+  - '2609.33362'
+  - '2609.33810'
+  - '2609.33899'
+  - '2609.34431'
+  - '2609.34461'
+  - '2609.34648'
+  - '2609.36287'
+  - '2609.36974'
+  - '2609.37028'
+  - '2609.38157'
+  - '2609.39088'
+  - '2609.40198'
+  - '2610.00662'
+  - '2610.00735'
+  - '2610.08834'
+  - iclr-2025-868masI331
+  - iclr-2025-cuFzE8Jlvb
+  - iclr-2025-hQvX9MBowC
   - iclr-2026-0oXyMbPMtP
   - iclr-2026-5o0ZvYzh6B
   - iclr-2026-CcmDDh070o
+  - iclr-2026-F7GmbfyVg9
   - iclr-2026-FihSkzyxdv
+  - iclr-2026-GNo1qMqgPD
   - iclr-2026-I9ED9VWZq6
   - iclr-2026-MFrJ3NzA5H
   - iclr-2026-Pv5l6cvfno
@@ -11399,6 +12645,7 @@ broader_claims:
   - iclr-2026-l5re5ppqrX
   - iclr-2026-uGai5lYHlV
   - iclr-2026-wbttgzp7MT
+  - icml-2026-hgKQemfVbS
   - interspeech-2025-0310
   - interspeech-2025-0406
   - interspeech-2025-0433
@@ -11408,16 +12655,21 @@ broader_claims:
   - interspeech-2025-0756
   - interspeech-2025-0779
   - interspeech-2025-0854
+  - interspeech-2025-0874
   - interspeech-2025-0984
+  - interspeech-2025-0989
+  - interspeech-2025-1081
   - interspeech-2025-1084
   - interspeech-2025-1098
   - interspeech-2025-1101
   - interspeech-2025-1192
   - interspeech-2025-1210
   - interspeech-2025-1229
+  - interspeech-2025-1236
   - interspeech-2025-1434
   - interspeech-2025-1478
   - interspeech-2025-1494
+  - interspeech-2025-1531
   - interspeech-2025-1638
   - interspeech-2025-1639
   - interspeech-2025-1726
@@ -11427,6 +12679,46 @@ broader_claims:
   - interspeech-2025-2765
   - interspeech-2025-2787
   - interspeech-2025-bokkahallisatish25_interspeech
+  - interspeech-2026-0048
+  - interspeech-2026-0378
+  - interspeech-2026-0390
+  - interspeech-2026-0409
+  - interspeech-2026-0616
+  - interspeech-2026-0709
+  - interspeech-2026-0747
+  - interspeech-2026-0796
+  - interspeech-2026-0803
+  - interspeech-2026-0894
+  - interspeech-2026-0919
+  - interspeech-2026-0930
+  - interspeech-2026-0942
+  - interspeech-2026-1227
+  - interspeech-2026-1242
+  - interspeech-2026-1338
+  - interspeech-2026-1513
+  - interspeech-2026-1521
+  - interspeech-2026-1579
+  - interspeech-2026-1596
+  - interspeech-2026-1613
+  - interspeech-2026-1881
+  - interspeech-2026-1942
+  - interspeech-2026-2018
+  - interspeech-2026-2050
+  - interspeech-2026-2090
+  - interspeech-2026-2284
+  - interspeech-2026-2384
+  - interspeech-2026-2481
+  - interspeech-2026-2584
+  - interspeech-2026-2730
+  - interspeech-2026-2749
+  - interspeech-2026-2764
+  - interspeech-2026-2942
+  - interspeech-2026-2960
+  - interspeech-2026-3075
+  - interspeech-2026-3079
+  - interspeech-2026-3088
+  - interspeech-2026-3366
+  - interspeech-2026-pine26_interspeech
   - neurips-2025-4iehXI36QG
   - neurips-2025-SYcggdxX6W
   - neurips-2025-SoRe80Tg48
@@ -11438,10 +12730,13 @@ broader_claims:
     or task-mismatched metrics conceal acoustic, perceptual, multi-turn, interaction, emotion, paralinguistic, style, and
     control failures. Q1 adds direct evidence for contextual emotion, semantic-paralinguistic gaps, and cross-attribute trade-offs
     while retaining task-specific metric selection. The Q2 carry-forward audit refreshed member-derived evidence through 2026-06-30
-    and preserved the proposition, membership, status, and confidence.
-  evidence_cutoff: '2026-06-30'
-  assessment_date: '2026-12-01'
-  reviewed_in: 2026-Q2
+    and preserved the proposition, membership, status, and confidence. Q3 human review adds evidence from intelligibility
+    proxies, identity–intelligibility trade-offs, autoregressive perceptual metrics, semantic versus paralinguistic benchmarks,
+    deployment coverage, instruction adherence, fairness, and multi-objective optimization. The broader conclusion remains
+    strongly supported; the reliability of specific cloning metrics remains contested.
+  evidence_cutoff: '2026-09-30'
+  assessment_date: '2026-12-21'
+  reviewed_in: 2026-Q3
   review_status: human_approved
 - id: broader_speech_tokens_trade_semantics_against_acoustic_fidelity
   proposition: Speech tokens optimized for linguistic discrimination or text alignment are easier for language models to use
