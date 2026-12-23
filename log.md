@@ -6,6 +6,7 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 
 ## 2026-12-23
 
+- ingest | 2610.31796 | DRAMA-Eval: A Benchmark for Context-Aware, Multi-Turn, Multi-Speaker Speech Generation | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2610.29351 | Closed-Loop Dual-Reference Guidance for Accent Control in Cross-Lingual Voice Cloning | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2610.26929 | ShlokaDhara: A Multi-Speaker Sanskrit Speech Corpus for Learning Meter-Aware Prosody in Text-to-Recitation | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2610.30477 | EmoFI-TTS: Face-Conditioned Expressive Voice Synthesis with Intensity Modulation | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
