@@ -1545,3 +1545,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2610.32042]] | [X-Dubbing: Speech-to-Speech Translation under Temporal ](papers/2610.32042.md) | KAIST / Chung-Ang University | arXiv | 2026 | TTS, SCA | flow-matching, hybrid | 2026-12-23 |
 | [[2610.32214]] | [DIAL-S2ST: Learning Latency Control for Simultaneous Sp](papers/2610.32214.md) | KAIST | arXiv | 2026 | SCA | autoregressive-LM | 2026-12-23 |
 | [[2608.09930]] | [Beyond Naturalness: Probing Automated Text-To-Speech Ev](papers/2608.09930.md) | ServiceNow | EMNLP | 2026 | TTS, evaluation |  | 2026-12-23 |
+| [[2026.emnlp-industry.226]] | [Audio Front-End Decoupling: Why Synthetic-Voice Simulat](papers/2026.emnlp-industry.226.md) | Observe.AI | EMNLP | 2026 | SCA, evaluation |  | 2026-12-23 |
