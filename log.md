@@ -6,6 +6,7 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 
 ## 2026-12-23
 
+- ingest | 2026.emnlp-main.2541 | TTS^2: Test-Time Scaling for Flow-Based Text-to-Speech via Multi-stage Reward Modeling on Posterior Mean Projections | EMNLP 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2026.emnlp-main.2349 | Model Interruption Bench: Evaluating Real-Time Error Correction in Full-Duplex Voice Agents | EMNLP 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2026.emnlp-main.2331 | Multi-Faceted Interactivity Alignment in Full-Duplex Speech Models | EMNLP 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2026.emnlp-main.202 | TTS-Hub: Leveraging Modular LoRAs and Arithmetic Composition for Controllable Text-to-Speech | EMNLP 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
