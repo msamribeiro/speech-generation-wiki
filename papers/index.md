@@ -1530,3 +1530,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2610.25394]] | [MixiSpeech: Progressive State Distillation for One-Step](papers/2610.25394.md) | Posts and Telecommunications Institute of Technology | arXiv | 2026 | TTS | flow-matching, transformer-enc-dec | 2026-12-23 |
 | [[2610.25942]] | [Speech LLMs That Breathe: Modeling Non-Verbal Vocalizat](papers/2610.25942.md) | Shanghai Jiao Tong University / Ant Group | arXiv | 2026 | SCA | autoregressive-LM, flow-matching | 2026-12-23 |
 | [[2610.26168]] | [VISAGENT: An Agent-Based End-to-End Voice Interaction S](papers/2610.26168.md) | China Unicom | arXiv | 2026 | SCA | autoregressive-LM | 2026-12-23 |
+| [[2610.27403]] | [Steering intonational tunes in text-to-speech synthesis](papers/2610.27403.md) | Northwestern University | arXiv | 2026 | TTS | autoregressive-LM | 2026-12-23 |
