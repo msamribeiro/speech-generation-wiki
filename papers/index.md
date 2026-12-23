@@ -1543,3 +1543,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2610.29351]] | [Closed-Loop Dual-Reference Guidance for Accent Control ](papers/2610.29351.md) | VoxNexus | arXiv | 2026 | TTS | autoregressive-LM, flow-matching | 2026-12-23 |
 | [[2610.31796]] | [DRAMA-Eval: A Benchmark for Context-Aware, Multi-Turn, ](papers/2610.31796.md) | Northwestern Polytechnical University / Shenzhen Pimei Technology Co., Ltd. / Yutu Zhineng / Nanjing University | arXiv | 2026 | TTS, evaluation |  | 2026-12-23 |
 | [[2610.32042]] | [X-Dubbing: Speech-to-Speech Translation under Temporal ](papers/2610.32042.md) | KAIST / Chung-Ang University | arXiv | 2026 | TTS, SCA | flow-matching, hybrid | 2026-12-23 |
+| [[2610.32214]] | [DIAL-S2ST: Learning Latency Control for Simultaneous Sp](papers/2610.32214.md) | KAIST | arXiv | 2026 | SCA | autoregressive-LM | 2026-12-23 |
