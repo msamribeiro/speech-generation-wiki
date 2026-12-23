@@ -1547,3 +1547,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2608.09930]] | [Beyond Naturalness: Probing Automated Text-To-Speech Ev](papers/2608.09930.md) | ServiceNow | EMNLP | 2026 | TTS, evaluation |  | 2026-12-23 |
 | [[2026.emnlp-industry.226]] | [Audio Front-End Decoupling: Why Synthetic-Voice Simulat](papers/2026.emnlp-industry.226.md) | Observe.AI | EMNLP | 2026 | SCA, evaluation |  | 2026-12-23 |
 | [[2026.emnlp-industry.77]] | [Conversation Coach: A Voice-enabled AI System that Help](papers/2026.emnlp-industry.77.md) | Amazon | EMNLP | 2026 | SCA |  | 2026-12-23 |
+| [[2026.emnlp-main.1151]] | [SpeechEditBench: A Bilingual Multi-Attribute Benchmark ](papers/2026.emnlp-main.1151.md) | City University of Hong Kong / Huawei | EMNLP | 2026 | TTS, evaluation |  | 2026-12-23 |
