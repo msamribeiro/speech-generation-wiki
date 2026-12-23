@@ -6,6 +6,7 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 
 ## 2026-12-23
 
+- ingest | 2610.25394 | MixiSpeech: Progressive State Distillation for One-Step Vietnamese TTS | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2610.25259 | VoxDub: A Bilingual Lip-Synchronized Audio-Visual Dataset for Automatic Video Dubbing | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2608.19515 | Hear2Act: Benchmarking When Prosody Should Change What an Assistant Does | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2610.23678 | Beyond the Benchmark: Conditioning, Domains and Failure Modes of Qwen3-TTS | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
