@@ -1528,3 +1528,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2608.19515]] | [Hear2Act: Benchmarking When Prosody Should Change What ](papers/2608.19515.md) | Amazon / University of Illinois Urbana-Champaign / University College London | arXiv | 2026 | SCA, evaluation |  | 2026-12-23 |
 | [[2610.25259]] | [VoxDub: A Bilingual Lip-Synchronized Audio-Visual Datas](papers/2610.25259.md) | Xiamen University | arXiv | 2026 | TTS | flow-matching | 2026-12-23 |
 | [[2610.25394]] | [MixiSpeech: Progressive State Distillation for One-Step](papers/2610.25394.md) | Posts and Telecommunications Institute of Technology | arXiv | 2026 | TTS | flow-matching, transformer-enc-dec | 2026-12-23 |
+| [[2610.25942]] | [Speech LLMs That Breathe: Modeling Non-Verbal Vocalizat](papers/2610.25942.md) | Shanghai Jiao Tong University / Ant Group | arXiv | 2026 | SCA | autoregressive-LM, flow-matching | 2026-12-23 |
