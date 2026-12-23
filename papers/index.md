@@ -1525,3 +1525,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2607.18317]] | [A Situational Speech Synthesizer for Yoruba: System Des](papers/2607.18317.md) | YorubaName.com | arXiv | 2026 | TTS |  | 2026-12-21 |
 | [[2610.22960]] | [DriftTTS: One-stage Single Step Text-to-Speech via Gene](papers/2610.22960.md) | University of Seoul | arXiv | 2026 | TTS | transformer-enc-dec | 2026-12-23 |
 | [[2610.23678]] | [Beyond the Benchmark: Conditioning, Domains and Failure](papers/2610.23678.md) | Univ Toulon / Aix Marseille Univ / CNRS / Mila - Quebec AI Institute / Idiap Research Institute / Brno University of Technology / pyannoteAI | arXiv | 2026 | TTS, evaluation |  | 2026-12-23 |
+| [[2608.19515]] | [Hear2Act: Benchmarking When Prosody Should Change What ](papers/2608.19515.md) | Amazon / University of Illinois Urbana-Champaign / University College London | arXiv | 2026 | SCA, evaluation |  | 2026-12-23 |
