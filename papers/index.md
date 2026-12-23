@@ -1523,3 +1523,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2610.21143]] | [CoSTA: Compressed Speech Token Adaptation for Efficient](papers/2610.21143.md) | Institute of Automation, Chinese Academy of Sciences / School of Artificial Intelligence, University of Chinese Academy of Sciences / Wuhan AI Research | arXiv | 2026 | SCA | autoregressive-LM | 2026-12-21 |
 | [[2610.21452]] | [Full-Duplex Interaction with Speech, Expressions and Ge](papers/2610.21452.md) | Tsinghua University / ByteDance | arXiv | 2026 | SCA | autoregressive-LM | 2026-12-21 |
 | [[2607.18317]] | [A Situational Speech Synthesizer for Yoruba: System Des](papers/2607.18317.md) | YorubaName.com | arXiv | 2026 | TTS |  | 2026-12-21 |
+| [[2610.22960]] | [DriftTTS: One-stage Single Step Text-to-Speech via Gene](papers/2610.22960.md) | University of Seoul | arXiv | 2026 | TTS | transformer-enc-dec | 2026-12-23 |
