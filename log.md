@@ -6,6 +6,7 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 
 ## 2026-12-23
 
+- ingest | 2026.emnlp-industry.77 | Conversation Coach: A Voice-enabled AI System that Helps Practice Difficult Workplace Conversations | EMNLP 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2026.emnlp-industry.226 | Audio Front-End Decoupling: Why Synthetic-Voice Simulators Fail to Predict Real-World Voice Agent Behavior | EMNLP 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2608.09930 | Beyond Naturalness: Probing Automated Text-To-Speech Evaluators on Linguistically Grounded Dimensions | EMNLP 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2610.32214 | DIAL-S2ST: Learning Latency Control for Simultaneous Speech-to-Speech Translation | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
