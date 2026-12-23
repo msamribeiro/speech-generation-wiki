@@ -8680,6 +8680,46 @@ relationships:
   reviewed_on: '2026-12-23'
   accepted_in: 2026-Q3
   review_status: human_approved
+- id: rel_0257a213e7d963f3
+  source: flow-matching#fm_streaming_chunked_generation
+  target: streaming-tts#incremental_generation_reduces_first_packet_latency
+  type: supports
+  rationale: Causal or bounded-memory flow-matching generation provides a continuous-decoder implementation of incremental
+    synthesis. Chunking and few-step decoding can lower first-packet latency, with context and perceptual quality remaining
+    material constraints.
+  reviewed_on: '2026-12-23'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_2239cb5e1e6744ac
+  source: flow-matching#fm_streaming_chunked_generation
+  target: zero-shot-tts#inference_acceleration_preserves_usable_quality
+  type: related
+  rationale: Chunked and few-step continuous decoders demonstrate latency reductions in speech synthesis and conversion, including
+    zero-shot settings. Chunk size, sampling steps, and refinement can affect intelligibility and speaker fidelity, so preserving
+    usable quality depends on the configuration.
+  reviewed_on: '2026-12-23'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_8ab88da7545af67a
+  source: autoregressive-codec-tts#autoregressive_decoding_creates_latency_cost
+  target: streaming-tts#streaming_evaluation_requires_interaction_metrics
+  type: supports
+  rationale: Sequential speech-token decoding creates latency and throughput costs that depend on the generation pipeline.
+    Component-attributed first-audio delays and the streaming input budget show why interaction timing and throughput need
+    separate measurements.
+  reviewed_on: '2026-12-23'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_acb556da01be6ce7
+  source: flow-matching#fm_inference_acceleration
+  target: multilingual-tts#flow_and_diffusion_support_multilingual_scaling
+  type: related
+  rationale: Parallel acoustic generation supports multilingual scaling, while flow-matching solver acceleration reduces the
+    remaining iterative generation cost. The evidence includes multilingual parallel systems and reflow distillation that
+    reduces renderer steps with quality-dependent limits.
+  reviewed_on: '2026-12-23'
+  accepted_in: 2026-Q3
+  review_status: human_approved
 broader_claims:
 - id: broader_automatic_judges_require_scoped_human_validation
   proposition: Automatic speech evaluators—including LLM or audio-language-model judges and learned task- or quality-specific
