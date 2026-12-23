@@ -1535,3 +1535,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2610.28035]] | [LoCA: Local Credit Assignment for Reinforcement Learnin](papers/2610.28035.md) | Lingguang Zhaxian Technology | arXiv | 2026 | TTS | autoregressive-LM, flow-matching | 2026-12-23 |
 | [[2609.29768]] | [Depth through recurrence: Looped transformers for flow-](papers/2609.29768.md) | Shenzhen Loop Area Institute / The Chinese University of Hong Kong, Shenzhen | arXiv | 2026 | TTS | flow-matching | 2026-12-23 |
 | [[2610.29150]] | [Where Does Timbre Hide? Localizing Speaker Information ](papers/2610.29150.md) | Xi'an Jiaotong University / SYKI-SPEECH Team / Union Wheatland Culture and Media Ltd. | arXiv | 2026 | evaluation |  | 2026-12-23 |
+| [[2610.29345]] | [Decodability Is Not Controllability: Local and Anisotro](papers/2610.29345.md) | VoxNexus | arXiv | 2026 | TTS | autoregressive-LM | 2026-12-23 |
