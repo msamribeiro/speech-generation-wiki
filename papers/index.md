@@ -1537,3 +1537,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2610.29150]] | [Where Does Timbre Hide? Localizing Speaker Information ](papers/2610.29150.md) | Xi'an Jiaotong University / SYKI-SPEECH Team / Union Wheatland Culture and Media Ltd. | arXiv | 2026 | evaluation |  | 2026-12-23 |
 | [[2610.29345]] | [Decodability Is Not Controllability: Local and Anisotro](papers/2610.29345.md) | VoxNexus | arXiv | 2026 | TTS | autoregressive-LM | 2026-12-23 |
 | [[2610.29434]] | [RubatoCodec: Budgeted Adaptive Speech Tokenization with](papers/2610.29434.md) | Third Intelligence, Inc. | arXiv | 2026 | codec, TTS | GAN, autoregressive-LM | 2026-12-23 |
+| [[2610.30470]] | [HeyGen Voice: Scene-Aware Voice Cloning for Talking Vid](papers/2610.30470.md) | HeyGen | arXiv | 2026 | TTS | autoregressive-LM, flow-matching | 2026-12-23 |

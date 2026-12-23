@@ -6,6 +6,7 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 
 ## 2026-12-23
 
+- ingest | 2610.30470 | HeyGen Voice: Scene-Aware Voice Cloning for Talking Videos | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2610.29434 | RubatoCodec: Budgeted Adaptive Speech Tokenization with Streaming Decoding | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2610.29345 | Decodability Is Not Controllability: Local and Anisotropic Speaker Control in Continuous-Latent TTS | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2610.29150 | Where Does Timbre Hide? Localizing Speaker Information in Speech Signals | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
