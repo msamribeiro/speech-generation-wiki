@@ -1533,3 +1533,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2610.27403]] | [Steering intonational tunes in text-to-speech synthesis](papers/2610.27403.md) | Northwestern University | arXiv | 2026 | TTS | autoregressive-LM | 2026-12-23 |
 | [[2607.08409]] | [When Synthetic Speech Is All You Have: Better Call GRPO](papers/2607.08409.md) | Idiap Research Institute / EPFL / Uniphore / Brno University of Technology | arXiv | 2026 | TTS |  | 2026-12-23 |
 | [[2610.28035]] | [LoCA: Local Credit Assignment for Reinforcement Learnin](papers/2610.28035.md) | Lingguang Zhaxian Technology | arXiv | 2026 | TTS | autoregressive-LM, flow-matching | 2026-12-23 |
+| [[2609.29768]] | [Depth through recurrence: Looped transformers for flow-](papers/2609.29768.md) | Shenzhen Loop Area Institute / The Chinese University of Hong Kong, Shenzhen | arXiv | 2026 | TTS | flow-matching | 2026-12-23 |
