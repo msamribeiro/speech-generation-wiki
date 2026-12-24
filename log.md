@@ -4,6 +4,10 @@ title: "Changelog"
 
 Append-only chronological log of changes to the wiki. Entry types: `ingest` (new paper page), `review` (quality review of existing paper page), `integrate` (concept YAML updated from paper pages), `reconcile` (cross-concept relationships reviewed), `snapshot` (bounded assessment frozen), `render` (current synthesis regenerated), `report` (snapshot-backed report generated), `query` (research question answered and filed back), `misc` (structural fixes, metadata corrections, and other changes that don't fit the above). Most recent entries are at the top.
 
+## 2026-12-24
+
+- ingest | 2026.emnlp-main.2618 | DuplexGen: Adaptive Synthesis of Human-AI Turn-Taking Dialogues | EMNLP 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+
 ## 2026-12-23
 
 - ingest | 2026.emnlp-main.2541 | TTS^2: Test-Time Scaling for Flow-Based Text-to-Speech via Multi-stage Reward Modeling on Posterior Mean Projections | EMNLP 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
