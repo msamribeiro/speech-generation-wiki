@@ -6,6 +6,7 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 
 ## 2026-12-24
 
+- ingest | 2610.40505 | Discovering Interpretable Acoustic Features in Autoregressive Voice-Cloning TTS Models | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2610.40372 | What Makes a Good Audio Prompt for Zero-Shot TTS? Learning Prompt Selection from Synthesis Outcomes | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2610.39885 | AKDQ: Adaptive Key-Delta Quantization for Low-Bitrate RVQ-based Neural Speech Codecs | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2610.39427 | EmpDPO: Enabling Emphasis Control in TTS via Direct Preference Optimization | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
