@@ -1572,3 +1572,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2026.findings-emnlp.997]] | [LoSATok: Low-Dimensional Semantic-Acoustic Tokenizer fo](papers/2026.findings-emnlp.997.md) | Tsinghua University / ModelBest Inc. | EMNLP | 2026 | codec | VAE, GAN, flow-matching | 2026-12-24 |
 | [[2609.33742]] | [DuraS2ST: Chain-of-Thought and Reinforcement Learning f](papers/2609.33742.md) | The Chinese University of Hong Kong / Microsoft Corporation | EMNLP | 2026 | SCA | autoregressive-LM | 2026-12-24 |
 | [[2610.34408]] | [LeanTTS: Efficient Full-Stack Bilingual TTS for Zero-Sh](papers/2610.34408.md) | Tianjin University / Didichuxing Co. Ltd. / Tsinghua University | arXiv | 2026 | TTS | flow-matching, GAN | 2026-12-24 |
+| [[2610.34688]] | [From Speech Tokens to Stolen Voices: Attacker-Chosen-Te](papers/2610.34688.md) | Harbin Institute of Technology | arXiv | 2026 | TTS | flow-matching | 2026-12-24 |
