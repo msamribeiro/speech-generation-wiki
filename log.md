@@ -6,6 +6,7 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 
 ## 2026-12-24
 
+- ingest | 2026.salma-1.1 | TurnStyle: Suggesting Style Prompts for Instruction-Guided Text-to-Speech Using Bimodal Dialogue Contexts | workshop 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2610.37912 | Beyond Utterance-Level Speaker Similarity: Perception-Aligned Segmental Evaluation of Accent in Speech Generation | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2610.36126 | ConformalMOS: Uncertainty-Aware MOS Prediction with Conformal Intervals and Ordinal Modeling | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2610.35008 | When the Persona Contradicts the Line: Diagnosing Plan-to-Synthesis Failures in Chain-of-Thought TTS | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5

@@ -1577,3 +1577,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2610.35008]] | [When the Persona Contradicts the Line: Diagnosing Plan-](papers/2610.35008.md) | Spellbrush | arXiv | 2026 | TTS, evaluation |  | 2026-12-24 |
 | [[2610.36126]] | [ConformalMOS: Uncertainty-Aware MOS Prediction with Con](papers/2610.36126.md) | Michigan State University / Clemson University | arXiv | 2026 | evaluation |  | 2026-12-24 |
 | [[2610.37912]] | [Beyond Utterance-Level Speaker Similarity: Perception-A](papers/2610.37912.md) | University of Edinburgh | arXiv | 2026 | evaluation |  | 2026-12-24 |
+| [[2026.salma-1.1]] | [TurnStyle: Suggesting Style Prompts for Instruction-Gui](papers/2026.salma-1.1.md) | Rochester Institute of Technology | workshop | 2026 | TTS |  | 2026-12-24 |
