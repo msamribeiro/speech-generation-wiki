@@ -6,6 +6,7 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 
 ## 2026-12-24
 
+- ingest | 2026.emnlp-main.267 | EmbodiChat: Towards Zero-Latency Text-driven Talking Face Generation for Embodied Dialogue | EMNLP 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2026.emnlp-main.2618 | DuplexGen: Adaptive Synthesis of Human-AI Turn-Taking Dialogues | EMNLP 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 
 ## 2026-12-23
