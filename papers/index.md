@@ -1592,3 +1592,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2611.00690]] | [Learning Timeline-Preserving Speech-to-Speech Translati](papers/2611.00690.md) | The University of Texas at Austin | arXiv | 2026 | SCA | autoregressive-LM | 2026-12-24 |
 | [[2611.03718]] | [NepTTS-Bench: Native-Speaker Benchmarking and NepaliMOS](papers/2611.03718.md) | Ampixa Labs / Kathmandu University / Tribhuvan University | arXiv | 2026 | TTS, evaluation |  | 2026-12-24 |
 | [[2607.23811]] | [Memory Efficient Audio Synthesis with Decoupled Tempora](papers/2607.23811.md) | Apple | arXiv | 2026 | TTS, codec | autoregressive-LM | 2026-12-24 |
+| [[2611.02602]] | [How Much Prosody Does Your ASR Encoder Already Know](papers/2611.02602.md) | Uniphore | arXiv | 2026 | SCA |  | 2026-12-24 |
