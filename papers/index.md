@@ -1582,3 +1582,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2026.winlp-main.7]] | [AmhTTS: A Low-Resource Amharic Text-to-Speech System](papers/2026.winlp-main.7.md) | AIMS Research & Innovation Centre / Ethiopian Artificial Intelligence Institute (EAII) / Meta Codec Avatars Lab | workshop | 2026 | TTS | transformer-enc-dec | 2026-12-24 |
 | [[2608.02673]] | [dots.tts.edit: Precisely Controlled Speech Editing with](papers/2608.02673.md) | Xiaohongshu Inc. / Shanghai Jiao Tong University / Nanjing University | arXiv | 2026 | TTS | autoregressive-LM, flow-matching | 2026-12-24 |
 | [[2610.29123]] | [Character-Level Prosody Control for Mandarin Speech Syn](papers/2610.29123.md) | JD.com | arXiv | 2026 | TTS | autoregressive-LM | 2026-12-24 |
+| [[2610.38316]] | [DRC-TTS: A Dual-Resolution Codec-Based Architecture for](papers/2610.38316.md) | Universiti Sains Malaysia | arXiv | 2026 | TTS | transformer-enc-dec | 2026-12-24 |
