@@ -6,6 +6,7 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 
 ## 2026-12-24
 
+- ingest | 2026.findings-emnlp.254 | SEAM: Spectral Embedding Alignment and Merging for Low-Resource TTS | EMNLP 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2026.findings-emnlp.2270 | StreamAlign: Streaming Text-Aligned Speech Tokenization | EMNLP 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2026.findings-emnlp.2182 | EVA-Bench: A New End-to-end Framework for Evaluating Voice Agents | EMNLP 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2026.findings-emnlp.2130 | Listening to the Slides: Multimodal LLM Speech Inpainting with Acoustic-Aware-Loss | EMNLP 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
