@@ -6,6 +6,7 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 
 ## 2026-12-24
 
+- ingest | 2610.39427 | EmpDPO: Enabling Emphasis Control in TTS via Direct Preference Optimization | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2026.mint-1.6 | Exploring Multimodal Turn-Taking Cues in Face-to-Face Conversation using Voice Activity Projection | workshop 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2610.38384 | Pronunciation-Supervised Text-to-Speech for Irish (Gaeilge) | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2610.38316 | DRC-TTS: A Dual-Resolution Codec-Based Architecture for Lexicon-Free Malay Speech Synthesis | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5

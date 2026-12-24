@@ -1585,3 +1585,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2610.38316]] | [DRC-TTS: A Dual-Resolution Codec-Based Architecture for](papers/2610.38316.md) | Universiti Sains Malaysia | arXiv | 2026 | TTS | transformer-enc-dec | 2026-12-24 |
 | [[2610.38384]] | [Pronunciation-Supervised Text-to-Speech for Irish (Gaei](papers/2610.38384.md) | Laneguage | arXiv | 2026 | TTS | autoregressive-LM | 2026-12-24 |
 | [[2026.mint-1.6]] | [Exploring Multimodal Turn-Taking Cues in Face-to-Face C](papers/2026.mint-1.6.md) | Lund University / KTH Royal Institute of Technology | workshop | 2026 | SCA | transformer-enc-dec | 2026-12-24 |
+| [[2610.39427]] | [EmpDPO: Enabling Emphasis Control in TTS via Direct Pre](papers/2610.39427.md) | Adobe Research / Brown University | arXiv | 2026 | TTS | flow-matching | 2026-12-24 |
