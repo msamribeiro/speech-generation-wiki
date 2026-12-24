@@ -1557,3 +1557,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2026.emnlp-main.267]] | [EmbodiChat: Towards Zero-Latency Text-driven Talking Fa](papers/2026.emnlp-main.267.md) | Zhejiang University / Zhejiang Sci-Tech University | EMNLP | 2026 | TTS | autoregressive-LM | 2026-12-24 |
 | [[2026.emnlp-main.2700]] | [MENASpeechBank: A Reference Voice Bank with Persona-Con](papers/2026.emnlp-main.2700.md) | Qatar Computing Research Institute | EMNLP | 2026 | TTS, SCA | autoregressive-LM | 2026-12-24 |
 | [[2026.emnlp-main.378]] | [Tracing a Sparse Emotion-Control Circuit in LLM-Based T](papers/2026.emnlp-main.378.md) | William & Mary | EMNLP | 2026 | TTS | autoregressive-LM | 2026-12-24 |
+| [[2026.emnlp-main.381]] | [Unlocking the Spoken Style: Mechanistic Localization an](papers/2026.emnlp-main.381.md) | Tianjin University / Ping An Technology / Shenzhen Loop Area Institute | EMNLP | 2026 | TTS |  | 2026-12-24 |

@@ -6,6 +6,7 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 
 ## 2026-12-24
 
+- ingest | 2026.emnlp-main.381 | Unlocking the Spoken Style: Mechanistic Localization and Lightweight Control of Orality in LLMs | EMNLP 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2026.emnlp-main.378 | Tracing a Sparse Emotion-Control Circuit in LLM-Based Text-to-Speech | EMNLP 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2026.emnlp-main.2700 | MENASpeechBank: A Reference Voice Bank with Persona-Conditioned Multi-Turn Conversations for SpeechLLMs | EMNLP 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2026.emnlp-main.267 | EmbodiChat: Towards Zero-Latency Text-driven Talking Face Generation for Embodied Dialogue | EMNLP 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
