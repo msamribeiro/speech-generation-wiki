@@ -1575,3 +1575,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2610.34688]] | [From Speech Tokens to Stolen Voices: Attacker-Chosen-Te](papers/2610.34688.md) | Harbin Institute of Technology | arXiv | 2026 | TTS | flow-matching | 2026-12-24 |
 | [[2610.34807]] | [ImageTTS: Repurposing Pretrained Image Diffusion Transf](papers/2610.34807.md) | Wuhan University / Microsoft Corporation / The Chinese University of Hong Kong | arXiv | 2026 | TTS | flow-matching | 2026-12-24 |
 | [[2610.35008]] | [When the Persona Contradicts the Line: Diagnosing Plan-](papers/2610.35008.md) | Spellbrush | arXiv | 2026 | TTS, evaluation |  | 2026-12-24 |
+| [[2610.36126]] | [ConformalMOS: Uncertainty-Aware MOS Prediction with Con](papers/2610.36126.md) | Michigan State University / Clemson University | arXiv | 2026 | evaluation |  | 2026-12-24 |
