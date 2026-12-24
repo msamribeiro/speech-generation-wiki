@@ -6,6 +6,7 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 
 ## 2026-12-24
 
+- ingest | 2610.34408 | LeanTTS: Efficient Full-Stack Bilingual TTS for Zero-Shot Cloning and Voice Customization | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2609.33742 | DuraS2ST: Chain-of-Thought and Reinforcement Learning for Duration-Aligned Speech-to-Speech Translation | EMNLP 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2026.findings-emnlp.997 | LoSATok: Low-Dimensional Semantic-Acoustic Tokenizer for Cross-Domain Audio Understanding and Generation | EMNLP 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2026.findings-emnlp.296 | S2M-Inject: Prompt-Guided Zero-Shot Voice Cloning for Music Generation | EMNLP 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
