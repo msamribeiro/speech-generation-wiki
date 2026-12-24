@@ -6,6 +6,7 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 
 ## 2026-12-24
 
+- ingest | 2607.23811 | Memory Efficient Audio Synthesis with Decoupled Temporal Depth Diffusion Transformers | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2611.03718 | NepTTS-Bench: Native-Speaker Benchmarking and NepaliMOS for Nepali Text-to-Speech | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2611.00690 | Learning Timeline-Preserving Speech-to-Speech Translation | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2610.40505 | Discovering Interpretable Acoustic Features in Autoregressive Voice-Cloning TTS Models | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
