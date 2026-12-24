@@ -6,6 +6,7 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 
 ## 2026-12-24
 
+- ingest | 2610.38384 | Pronunciation-Supervised Text-to-Speech for Irish (Gaeilge) | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2610.38316 | DRC-TTS: A Dual-Resolution Codec-Based Architecture for Lexicon-Free Malay Speech Synthesis | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2610.29123 | Character-Level Prosody Control for Mandarin Speech Synthesis:An Architecture-Preserving Approach | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2608.02673 | dots.tts.edit: Precisely Controlled Speech Editing with a Continuous Autoregressive Model | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
