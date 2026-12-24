@@ -1590,3 +1590,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2610.40372]] | [What Makes a Good Audio Prompt for Zero-Shot TTS? Learn](papers/2610.40372.md) | The Hebrew University of Jerusalem | arXiv | 2026 | TTS |  | 2026-12-24 |
 | [[2610.40505]] | [Discovering Interpretable Acoustic Features in Autoregr](papers/2610.40505.md) | University of Texas at Austin / New York University | arXiv | 2026 | TTS |  | 2026-12-24 |
 | [[2611.00690]] | [Learning Timeline-Preserving Speech-to-Speech Translati](papers/2611.00690.md) | The University of Texas at Austin | arXiv | 2026 | SCA | autoregressive-LM | 2026-12-24 |
+| [[2611.03718]] | [NepTTS-Bench: Native-Speaker Benchmarking and NepaliMOS](papers/2611.03718.md) | Ampixa Labs / Kathmandu University / Tribhuvan University | arXiv | 2026 | TTS, evaluation |  | 2026-12-24 |
