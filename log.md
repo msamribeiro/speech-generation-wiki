@@ -6,6 +6,7 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 
 ## 2026-12-24
 
+- ingest | 2026.findings-emnlp.1201 | RelayS2S: Dual-Path Speculative Generation for Real-Time Dialogue | EMNLP 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2026.findings-emnlp.1120 | Improving Speech Generation via Multi-Neighbor Token Prediction for Neural Codec Language Models | EMNLP 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2026.emnlp-main.995 | Decoupling Turn-Taking from Semantics: A Decoupled Data Approach for Finite-State-Machine-Based Full-Duplex Dialogue | EMNLP 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2026.emnlp-main.737 | FlexLTS: A Unified Paradigm for Content-Accurate Lip-to-Speech Synthesis with Optional Lip Reading | EMNLP 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
