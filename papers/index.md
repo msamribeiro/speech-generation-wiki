@@ -1587,3 +1587,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2026.mint-1.6]] | [Exploring Multimodal Turn-Taking Cues in Face-to-Face C](papers/2026.mint-1.6.md) | Lund University / KTH Royal Institute of Technology | workshop | 2026 | SCA | transformer-enc-dec | 2026-12-24 |
 | [[2610.39427]] | [EmpDPO: Enabling Emphasis Control in TTS via Direct Pre](papers/2610.39427.md) | Adobe Research / Brown University | arXiv | 2026 | TTS | flow-matching | 2026-12-24 |
 | [[2610.39885]] | [AKDQ: Adaptive Key-Delta Quantization for Low-Bitrate R](papers/2610.39885.md) | University of Science and Technology of China / Tsinghua University | arXiv | 2026 | codec | VAE | 2026-12-24 |
+| [[2610.40372]] | [What Makes a Good Audio Prompt for Zero-Shot TTS? Learn](papers/2610.40372.md) | The Hebrew University of Jerusalem | arXiv | 2026 | TTS |  | 2026-12-24 |
