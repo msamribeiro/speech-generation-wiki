@@ -6,6 +6,7 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 
 ## 2026-12-24
 
+- ingest | 2611.06010 | Holistic Parallel Supervision for Expressive Speech to Speech Translation | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2611.04511 | Detector-Guided Vocoder Training for Adversarial Text-to-Speech Synthesis | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2611.04282 | TTSonic: A Unified Framework for Composable and Controllable Speech Generation | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2611.02602 | How Much Prosody Does Your ASR Encoder Already Know | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5

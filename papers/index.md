@@ -1595,3 +1595,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2611.02602]] | [How Much Prosody Does Your ASR Encoder Already Know](papers/2611.02602.md) | Uniphore | arXiv | 2026 | SCA |  | 2026-12-24 |
 | [[2611.04282]] | [TTSonic: A Unified Framework for Composable and Control](papers/2611.04282.md) | ByteDance Douyin Content Group | arXiv | 2026 | TTS, VC | autoregressive-LM, flow-matching | 2026-12-24 |
 | [[2611.04511]] | [Detector-Guided Vocoder Training for Adversarial Text-t](papers/2611.04511.md) | Politecnico di Milano | arXiv | 2026 | TTS | GAN, transformer-enc-dec | 2026-12-24 |
+| [[2611.06010]] | [Holistic Parallel Supervision for Expressive Speech to ](papers/2611.06010.md) | Johns Hopkins University | arXiv | 2026 | SCA | autoregressive-LM | 2026-12-24 |
