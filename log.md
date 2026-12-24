@@ -6,6 +6,7 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 
 ## 2026-12-24
 
+- ingest | 2026.emnlp-main.737 | FlexLTS: A Unified Paradigm for Content-Accurate Lip-to-Speech Synthesis with Optional Lip Reading | EMNLP 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2026.emnlp-main.406 | BiMTokenizer: Preserving Semantic-Acoustic Balance in Low-Bitrate Speech Tokenization via Bidirectional State-Space Modeling | EMNLP 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2026.emnlp-main.381 | Unlocking the Spoken Style: Mechanistic Localization and Lightweight Control of Orality in LLMs | EMNLP 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2026.emnlp-main.378 | Tracing a Sparse Emotion-Control Circuit in LLM-Based Text-to-Speech | EMNLP 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
