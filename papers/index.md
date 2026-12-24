@@ -1570,3 +1570,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2026.findings-emnlp.254]] | [SEAM: Spectral Embedding Alignment and Merging for Low-](papers/2026.findings-emnlp.254.md) | ITMO University / SPC RAS / MWS AI | EMNLP | 2026 | TTS | autoregressive-LM, diffusion | 2026-12-24 |
 | [[2026.findings-emnlp.296]] | [S2M-Inject: Prompt-Guided Zero-Shot Voice Cloning for M](papers/2026.findings-emnlp.296.md) | Chongqing Normal University / Kling AI | EMNLP | 2026 | singing | flow-matching | 2026-12-24 |
 | [[2026.findings-emnlp.997]] | [LoSATok: Low-Dimensional Semantic-Acoustic Tokenizer fo](papers/2026.findings-emnlp.997.md) | Tsinghua University / ModelBest Inc. | EMNLP | 2026 | codec | VAE, GAN, flow-matching | 2026-12-24 |
+| [[2609.33742]] | [DuraS2ST: Chain-of-Thought and Reinforcement Learning f](papers/2609.33742.md) | The Chinese University of Hong Kong / Microsoft Corporation | EMNLP | 2026 | SCA | autoregressive-LM | 2026-12-24 |
