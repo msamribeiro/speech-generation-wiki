@@ -1616,3 +1616,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2611.10035]] | [Ninada: Sub-Clause Split-Graph VITS Streaming and Capab](papers/2611.10035.md) | Independent Researcher | arXiv | 2026 | TTS | VAE, GAN | 2026-12-25 |
 | [[2611.13811]] | [Antalia-2 Mini: A 7.6-million-parameter Turkish text-to](papers/2611.13811.md) | PatientDesk AI | arXiv | 2026 | TTS | flow-matching, transformer-enc-dec, GAN | 2026-12-25 |
 | [[2611.13875]] | [DialInstruct-TTS: Interactive Expressive Speech Generat](papers/2611.13875.md) | Nara Institute of Science and Technology | arXiv | 2026 | TTS | flow-matching | 2026-12-25 |
+| [[2611.14043]] | [ESDCodec: Ultra-Low Bitrate Speech Codec with Enhanced ](papers/2611.14043.md) | WeChat / Tencent Inc. | arXiv | 2026 | codec | GAN | 2026-12-25 |
