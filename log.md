@@ -6,6 +6,7 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 
 ## 2026-12-25
 
+- ingest | 2611.19787 | Rethinking Post-Training for Expressive Zero-Shot Text-to-Speech | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2611.19145 | A Systematic Study of Cross-Token Transfer for Data-Efficient Non-Verbal Text-to-Speech | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2611.19030 | Beyond Controllability: Speaker Diversity in Instruction-Guided Text-to-Speech | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2611.16525 | ZONOS3-Mini Technical Report | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
