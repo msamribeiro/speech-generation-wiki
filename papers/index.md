@@ -1606,3 +1606,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2611.09057]] | [Real-Time Short-Response Selection for Spoken Dialogue ](papers/2611.09057.md) | The University of Osaka / Nara Institute of Science and Technology | arXiv | 2026 | SCA |  | 2026-12-25 |
 | [[2611.10162]] | [M5-TTS: A Mini-Scale Multilingual and Multi-Dialect Tex](papers/2611.10162.md) | Northwestern Polytechnical University / Shenzhen Pimei Technology Co., Ltd. / Moonstep AI / WeNet Open Source Community / Nanjing University | arXiv | 2026 | TTS | autoregressive-LM | 2026-12-25 |
 | [[2611.11179]] | [Guidance at Pure Noise Erodes Speaker Similarity in Few](papers/2611.11179.md) | KAIST | arXiv | 2026 | TTS | flow-matching | 2026-12-25 |
+| [[2026.multilll-1.6]] | [Cross-Lingual TTS for Indian Languages: A Benchmark and](papers/2026.multilll-1.6.md) | Indian Institute of Technology Madras | workshop | 2026 | TTS, evaluation | flow-matching | 2026-12-25 |
