@@ -1608,3 +1608,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2611.11179]] | [Guidance at Pure Noise Erodes Speaker Similarity in Few](papers/2611.11179.md) | KAIST | arXiv | 2026 | TTS | flow-matching | 2026-12-25 |
 | [[2026.multilll-1.6]] | [Cross-Lingual TTS for Indian Languages: A Benchmark and](papers/2026.multilll-1.6.md) | Indian Institute of Technology Madras | workshop | 2026 | TTS, evaluation | flow-matching | 2026-12-25 |
 | [[2607.15755]] | [AuEmoChat: Authentic Emotion Understanding and Renderin](papers/2607.15755.md) | Inner Mongolia University / The Chinese University of Hong Kong, Shenzhen | ACM MM | 2026 | SCA, TTS | autoregressive-LM, flow-matching | 2026-12-25 |
+| [[2607.24430]] | [Let Me Look at You: Advanced Facial Expression Modeling](papers/2607.24430.md) | Inner Mongolia University / SRIBD / The Chinese University of Hong Kong, Shenzhen | ACM MM | 2026 | SCA, TTS | autoregressive-LM, flow-matching | 2026-12-25 |
