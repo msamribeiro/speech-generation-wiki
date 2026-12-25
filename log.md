@@ -6,6 +6,7 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 
 ## 2026-12-25
 
+- ingest | 2607.15755 | AuEmoChat: Authentic Emotion Understanding and Rendering for Conversational Speech Synthesis | ACM MM 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2026.multilll-1.6 | Cross-Lingual TTS for Indian Languages: A Benchmark and Inference-Time Duration Estimation Strategies | workshop 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2611.11179 | Guidance at Pure Noise Erodes Speaker Similarity in Few-Step Token-Conditioned Flow-Matching TTS | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2611.10162 | M5-TTS: A Mini-Scale Multilingual and Multi-Dialect Text-to-Speech Language Model with Multi-Token Prediction | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
