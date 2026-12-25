@@ -1618,3 +1618,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2611.13875]] | [DialInstruct-TTS: Interactive Expressive Speech Generat](papers/2611.13875.md) | Nara Institute of Science and Technology | arXiv | 2026 | TTS | flow-matching | 2026-12-25 |
 | [[2611.14043]] | [ESDCodec: Ultra-Low Bitrate Speech Codec with Enhanced ](papers/2611.14043.md) | WeChat / Tencent Inc. | arXiv | 2026 | codec | GAN | 2026-12-25 |
 | [[2611.14774]] | [An LLM Is All You Need: Data-Efficient Adaptation to Fu](papers/2611.14774.md) | AveraLabs | arXiv | 2026 | SCA | autoregressive-LM | 2026-12-25 |
+| [[2611.15464]] | [RSE-TTS: Compact Text-to-Speech through Shared Text-Awa](papers/2611.15464.md) | VoxNexus | arXiv | 2026 | TTS | autoregressive-LM | 2026-12-25 |
