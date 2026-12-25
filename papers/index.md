@@ -1614,3 +1614,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2611.12501]] | [Text Grouping Changes Completion-Time Comparisons in Lo](papers/2611.12501.md) | VinUniversity | arXiv | 2026 | TTS, evaluation |  | 2026-12-25 |
 | [[2026.trustaudio-1.5]] | [Human Perception of Arabic Fake Audio](papers/2026.trustaudio-1.5.md) | Purdue University | workshop | 2026 | TTS, evaluation |  | 2026-12-25 |
 | [[2611.10035]] | [Ninada: Sub-Clause Split-Graph VITS Streaming and Capab](papers/2611.10035.md) | Independent Researcher | arXiv | 2026 | TTS | VAE, GAN | 2026-12-25 |
+| [[2611.13811]] | [Antalia-2 Mini: A 7.6-million-parameter Turkish text-to](papers/2611.13811.md) | PatientDesk AI | arXiv | 2026 | TTS | flow-matching, transformer-enc-dec, GAN | 2026-12-25 |
