@@ -1619,7 +1619,7 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2611.14043]] | [ESDCodec: Ultra-Low Bitrate Speech Codec with Enhanced ](papers/2611.14043.md) | WeChat / Tencent Inc. | arXiv | 2026 | codec | GAN | 2026-12-25 |
 | [[2611.14774]] | [An LLM Is All You Need: Data-Efficient Adaptation to Fu](papers/2611.14774.md) | AveraLabs | arXiv | 2026 | SCA | autoregressive-LM | 2026-12-25 |
 | [[2611.15464]] | [RSE-TTS: Compact Text-to-Speech through Shared Text-Awa](papers/2611.15464.md) | VoxNexus | arXiv | 2026 | TTS | autoregressive-LM | 2026-12-25 |
-| [[2611.16525]] | [ZONOS3-Mini Technical Report](papers/2611.16525.md) | Zyphra | arXiv | 2026 | TTS, codec | autoregressive-LM | 2026-12-25 |
+| [[2611.16525]] | [ZONOS3-Mini Technical Report](papers/2611.16525.md) | Zyphra | arXiv | 2026 | TTS, codec | autoregressive-LM, GAN | 2026-12-25 |
 | [[2611.19030]] | [Beyond Controllability: Speaker Diversity in Instructio](papers/2611.19030.md) | National Taiwan University / NVIDIA | arXiv | 2026 | TTS, evaluation |  | 2026-12-25 |
 | [[2611.19145]] | [A Systematic Study of Cross-Token Transfer for Data-Eff](papers/2611.19145.md) | Meta | arXiv | 2026 | TTS | autoregressive-LM | 2026-12-25 |
 | [[2611.19787]] | [Rethinking Post-Training for Expressive Zero-Shot Text-](papers/2611.19787.md) | Alibaba Group / Nanjing University | arXiv | 2026 | TTS | autoregressive-LM | 2026-12-25 |
