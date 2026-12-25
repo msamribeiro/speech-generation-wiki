@@ -6,6 +6,7 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 
 ## 2026-12-25
 
+- ingest | 2612.02468 | Swarlekha: Resource-Constrained Adaptation of Chatterbox for Nepali Text-to-Speech and Zero-Shot Voice Cloning | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2611.06982 | Decode Before You Hear: Speculative Listening for Chunk-Interleaved Full-Duplex Speech Language Models | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 
 ## 2026-12-24

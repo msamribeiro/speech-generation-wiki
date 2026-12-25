@@ -1598,3 +1598,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2611.06010]] | [Holistic Parallel Supervision for Expressive Speech to ](papers/2611.06010.md) | Johns Hopkins University | arXiv | 2026 | SCA | autoregressive-LM | 2026-12-24 |
 | [[2611.06403]] | [Ruby-OPD: Enhancing Pronunciation Controllability and A](papers/2611.06403.md) | Baidu Inc. | arXiv | 2026 | TTS | flow-matching | 2026-12-24 |
 | [[2611.06982]] | [Decode Before You Hear: Speculative Listening for Chunk](papers/2611.06982.md) | The Chinese University of Hong Kong, Shenzhen / Amphion Technology Co., Ltd. | arXiv | 2026 | SCA | autoregressive-LM | 2026-12-25 |
+| [[2612.02468]] | [Swarlekha: Resource-Constrained Adaptation of Chatterbo](papers/2612.02468.md) | Institute of Engineering, Tribhuvan University | arXiv | 2026 | TTS | autoregressive-LM | 2026-12-25 |
