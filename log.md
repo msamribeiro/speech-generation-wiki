@@ -6,6 +6,7 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 
 ## 2026-12-25
 
+- ingest | 2611.09057 | Real-Time Short-Response Selection for Spoken Dialogue Systems | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2611.08251 | VoxCanvas-41M: A Large-Scale Bilingual Dataset for Instruction-Based Speech Editing and Its Learning Dynamics | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2026.findings-aacl.78 | Audio Editing in the Era of Foundation Models: A Survey | IJCNLP-AACL 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2026.findings-aacl.121 | BAEmpEval: A Framework for Probing Large Audio Language Models on Multidimensional Empathetic Response Assessment | IJCNLP-AACL 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
