@@ -6,6 +6,7 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 
 ## 2026-12-25
 
+- ingest | 2026.trustaudio-1.5 | Human Perception of Arabic Fake Audio | workshop 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2611.12501 | Text Grouping Changes Completion-Time Comparisons in Long-Form Simultaneous Speech Translation | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2611.12406 | REAL: Reward Modeling through Evidence-Linked Analysis of Lifelikeness in Generated Speech | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2607.26541 | Prosody-driven Jailbreaks in Audio LLMs: A Controlled Study and Mechanistic Analysis | ACM MM 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5

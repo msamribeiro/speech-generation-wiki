@@ -1612,3 +1612,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2607.26541]] | [Prosody-driven Jailbreaks in Audio LLMs: A Controlled S](papers/2607.26541.md) | City University of Hong Kong / City University of Hong Kong (Dongguan) | ACM MM | 2026 | SCA |  | 2026-12-25 |
 | [[2611.12406]] | [REAL: Reward Modeling through Evidence-Linked Analysis ](papers/2611.12406.md) | University of Science and Technology of China / Xingchen AGI Lab, China Telecom Artificial Intelligence Technology Co., Ltd. | arXiv | 2026 | evaluation | autoregressive-LM | 2026-12-25 |
 | [[2611.12501]] | [Text Grouping Changes Completion-Time Comparisons in Lo](papers/2611.12501.md) | VinUniversity | arXiv | 2026 | TTS, evaluation |  | 2026-12-25 |
+| [[2026.trustaudio-1.5]] | [Human Perception of Arabic Fake Audio](papers/2026.trustaudio-1.5.md) | Purdue University | workshop | 2026 | TTS, evaluation |  | 2026-12-25 |
