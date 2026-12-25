@@ -1620,3 +1620,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2611.14774]] | [An LLM Is All You Need: Data-Efficient Adaptation to Fu](papers/2611.14774.md) | AveraLabs | arXiv | 2026 | SCA | autoregressive-LM | 2026-12-25 |
 | [[2611.15464]] | [RSE-TTS: Compact Text-to-Speech through Shared Text-Awa](papers/2611.15464.md) | VoxNexus | arXiv | 2026 | TTS | autoregressive-LM | 2026-12-25 |
 | [[2611.16525]] | [ZONOS3-Mini Technical Report](papers/2611.16525.md) | Zyphra | arXiv | 2026 | TTS, codec | autoregressive-LM | 2026-12-25 |
+| [[2611.19030]] | [Beyond Controllability: Speaker Diversity in Instructio](papers/2611.19030.md) | National Taiwan University / NVIDIA | arXiv | 2026 | TTS, evaluation |  | 2026-12-25 |
