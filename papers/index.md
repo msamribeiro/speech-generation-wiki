@@ -1613,3 +1613,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2611.12406]] | [REAL: Reward Modeling through Evidence-Linked Analysis ](papers/2611.12406.md) | University of Science and Technology of China / Xingchen AGI Lab, China Telecom Artificial Intelligence Technology Co., Ltd. | arXiv | 2026 | evaluation | autoregressive-LM | 2026-12-25 |
 | [[2611.12501]] | [Text Grouping Changes Completion-Time Comparisons in Lo](papers/2611.12501.md) | VinUniversity | arXiv | 2026 | TTS, evaluation |  | 2026-12-25 |
 | [[2026.trustaudio-1.5]] | [Human Perception of Arabic Fake Audio](papers/2026.trustaudio-1.5.md) | Purdue University | workshop | 2026 | TTS, evaluation |  | 2026-12-25 |
+| [[2611.10035]] | [Ninada: Sub-Clause Split-Graph VITS Streaming and Capab](papers/2611.10035.md) | Independent Researcher | arXiv | 2026 | TTS | VAE, GAN | 2026-12-25 |
