@@ -6,6 +6,7 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 
 ## 2026-12-26
 
+- ingest | 2611.30723 | BiSAT: Bidirectionally Aligned Semantic-Acoustic Tokenization for Speech Language Models | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2611.29557 | S$2$SCORE: A Textless Unified Evaluation Metric for Speech-to-Speech Translation Systems | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2610.01012 | Watch Your Speech: Text-aware Video-to-Speech Synthesis with Textual Conditioning | BMVC 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2611.29226 | Tenlai-TTS 2.0: Continuous-Representation LLM-Based TTS System with End-to-End Training | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
