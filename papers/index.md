@@ -1652,3 +1652,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2611.36516]] | [An evaluation study of consonants in synthetic speech: ](papers/2611.36516.md) | Mahindra University / Karya / Heinrich Heine University Düsseldorf / University of Florida | arXiv | 2026 | TTS, evaluation |  | 2026-12-26 |
 | [[2611.30927]] | [SpeechSplice: Pronunciation Control in Encoder-Decoder ](papers/2611.30927.md) | Matsuo Institute / The University of Tokyo | arXiv | 2026 | TTS | autoregressive-LM, transformer-enc-dec | 2026-12-26 |
 | [[2611.36921]] | [WaveRVQ: Iterative Residual Vector Quantization in the ](papers/2611.36921.md) | LY Corporation / Carnegie Mellon University | arXiv | 2026 | codec, TTS | GAN, autoregressive-LM | 2026-12-26 |
+| [[2611.37197]] | [Quantifying and Bridging the Spoken--Written Vocabulary](papers/2611.37197.md) | The University of Tokyo / Sakana AI | arXiv | 2026 | TTS, evaluation | autoregressive-LM | 2026-12-26 |
