@@ -1639,3 +1639,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2611.27601]] | [PromptTTSD: Controllable Text to Spoken Dialogue Synthe](papers/2611.27601.md) | Beijing University of Posts and Telecommunications / BIGAI | arXiv | 2026 | TTS | autoregressive-LM, flow-matching | 2026-12-26 |
 | [[2611.28290]] | [Preserving Prosody in Speaker Anonymization](papers/2611.28290.md) | University of Washington | arXiv | 2026 | VC | autoregressive-LM, flow-matching | 2026-12-26 |
 | [[2611.29226]] | [Tenlai-TTS 2.0: Continuous-Representation LLM-Based TTS](papers/2611.29226.md) | Tencent Yuanbao / Tencent Ethereal Audio Lab | arXiv | 2026 | TTS | autoregressive-LM, flow-matching, hybrid | 2026-12-26 |
+| [[2610.01012]] | [Watch Your Speech: Text-aware Video-to-Speech Synthesis](papers/2610.01012.md) | Soongsil University / Seoul National University | BMVC | 2026 | TTS | flow-matching | 2026-12-26 |
