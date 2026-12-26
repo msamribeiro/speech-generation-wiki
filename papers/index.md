@@ -1629,3 +1629,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2612.31279]] | [From Script to Speech: Contrast-Preserving Grapheme-to-](papers/2612.31279.md) | Ampixa | arXiv | 2026 | TTS | VAE, GAN | 2026-12-26 |
 | [[2611.19832]] | [ProTTS: End-to-End Prominence-aware Natural and Control](papers/2611.19832.md) | IIIT Hyderabad | arXiv | 2026 | TTS | transformer-enc-dec | 2026-12-26 |
 | [[2611.20254]] | [VoxMel TTS Technical Report](papers/2611.20254.md) | Shanghai Innovation Institute / Xiamen University / Shanghai Jiao Tong University / Fudan University / Zhejiang University / Kyoto University | arXiv | 2026 | TTS | autoregressive-LM, flow-matching | 2026-12-26 |
+| [[2611.22593]] | [High-Fidelity Binarized Neural Vocoder](papers/2611.22593.md) | Institute of Acoustics, Chinese Academy of Sciences / University of Chinese Academy of Sciences / Tencent | arXiv | 2026 | TTS | GAN | 2026-12-26 |
