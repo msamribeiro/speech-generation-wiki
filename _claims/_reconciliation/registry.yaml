@@ -1,5 +1,5 @@
 schema_version: 1
-last_updated: '2026-12-24'
+last_updated: '2026-12-25'
 relationships:
 - id: rel_00345695a268d456
   source: speaker-adaptation#automatic_similarity_metrics_do_not_replace_listener_judgments
@@ -8812,6 +8812,172 @@ relationships:
   rationale: Noisy references can affect both voice cloning and the similarity score used to assess it. Testing across recording
     conditions with matched listener judgments helps separate these effects.
   reviewed_on: '2026-12-24'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_19a790d6696c6bad
+  source: emotion-synthesis#cross_lingual_emotion_control_remains_uneven
+  target: subjective-evaluation#fine_grained_style_and_prosody_need_dimension_specific_tests
+  type: supports
+  rationale: Listeners may hear the intended emotion differently across languages and accents. Testing emotion and style separately
+    within each language helps identify where transfer fails.
+  reviewed_on: '2026-12-24'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_1e6a0b88be9990e1
+  source: flow-matching#ar_fm_hybrid_emotion_representation_richness
+  target: emotion-synthesis#emotion_representations_benefit_from_combining_categorical_and_continuous_axes
+  type: supports
+  rationale: Hybrid autoregressive and flow-matching studies that combine emotion labels with continuous affect values illustrate
+    the benefit of both forms of control. Other hybrid designs use different mechanisms, so the comparison applies to the
+    mixed-label experiments.
+  reviewed_on: '2026-12-24'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_1f6c5f1fc24f4609
+  source: multilingual-tts#cross_lingual_prosody_and_style_control_remain_uneven
+  target: zero-shot-tts#cross_lingual_cloning_faces_language_leakage
+  type: related
+  rationale: Transfer of speaking style varies across languages. In some cloning systems, reference accent or rhythm carries
+    into the target language. This is one possible source of uneven transfer, and its occurrence depends on the system and
+    language pair.
+  reviewed_on: '2026-12-24'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_38fde53417c9904a
+  source: disentanglement#signal_level_prosody_decomposition_enables_finegrained_control
+  target: singing#explicit_signal_conditioning_improves_controllability
+  type: related
+  rationale: Explicit pitch and rhythm signals give finer control in speech and singing. The speech studies separate prosodic
+    components, while the singing studies compare supplying those signals with predicting them as an auxiliary task.
+  reviewed_on: '2026-12-24'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_56be0b710bb4894e
+  source: emotion-synthesis#explicit_emotion_conditioning_improves_expressiveness
+  target: transformer-enc-dec-tts#hierarchical_prosody_modeling_improves_expressiveness
+  type: related
+  rationale: Emotion labels help listeners recognize the intended expression, while hierarchical prosody models can place
+    expressive changes at specific points in an utterance. The two approaches address what to express and when.
+  reviewed_on: '2026-12-24'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_583e64d9b29c2156
+  source: disentanglement#prompt_based_conditioning_causes_attribute_leakage
+  target: subjective-evaluation#fine_grained_style_and_prosody_need_dimension_specific_tests
+  type: supports
+  rationale: A reference prompt can transfer unintended rhythm or style along with the intended voice. Asking listeners to
+    judge the copied attribute separately from overall naturalness helps detect that leakage.
+  reviewed_on: '2026-12-24'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_655201840aa3d0b9
+  source: instruction-conditioned-tts#global_embeddings_limit_local_and_compositional_control
+  target: subjective-evaluation#fine_grained_style_and_prosody_need_dimension_specific_tests
+  type: supports
+  rationale: An utterance can sound natural even if a model emphasizes the wrong word or changes multiple attributes together.
+    Listening tests should check the requested attribute at the specified position.
+  reviewed_on: '2026-12-24'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_738fc949f5605c3c
+  source: disentanglement#cross_source_composition_exposes_hidden_attribute_leakage
+  target: subjective-evaluation#fine_grained_style_and_prosody_need_dimension_specific_tests
+  type: supports
+  rationale: Combining a voice from one source with prosody from another exposes unwanted copying that a single quality score
+    can hide. Rating each attribute separately makes the error detectable.
+  reviewed_on: '2026-12-24'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_c6cb0ef31a54aefd
+  source: flow-matching#fm_emotion_linear_representation
+  target: emotion-synthesis#flow_and_diffusion_support_flexible_emotion_control
+  type: specialization
+  rationale: Steering localized activation directions is an emerging example of emotion control in pretrained flow-matching
+    systems. The evidence applies to the tested architectures and does not establish that diffusion models share the same
+    internal structure.
+  reviewed_on: '2026-12-24'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_d7e160269666059b
+  source: flow-matching#ar_fm_hybrid_emotion_representation_richness
+  target: emotion-synthesis#flow_and_diffusion_support_flexible_emotion_control
+  type: specialization
+  rationale: Hybrid speech models provide an emerging example of emotional control in flow matching. Richer conditioning can
+    improve expression or clarity when the acoustic decoder receives emotion and style information from the preceding generation
+    stage.
+  reviewed_on: '2026-12-24'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_849d8745f51cbb1e
+  source: emotion-synthesis#current_systems_lack_robust_emotional_coherence
+  target: subjective-evaluation#fine_grained_style_and_prosody_need_dimension_specific_tests
+  type: supports
+  rationale: Early dialogue studies report that emotion can drift across turns. Judging the intended emotion over time can
+    reveal failures that an overall naturalness rating misses.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_89eff7d26eeea1d8
+  source: instruction-conditioned-tts#text_only_voice_control_is_flexible_but_underconstrained
+  target: emotion-synthesis#natural_language_instructions_support_rich_style_control
+  type: refines
+  rationale: Text descriptions offer more ways to specify expression than fixed labels, but several voices can satisfy the
+    same description. Training examples influence which voice the model produces.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_917fc6790d3723c7
+  source: instruction-conditioned-tts#global_embeddings_limit_local_and_compositional_control
+  target: zero-shot-tts#explicit_style_and_prosody_control_extends_cloning
+  type: refines
+  rationale: Explicit style cues extend cloning beyond speaker identity. A single global style vector can still miss a requested
+    pause or emphasis at a specific word.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_a0cdf3fd624d9c32
+  source: emotion-synthesis#explicit_emotion_conditioning_improves_expressiveness
+  target: instruction-conditioned-tts#situated_context_improves_expressive_speech_with_bounded_returns
+  type: related
+  rationale: An explicit emotion request specifies the intended feeling. Dialogue and scene context can help a model express
+    it appropriately, although long contexts sometimes reduce coherence.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_a52021a48fb1cbd9
+  source: disentanglement#prompt_based_conditioning_causes_attribute_leakage
+  target: voice-conversion#prosody_timbre_factorization_improves_control
+  type: related
+  rationale: A reference can pass on unwanted rhythm along with the intended voice. Separate timing and timbre controls in
+    conversion offer a way to address this interference, though the synthesis and conversion experiments use different systems.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_c08ab30e354ae8c8
+  source: instruction-conditioned-tts#guidance_strength_trades_control_against_output_fidelity
+  target: emotion-synthesis#natural_language_instructions_support_rich_style_control
+  type: refines
+  rationale: Increasing guidance can make speech follow a style description more closely while reducing naturalness or changing
+    unintended details. This limits how far a user can strengthen a prompt.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_cb105191036e6da8
+  source: emotion-synthesis#explicit_emotion_conditioning_improves_expressiveness
+  target: instruction-conditioned-tts#text_only_voice_control_is_flexible_but_underconstrained
+  type: related
+  rationale: An explicit emotion cue can make an expression easier to recognize. Text instructions can supply that cue while
+    leaving the exact voice and delivery open to interpretation.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_d114885dddb09870
+  source: instruction-conditioned-tts#situated_context_improves_expressive_speech_with_bounded_returns
+  target: emotion-synthesis#natural_language_instructions_support_rich_style_control
+  type: refines
+  rationale: Scene and dialogue cues can clarify how to deliver a style instruction. Extra context can also distract the model
+    and reduce coherence, which limits the benefit of longer prompts.
+  reviewed_on: '2026-12-25'
   accepted_in: 2026-Q3
   review_status: human_approved
 broader_claims:
