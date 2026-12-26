@@ -6,6 +6,7 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 
 ## 2026-12-26
 
+- ingest | 2611.20254 | VoxMel TTS Technical Report | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2611.19832 | ProTTS: End-to-End Prominence-aware Natural and Controllable Text-to-Speech via Automatic Word Stress Discovery | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2612.31279 | From Script to Speech: Contrast-Preserving Grapheme-to-Phoneme Frontends and Text-to-Speech for Six Languages of Nepal | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2610.12474 | TTS-Q: Speaker-Aware Post-Training Quantization of Text-to-Speech Diffusion Transformers | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
