@@ -6,6 +6,7 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 
 ## 2026-12-26
 
+- ingest | 2612.28076 | Text Judges Can't Hear: Prosodic Contrast Sets Expose Systematic Bias in Voice AI Evaluation | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2609.26255 | SceneTTS-Bench: A Benchmark for Scene-Level TTS in Drama Dubbing | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 
 ## 2026-12-25

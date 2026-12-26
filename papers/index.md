@@ -1624,3 +1624,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2611.19145]] | [A Systematic Study of Cross-Token Transfer for Data-Eff](papers/2611.19145.md) | Meta | arXiv | 2026 | TTS | autoregressive-LM | 2026-12-25 |
 | [[2611.19787]] | [Rethinking Post-Training for Expressive Zero-Shot Text-](papers/2611.19787.md) | Alibaba Group / Nanjing University | arXiv | 2026 | TTS | autoregressive-LM | 2026-12-25 |
 | [[2609.26255]] | [SceneTTS-Bench: A Benchmark for Scene-Level TTS in Dram](papers/2609.26255.md) | Beijing University of Posts and Telecommunications / Beijing DeepLogic Intelligence Technology Co., Ltd. / University of California | arXiv | 2026 | TTS, evaluation |  | 2026-12-26 |
+| [[2612.28076]] | [Text Judges Can't Hear: Prosodic Contrast Sets Expose S](papers/2612.28076.md) | Independent Researcher | arXiv | 2026 | SCA, evaluation |  | 2026-12-26 |
