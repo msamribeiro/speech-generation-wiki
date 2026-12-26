@@ -1647,3 +1647,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2611.34241]] | [TigerTTS: Draft-Guided Multi-Frame Parallel Speech-Toke](papers/2611.34241.md) | Wiz Holdings Pte. Ltd. | arXiv | 2026 | TTS | autoregressive-LM, transformer-enc-dec | 2026-12-26 |
 | [[2611.35127]] | [Spectral Boundary Failures in Voiceless Obstruents Acro](papers/2611.35127.md) | Independent Researcher / Heinrich Heine University Düsseldorf / University of Florida | arXiv | 2026 | TTS, evaluation |  | 2026-12-26 |
 | [[2611.36091]] | [TAPD: TTS-Guided Acoustic Policy Distillation for Paral](papers/2611.36091.md) | Institute of Automation, Chinese Academy of Sciences / University of Chinese Academy of Sciences | arXiv | 2026 | SCA | autoregressive-LM | 2026-12-26 |
+| [[2611.36094]] | [Codec training with implicit bandwidth extension for hi](papers/2611.36094.md) | Spotify | arXiv | 2026 | TTS, codec | autoregressive-LM, GAN | 2026-12-26 |
