@@ -8980,6 +8980,81 @@ relationships:
   reviewed_on: '2026-12-25'
   accepted_in: 2026-Q3
   review_status: human_approved
+- id: rel_0f1bee8516879cc0
+  source: multilingual-tts#synthetic_parallel_data_enables_low_resource_cross_lingual_generation
+  target: speech-to-speech#multilingual_and_codeswitched_s2s_remains_uneven
+  type: related
+  rationale: Synthesizing translated speech supplies training pairs where parallel recordings are scarce. Performance across
+    languages and mixed-language inputs remains uneven, so the contribution of synthetic targets needs language-specific testing.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_50e69e2142123439
+  source: voice-conversion#data_diversity_drives_unseen_speaker_generalization
+  target: subjective-evaluation#evaluation_must_cover_domain_and_language_shift
+  type: supports
+  rationale: Voice conversion results vary between acted and spontaneous recordings and across speakers with different levels
+    of training coverage. Testing unfamiliar voices in several recording conditions helps reveal where the gains from training
+    diversity hold.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_5c1d1bcda6ada2b4
+  source: transformer-enc-dec-tts#shared_phonological_features_enable_cross_lingual_transfer
+  target: subjective-evaluation#evaluation_must_cover_domain_and_language_shift
+  type: supports
+  rationale: Shared phonetic features can transfer across languages while missing unfamiliar sounds or lexical tone. These
+    early results support listening tests in target languages with different sound inventories and tone systems.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_6370546fca9612ee
+  source: multilingual-tts#shared_multilingual_training_improves_low_resource_tts
+  target: self-supervised-speech#ssl_pretraining_improves_low_resource_transfer
+  type: related
+  rationale: Shared multilingual synthesis training and self-supervised pretraining both reuse patterns learned from larger
+    speech collections to reduce target-data needs. Transfer depends on language coverage, the training mixture and the downstream
+    task.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_66094722657941c9
+  source: speaker-adaptation#reference_conditioning_enables_unseen_speaker_adaptation
+  target: subjective-evaluation#evaluation_must_cover_domain_and_language_shift
+  type: supports
+  rationale: Reference-based synthesis can reproduce an unfamiliar voice while intelligibility varies across languages and
+    recording conditions. This gives a reason to test identity and clarity separately on realistic prompts.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_79f96f1ddef9e92c
+  source: multilingual-tts#continued_pretraining_and_fine_tuning_extend_language_coverage
+  target: speech-to-speech#synthetic_and_structured_training_improves_direct_s2st
+  type: related
+  rationale: Adapting a pretrained multilingual synthesizer and training a speech translator with synthetic targets both help
+    extend language coverage when paired speech is scarce. Translation also requires preserving meaning across languages.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_b56a94e1991bf607
+  source: emotion-synthesis#synthetic_and_automatic_annotations_scale_emotional_data
+  target: zero-shot-tts#synthetic_and_pseudo_labeled_data_expand_training
+  type: related
+  rationale: Synthetic speech and automatic labels expand the range of expressive examples available for zero-shot synthesis.
+    The usefulness of these examples depends on the accuracy of the labels and the variety of voices and styles.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_f7483c3044e67913
+  source: speech-to-speech#synthetic_and_structured_training_improves_direct_s2st
+  target: spoken-language-model#unified_models_support_joint_understanding_and_generation
+  type: related
+  rationale: Speech translation illustrates how a shared speech model can learn to interpret speech and generate a spoken
+    answer. Structured targets and synthetic pairs supply task-specific supervision, while the evidence for unified models
+    also covers conversational tasks.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
 broader_claims:
 - id: broader_automatic_judges_require_scoped_human_validation
   proposition: Automatic speech evaluators—including LLM or audio-language-model judges and learned task- or quality-specific
