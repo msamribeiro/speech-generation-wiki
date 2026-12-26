@@ -1627,3 +1627,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2612.28076]] | [Text Judges Can't Hear: Prosodic Contrast Sets Expose S](papers/2612.28076.md) | Independent Researcher | arXiv | 2026 | SCA, evaluation |  | 2026-12-26 |
 | [[2610.12474]] | [TTS-Q: Speaker-Aware Post-Training Quantization of Text](papers/2610.12474.md) | Wyze Inc. / The City College of New York, City University of New York / Institute of Computing Technology, Chinese Academy of Sciences / National Taiwan University / Tsinghua University | arXiv | 2026 | TTS | flow-matching | 2026-12-26 |
 | [[2612.31279]] | [From Script to Speech: Contrast-Preserving Grapheme-to-](papers/2612.31279.md) | Ampixa | arXiv | 2026 | TTS | VAE, GAN | 2026-12-26 |
+| [[2611.19832]] | [ProTTS: End-to-End Prominence-aware Natural and Control](papers/2611.19832.md) | IIIT Hyderabad | arXiv | 2026 | TTS | transformer-enc-dec | 2026-12-26 |
