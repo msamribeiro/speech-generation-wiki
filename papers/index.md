@@ -1650,3 +1650,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2611.36094]] | [Codec training with implicit bandwidth extension for hi](papers/2611.36094.md) | Spotify | arXiv | 2026 | TTS, codec | autoregressive-LM, GAN | 2026-12-26 |
 | [[2611.36104]] | [Prominence and Boundary Strength Modulation in Speech S](papers/2611.36104.md) | Voxygen / Univ. Rennes, IRISA / Univ. South Brittany, IRISA / CNRS | arXiv | 2026 | TTS | transformer-enc-dec | 2026-12-26 |
 | [[2611.36516]] | [An evaluation study of consonants in synthetic speech: ](papers/2611.36516.md) | Mahindra University / Karya / Heinrich Heine University Düsseldorf / University of Florida | arXiv | 2026 | TTS, evaluation |  | 2026-12-26 |
+| [[2611.30927]] | [SpeechSplice: Pronunciation Control in Encoder-Decoder ](papers/2611.30927.md) | Matsuo Institute / The University of Tokyo | arXiv | 2026 | TTS | autoregressive-LM, transformer-enc-dec | 2026-12-26 |
