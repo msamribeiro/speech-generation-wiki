@@ -6,6 +6,7 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 
 ## 2026-12-26
 
+- ingest | 2611.33937 | InstructTTS-OPD: On-Policy Distillation for Multi-Objective Instruction-Following TTS | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2611.13614 | Emilia2: A Large-Scale Dataset for Controllable Long-Form Speech Generation | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2611.30723 | BiSAT: Bidirectionally Aligned Semantic-Acoustic Tokenization for Speech Language Models | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2611.29557 | S$2$SCORE: A Textless Unified Evaluation Metric for Speech-to-Speech Translation Systems | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
