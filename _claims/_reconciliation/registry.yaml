@@ -9262,6 +9262,58 @@ relationships:
   reviewed_on: '2026-12-25'
   accepted_in: 2026-Q3
   review_status: human_approved
+- id: rel_61b011ab6f5457fd
+  source: speech-to-speech#conversational_data_structure_shapes_turn_taking_behavior
+  target: streaming-tts#turn_taking_and_barge_in_need_explicit_modeling
+  type: related
+  rationale: Training examples teach a model when to take a turn. Pauses and overlaps in the recordings influence when it
+    starts speaking or yields to the user.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_f40507fb61996006
+  source: speech-to-speech#internal_interruption_detection_beats_external_vad
+  target: streaming-tts#modular_and_end_to_end_systems_have_distinct_tradeoffs
+  type: related
+  rationale: An internal interruption detector can use conversational cues to distinguish a brief acknowledgment from a request
+    to take the turn. An external voice activity detector alone can miss that distinction.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_e6ab8e7c83cf10a2
+  source: speech-to-speech#paralinguistic_semantic_capability_gap
+  target: spoken-language-model#unified_models_support_joint_understanding_and_generation
+  type: related
+  rationale: A shared model can understand and generate speech while still missing cues such as tone, emotion and timing.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_acee736d44a94f14
+  source: instruction-conditioned-tts#situated_context_improves_expressive_speech_with_bounded_returns
+  target: subjective-evaluation#conversational_evaluation_requires_interaction_context
+  type: related
+  rationale: Earlier turns help a model choose an appropriate speaking style and give listeners context to judge that choice.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_230b22ffbe476b89
+  source: speech-to-speech#staged_pretraining_effect_on_instruction_following
+  target: spoken-language-model#unified_models_support_joint_understanding_and_generation
+  type: related
+  rationale: Training a shared speech model on recognition and synthesis before dialogue fine-tuning can affect how well it
+    follows spoken instructions.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_f50fd6ff4e0bcde4
+  source: spoken-language-model#full_duplex_requires_joint_listening_speaking_and_turn_taking
+  target: streaming-tts#concurrent_reasoning_during_listening_improves_streaming_responses
+  type: related
+  rationale: FLAIR reasoned while the user spoke. Turn-taking latency, interruption latency and interruption success changed
+    little compared with the same model without concurrent reasoning.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
 broader_claims:
 - id: broader_automatic_judges_require_scoped_human_validation
   proposition: Automatic speech evaluators—including LLM or audio-language-model judges and learned task- or quality-specific
@@ -10865,6 +10917,8 @@ broader_claims:
   - 2025.findings-emnlp.424
   - 2025.findings-ijcnlp.49
   - 2025.naacl-long.484
+  - 2026.acl-long.6
+  - 2026.findings-acl.242
   - 2026.iwsds-1.10
   - '2209.03143'
   - '2408.02622'
@@ -10877,6 +10931,7 @@ broader_claims:
   - '2501.06282'
   - '2503.04721'
   - '2505.15670'
+  - '2507.09318'
   - '2507.23159'
   - '2508.07375'
   - '2509.04093'
@@ -10894,17 +10949,36 @@ broader_claims:
   - '2602.06053'
   - '2602.09823'
   - '2602.23266'
+  - '2603.08216'
   - '2603.09180'
   - '2603.14877'
   - '2603.16783'
+  - '2603.17837'
   - '2603.24144'
   - '2603.25750'
   - '2604.10065'
+  - '2604.12928'
   - '2604.15804'
   - '2604.16456'
+  - '2604.17358'
   - '2604.21406'
   - '2606.06559'
   - '2606.14528'
+  - '2606.21970'
+  - '2607.04941'
+  - '2608.01119'
+  - '2608.13831'
+  - '2608.25218'
+  - '2609.09677'
+  - '2609.13814'
+  - '2609.15759'
+  - '2609.19334'
+  - '2609.25176'
+  - '2609.27372'
+  - '2609.27378'
+  - '2609.30773'
+  - '2609.31588'
+  - '2609.34461'
   - interspeech-2025-0739
   - interspeech-2025-0874
   - interspeech-2025-2564
@@ -10927,6 +11001,7 @@ broader_claims:
   - '2601.20230'
   - '2603.09180'
   - '2603.14877'
+  - '2603.17837'
   - '2603.24144'
   - '2604.10065'
   - '2604.16456'
@@ -10937,6 +11012,10 @@ broader_claims:
   - '2606.14528'
   - '2606.19453'
   - '2606.30944'
+  - '2607.05365'
+  - '2609.08956'
+  - '2609.16614'
+  - '2609.24812'
   - interspeech-2025-0874
   - interspeech-2025-2564
   - neurips-2025-AsRB5nmlOD
@@ -10946,9 +11025,9 @@ broader_claims:
   - Interaction decisions may be learned implicitly or implemented explicitly; the evidence supports the required behavior,
     not one universal control architecture.
   review_rationale: Q2 carry-forward review preserved the proposition, memberships, status, confidence, and review labels. Deduplicated member evidence was refreshed through the Q2 cutoff while preserving the approved synthesis and caveats.
-  evidence_cutoff: '2026-06-30'
-  assessment_date: '2026-12-15'
-  reviewed_in: 2026-Q2
+  evidence_cutoff: '2026-09-30'
+  assessment_date: '2026-12-25'
+  reviewed_in: 2026-Q3
   review_status: human_approved
 - id: broader_full_duplex_responsiveness_trades_against_floor_holding
   proposition: Across evaluated full-duplex dialogue systems, reacting more quickly to user speech or barge-ins makes it harder
@@ -10994,20 +11073,28 @@ broader_claims:
   - '2603.14877'
   - '2603.24144'
   - '2604.10065'
+  - '2604.12928'
   - '2604.16456'
   - '2606.06559'
   - '2606.14528'
+  - '2608.01119'
+  - '2609.27372'
+  - '2609.27378'
+  - '2609.31588'
   - interspeech-2025-0739
   - neurips-2025-AsRB5nmlOD
   contradicting_papers: []
   refining_papers:
+  - 2026.findings-acl.242
   - 2026.iwsds-1.10
   - 2026.iwsds-1.4
   - '2502.14145'
   - '2601.19952'
   - '2602.23266'
+  - '2603.08216'
   - '2603.09180'
   - '2603.14877'
+  - '2603.17837'
   - '2604.10065'
   - '2604.21406'
   - '2604.27393'
@@ -11016,13 +11103,23 @@ broader_claims:
   - '2606.06559'
   - '2606.14528'
   - '2606.19453'
+  - '2606.21970'
+  - '2607.05365'
+  - '2608.13831'
+  - '2608.16053'
+  - '2609.13814'
+  - '2609.15759'
+  - '2609.19334'
+  - '2609.25176'
+  - '2609.30773'
+  - '2609.34461'
   caveats:
   - The operating point depends on the interaction scenario, interruption threshold, and the latency and error characteristics
     of the underlying speech model.
   review_rationale: Q2 carry-forward review preserved the proposition, memberships, status, confidence, and review labels. Deduplicated member evidence was refreshed through the Q2 cutoff while preserving the approved synthesis and caveats.
-  evidence_cutoff: '2026-06-30'
-  assessment_date: '2026-12-15'
-  reviewed_in: 2026-Q2
+  evidence_cutoff: '2026-09-30'
+  assessment_date: '2026-12-25'
+  reviewed_in: 2026-Q3
   review_status: human_approved
 - id: broader_learned_quality_metrics_are_useful_but_domain_sensitive
   proposition: Learned speech-quality predictors usually agree with human ratings more closely than classical signal-distortion
