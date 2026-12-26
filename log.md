@@ -6,6 +6,7 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 
 ## 2026-12-26
 
+- ingest | 2611.28290 | Preserving Prosody in Speaker Anonymization | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2611.27601 | PromptTTSD: Controllable Text to Spoken Dialogue Synthesis with Open-Ended Text Descriptions | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2611.27214 | EAF-TTS: Rethinking Codec-Latent Coordinates for Flow TTS | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2611.25569 | UMelCodec: An Ultra-Low-Bitrate and Lightweight Mel-Domain Neural Speech Codec | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5

@@ -1637,3 +1637,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2611.25569]] | [UMelCodec: An Ultra-Low-Bitrate and Lightweight Mel-Dom](papers/2611.25569.md) | University of Science and Technology of China | arXiv | 2026 | codec | VAE, GAN | 2026-12-26 |
 | [[2611.27214]] | [EAF-TTS: Rethinking Codec-Latent Coordinates for Flow T](papers/2611.27214.md) | Country Garden Services Group / Tongji University | arXiv | 2026 | TTS | flow-matching, transformer-enc-dec | 2026-12-26 |
 | [[2611.27601]] | [PromptTTSD: Controllable Text to Spoken Dialogue Synthe](papers/2611.27601.md) | Beijing University of Posts and Telecommunications / BIGAI | arXiv | 2026 | TTS | autoregressive-LM, flow-matching | 2026-12-26 |
+| [[2611.28290]] | [Preserving Prosody in Speaker Anonymization](papers/2611.28290.md) | University of Washington | arXiv | 2026 | VC | autoregressive-LM, flow-matching | 2026-12-26 |
