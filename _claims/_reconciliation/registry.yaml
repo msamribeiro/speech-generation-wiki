@@ -9055,6 +9055,213 @@ relationships:
   reviewed_on: '2026-12-25'
   accepted_in: 2026-Q3
   review_status: human_approved
+- id: rel_044ba4affec8e88c
+  source: autoregressive-codec-tts#semantic_acoustic_hierarchy_balances_coherence_and_fidelity
+  target: neural-codec#decoder_capacity_compensates_for_compression
+  type: related
+  rationale: A semantic and acoustic hierarchy helps preserve coherence while a stronger decoder can recover detail from compressed
+    tokens. Both choices affect fidelity.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_1a1c3e11f28d5c54
+  source: self-supervised-speech#continuous_features_outperform_discrete_units_on_discrimination
+  target: neural-codec#continuous_discrete_representation_tradeoff
+  type: supports
+  rationale: Continuous features preserve distinctions lost in discrete units on discrimination tasks, illustrating one cost
+    of quantization.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_1b3ffdec85dda664
+  source: autoregressive-codec-tts#tokenizer_quality_is_downstream_generation_bottleneck
+  target: neural-codec#codec_tokens_support_unified_speech_systems
+  type: refines
+  rationale: Unified speech systems depend on the tokenizer preserving the information needed for each downstream generation
+    task.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_29be1e3cafb353cc
+  source: evaluation-metrics#semantic_and_acoustic_codec_objectives_are_largely_orthogonal
+  target: neural-codec#ssl_guidance_improves_codec_semantics
+  type: related
+  rationale: Self-supervised guidance can improve linguistic content while acoustic reconstruction quality needs separate
+    measurement.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_5313235b460ea035
+  source: singing#harmonic_aware_discrimination_improves_singing_vocoding
+  target: subjective-evaluation#codec_and_vocoder_choices_set_perceptual_ceilings
+  type: supports
+  rationale: In small listening panels across two singing generators, a harmonic-aligned discriminator improved quality over
+    a fixed-resolution baseline.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_53ca234d43aefba1
+  source: disentanglement#quantization_bottleneck_induces_attribute_separation
+  target: subjective-evaluation#codec_and_vocoder_choices_set_perceptual_ceilings
+  type: related
+  rationale: Quantization can separate speaker attributes from content while limiting the voice detail available for reconstruction.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_70aa04e8ec725f8b
+  source: flow-matching#fm_flow_vae_latent_enrichment
+  target: neural-codec#codec_bottlenecks_shape_intelligibility
+  type: related
+  rationale: In one proprietary MiniMax setup, richer Flow-VAE latents improved reconstruction and speaker similarity. The
+    effect on intelligibility was not directly established.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_96a8f8a1d54ac5c3
+  source: transformer-enc-dec-tts#adversarial_objectives_restore_acoustic_detail
+  target: gan-vocoder#vocoder_bottlenecks_interact_with_upstream_acoustic_models
+  type: supports
+  rationale: Discriminators tailored to acoustic artifacts can recover detail, showing how vocoder training affects the quality
+    of predicted acoustics.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_99ea738df035f4e8
+  source: gan-vocoder#vocoder_bottlenecks_interact_with_upstream_acoustic_models
+  target: transformer-enc-dec-tts#explicit_duration_prediction_improves_parallel_tts
+  type: refines
+  rationale: Richer duration predictions can lower perceived quality when the same vocoder struggles to render the changed
+    timing.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_f25ed62a43158e41
+  source: speech-to-speech#semantic_acoustic_token_tradeoff
+  target: subjective-evaluation#naturalness_intelligibility_and_identity_are_distinct_axes
+  type: supports
+  rationale: Semantic and acoustic tokens can affect clarity and speaker identity differently, supporting separate ratings
+    for each.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_424f4d5495da0b73
+  source: disentanglement#architectural_stream_separation_can_replace_explicit_leakage_losses
+  target: voice-conversion#ssl_units_improve_content_representation
+  type: related
+  rationale: Self-supervised units can carry linguistic content in a separate stream from the target voice during conversion.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_4f29c2779271ebe7
+  source: disentanglement#quantization_bottleneck_induces_attribute_separation
+  target: voice-conversion#reference_conditioning_controls_zero_shot_fidelity
+  type: related
+  rationale: Quantizing source features can suppress speaker cues so the reference has more control over the converted voice.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_5a0e809c8042ae5e
+  source: speech-to-speech#speech_text_interleaving_improves_alignment
+  target: spoken-language-model#explicit_reasoning_traces_improve_spoken_response_accuracy
+  type: related
+  rationale: Interleaving text and speech changes when reasoning steps enter the spoken answer. Explicit reasoning traces
+    can sometimes reduce accuracy.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_5ecc5a5013e42fa8
+  source: disentanglement#architectural_stream_separation_can_replace_explicit_leakage_losses
+  target: voice-conversion#reference_conditioning_controls_zero_shot_fidelity
+  type: related
+  rationale: Separate streams let a conversion model take voice characteristics from a reference while retaining source content.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_68fc04306b3b72e4
+  source: disentanglement#prompt_based_conditioning_causes_attribute_leakage
+  target: voice-conversion#reference_conditioning_controls_zero_shot_fidelity
+  type: related
+  rationale: Reference conditioning can preserve a target voice while also transferring unwanted attributes from the prompt.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_84e3b34b7f5ef837
+  source: autoregressive-codec-tts#internal_interventions_enable_posthoc_control_without_retraining
+  target: neural-codec#codec_tokens_enable_language_model_generation
+  type: related
+  rationale: Editing internal activations during codec token generation can steer pronunciation without retraining the language
+    model.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_a2f7cf9e981ad7ca
+  source: autoregressive-codec-tts#codec_lm_enables_zero_shot_in_context_voice_cloning
+  target: multilingual-tts#language_and_accent_leakage_persist
+  type: related
+  rationale: A codec language model can copy the accent or language of a cloning prompt along with speaker identity.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_b36ee959a76e1a4c
+  source: autoregressive-codec-tts#speaker_and_style_control_conflict_with_token_disentanglement
+  target: subjective-evaluation#speaker_similarity_metrics_are_confounded
+  type: related
+  rationale: When style and identity share tokens, a similarity score can reflect the copied style as well as the voice.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_e5e0d26077f21da0
+  source: autoregressive-codec-tts#alignment_failures_remain_primary_ar_robustness_limit
+  target: prosody-control#duration_and_alignment_are_central_to_rhythm_control
+  type: related
+  rationale: Alignment errors in autoregressive decoding can disrupt rhythm by changing the duration or order of speech sounds.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_5cb37e2ecc3a8e22
+  source: autoregressive-codec-tts#tokenizer_quality_is_downstream_generation_bottleneck
+  target: subjective-evaluation#codec_and_vocoder_choices_set_perceptual_ceilings
+  type: related
+  rationale: When the tokenizer discards pronunciation or acoustic detail, downstream generation can struggle to reproduce
+    it even with a strong vocoder.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_b22c016235d67174
+  source: neural-codec#residual_quantization_supports_scalable_bitrate
+  target: subjective-evaluation#codec_and_vocoder_choices_set_perceptual_ceilings
+  type: related
+  rationale: Changing the number of residual quantization stages changes the bitrate and how much audible detail the codec
+    preserves.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_bb5d5197c263abc0
+  source: neural-codec#codec_bottlenecks_shape_intelligibility
+  target: zero-shot-tts#semantic_codec_tokens_improve_intelligibility
+  type: related
+  rationale: Semantic tokens help preserve the words when compression limits the information available to reconstruct speech.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_c38669d1b3cdb6bd
+  source: neural-codec#decoder_capacity_compensates_for_compression
+  target: subjective-evaluation#codec_and_vocoder_choices_set_perceptual_ceilings
+  type: related
+  rationale: A stronger decoder can restore audible detail that compression would otherwise remove, raising the quality listeners
+    can expect at a given bitrate.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_eb005f0f3476f8f5
+  source: neural-codec#codec_bottlenecks_shape_intelligibility
+  target: zero-shot-tts#hybrid_semantic_acoustic_generation_balances_quality
+  type: related
+  rationale: At low bitrates, combining semantic and acoustic training targets can preserve intelligibility alongside waveform
+    detail.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
 broader_claims:
 - id: broader_automatic_judges_require_scoped_human_validation
   proposition: Automatic speech evaluators—including LLM or audio-language-model judges and learned task- or quality-specific
@@ -11857,6 +12064,7 @@ broader_claims:
   - 2025.findings-acl.101
   - 2025.findings-emnlp.1381
   - 2025.findings-emnlp.1394
+  - 2026.findings-acl.1622
   - '2209.03143'
   - '2301.02111'
   - '2301.11325'
@@ -11939,20 +12147,28 @@ broader_claims:
   - '2602.10735'
   - '2602.23068'
   - '2602.23765'
+  - '2603.05299'
   - '2603.05887'
+  - '2603.08216'
   - '2603.09120'
   - '2603.09627'
   - '2603.16783'
+  - '2603.20638'
   - '2604.15923'
   - '2604.25441'
   - '2605.31521'
   - '2606.04418'
+  - '2606.06743'
+  - '2606.10591'
+  - '2607.09134'
+  - '2609.11642'
   - iclr-2026-5o0ZvYzh6B
   - iclr-2026-FihSkzyxdv
   - iclr-2026-JbLmIoWwDC
   - interspeech-2025-0468
   - interspeech-2025-1115
   - interspeech-2025-1639
+  - interspeech-2026-2941
   - neurips-2025-7Z3wQSu3mH
   - neurips-2025-SYcggdxX6W
   contradicting_papers: []
@@ -11980,13 +12196,17 @@ broader_claims:
   - '2602.06180'
   - '2602.23765'
   - '2603.05887'
+  - '2603.10371'
   - '2603.14267'
   - '2604.12383'
   - '2605.06407'
   - '2605.27258'
   - '2605.29209'
   - '2606.04418'
+  - '2606.11611'
   - '2606.24320'
+  - '2609.03283'
+  - '2609.34052'
   - iclr-2025-dGSOn7sdWg
   - iclr-2026-llMfmDtWka
   - interspeech-2025-1236
@@ -11997,10 +12217,12 @@ broader_claims:
     prosody, speaker identity, or other non-verbal detail.
   review_rationale: Q2 carry-forward review preserved the proposition, memberships, status, and confidence. Deduplicated member
     evidence through the Q2 cutoff continues to support the reviewed semantic–acoustic representation assessment while retaining
-    its task, tokenizer, bitrate, reconstruction, speaker, prosody, and evaluation qualifications.
-  evidence_cutoff: '2026-06-30'
-  assessment_date: '2026-12-12'
-  reviewed_in: 2026-Q2
+    its task, tokenizer, bitrate, reconstruction, speaker, prosody, and evaluation qualifications. Q3 evidence on semantic
+    guidance and reconstruction supports the existing assessment. Some systems retain both kinds of information in one stream.
+    Acoustic detail and linguistic accuracy depend on how the decoder uses that information.
+  evidence_cutoff: '2026-09-30'
+  assessment_date: '2026-12-25'
+  reviewed_in: 2026-Q3
   review_status: human_approved
 - id: broader_speech_evaluation_requires_multidimensional_coverage
   proposition: Speech-system evaluations should report separately the dimensions material to the task—for example, semantic
@@ -13614,13 +13836,19 @@ broader_claims:
   - '2602.10934'
   - '2602.23068'
   - '2603.07599'
+  - '2603.17837'
+  - '2606.21970'
   - '2606.30944'
+  - '2609.08956'
+  - '2609.13045'
+  - '2609.15313'
   - iclr-2026-5o0ZvYzh6B
   - iclr-2026-h5AiVx0Aiv
   - interspeech-2025-0246
   contradicting_papers: []
   refining_papers:
   - 2025.findings-emnlp.933
+  - 2026.findings-acl.242
   - '2410.00037'
   - '2509.14882'
   - '2509.26276'
@@ -13630,16 +13858,20 @@ broader_claims:
   - '2603.07599'
   - '2605.29209'
   - '2605.31521'
+  - '2608.13831'
+  - '2609.27378'
   caveats:
   - Hybrid and hierarchical token systems can mitigate but do not eliminate the trade-off.
   - Evidence in the speech-to-speech cluster includes overlapping surveys, so confidence depends materially on the independent
     primary evidence represented in the spoken-language-model cluster.
   review_rationale: Q2 carry-forward review preserved the proposition, memberships, status, and confidence. Deduplicated member
     evidence through the Q2 cutoff continues to support the reviewed semantic–acoustic representation assessment while retaining
-    its task, tokenizer, bitrate, reconstruction, speaker, prosody, and evaluation qualifications.
-  evidence_cutoff: '2026-06-30'
-  assessment_date: '2026-12-12'
-  reviewed_in: 2026-Q2
+    its task, tokenizer, bitrate, reconstruction, speaker, prosody, and evaluation qualifications. Q3 evidence on paired text
+    and speech generation and low-rate tokens supports the existing assessment. Linguistically trained units can retain voice
+    and accent cues, and the balance varies by task and decoder.
+  evidence_cutoff: '2026-09-30'
+  assessment_date: '2026-12-25'
+  reviewed_in: 2026-Q3
   review_status: human_approved
 - id: broader_training_diversity_drives_unseen_voice_generalization
   proposition: Across speaker adaptation, voice conversion, and zero-shot synthesis, broader training-set coverage of speakers
