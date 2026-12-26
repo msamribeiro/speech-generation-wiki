@@ -3,7 +3,7 @@ run_id: 2026-Q3
 trigger: quarterly-integration
 evidence_cutoff: '2026-09-30'
 assessment_as_of: '2026-12-21'
-status: in_progress
+status: finalized
 review_mode: human_review
 supersedes_run: null
 source:
@@ -922,10 +922,10 @@ candidates:
     - preference
     - supervised
     aggregate_score: 0.387724
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: broader_preference_posttraining_improves_targeted_speech_attributes
+  rationale: Q3 review confirms both claims remain members of broader_preference_posttraining_improves_targeted_speech_attributes.
   reconsideration_trigger: null
 - id: cand_07f35655a806f931
   left: emotion-synthesis#speaker_emotion_disentanglement_enables_independent_control
@@ -1142,10 +1142,10 @@ candidates:
     - preference
     - supervised
     aggregate_score: 0.376921
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: broader_preference_posttraining_improves_targeted_speech_attributes
+  rationale: Q3 review confirms both claims remain members of broader_preference_posttraining_improves_targeted_speech_attributes.
   reconsideration_trigger: null
 - id: cand_42cb42fc8bf9a1ab
   left: neural-codec#codec_representations_enable_multilingual_transfer
@@ -1658,10 +1658,10 @@ candidates:
     - optimization
     - supervised
     aggregate_score: 0.35988
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: broader_preference_posttraining_improves_targeted_speech_attributes
+  rationale: Q3 review confirms both claims remain members of broader_preference_posttraining_improves_targeted_speech_attributes.
   reconsideration_trigger: null
 - id: cand_7d55ee9d48b86aa7
   left: multilingual-tts#codec_language_models_enable_multilingual_generation
@@ -1818,10 +1818,11 @@ candidates:
     - supervised
     - targeted
     aggregate_score: 0.353805
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: rel_44810482dd2ac2ad
+  rationale: Preference training can improve a chosen speech attribute beyond supervised fine-tuning when
+    the reward also protects intelligibility and speaker identity.
   reconsideration_trigger: null
 - id: cand_5337b20c73da50fb
   left: speech-to-speech#incremental_reasoning_reduces_spoken_response_latency
@@ -2010,10 +2011,12 @@ candidates:
     - streaming
     - translation
     aggregate_score: 0.344216
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: specialization
+  registry_target: rel_0ccd088b40b5ed20
+  rationale: Q3 review retains the approved link. Process- and outcome-reward training is a specific simultaneous
+    translation strategy. Its reported latency and quality results come from a proprietary system and
+    require independent replication.
   reconsideration_trigger: null
 - id: cand_f9942212d3b9ae78
   left: multilingual-tts#zero_shot_models_generalize_to_unseen_languages_imperfectly
@@ -2741,10 +2744,10 @@ candidates:
     - output
     - policy-gradient
     aggregate_score: 0.328085
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: broader_preference_posttraining_improves_targeted_speech_attributes
+  rationale: Q3 review confirms both claims remain members of broader_preference_posttraining_improves_targeted_speech_attributes.
   reconsideration_trigger: null
 - id: cand_83a051f873cff265
   left: spoken-language-model#full_duplex_requires_joint_listening_speaking_and_turn_taking
@@ -3150,10 +3153,10 @@ candidates:
     - optimization
     - preference
     aggregate_score: 0.318811
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: broader_preference_posttraining_improves_targeted_speech_attributes
+  rationale: Q3 review confirms both claims remain members of broader_preference_posttraining_improves_targeted_speech_attributes.
   reconsideration_trigger: null
 - id: cand_f53833f05563eb83
   left: diffusion-tts#preference_optimization_can_steer_diffusion
@@ -3176,10 +3179,10 @@ candidates:
     - optimization
     - preference
     aggregate_score: 0.318054
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: broader_preference_posttraining_improves_targeted_speech_attributes
+  rationale: Q3 review confirms both claims remain members of broader_preference_posttraining_improves_targeted_speech_attributes.
   reconsideration_trigger: null
 - id: cand_da6850dd15cbc1e3
   left: evaluation-metrics#fullduplex_automatic_metrics_feasible_without_human_raters
@@ -3475,10 +3478,10 @@ candidates:
     - preference
     - supervised
     aggregate_score: 0.316243
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: broader_preference_posttraining_improves_targeted_speech_attributes
+  rationale: Q3 review confirms both claims remain members of broader_preference_posttraining_improves_targeted_speech_attributes.
   reconsideration_trigger: null
 - id: cand_af1fba81d1208821
   left: emotion-synthesis#natural_language_instructions_support_rich_style_control
@@ -3823,10 +3826,11 @@ candidates:
     - preference
     - rewards
     aggregate_score: 0.311352
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: rel_719a0bd67816ebaf
+  rationale: In zero-shot cloning, tracking both clarity and speaker identity helps identify when further
+    gains in the targeted attribute come at a cost.
   reconsideration_trigger: null
 - id: cand_6f133da4189447fc
   left: spoken-language-model#full_duplex_requires_joint_listening_speaking_and_turn_taking
@@ -3975,10 +3979,14 @@ candidates:
     - benefits
     - long-form
     aggregate_score: 0.307512
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: rel_b8b765b94012465a
+  rationale: Q3 review retains the approved link. Both claims address maintaining coherence over long
+    generated speech, but they identify different mechanisms and failure scopes. Hierarchical or multiscale
+    planning separates linguistic continuity from acoustic rendering, whereas alignment, chunking, and
+    memory controls limit sequence-level error accumulation in zero-shot synthesis; neither proposition
+    contains the other.
   reconsideration_trigger: null
 - id: cand_f03bc7b662e390ed
   left: speaker-adaptation#flow_and_diffusion_support_scalable_adaptation
@@ -4283,10 +4291,10 @@ candidates:
     - supervised
     - training
     aggregate_score: 0.304661
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: broader_preference_posttraining_improves_targeted_speech_attributes
+  rationale: Q3 review confirms both claims remain members of broader_preference_posttraining_improves_targeted_speech_attributes.
   reconsideration_trigger: null
 - id: cand_abb5f18bd3f416cc
   left: spoken-language-model#interleaved_training_bridges_modalities
@@ -5062,10 +5070,10 @@ candidates:
     - preference
     - supervised
     aggregate_score: 0.29023
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: broader_preference_posttraining_improves_targeted_speech_attributes
+  rationale: Q3 review confirms both claims remain members of broader_preference_posttraining_improves_targeted_speech_attributes.
   reconsideration_trigger: null
 - id: cand_13d986b2708d3d3d
   left: disentanglement#emotion_speaker_disentanglement_enables_crossspeaker_transfer
@@ -5382,10 +5390,11 @@ candidates:
     - space
     - velocity
     aggregate_score: 0.286196
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: rel_1df966b1d62653fc
+  rationale: Comparing predicted velocities for preferred and less preferred speech gives flow matching
+    a way to learn preferences over continuous outputs.
   reconsideration_trigger: null
 - id: cand_c55f644046caa731
   left: diffusion-tts#diffusion_supports_expressive_style_and_emotion
@@ -6084,10 +6093,13 @@ candidates:
     - mechanisms
     - memory
     aggregate_score: 0.281711
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: rel_8631901a4131f377
+  rationale: Q3 review retains the approved link. Both claims require state to persist over a long horizon,
+    but conversational memory preserves relevant information across dialogue turns, while zero-shot long-form
+    controls preserve alignment and acoustic continuity within an extended generated utterance. The shared
+    term memory does not make these mechanisms or objectives equivalent.
   reconsideration_trigger: null
 - id: cand_a1f02bed73105d00
   left: emotion-synthesis#emotion_strength_trades_off_with_intelligibility_and_identity
@@ -7292,10 +7304,10 @@ candidates:
     - optimization
     - preference
     aggregate_score: 0.273326
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: broader_preference_posttraining_improves_targeted_speech_attributes
+  rationale: Q3 review confirms both claims remain members of broader_preference_posttraining_improves_targeted_speech_attributes.
   reconsideration_trigger: null
 - id: cand_5f3dca1a2ffe808f
   left: gan-vocoder#objective_metrics_can_misrank_vocoder_quality
@@ -7467,10 +7479,12 @@ candidates:
     - latency
     - streaming
     aggregate_score: 0.272221
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: rel_0545154a8625427e
+  rationale: Q3 review retains the approved link. Reward tuning of an end-to-end translation policy shows
+    how training changes the latency and quality balance in comparisons with cascades. The proprietary
+    comparison does not isolate the architecture effect.
   reconsideration_trigger: null
 - id: cand_0e0e160a399e03dd
   left: rlhf-speech#rlhf_training_instability_requires_regularization_or_early_stopping
@@ -7954,10 +7968,10 @@ candidates:
     shared_terms:
     - preference
     aggregate_score: 0.268294
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: broader_preference_posttraining_improves_targeted_speech_attributes
+  rationale: Q3 review confirms both claims remain members of broader_preference_posttraining_improves_targeted_speech_attributes.
   reconsideration_trigger: null
 - id: cand_60ce1bcd352b0a1e
   left: multilingual-tts#codec_language_models_enable_multilingual_generation
@@ -8038,10 +8052,10 @@ candidates:
     - similarity
     - speaker
     aggregate_score: 0.267689
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: broader_preference_posttraining_improves_targeted_speech_attributes
+  rationale: Q3 review confirms both claims remain members of broader_preference_posttraining_improves_targeted_speech_attributes.
   reconsideration_trigger: null
 - id: cand_491e6aaffa08fa88
   left: speaker-adaptation#codec_prompting_supports_in_context_voice_cloning
@@ -8508,10 +8522,12 @@ candidates:
     - duration
     - modeling
     aggregate_score: 0.266336
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: refines
+  registry_target: rel_41a957ae1f648ab8
+  rationale: Q3 review retains the approved link. Language-dependent duration, scripts, and prosodic patterns
+    qualify the general timing and rhythm result by identifying where learned alignment and pause behavior
+    may need language-specific treatment.
   reconsideration_trigger: null
 - id: cand_5fcd1510cac09c0d
   left: prosody-control#objective_prosody_metrics_do_not_fully_predict_perception
@@ -9633,10 +9649,11 @@ candidates:
     - post-training
     - preference
     aggregate_score: 0.260882
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: rel_f72c0da3b69275f8
+  rationale: Adjusting the predicted direction of each flow step lets speech models learn targeted control
+    from preference feedback.
   reconsideration_trigger: null
 - id: cand_a580b3574a943531
   left: emotion-synthesis#speaker_emotion_disentanglement_enables_independent_control
@@ -12641,10 +12658,10 @@ candidates:
     - beyond
     - preference
     aggregate_score: 0.249076
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: broader_preference_posttraining_improves_targeted_speech_attributes
+  rationale: Q3 review confirms both claims remain members of broader_preference_posttraining_improves_targeted_speech_attributes.
   reconsideration_trigger: null
 - id: cand_4166926b9729f45b
   left: neural-codec#parallel_latent_generation_improves_robustness
@@ -12834,10 +12851,12 @@ candidates:
     - post-training
     - preference
     aggregate_score: 0.248563
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: rel_0972baf54717aec1
+  rationale: F5R-TTS improved intelligibility and speaker similarity with 100 hours of speech for reinforcement
+    learning after 7,226 hours of pretraining. This illustrates how flow matching can use a small amount
+    of additional training data.
   reconsideration_trigger: null
 - id: cand_892814c4bcfe9d18
   left: neural-codec#residual_quantization_supports_scalable_bitrate
@@ -14084,10 +14103,10 @@ candidates:
     shared_terms:
     - preference
     aggregate_score: 0.244983
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: broader_preference_posttraining_improves_targeted_speech_attributes
+  rationale: Q3 review confirms both claims remain members of broader_preference_posttraining_improves_targeted_speech_attributes.
   reconsideration_trigger: null
 - id: cand_4d399ad9ad946c05
   left: emotion-synthesis#fine_grained_temporal_conditioning_improves_emotional_dynamics
@@ -14902,10 +14921,13 @@ candidates:
     - reasoning
     - text
     aggregate_score: 0.24277
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: supports
+  registry_target: rel_c25311ae5a023760
+  rationale: Q3 review retains the approved link. Keeping the language-model backbone frozen or separating
+    speech generation supports the finding that speech adaptation can introduce reasoning and instruction-following
+    gaps, because the preservation strategy is needed to avoid degrading existing text capabilities. Q4
+    evidence closes the earlier agent-recorded scope gap; no human-approved Q3 authority is reversed.
   reconsideration_trigger: null
 - id: cand_acd23b2493dfe76c
   left: autoregressive-codec-tts#multilingual_codec_lms_transfer_voice_across_languages
@@ -17069,11 +17091,15 @@ candidates:
     - duration
     - modeling
     aggregate_score: 0.237509
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between prosody-control#duration_and_alignment_are_central_to_rhythm_control
+    and transformer-enc-dec-tts#parallel_generation_needs_variance_modeling. Q2 leaves the relevant shared
+    evidence materially unchanged, and the claims still differ in mechanism, task, metric, scope, or outcome.
+    Q3 review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_78b7109ae0a4768e
   left: speaker-adaptation#noise_and_domain_mismatch_degrade_reference_adaptation
   right: zero-shot-tts#reference_conditioning_preserves_speaker_identity
@@ -17459,10 +17485,13 @@ candidates:
     - reasoning
     - text
     aggregate_score: 0.237151
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: specialization
+  registry_target: rel_ee1b76a796ac8c79
+  rationale: Q3 review retains the approved link. Frozen or decoupled speech adaptation is a specific
+    implementation of the broader speech-text alignment strategy for adding speech capability while preserving
+    linguistic reasoning. Q4 evidence closes the earlier agent-recorded scope gap; no human-approved Q3
+    authority is reversed.
   reconsideration_trigger: null
 - id: cand_49f34874ee29e8bf
   left: evaluation-metrics#metric_optimization_invites_reward_hacking
@@ -17625,10 +17654,10 @@ candidates:
     - improve
     - quality
     aggregate_score: 0.236556
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: broader_preference_posttraining_improves_targeted_speech_attributes
+  rationale: Q3 review confirms both claims remain members of broader_preference_posttraining_improves_targeted_speech_attributes.
   reconsideration_trigger: null
 - id: cand_4fb9fa3aaf77a659
   left: prosody-control#objective_prosody_metrics_do_not_fully_predict_perception
@@ -17694,10 +17723,10 @@ candidates:
     - optimization
     - supervised
     aggregate_score: 0.236486
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: broader_preference_posttraining_improves_targeted_speech_attributes
+  rationale: Q3 review confirms both claims remain members of broader_preference_posttraining_improves_targeted_speech_attributes.
   reconsideration_trigger: null
 - id: cand_2090b1382d261cf3
   left: diffusion-tts#structured_surrogates_accelerate_and_stabilize_diffusion_vocoders
@@ -19741,10 +19770,10 @@ candidates:
     shared_terms:
     - perceptual
     aggregate_score: 0.232022
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: broader_preference_posttraining_improves_targeted_speech_attributes
+  rationale: Q3 review confirms both claims remain members of broader_preference_posttraining_improves_targeted_speech_attributes.
   reconsideration_trigger: null
 - id: cand_d50ce90ffa892472
   left: neural-codec#codec_representations_enable_multilingual_transfer
@@ -20135,10 +20164,12 @@ candidates:
     - perceptual
     - proxy
     aggregate_score: 0.231164
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: specialization
+  registry_target: rel_83f327c9b949309f
+  rationale: Q3 review retains the approved link. Reward hacking is a concrete mechanism within the broader
+    cross-dimension trade-off, because optimizing a proxy such as intelligibility can reduce naturalness,
+    expressiveness, or other untargeted perceptual qualities.
   reconsideration_trigger: null
 - id: cand_55d58e4b005c3931
   left: voice-conversion#data_diversity_drives_unseen_speaker_generalization
@@ -20919,10 +20950,10 @@ candidates:
     - alignment
     - preference
     aggregate_score: 0.229729
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: broader_preference_posttraining_improves_targeted_speech_attributes
+  rationale: Q3 review confirms both claims remain members of broader_preference_posttraining_improves_targeted_speech_attributes.
   reconsideration_trigger: null
 - id: cand_95ab058a7df5410d
   left: self-supervised-speech#ssl_units_support_low_bitrate_neural_codecs
@@ -21952,10 +21983,10 @@ candidates:
     - preference
     - supervised
     aggregate_score: 0.227861
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: broader_preference_posttraining_improves_targeted_speech_attributes
+  rationale: Q3 review confirms both claims remain members of broader_preference_posttraining_improves_targeted_speech_attributes.
   reconsideration_trigger: null
 - id: cand_6d7f479bfcd7958b
   left: autoregressive-codec-tts#automatic_metrics_do_not_fully_predict_perceived_quality
@@ -22355,10 +22386,10 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.227065
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: broader_preference_posttraining_improves_targeted_speech_attributes
+  rationale: Q3 review confirms both claims remain members of broader_preference_posttraining_improves_targeted_speech_attributes.
   reconsideration_trigger: null
 - id: cand_79aa07da055f34b1
   left: autoregressive-codec-tts#alignment_failures_remain_primary_ar_robustness_limit
@@ -23063,10 +23094,10 @@ candidates:
     - naturalness
     - reward
     aggregate_score: 0.225344
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: broader_preference_posttraining_improves_targeted_speech_attributes
+  rationale: Q3 review confirms both claims remain members of broader_preference_posttraining_improves_targeted_speech_attributes.
   reconsideration_trigger: null
 - id: cand_adc6c1007da395dc
   left: autoregressive-codec-tts#speaker_and_style_control_conflict_with_token_disentanglement
@@ -24690,10 +24721,11 @@ candidates:
     - optimization
     - preference
     aggregate_score: 0.222574
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: rel_76b167fcf473a1ad
+  rationale: Preference training for continuous speech generators can improve cloned speech, but selecting
+    a stopping point requires checking several dimensions of quality.
   reconsideration_trigger: null
 - id: cand_6a93ac6ee79cc930
   left: prosody-control#stochastic_models_preserve_one_to_many_prosody
@@ -25118,10 +25150,10 @@ candidates:
     shared_terms:
     - improve
     aggregate_score: 0.222013
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: broader_preference_posttraining_improves_targeted_speech_attributes
+  rationale: Q3 review confirms both claims remain members of broader_preference_posttraining_improves_targeted_speech_attributes.
   reconsideration_trigger: null
 - id: cand_f54d2b7014659ea3
   left: self-supervised-speech#ssl_features_encode_linguistic_content
@@ -25228,10 +25260,11 @@ candidates:
     - alignment
     - preference
     aggregate_score: 0.221849
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: rel_ac6bbeabdc997893
+  rationale: A flow model can focus preference updates on the time intervals where its speech contains
+    errors, making sparse feedback more useful.
   reconsideration_trigger: null
 - id: cand_e6ab8e7c83cf10a2
   left: speech-to-speech#paralinguistic_semantic_capability_gap
@@ -25683,11 +25716,13 @@ candidates:
     - preference
     - quality
     aggregate_score: 0.221054
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: The studies do not isolate the effect of repeated human feedback on the balance between cloning
+    quality and control.
+  reconsideration_trigger: Revisit if a cloning study compares iterative listener feedback with fixed
+    rewards.
 - id: cand_abb88d5bcb98d6fe
   left: disentanglement#explicit_disentanglement_enables_independent_multiattribute_control
   right: voice-conversion#robust_conversion_requires_domain_invariance
@@ -27650,10 +27685,10 @@ candidates:
     - improve
     - quality
     aggregate_score: 0.217861
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: broader_preference_posttraining_improves_targeted_speech_attributes
+  rationale: Q3 review confirms both claims remain members of broader_preference_posttraining_improves_targeted_speech_attributes.
   reconsideration_trigger: null
 - id: cand_cc795db47ab97220
   left: emotion-synthesis#synthetic_and_automatic_annotations_scale_emotional_data
@@ -27700,10 +27735,12 @@ candidates:
     shared_terms:
     - backbone
     aggregate_score: 0.217827
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: rel_0559eb57f74303d1
+  rationale: Q3 review retains the approved link. A frozen shared backbone with trainable speech interfaces
+    can support spoken understanding and generation while preserving text reasoning. Backbone sharing
+    and joint updating are separate architectural choices.
   reconsideration_trigger: null
 - id: cand_fbc32855d6604eec
   left: disentanglement#explicit_disentanglement_enables_independent_multiattribute_control
@@ -28254,10 +28291,11 @@ candidates:
     - preference
     - quality
     aggregate_score: 0.217081
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: rel_a808b58d72f84ac6
+  rationale: A relatively small reinforcement learning stage can improve zero-shot voice cloning. Measuring
+    both intelligibility and speaker similarity shows whether the gains extend to both qualities.
   reconsideration_trigger: null
 - id: cand_305cceff535be309
   left: gan-vocoder#quantization_and_compression_disproportionately_stress_vocoders
@@ -29196,10 +29234,10 @@ candidates:
     - perceptual
     - post-training
     aggregate_score: 0.215695
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: broader_preference_posttraining_improves_targeted_speech_attributes
+  rationale: Q3 review confirms both claims remain members of broader_preference_posttraining_improves_targeted_speech_attributes.
   reconsideration_trigger: null
 - id: cand_c6cb0ef31a54aefd
   left: emotion-synthesis#flow_and_diffusion_support_flexible_emotion_control
@@ -30002,10 +30040,12 @@ candidates:
     - beyond
     - training
     aggregate_score: 0.214764
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: tradeoff
+  registry_target: rel_f274d177acee14dd
+  rationale: Q3 review retains the approved link. Reward alignment can improve spoken behavior, but later
+    optimization can degrade held-out quality or destabilize capabilities. The alignment gain and the
+    risk of overshooting the useful training window should be assessed together.
   reconsideration_trigger: null
 - id: cand_833bad11199245be
   left: gan-vocoder#frequency_domain_generation_improves_phase_and_efficiency
@@ -30876,11 +30916,15 @@ candidates:
     shared_terms:
     - low-resource
     aggregate_score: 0.213645
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between multilingual-tts#text_front_ends_remain_a_low_resource_bottleneck
+    and speaker-adaptation#few_shot_fine_tuning_improves_distinctive_voice_matching. Q2 leaves the relevant
+    shared evidence materially unchanged, and the claims still differ in mechanism, task, metric, scope,
+    or outcome. Q3 review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_10efe7daf3dccca1
   left: speaker-adaptation#flow_and_diffusion_support_scalable_adaptation
   right: voice-conversion#robust_conversion_requires_domain_invariance
@@ -31459,10 +31503,10 @@ candidates:
     - improve
     - reward
     aggregate_score: 0.212706
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: broader_preference_posttraining_improves_targeted_speech_attributes
+  rationale: Q3 review confirms both claims remain members of broader_preference_posttraining_improves_targeted_speech_attributes.
   reconsideration_trigger: null
 - id: cand_e5da1729c85328f6
   left: autoregressive-codec-tts#multistream_autoregression_enables_full_duplex_dialogue
@@ -31842,10 +31886,10 @@ candidates:
     shared_terms:
     - emotional
     aggregate_score: 0.212066
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: broader_preference_posttraining_improves_targeted_speech_attributes
+  rationale: Q3 review confirms both claims remain members of broader_preference_posttraining_improves_targeted_speech_attributes.
   reconsideration_trigger: null
 - id: cand_0608ee74b6b4e5f2
   left: singing#robust_training_improves_real_world_singing_conversion
@@ -32043,11 +32087,12 @@ candidates:
     - alignment
     - training
     aggregate_score: 0.211914
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Speech and text interleaving and reward training occur at different stages. Their contributions
+    to spoken response quality remain entangled.
+  reconsideration_trigger: Revisit if a controlled study varies both interleaving and reward training.
 - id: cand_7b7197e62545c6e8
   left: diffusion-tts#diffusion_supports_expressive_style_and_emotion
   right: neural-codec#parallel_latent_generation_improves_robustness
@@ -32797,10 +32842,10 @@ candidates:
     - preference
     - training
     aggregate_score: 0.210949
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: broader_preference_posttraining_improves_targeted_speech_attributes
+  rationale: Q3 review confirms both claims remain members of broader_preference_posttraining_improves_targeted_speech_attributes.
   reconsideration_trigger: null
 - id: cand_07d417fdfce6d06b
   left: speaker-adaptation#reference_conditioning_enables_unseen_speaker_adaptation
@@ -33157,11 +33202,15 @@ candidates:
     shared_terms:
     - text
     aggregate_score: 0.210667
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between speech-to-speech#frozen_decoupled_llm_preserves_text_capability
+    and spoken-language-model#interleaved_training_bridges_modalities. Q2 leaves the relevant shared evidence
+    materially unchanged, and the claims still differ in mechanism, task, metric, scope, or outcome. Q3
+    review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_78bec19575f5e84a
   left: neural-codec#codec_representations_enable_multilingual_transfer
   right: spoken-language-model#discrete_tokens_enable_scalable_speech_language_modeling
@@ -33512,10 +33561,12 @@ candidates:
     shared_terms:
     - duration
     aggregate_score: 0.210188
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: supports
+  registry_target: rel_21d8d0820b72ffec
+  rationale: Q3 review retains the approved link. Explicit duration prediction in parallel encoder-decoder
+    TTS supplies a concrete mechanism supporting the broader finding that duration and alignment are central
+    to rhythm and timing control.
   reconsideration_trigger: null
 - id: cand_30b8d2f6860bb74a
   left: speaker-adaptation#reference_conditioning_enables_unseen_speaker_adaptation
@@ -34119,10 +34170,10 @@ candidates:
     - post-training
     - preference
     aggregate_score: 0.209508
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: broader_preference_posttraining_improves_targeted_speech_attributes
+  rationale: Q3 review confirms both claims remain members of broader_preference_posttraining_improves_targeted_speech_attributes.
   reconsideration_trigger: null
 - id: cand_01814565ee5bdda1
   left: rlhf-speech#preference_pair_construction_determines_dpo_success
@@ -34438,10 +34489,10 @@ candidates:
     - alignment
     - preference
     aggregate_score: 0.209101
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: broader_preference_posttraining_improves_targeted_speech_attributes
+  rationale: Q3 review confirms both claims remain members of broader_preference_posttraining_improves_targeted_speech_attributes.
   reconsideration_trigger: null
 - id: cand_935b7b8f4ec35a06
   left: disentanglement#explicit_disentanglement_enables_independent_multiattribute_control
@@ -36253,10 +36304,10 @@ candidates:
     - preference
     - quality
     aggregate_score: 0.20732
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: broader_preference_posttraining_improves_targeted_speech_attributes
+  rationale: Q3 review confirms both claims remain members of broader_preference_posttraining_improves_targeted_speech_attributes.
   reconsideration_trigger: null
 - id: cand_a3e1bbbbfc0d4ce3
   left: multilingual-tts#multilingual_evaluation_requires_per_language_reporting
@@ -37510,10 +37561,11 @@ candidates:
     shared_terms:
     - preference
     aggregate_score: 0.206143
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: rel_ff02b112f23e37c8
+  rationale: Feedback on individual words or frames lets the model focus on pronunciation and expression
+    where listeners hear errors.
   reconsideration_trigger: null
 - id: cand_ff6a1844337b2edb
   left: evaluation-metrics#embedding_speaker_similarity_diverges_from_human_perception
@@ -38600,11 +38652,13 @@ candidates:
     shared_terms:
     - improve
     aggregate_score: 0.204905
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: The evidence leaves open whether preference training improves emotional expression while
+    preserving voice identity with sparse adaptation data.
+  reconsideration_trigger: Revisit if matched low-resource adaptation runs measure emotion and speaker
+    identity with and without preference training.
 - id: cand_612b3dc9a44f7d05
   left: autoregressive-codec-tts#multistream_autoregression_enables_full_duplex_dialogue
   right: streaming-tts#continuous_generators_trade_steps_for_streaming_quality
@@ -40856,10 +40910,12 @@ candidates:
     shared_terms:
     - duration
     aggregate_score: 0.20294
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: supports
+  registry_target: rel_c758fe2506d30197
+  rationale: Q3 review retains the approved link. Explicit autoregressive alignment constraints address
+    skips, repetitions, and progression failures, supporting the need for language-sensitive duration
+    and alignment controls in multilingual synthesis.
   reconsideration_trigger: null
 - id: cand_13f2eb1463182f70
   left: speech-to-speech#frozen_decoupled_llm_preserves_text_capability
@@ -41930,10 +41986,10 @@ candidates:
     - alignment
     - preference
     aggregate_score: 0.202024
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: broader_preference_posttraining_improves_targeted_speech_attributes
+  rationale: Q3 review confirms both claims remain members of broader_preference_posttraining_improves_targeted_speech_attributes.
   reconsideration_trigger: null
 - id: cand_0d2ae93a51dfeb28
   left: emotion-synthesis#speaker_emotion_disentanglement_enables_independent_control
@@ -42006,10 +42062,12 @@ candidates:
     shared_terms:
     - fine-tuning
     aggregate_score: 0.201971
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: rel_a64bc74f49ebf890
+  rationale: Q3 review retains the approved link. Low-resource language extension and downstream adaptation
+    of pretrained speech features both depend on language- or task-matched supervision. Continued pretraining
+    and SSL adaptation remain distinct interventions.
   reconsideration_trigger: null
 - id: cand_401c3fe9b30b688e
   left: neural-codec#codec_representations_enable_multilingual_transfer
@@ -43803,11 +43861,13 @@ candidates:
     shared_terms:
     - diffusion
     aggregate_score: 0.20062
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: The ability to apply preference updates to diffusion models does not explain their baseline
+    naturalness.
+  reconsideration_trigger: Revisit if a study isolates the contribution of the diffusion process to listener
+    preference gains.
 - id: cand_0c72f1c2efcc1df8
   left: prosody-control#disentanglement_enables_independent_prosody_transfer
   right: voice-conversion#speaker_similarity_intelligibility_tradeoff
@@ -43931,11 +43991,13 @@ candidates:
     shared_terms:
     - flow-matching
     aggregate_score: 0.200526
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: The studies do not isolate how parallel synthesis across languages changes the effectiveness
+    of flow preference training.
+  reconsideration_trigger: Revisit if a matched multilingual comparison varies parallel generation during
+    preference training.
 - id: cand_c0b99645f4e0046e
   left: neural-codec#semantic_acoustic_hierarchy_balances_coherence_fidelity
   right: self-supervised-speech#ssl_conditioning_improves_speech_generation
@@ -46761,10 +46823,12 @@ candidates:
     shared_terms:
     - preference
     aggregate_score: 0.198378
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: rel_bdc19df7b3823629
+  rationale: Q3 review retains the approved link. Efficient RLHF and reward-driven spoken-model behavior
+    are compatible aspects of post-training, while resource efficiency and behavioral improvement remain
+    distinct outcomes.
   reconsideration_trigger: null
 - id: cand_af0c9b54dcad8bac
   left: autoregressive-codec-tts#speaker_and_style_control_conflict_with_token_disentanglement
@@ -47410,10 +47474,12 @@ candidates:
     shared_terms:
     - duration
     aggregate_score: 0.197797
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: supports
+  registry_target: rel_cc3fbe0cb6671955
+  rationale: Q3 review retains the approved link. Monotonic, duration, and phoneme-level constraints give
+    a concrete mechanism for keeping generated audio synchronized with text and reducing alignment failures
+    that disrupt speech rhythm.
   reconsideration_trigger: null
 - id: cand_b610e5c446c97f76
   left: subjective-evaluation#fine_grained_style_and_prosody_need_dimension_specific_tests
@@ -47808,10 +47874,11 @@ candidates:
     shared_terms:
     - improve
     aggregate_score: 0.197403
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: rel_f9eaf490afac3434
+  rationale: Q3 review retains the approved link. Dialogue context supplies information for emotionally
+    appropriate behavior, while reward and preference alignment shape how a spoken model uses that information.
   reconsideration_trigger: null
 - id: cand_0abc1d1c47a4963b
   left: emotion-synthesis#emotion_strength_trades_off_with_intelligibility_and_identity
@@ -48120,10 +48187,12 @@ candidates:
     shared_terms:
     - explicit
     aggregate_score: 0.197167
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: supports
+  registry_target: rel_c0b47943fb34ec28
+  rationale: Q3 review retains the approved link. Explicit autoregressive alignment constraints reduce
+    skip, repetition, and progression failures, supporting the stronger alignment controls required as
+    zero-shot generation extends to long-form speech.
   reconsideration_trigger: null
 - id: cand_28b9a14273e04a80
   left: speaker-adaptation#learned_speaker_encoders_outperform_fixed_global_embeddings
@@ -48193,10 +48262,11 @@ candidates:
     shared_terms:
     - alignment
     aggregate_score: 0.197085
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: rel_cfcd62d33283ef5b
+  rationale: A model can earn higher emotion scores by adding acoustic artifacts. Checking the sound for
+    artifacts helps distinguish genuine emotional expression from a weakness in the judge.
   reconsideration_trigger: null
 - id: cand_a349341784baf618
   left: singing#factorized_representations_enable_low_resource_and_ood_timbre_transfer
@@ -48356,10 +48426,10 @@ candidates:
     shared_terms:
     - optimization
     aggregate_score: 0.196932
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: broader_preference_posttraining_improves_targeted_speech_attributes
+  rationale: Q3 review confirms both claims remain members of broader_preference_posttraining_improves_targeted_speech_attributes.
   reconsideration_trigger: null
 - id: cand_7af82fb9873dd8dc
   left: flow-matching#fm_generalizes_to_auxiliary_latent_spaces
@@ -48464,10 +48534,12 @@ candidates:
     shared_terms:
     - explicit
     aggregate_score: 0.196834
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: supports
+  registry_target: rel_b5ea864ce434898b
+  rationale: Q3 review retains the approved link. Structured intermediate plans decouple instruction interpretation
+    from rendering and therefore support the planning, alignment, and memory controls needed for coherent
+    long-form zero-shot generation.
   reconsideration_trigger: null
 - id: cand_4618344aba2360e7
   left: neural-codec#codec_evaluation_lacks_metric_consensus
@@ -48808,10 +48880,12 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.196532
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: supports
+  registry_target: rel_c7012354a475fc53
+  rationale: Q3 review retains the approved link. Data- and compute-efficient preference alignment supplies
+    compatible evidence that targeted perceptual attributes can improve beyond supervised or metric-only
+    training. The resource-efficiency claim supports but is not equivalent to the perceptual outcome.
   reconsideration_trigger: null
 - id: cand_01f4d78243d9527c
   left: voice-conversion#reference_conditioning_controls_zero_shot_fidelity
@@ -49496,10 +49570,13 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.195878
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: rel_973da31f4b6433f8
+  rationale: Q3 review retains the approved link. Preference-based emotional alignment and inference-time
+    guidance share an operating-point trade-off in which stronger control over a targeted attribute can
+    reduce naturalness, intelligibility, or fidelity elsewhere. The mechanisms differ, so the relationship
+    is associative rather than causal or hierarchical.
   reconsideration_trigger: null
 - id: cand_9b86fa5a6b35d7b5
   left: evaluation-metrics#clean_indomain_benchmarks_understate_wild_performance_gap
@@ -49574,10 +49651,11 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.195805
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: rel_7959f82697a74dfb
+  rationale: Preference updates to the flow field can steer a specific perceptual attribute beyond what
+    supervised training achieves.
   reconsideration_trigger: null
 - id: cand_134e83b52cc74da8
   left: autoregressive-codec-tts#tokenizer_quality_is_downstream_generation_bottleneck
@@ -50291,11 +50369,15 @@ candidates:
     shared_terms:
     - reasoning
     aggregate_score: 0.195289
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between evaluation-metrics#sca_lags_text_llms_on_semantic_coherence
+    and spoken-language-model#speech_text_alignment_preserves_language_model_capabilities. Q2 leaves the
+    relevant shared evidence materially unchanged, and the claims still differ in mechanism, task, metric,
+    scope, or outcome. Q3 review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_90a6707a929ba4ed
   left: neural-codec#semantic_acoustic_hierarchy_balances_coherence_fidelity
   right: spoken-language-model#discrete_tokens_enable_scalable_speech_language_modeling
@@ -51741,11 +51823,13 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.194391
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Optimizing style alone can increase word errors even when the judge scores style accurately.
+    This trade-off does not establish a judging error.
+  reconsideration_trigger: Revisit if independent listener ratings show that errors in the automated judge
+    drive the observed trade-off during voice cloning.
 - id: cand_5e6be18fb7ca2939
   left: flow-matching#fm_velocity_space_alignment
   right: rlhf-speech#composite_multiobjective_rewards_outperform_single_metric_but_need_balancing
@@ -51764,10 +51848,10 @@ candidates:
     shared_terms:
     - intelligibility
     aggregate_score: 0.194361
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: broader_preference_posttraining_improves_targeted_speech_attributes
+  rationale: Q3 review confirms both claims remain members of broader_preference_posttraining_improves_targeted_speech_attributes.
   reconsideration_trigger: null
 - id: cand_4ba96c9747cbd436
   left: evaluation-metrics#no_single_metric_suffices_multidimensional_evaluation_needed
@@ -52458,11 +52542,15 @@ candidates:
     - alignment
     - explicit
     aggregate_score: 0.193849
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between spoken-language-model#speech_text_alignment_preserves_language_model_capabilities
+    and zero-shot-tts#long_form_generation_needs_alignment_and_memory_controls. Q2 leaves the relevant
+    shared evidence materially unchanged, and the claims still differ in mechanism, task, metric, scope,
+    or outcome. Q3 review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_b414bd538f8708f9
   left: autoregressive-codec-tts#multistream_autoregression_enables_full_duplex_dialogue
   right: speech-to-speech#frozen_decoupled_llm_preserves_text_capability
@@ -53322,10 +53410,10 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.193496
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: broader_preference_posttraining_improves_targeted_speech_attributes
+  rationale: Q3 review confirms both claims remain members of broader_preference_posttraining_improves_targeted_speech_attributes.
   reconsideration_trigger: null
 - id: cand_4d3f41e3f06835fe
   left: diffusion-tts#diffusion_supports_expressive_style_and_emotion
@@ -53818,10 +53906,12 @@ candidates:
     shared_terms:
     - naturalness
     aggregate_score: 0.193157
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: supports
+  registry_target: rel_b464da7f26d590d8
+  rationale: 'Q3 review retains the approved link. The loss of untargeted fidelity under stronger guidance
+    illustrates the mechanism behind a related reward-design risk: concentrating optimization on a control
+    objective can hurt perceptual qualities outside that objective.'
   reconsideration_trigger: null
 - id: cand_511142e35c84f7b6
   left: autoregressive-codec-tts#preference_optimization_improves_multiple_quality_dimensions
@@ -53865,10 +53955,12 @@ candidates:
     shared_terms:
     - naturalness
     aggregate_score: 0.19315
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: supports
+  registry_target: rel_b085954ff3fe6360
+  rationale: Q3 review retains the approved link. Evidence that automatic metrics do not fully predict
+    perceived quality supports reward-hacking risk, because optimizing an incomplete metric can select
+    speech that listeners judge as worse.
   reconsideration_trigger: null
 - id: cand_29ed045e93b79aee
   left: neural-codec#codec_tokens_support_unified_speech_systems
@@ -54300,10 +54392,12 @@ candidates:
     shared_terms:
     - automatic
     aggregate_score: 0.192744
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: tradeoff
+  registry_target: rel_cc33e7a6be73d2c0
+  rationale: Q3 review retains the approved link. Learned judge training can improve the reward signal,
+    while unreliable fine-grained prosodic and non-verbal rankings limit how far those improvements can
+    be used as optimization feedback.
   reconsideration_trigger: null
 - id: cand_0523a270277c298f
   left: self-supervised-speech#task_adaptation_remains_necessary
@@ -54322,10 +54416,12 @@ candidates:
     shared_terms:
     - remain
     aggregate_score: 0.19273
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: rel_c64bae131cb0c0f9
+  rationale: Q3 review retains the approved link. Structured and pseudo-parallel translation supervision
+    provides a task-specific training route relevant to adapting pretrained speech representations for
+    direct speech translation.
   reconsideration_trigger: null
 - id: cand_d09f202543168b32
   left: autoregressive-codec-tts#unified_speech_text_lms_enable_spoken_generation
@@ -54802,11 +54898,13 @@ candidates:
     shared_terms:
     - diffusion
     aggregate_score: 0.192528
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Reward training for a masked diffusion model leaves the effect of reducing sampling steps
+    on preference gains unclear.
+  reconsideration_trigger: Revisit if a study varies sampling steps while measuring preference gains under
+    matched training.
 - id: cand_1bce9d4245bc62e4
   left: voice-conversion#speaker_similarity_intelligibility_tradeoff
   right: zero-shot-tts#semantic_codec_tokens_improve_intelligibility
@@ -55466,11 +55564,15 @@ candidates:
     shared_terms:
     - tokens
     aggregate_score: 0.19186
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between rlhf-speech#differentiable_reward_backprop_cheaper_than_policy_gradient
+    and zero-shot-tts#semantic_codec_tokens_improve_intelligibility. Q2 leaves the relevant shared evidence
+    materially unchanged, and the claims still differ in mechanism, task, metric, scope, or outcome. Q3
+    review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_4b35325f75f0ba51
   left: spoken-language-model#speech_text_alignment_preserves_language_model_capabilities
   right: streaming-tts#full_duplex_requires_simultaneous_listening_and_speaking
@@ -56720,11 +56822,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.190909
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between autoregressive-codec-tts#preference_optimization_improves_multiple_quality_dimensions
+    and rlhf-speech#differentiable_reward_backprop_cheaper_than_policy_gradient. Q2 leaves the relevant
+    shared evidence materially unchanged, and the claims still differ in mechanism, task, metric, scope,
+    or outcome. Q3 review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_c3e292de97da34a1
   left: gan-vocoder#flow_and_diffusion_trade_speed_for_iterative_quality
   right: voice-conversion#flow_matching_improves_parallel_conversion
@@ -57282,10 +57388,11 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.190444
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: rel_924122b1a6806989
+  rationale: Feedback on individual words or segments can focus training on the perceptual attribute that
+    listeners want corrected.
   reconsideration_trigger: null
 - id: cand_ea83ecec66ba2f89
   left: autoregressive-codec-tts#rvq_structure_supports_staged_generation
@@ -58878,11 +58985,15 @@ candidates:
     shared_terms:
     - zero-shot
     aggregate_score: 0.189386
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between voice-conversion#zero_shot_any_to_any_conversion_is_feasible
+    and zero-shot-tts#long_form_generation_needs_alignment_and_memory_controls. Q2 leaves the relevant
+    shared evidence materially unchanged, and the claims still differ in mechanism, task, metric, scope,
+    or outcome. Q3 review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_2e3246179da0074a
   left: multilingual-tts#text_front_ends_remain_a_low_resource_bottleneck
   right: voice-conversion#prosody_timbre_factorization_improves_control
@@ -59346,10 +59457,10 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.18913
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: broader_preference_posttraining_improves_targeted_speech_attributes
+  rationale: Q3 review confirms both claims remain members of broader_preference_posttraining_improves_targeted_speech_attributes.
   reconsideration_trigger: null
 - id: cand_ca583e2e0490886c
   left: prosody-control#stochastic_models_preserve_one_to_many_prosody
@@ -59643,11 +59754,15 @@ candidates:
     shared_terms:
     - zero-shot
     aggregate_score: 0.188822
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between voice-conversion#reference_conditioning_controls_zero_shot_fidelity
+    and zero-shot-tts#long_form_generation_needs_alignment_and_memory_controls. Q2 leaves the relevant
+    shared evidence materially unchanged, and the claims still differ in mechanism, task, metric, scope,
+    or outcome. Q3 review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_db99b2e94ce6ee91
   left: diffusion-tts#alignment_supervision_improves_training
   right: disentanglement#data_level_disentanglement_without_new_architecture
@@ -62188,11 +62303,15 @@ candidates:
     shared_terms:
     - quality
     aggregate_score: 0.187392
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between rlhf-speech#rlhf_alignment_is_data_and_compute_efficient
+    and zero-shot-tts#prompt_quality_and_duration_bound_cloning. Q2 leaves the relevant shared evidence
+    materially unchanged, and the claims still differ in mechanism, task, metric, scope, or outcome. Q3
+    review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_7c9deb5cd450bf7b
   left: neural-codec#codec_tokens_enable_language_model_generation
   right: spoken-language-model#semantic_acoustic_token_tradeoff
@@ -63388,10 +63507,12 @@ candidates:
     shared_terms:
     - explicit
     aggregate_score: 0.186735
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: rel_f0686d7ae38ce1b9
+  rationale: Q3 review retains the approved link. Structured intermediates separate instruction interpretation
+    from rendering, and modality connectors separate language reasoning from speech processing. Both make
+    the interface explicit while preserving distinct design goals.
   reconsideration_trigger: null
 - id: cand_fbef262a6853e766
   left: speech-to-speech#synthetic_and_structured_training_improves_direct_s2st
@@ -63434,11 +63555,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.18671
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between emotion-synthesis#synthetic_and_automatic_annotations_scale_emotional_data
+    and prosody-control#duration_and_alignment_are_central_to_rhythm_control. Q2 leaves the relevant shared
+    evidence materially unchanged, and the claims still differ in mechanism, task, metric, scope, or outcome.
+    Q3 review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_ffdb6977a0a2228f
   left: instruction-conditioned-tts#instruction_diversity_improves_generalization
   right: multilingual-tts#cross_lingual_prosody_and_style_control_remain_uneven
@@ -63513,11 +63638,12 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.186629
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Preserving text skills with a frozen language model leaves its effect on turn-taking unclear.
+  reconsideration_trigger: Revisit if a comparison of frozen and trainable backbones measures turn-taking
+    and text retention together.
 - id: cand_cc8e814585a87204
   left: subjective-evaluation#naturalness_intelligibility_and_identity_are_distinct_axes
   right: voice-conversion#correlated_attributes_limit_independent_voice_control
@@ -65615,10 +65741,12 @@ candidates:
     shared_terms:
     - alignment
     aggregate_score: 0.18534
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: supports
+  registry_target: rel_3cc634dabf819d26
+  rationale: Q3 review retains the approved link. Explicit duration and alignment modeling supplies the
+    rhythm and timing component of the alignment and memory controls required for stable long-form zero-shot
+    generation.
   reconsideration_trigger: null
 - id: cand_63928fee3c7e7b0a
   left: flow-matching#fm_crosslingual_lowresource_adaptation
@@ -65869,10 +65997,10 @@ candidates:
     - post-training
     - supervised
     aggregate_score: 0.185191
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: broader_preference_posttraining_improves_targeted_speech_attributes
+  rationale: Q3 review confirms both claims remain members of broader_preference_posttraining_improves_targeted_speech_attributes.
   reconsideration_trigger: null
 - id: cand_ff348d95f3ad44fc
   left: self-supervised-speech#ssl_features_encode_linguistic_content
@@ -66736,11 +66864,13 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.184572
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Reference prompts can preserve an unfamiliar voice. The studies do not isolate whether diffusion
+    itself accounts for the gains from reward training.
+  reconsideration_trigger: Revisit if a matched generator comparison isolates speaker transfer gains from
+    the same reward training.
 - id: cand_6885c7da5ecc4160
   left: disentanglement#cross_source_composition_exposes_hidden_attribute_leakage
   right: instruction-conditioned-tts#instruction_diversity_improves_generalization
@@ -67254,11 +67384,12 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.184172
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Faster synthesis does not isolate how reference audio helps preserve speaker identity.
+  reconsideration_trigger: Revisit if a study varies reference conditioning at different decoding speeds
+    and measures speaker similarity.
 - id: cand_8068fa9c73fcfeef
   left: speech-to-speech#full_duplex_backchannel_interruption_unsolved
   right: spoken-language-model#unified_models_support_joint_understanding_and_generation
@@ -67491,10 +67622,12 @@ candidates:
     shared_terms:
     - perceptual
     aggregate_score: 0.184044
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: supports
+  registry_target: rel_461b8caad4881b9e
+  rationale: Q3 review retains the approved link. Reward hacking provides a mechanism for non-monotonic
+    quality-control trade-offs, where stronger optimization improves the targeted score but eventually
+    damages overall perception.
   reconsideration_trigger: null
 - id: cand_4baa7b29bb28a30a
   left: autoregressive-codec-tts#scaling_data_and_models_improves_ar_codec_tts
@@ -68619,11 +68752,15 @@ candidates:
     shared_terms:
     - alignment
     aggregate_score: 0.183312
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between emotion-synthesis#preference_optimization_can_improve_emotional_alignment
+    and spoken-language-model#speech_text_alignment_preserves_language_model_capabilities. Q2 leaves the
+    relevant shared evidence materially unchanged, and the claims still differ in mechanism, task, metric,
+    scope, or outcome. Q3 review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_be5e7d6723aa3966
   left: autoregressive-codec-tts#autoregressive_decoding_creates_latency_cost
   right: streaming-tts#continuous_generators_trade_steps_for_streaming_quality
@@ -69782,10 +69919,11 @@ candidates:
     - naturalness
     - perceptual
     aggregate_score: 0.182436
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: rel_426840118c3ac6f2
+  rationale: Optimizing one automatic score can hide losses in intelligibility, naturalness or speaker
+    identity because these qualities can change independently.
   reconsideration_trigger: null
 - id: cand_993eecd7f00f22b4
   left: subjective-evaluation#naturalness_intelligibility_and_identity_are_distinct_axes
@@ -70210,10 +70348,13 @@ candidates:
     shared_terms:
     - against
     aggregate_score: 0.182096
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: rel_b02d893bd5058335
+  rationale: Q3 review retains the approved link. Reward hacking and the intelligibility-speaker-similarity
+    trade-off describe connected but distinct ways that optimizing one speech attribute can impair another.
+    Q4 evidence closes the earlier agent-recorded scope gap for this specific relationship; no human-approved
+    Q3 authority is reversed.
   reconsideration_trigger: null
 - id: cand_289132744d2575f0
   left: evaluation-metrics#no_single_metric_suffices_multidimensional_evaluation_needed
@@ -70258,11 +70399,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.182071
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between multilingual-tts#continued_pretraining_and_fine_tuning_extend_language_coverage
+    and speaker-adaptation#parameter_efficient_adaptation_limits_forgetting. Q2 leaves the relevant shared
+    evidence materially unchanged, and the claims still differ in mechanism, task, metric, scope, or outcome.
+    Q3 review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_39fa5d12658177ef
   left: multilingual-tts#multilingual_evaluation_requires_per_language_reporting
   right: subjective-evaluation#mos_protocols_are_context_and_population_sensitive
@@ -71455,10 +71600,12 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.181358
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: rel_bea2f60bfd59809a
+  rationale: Q3 review retains the approved link. Training a learned reward evaluator and benchmarking
+    learned perceptual metrics both concern rating quality. Human agreement under the intended domain
+    and rating scale is relevant to whether a learned score is suitable as reward.
   reconsideration_trigger: null
 - id: cand_64a972d397689960
   left: emotion-synthesis#reference_and_style_transfer_enable_expressive_resynthesis
@@ -71505,11 +71652,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.181345
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between flow-matching#fm_training_convergence_acceleration_techniques
+    and zero-shot-tts#reference_conditioning_preserves_speaker_identity. Q2 leaves the relevant shared
+    evidence materially unchanged, and the claims still differ in mechanism, task, metric, scope, or outcome.
+    Q3 review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_e06fcc7c60646863
   left: speaker-adaptation#multi_speaker_training_learns_shared_voice_structure
   right: zero-shot-tts#low_resource_adaptation_can_preserve_voice_cloning
@@ -73347,10 +73498,11 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.180156
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: rel_728685c47002a161
+  rationale: Alternating short blocks of reasoning and speech can disrupt logical continuity. In Thinking-while-Talking,
+    rewarding consistency across blocks helped the model keep its reasoning coherent while speaking.
   reconsideration_trigger: null
 - id: cand_db1b06fa353afc9f
   left: speech-to-speech#speech_text_interleaving_improves_alignment
@@ -73883,11 +74035,13 @@ candidates:
     shared_terms:
     - intelligibility
     aggregate_score: 0.179835
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: The new study uses reward-free flow training. It leaves open how preference updates affect
+    the balance between clarity and speaker similarity.
+  reconsideration_trigger: Revisit if a controlled preference training experiment reports both word errors
+    and speaker similarity across reward settings.
 - id: cand_5ef7c3eac8ed1888
   left: prosody-control#hierarchical_emotion_modeling_improves_expressive_prosody
   right: zero-shot-tts#low_resource_adaptation_can_preserve_voice_cloning
@@ -73932,10 +74086,13 @@ candidates:
     shared_terms:
     - perceptual
     aggregate_score: 0.179827
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: supports
+  registry_target: rel_b2f907eaf88e6480
+  rationale: Q3 review retains the approved link. Disagreement between automatic scores and listener judgments
+    exposes a route to proxy optimization failures. The added Q1 study (2602.13891) links the two by documenting
+    imperfect listener agreement and a reward-trained evaluator variant that collapsed to near-constant
+    scores. It observed the collapse in evaluator training.
   reconsideration_trigger: null
 - id: cand_9db38cc946dade00
   left: disentanglement#explicit_disentanglement_enables_independent_multiattribute_control
@@ -74169,11 +74326,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.179659
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between rlhf-speech#composite_multiobjective_rewards_outperform_single_metric_but_need_balancing
+    and spoken-language-model#speech_text_alignment_preserves_language_model_capabilities. Q2 leaves the
+    relevant shared evidence materially unchanged, and the claims still differ in mechanism, task, metric,
+    scope, or outcome. Q3 review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_b77809b6f8d2e53c
   left: neural-codec#parallel_latent_generation_improves_robustness
   right: spoken-language-model#unified_models_support_joint_understanding_and_generation
@@ -74378,11 +74539,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.179585
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between rlhf-speech#localized_token_level_alignment_improves_data_efficiency
+    and zero-shot-tts#synthetic_and_pseudo_labeled_data_expand_training. Q2 leaves the relevant shared
+    evidence materially unchanged, and the claims still differ in mechanism, task, metric, scope, or outcome.
+    Q3 review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_c82ade1913004dd6
   left: evaluation-metrics#embedding_speaker_similarity_diverges_from_human_perception
   right: zero-shot-tts#reference_conditioning_preserves_speaker_identity
@@ -75603,11 +75768,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.178766
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between multilingual-tts#flow_and_diffusion_support_multilingual_scaling
+    and zero-shot-tts#long_form_generation_needs_alignment_and_memory_controls. Q2 leaves the relevant
+    shared evidence materially unchanged, and the claims still differ in mechanism, task, metric, scope,
+    or outcome. Q3 review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_8cef04cb00b5d1c3
   left: flow-matching#fm_compact_architecture_efficiency
   right: neural-codec#parallel_latent_generation_improves_robustness
@@ -76337,11 +76506,13 @@ candidates:
     shared_terms:
     - intelligibility
     aggregate_score: 0.178376
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: The evidence does not establish whether flow preference updates improve transfer to languages
+    absent from training.
+  reconsideration_trigger: Revisit if a study tests unseen languages before and after the same flow preference
+    updates.
 - id: cand_cf5f48ab49c3bfc4
   left: autoregressive-codec-tts#tokenizer_quality_is_downstream_generation_bottleneck
   right: multilingual-tts#codec_language_models_enable_multilingual_generation
@@ -76569,10 +76740,11 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.17825
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: rel_1584d001f062b83d
+  rationale: A style reward can become unreliable as generated speech changes during training. Checking
+    clarity and voice quality alongside style helps detect trade-offs.
   reconsideration_trigger: null
 - id: cand_bf721bfaef88bb25
   left: neural-codec#codec_tokens_enable_language_model_generation
@@ -76889,11 +77061,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.17806
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between prosody-control#duration_and_alignment_are_central_to_rhythm_control
+    and voice-conversion#zero_shot_any_to_any_conversion_is_feasible. Q2 leaves the relevant shared evidence
+    materially unchanged, and the claims still differ in mechanism, task, metric, scope, or outcome. Q3
+    review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_b95418822f4f2a86
   left: subjective-evaluation#naturalness_intelligibility_and_identity_are_distinct_axes
   right: voice-conversion#singing_conversion_requires_pitch_preservation
@@ -77479,11 +77655,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.177653
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between diffusion-tts#diffusion_supports_zero_shot_voice_transfer
+    and zero-shot-tts#long_form_generation_needs_alignment_and_memory_controls. Q2 leaves the relevant
+    shared evidence materially unchanged, and the claims still differ in mechanism, task, metric, scope,
+    or outcome. Q3 review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_4b23c8ef3ff2641d
   left: multilingual-tts#continued_pretraining_and_fine_tuning_extend_language_coverage
   right: self-supervised-speech#ssl_conditioning_improves_speech_generation
@@ -77832,10 +78012,12 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.17734
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: refines
+  registry_target: rel_d63a2ad5eaef2dc9
+  rationale: Q3 review retains the approved link. Cross-dimension perceptual trade-offs qualify localized
+    token-level alignment because efficiently optimizing one region or attribute can shift untargeted
+    speech qualities.
   reconsideration_trigger: null
 - id: cand_c05c14e4dd9f3989
   left: spoken-language-model#paralinguistic_reasoning_remains_weaker_than_semantics
@@ -77977,11 +78159,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.177273
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between flow-matching#fm_velocity_space_alignment
+    and singing#explicit_signal_conditioning_improves_controllability. Q2 leaves the relevant shared evidence
+    materially unchanged, and the claims still differ in mechanism, task, metric, scope, or outcome. Q3
+    review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_e86ef30c94b1013e
   left: instruction-conditioned-tts#fine_grained_control_is_attribute_dependent
   right: zero-shot-tts#non_audio_conditioning_enables_coarse_voice_identity_control
@@ -78353,11 +78539,16 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.177094
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between emotion-synthesis#preference_optimization_can_improve_emotional_alignment
+    and instruction-conditioned-tts#structured_intermediates_decouple_interpretation_and_rendering. Q2
+    leaves the relevant shared evidence materially unchanged, and the claims still differ in mechanism,
+    task, metric, scope, or outcome. Q3 review found the same shared supporting papers and retained this
+    decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_734ac246d4d3fbc4
   left: disentanglement#data_level_disentanglement_without_new_architecture
   right: subjective-evaluation#naturalness_intelligibility_and_identity_are_distinct_axes
@@ -78403,10 +78594,10 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.177087
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: broader_preference_posttraining_improves_targeted_speech_attributes
+  rationale: Q3 review confirms both claims remain members of broader_preference_posttraining_improves_targeted_speech_attributes.
   reconsideration_trigger: null
 - id: cand_d73e2266a485b618
   left: evaluation-metrics#cascaded_vs_endtoend_sca_tradeoffs
@@ -78892,11 +79083,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.176805
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between autoregressive-codec-tts#unified_speech_text_lms_enable_spoken_generation
+    and zero-shot-tts#long_form_generation_needs_alignment_and_memory_controls. Q2 leaves the relevant
+    shared evidence materially unchanged, and the claims still differ in mechanism, task, metric, scope,
+    or outcome. Q3 review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_59b9b8d8e68631a2
   left: disentanglement#quantization_bottleneck_induces_attribute_separation
   right: neural-codec#speaker_prosody_entanglement_is_persistent
@@ -79987,11 +80182,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.176281
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between spoken-language-model#speech_text_alignment_preserves_language_model_capabilities
+    and zero-shot-tts#reference_conditioning_preserves_speaker_identity. Q2 leaves the relevant shared
+    evidence materially unchanged, and the claims still differ in mechanism, task, metric, scope, or outcome.
+    Q3 review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_80285022e30a1247
   left: autoregressive-codec-tts#continuous_representations_avoid_quantization_tradeoffs
   right: diffusion-tts#diffusion_enables_high_fidelity_synthesis
@@ -82501,11 +82700,13 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.175008
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Representing several languages with codec tokens leaves open how localized feedback affects
+    errors across languages.
+  reconsideration_trigger: Revisit if an experiment compares local and global feedback across languages
+    in a shared codec model.
 - id: cand_fec2996e0a0e2d96
   left: autoregressive-codec-tts#tokenizer_quality_is_downstream_generation_bottleneck
   right: spoken-language-model#discrete_tokens_enable_scalable_speech_language_modeling
@@ -83089,11 +83290,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.174715
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between self-supervised-speech#task_adaptation_remains_necessary
+    and voice-conversion#zero_shot_any_to_any_conversion_is_feasible. Q2 leaves the relevant shared evidence
+    materially unchanged, and the claims still differ in mechanism, task, metric, scope, or outcome. Q3
+    review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_b7cc163ee9287979
   left: neural-codec#ssl_guidance_improves_codec_semantics
   right: voice-conversion#codec_and_discrete_tokens_enable_modular_vc
@@ -83989,11 +84194,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.174271
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between diffusion-tts#diffusion_supports_zero_shot_voice_transfer
+    and flow-matching#fm_inference_acceleration. Q2 leaves the relevant shared evidence materially unchanged,
+    and the claims still differ in mechanism, task, metric, scope, or outcome. Q3 review found the same
+    shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_d49bddbeac50d52b
   left: gan-vocoder#frequency_domain_generation_improves_phase_and_efficiency
   right: subjective-evaluation#codec_and_vocoder_choices_set_perceptual_ceilings
@@ -85415,10 +85624,11 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.173668
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: rel_c0a91292b2c00a11
+  rationale: Q3 review retains the approved link. Instruction fine-tuning and preference optimization
+    are complementary post-training routes using explicit instructions and perceptual preferences, respectively.
   reconsideration_trigger: null
 - id: cand_2d5a90441ed54fc5
   left: autoregressive-codec-tts#semantic_acoustic_hierarchy_balances_coherence_and_fidelity
@@ -85538,11 +85748,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.173642
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between rlhf-speech#dpo_adapts_to_non_autoregressive_ctc_decoders
+    and spoken-language-model#speech_text_alignment_preserves_language_model_capabilities. Q2 leaves the
+    relevant shared evidence materially unchanged, and the claims still differ in mechanism, task, metric,
+    scope, or outcome. Q3 review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_4863a3df3f3903ea
   left: diffusion-tts#flow_and_consistency_offer_faster_paths
   right: flow-matching#fm_inference_acceleration
@@ -86814,11 +87028,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.173033
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between multilingual-tts#parameter_efficient_modules_support_language_extension
+    and speaker-adaptation#few_shot_fine_tuning_improves_distinctive_voice_matching. Q2 leaves the relevant
+    shared evidence materially unchanged, and the claims still differ in mechanism, task, metric, scope,
+    or outcome. Q3 review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_b08c5033ea7321fb
   left: flow-matching#fm_flow_vae_latent_enrichment
   right: neural-codec#continuous_discrete_representation_tradeoff
@@ -87225,10 +87443,12 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.172795
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: refines
+  registry_target: rel_197d65b9edf72254
+  rationale: Q3 review retains the approved link. The persistent semantic-paralinguistic capability gap
+    qualifies broad spoken-behavior alignment gains because reward optimization does not guarantee strong
+    non-verbal understanding.
   reconsideration_trigger: null
 - id: cand_cdcbfc6527fb1dd1
   left: rlhf-speech#sca_rlhf_addresses_distinct_failure_modes_from_tts_quality_alignment
@@ -87328,11 +87548,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.17278
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between emotion-synthesis#preference_optimization_can_improve_emotional_alignment
+    and zero-shot-tts#hybrid_semantic_acoustic_generation_balances_quality. Q2 leaves the relevant shared
+    evidence materially unchanged, and the claims still differ in mechanism, task, metric, scope, or outcome.
+    Q3 review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_910be340045cbc13
   left: flow-matching#fm_generalizes_to_auxiliary_latent_spaces
   right: subjective-evaluation#naturalness_intelligibility_and_identity_are_distinct_axes
@@ -87401,11 +87625,13 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.172698
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Training on local errors and releasing speech incrementally address different problems. The
+    studies do not isolate the effect of local feedback on time to first audio.
+  reconsideration_trigger: Revisit if a controlled comparison measures first audio latency with and without
+    local feedback.
 - id: cand_ecb3e1ed25476a01
   left: instruction-conditioned-tts#structured_intermediates_decouple_interpretation_and_rendering
   right: spoken-language-model#semantic_acoustic_token_tradeoff
@@ -87780,11 +88006,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.172559
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between rlhf-speech#rlhf_reward_hacking_risk
+    and zero-shot-tts#synthetic_and_pseudo_labeled_data_expand_training. Q2 leaves the relevant shared
+    evidence materially unchanged, and the claims still differ in mechanism, task, metric, scope, or outcome.
+    Q3 review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_3d42874d3e76d175
   left: voice-conversion#data_diversity_drives_unseen_speaker_generalization
   right: zero-shot-tts#robustness_requires_in_the_wild_prompt_coverage
@@ -87933,11 +88163,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.172504
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between multilingual-tts#text_front_ends_remain_a_low_resource_bottleneck
+    and speaker-adaptation#parameter_efficient_adaptation_limits_forgetting. Q2 leaves the relevant shared
+    evidence materially unchanged, and the claims still differ in mechanism, task, metric, scope, or outcome.
+    Q3 review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_6648749f8be37932
   left: speaker-adaptation#noise_and_domain_mismatch_degrade_reference_adaptation
   right: voice-conversion#reference_conditioning_controls_zero_shot_fidelity
@@ -88080,11 +88314,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.172466
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between diffusion-tts#alignment_supervision_improves_training
+    and zero-shot-tts#reference_conditioning_preserves_speaker_identity. Q2 leaves the relevant shared
+    evidence materially unchanged, and the claims still differ in mechanism, task, metric, scope, or outcome.
+    Q3 review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_c2203f02d19361e2
   left: singing#explicit_signal_conditioning_improves_controllability
   right: zero-shot-tts#intelligibility_and_speaker_similarity_trade_off
@@ -88854,11 +89092,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.172031
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between spoken-language-model#interleaved_training_bridges_modalities
+    and zero-shot-tts#long_form_generation_needs_alignment_and_memory_controls. Q2 leaves the relevant
+    shared evidence materially unchanged, and the claims still differ in mechanism, task, metric, scope,
+    or outcome. Q3 review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_1a125c0cd0fb633a
   left: diffusion-tts#representation_choice_shapes_diffusion_quality
   right: zero-shot-tts#inference_acceleration_preserves_usable_quality
@@ -89249,11 +89491,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.171861
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between spoken-language-model#speech_text_alignment_preserves_language_model_capabilities
+    and zero-shot-tts#synthetic_and_pseudo_labeled_data_expand_training. Q2 leaves the relevant shared
+    evidence materially unchanged, and the claims still differ in mechanism, task, metric, scope, or outcome.
+    Q3 review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_f5d0da6752441726
   left: evaluation-metrics#clean_indomain_benchmarks_understate_wild_performance_gap
   right: subjective-evaluation#naturalness_intelligibility_and_identity_are_distinct_axes
@@ -89663,11 +89909,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.171586
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between neural-codec#codec_tokens_support_unified_speech_systems
+    and self-supervised-speech#task_adaptation_remains_necessary. Q2 leaves the relevant shared evidence
+    materially unchanged, and the claims still differ in mechanism, task, metric, scope, or outcome. Q3
+    review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_cacd3ba8d5283f18
   left: voice-conversion#codec_and_discrete_tokens_enable_modular_vc
   right: zero-shot-tts#hybrid_semantic_acoustic_generation_balances_quality
@@ -90028,11 +90278,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.171429
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between self-supervised-speech#task_adaptation_remains_necessary
+    and streaming-tts#multilingual_and_cross_domain_streaming_remain_uneven. Q2 leaves the relevant shared
+    evidence materially unchanged, and the claims still differ in mechanism, task, metric, scope, or outcome.
+    Q3 review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_a3ab2ce617ba8289
   left: disentanglement#explicit_disentanglement_enables_independent_multiattribute_control
   right: voice-conversion#reference_conditioning_controls_zero_shot_fidelity
@@ -90338,11 +90592,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.171281
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between emotion-synthesis#explicit_emotion_conditioning_improves_expressiveness
+    and rlhf-speech#rlhf_posttraining_beats_sft_baseline. Q2 leaves the relevant shared evidence materially
+    unchanged, and the claims still differ in mechanism, task, metric, scope, or outcome. Q3 review found
+    the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_0f619c3bd5a12e62
   left: autoregressive-codec-tts#grouped_prediction_reduces_sequential_steps_with_equivalence_tradeoffs
   right: zero-shot-tts#hybrid_semantic_acoustic_generation_balances_quality
@@ -90609,10 +90867,12 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.171114
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: supports
+  registry_target: rel_2d7764119afeb1ce
+  rationale: Q3 review retains the approved link. The loss of acoustic and paralinguistic information
+    in transcript-based scores explains how a speech system can improve a proxy reward while degrading
+    perceptual attributes the proxy cannot observe.
   reconsideration_trigger: null
 - id: cand_59dfedf879aad5bb
   left: self-supervised-speech#explicit_disentanglement_improves_controllable_generation
@@ -91757,11 +92017,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.17067
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between autoregressive-codec-tts#scaling_data_and_models_improves_ar_codec_tts
+    and rlhf-speech#rlhf_reward_hacking_risk. Q2 leaves the relevant shared evidence materially unchanged,
+    and the claims still differ in mechanism, task, metric, scope, or outcome. Q3 review found the same
+    shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_b3ad9eaeee4a9b91
   left: subjective-evaluation#quality_control_tradeoffs_are_perceptually_nonmonotonic
   right: voice-conversion#diffusion_supports_flexible_voice_conversion
@@ -92071,10 +92335,12 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.170465
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: rel_1dd48ec4a591057a
+  rationale: Q3 review retains the approved link. Emotional-alignment gains and non-monotonic quality-control
+    trade-offs jointly show that stronger affective control does not guarantee better overall perception,
+    while retaining distinct task and evaluation scopes.
   reconsideration_trigger: null
 - id: cand_b4130db4c3b922dd
   left: evaluation-metrics#clean_indomain_benchmarks_understate_wild_performance_gap
@@ -93077,11 +93343,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.170075
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between flow-matching#fm_velocity_space_alignment
+    and zero-shot-tts#reference_conditioning_preserves_speaker_identity. Q2 leaves the relevant shared
+    evidence materially unchanged, and the claims still differ in mechanism, task, metric, scope, or outcome.
+    Q3 review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_2a92b04d5144bcae
   left: emotion-synthesis#automatic_emotion_metrics_do_not_replace_human_evaluation
   right: speech-to-speech#commercial_vs_opensource_duplex_gap
@@ -93380,11 +93650,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.17
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between self-supervised-speech#task_adaptation_remains_necessary
+    and voice-conversion#data_diversity_drives_unseen_speaker_generalization. Q2 leaves the relevant shared
+    evidence materially unchanged, and the claims still differ in mechanism, task, metric, scope, or outcome.
+    Q3 review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_f1e817e16dfcf598
   left: speaker-adaptation#noise_and_domain_mismatch_degrade_reference_adaptation
   right: voice-conversion#flow_matching_improves_parallel_conversion
@@ -94245,10 +94519,12 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.169644
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: refines
+  registry_target: rel_2380ff4b46fdf4d8
+  rationale: Q3 review retains the approved link. Cross-dimension perceptual trade-offs qualify emotional
+    preference-optimization gains because improving emotional alignment can shift naturalness, identity,
+    or other attributes.
   reconsideration_trigger: null
 - id: cand_ba2ab6fa72c75f2c
   left: speech-to-speech#synthetic_and_structured_training_improves_direct_s2st
@@ -94266,11 +94542,13 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.169644
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Structured translation training and preference updates occur in sequence. Their separate
+    contributions to spoken translation quality remain unclear.
+  reconsideration_trigger: Revisit if a translation study varies structured supervision and preference
+    training independently.
 - id: cand_b8157df497268510
   left: emotion-synthesis#dialogue_context_supports_appropriate_emotional_responses
   right: spoken-language-model#cascaded_and_end_to_end_systems_have_complementary_strengths
@@ -94338,11 +94616,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.169614
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between emotion-synthesis#multimodal_context_improves_affect_modeling
+    and spoken-language-model#speech_text_alignment_preserves_language_model_capabilities. Q2 leaves the
+    relevant shared evidence materially unchanged, and the claims still differ in mechanism, task, metric,
+    scope, or outcome. Q3 review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_9c0a455270caa8f6
   left: diffusion-tts#diffusion_supports_expressive_style_and_emotion
   right: zero-shot-tts#data_scale_and_diversity_improve_generalization
@@ -96557,11 +96839,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.168829
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between rlhf-speech#rlhf_reward_hacking_risk
+    and zero-shot-tts#robustness_requires_in_the_wild_prompt_coverage. Q2 leaves the relevant shared evidence
+    materially unchanged, and the claims still differ in mechanism, task, metric, scope, or outcome. Q3
+    review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_2316bf28ad7746c0
   left: instruction-conditioned-tts#natural_language_prompts_enable_multidimensional_style_control
   right: zero-shot-tts#low_resource_adaptation_can_preserve_voice_cloning
@@ -96771,11 +97057,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.16875
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between emotion-synthesis#flow_and_diffusion_support_flexible_emotion_control
+    and self-supervised-speech#task_adaptation_remains_necessary. Q2 leaves the relevant shared evidence
+    materially unchanged, and the claims still differ in mechanism, task, metric, scope, or outcome. Q3
+    review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_a69c03112e441857
   left: emotion-synthesis#flow_and_diffusion_support_flexible_emotion_control
   right: subjective-evaluation#preference_alignment_has_cross_dimension_tradeoffs
@@ -97278,11 +97568,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.168632
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between autoregressive-codec-tts#explicit_alignment_constraints_improve_robustness
+    and speech-to-speech#frozen_decoupled_llm_preserves_text_capability. Q2 leaves the relevant shared
+    evidence materially unchanged, and the claims still differ in mechanism, task, metric, scope, or outcome.
+    Q3 review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_d5cbcffaabc86a8b
   left: autoregressive-codec-tts#tokenizer_quality_is_downstream_generation_bottleneck
   right: streaming-tts#parallel_and_speculative_decoding_accelerate_streaming
@@ -97455,10 +97749,11 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.168508
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: rel_51331ce260e91d79
+  rationale: Speech judges can lose accuracy on unfamiliar speech. Evaluating across languages and recording
+    conditions helps reveal where their rankings stop transferring.
   reconsideration_trigger: null
 - id: cand_cbb1bf6dbac5daca
   left: subjective-evaluation#speaker_similarity_metrics_are_confounded
@@ -97563,11 +97858,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.168476
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between prosody-control#duration_and_alignment_are_central_to_rhythm_control
+    and transformer-enc-dec-tts#adversarial_objectives_restore_acoustic_detail. Q2 leaves the relevant
+    shared evidence materially unchanged, and the claims still differ in mechanism, task, metric, scope,
+    or outcome. Q3 review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_47a53906bedafe56
   left: prosody-control#reference_prompts_transfer_prosody_but_leak_attributes
   right: speaker-adaptation#reference_conditioning_enables_unseen_speaker_adaptation
@@ -100536,10 +100835,12 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.167269
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: refines
+  registry_target: rel_61321c16133a7061
+  rationale: 'Q3 review retains the approved link. Weak temporal supervision in singing adds a supervision
+    boundary to the timing claim: alignment still matters when it is learned from coarser spans, constrained
+    attention, or melody cues.'
   reconsideration_trigger: null
 - id: cand_b700c58e06ec2346
   left: self-supervised-speech#ssl_features_encode_linguistic_content
@@ -100815,10 +101116,12 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.1672
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: supports
+  registry_target: rel_7c5e3e771a267292
+  rationale: Q3 review retains the approved link. Reward-hacking risk supports evaluation across languages
+    and domains because a proxy validated in one setting may reward different or undesirable behavior
+    after distribution shift.
   reconsideration_trigger: null
 - id: cand_eee653c01a5eff75
   left: emotion-synthesis#flow_and_diffusion_support_flexible_emotion_control
@@ -101067,10 +101370,12 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.167143
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: rel_5893e0760ae3a997
+  rationale: Q3 review retains the approved link. Small targeted instruction fine-tuning for TTS and large
+    diverse instruction datasets for spoken-language models are complementary data strategies with different
+    controllability, coverage, and scale objectives.
   reconsideration_trigger: null
 - id: cand_c4fe7d7f13d62ee8
   left: neural-codec#adversarial_objectives_improve_perceptual_reconstruction
@@ -101477,10 +101782,12 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.167035
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: supports
+  registry_target: rel_eb28a0f4a1868b63
+  rationale: Q3 review retains the approved link. Reward and preference alignment can optimize response
+    timing and interaction behavior, supporting internally learned interruption handling without exclusive
+    reliance on external VAD.
   reconsideration_trigger: null
 - id: cand_fb6981b9ad90f64b
   left: spoken-language-model#unified_models_support_joint_understanding_and_generation
@@ -102454,11 +102761,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.166667
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between self-supervised-speech#task_adaptation_remains_necessary
+    and spoken-language-model#interleaved_training_bridges_modalities. Q2 leaves the relevant shared evidence
+    materially unchanged, and the claims still differ in mechanism, task, metric, scope, or outcome. Q3
+    review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_22cbc02dad9721f8
   left: singing#explicit_signal_conditioning_improves_controllability
   right: voice-conversion#zero_shot_any_to_any_conversion_is_feasible
@@ -104180,11 +104491,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.166088
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between rlhf-speech#rlhf_reward_hacking_risk
+    and zero-shot-tts#text_and_pronunciation_modeling_improve_intelligibility. Q2 leaves the relevant
+    shared evidence materially unchanged, and the claims still differ in mechanism, task, metric, scope,
+    or outcome. Q3 review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_d1b55a0e119043a9
   left: speaker-adaptation#prompt_length_and_quality_control_cloning_quality
   right: zero-shot-tts#low_resource_adaptation_can_preserve_voice_cloning
@@ -104939,11 +105254,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.16584
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between rlhf-speech#localized_token_level_alignment_improves_data_efficiency
+    and zero-shot-tts#robustness_requires_in_the_wild_prompt_coverage. Q2 leaves the relevant shared evidence
+    materially unchanged, and the claims still differ in mechanism, task, metric, scope, or outcome. Q3
+    review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_f8060246ead996fc
   left: speaker-adaptation#noise_and_domain_mismatch_degrade_reference_adaptation
   right: zero-shot-tts#text_and_pronunciation_modeling_improve_intelligibility
@@ -105296,11 +105615,13 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.165789
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Scaling a generator to multiple languages does not establish that segment-level feedback
+    improves performance across those languages.
+  reconsideration_trigger: Revisit if a multilingual flow or diffusion study measures the contribution
+    of local feedback by language.
 - id: cand_b9acd7ed7a337acd
   left: rlhf-speech#differentiable_reward_backprop_cheaper_than_policy_gradient
   right: zero-shot-tts#robustness_requires_in_the_wild_prompt_coverage
@@ -105446,10 +105767,12 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.165756
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: supports
+  registry_target: rel_7276ec5c322e12f5
+  rationale: Q3 review retains the approved link. Reward-model domain shift and ranking brittleness support
+    the non-monotonic trade-off finding by showing how evaluator errors can direct stronger optimization
+    toward perceptually undesirable outputs.
   reconsideration_trigger: null
 - id: cand_602246f6b2041b6f
   left: self-supervised-speech#explicit_disentanglement_improves_controllable_generation
@@ -107020,11 +107343,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.165236
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between autoregressive-codec-tts#codec_lm_enables_zero_shot_in_context_voice_cloning
+    and rlhf-speech#rlhf_reward_hacking_risk. Q2 leaves the relevant shared evidence materially unchanged,
+    and the claims still differ in mechanism, task, metric, scope, or outcome. Q3 review found the same
+    shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_3a60d6422c61258e
   left: diffusion-tts#diffusion_enables_high_fidelity_synthesis
   right: neural-codec#residual_quantization_supports_scalable_bitrate
@@ -108245,11 +108572,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.164842
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between spoken-language-model#reward_and_preference_alignment_improve_spoken_behavior
+    and streaming-tts#continuous_generators_trade_steps_for_streaming_quality. Q2 leaves the relevant
+    shared evidence materially unchanged, and the claims still differ in mechanism, task, metric, scope,
+    or outcome. Q3 review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_9c0005dcabf75eea
   left: flow-matching#fm_velocity_space_alignment
   right: subjective-evaluation#evaluation_must_cover_domain_and_language_shift
@@ -109102,11 +109433,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.164584
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between autoregressive-codec-tts#semantic_acoustic_hierarchy_balances_coherence_and_fidelity
+    and spoken-language-model#reward_and_preference_alignment_improve_spoken_behavior. Q2 leaves the relevant
+    shared evidence materially unchanged, and the claims still differ in mechanism, task, metric, scope,
+    or outcome. Q3 review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_1afbdd750e286a04
   left: emotion-synthesis#natural_language_instructions_support_rich_style_control
   right: subjective-evaluation#naturalness_intelligibility_and_identity_are_distinct_axes
@@ -109550,11 +109885,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.1644
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between multilingual-tts#text_front_ends_remain_a_low_resource_bottleneck
+    and zero-shot-tts#reference_conditioning_preserves_speaker_identity. Q2 leaves the relevant shared
+    evidence materially unchanged, and the claims still differ in mechanism, task, metric, scope, or outcome.
+    Q3 review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_1c9f49e12c9c9162
   left: multilingual-tts#codec_language_models_enable_multilingual_generation
   right: subjective-evaluation#evaluation_must_cover_domain_and_language_shift
@@ -109675,11 +110014,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.164355
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between multilingual-tts#duration_and_alignment_are_language_sensitive
+    and voice-conversion#zero_shot_any_to_any_conversion_is_feasible. Q2 leaves the relevant shared evidence
+    materially unchanged, and the claims still differ in mechanism, task, metric, scope, or outcome. Q3
+    review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_6acad6f7339a5d10
   left: emotion-synthesis#synthetic_and_automatic_annotations_scale_emotional_data
   right: subjective-evaluation#benchmark_design_needs_multidimensional_coverage
@@ -110285,11 +110628,13 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.164173
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Local duration controls and a global speaker reference coexist in the model. The study does
+    not isolate how rhythm edits affect voice matching.
+  reconsideration_trigger: Revisit if a study varies duration while holding the reference fixed and measures
+    changes in speaker identity.
 - id: cand_0460ec32c83e8a35
   left: evaluation-metrics#clean_indomain_benchmarks_understate_wild_performance_gap
   right: subjective-evaluation#codec_and_vocoder_choices_set_perceptual_ceilings
@@ -111082,10 +111427,12 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.163924
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: rel_b547193434953fbd
+  rationale: Q3 review retains the approved link. Speech–text connectors and downstream SSL adapters both
+    require supervision matched to the task and conditioning regime. Frozen-backbone speech systems illustrate
+    how a trained interface can retain language capability while adding speech capability.
   reconsideration_trigger: null
 - id: cand_afbe93c1d88d920f
   left: prosody-control#speech_and_singing_benefit_from_shared_prosody_learning
@@ -113091,11 +113438,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.163323
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between multilingual-tts#shared_phonetic_representations_enable_transfer
+    and prosody-control#duration_and_alignment_are_central_to_rhythm_control. Q2 leaves the relevant shared
+    evidence materially unchanged, and the claims still differ in mechanism, task, metric, scope, or outcome.
+    Q3 review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_8c498781e0dec5c6
   left: gan-vocoder#gan_vocoder_scaling_requires_training_stabilization
   right: subjective-evaluation#codec_and_vocoder_choices_set_perceptual_ceilings
@@ -113400,10 +113751,12 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.163235
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: supports
+  registry_target: rel_4fa217a250dcc8ae
+  rationale: Q3 review retains the approved link. Reward-hacking failures support multidimensional spoken-model
+    benchmarks because a single aggregate or proxy score cannot expose regressions in untargeted behavioral
+    and perceptual dimensions.
   reconsideration_trigger: null
 - id: cand_2ea0ffb1c6a6b3d1
   left: diffusion-tts#factorized_conditioning_improves_control
@@ -113847,10 +114200,11 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.163043
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: rel_16dbefd44155f324
+  rationale: In DiTAR, sampling earlier audio from the same long utterance helped the local diffusion
+    decoder preserve speaker identity as generation progressed.
   reconsideration_trigger: null
 - id: cand_6c2eb60ae5b47ec1
   left: disentanglement#signal_level_prosody_decomposition_enables_finegrained_control
@@ -113972,11 +114326,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.163043
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between self-supervised-speech#task_adaptation_remains_necessary
+    and voice-conversion#codec_and_discrete_tokens_enable_modular_vc. Q2 leaves the relevant shared evidence
+    materially unchanged, and the claims still differ in mechanism, task, metric, scope, or outcome. Q3
+    review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_48ca3b4922f2d61f
   left: self-supervised-speech#task_adaptation_remains_necessary
   right: voice-conversion#ssl_units_improve_content_representation
@@ -114042,11 +114400,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.163043
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between spoken-language-model#low_frame_rate_and_variable_rate_tokens_reduce_sequence_cost
+    and zero-shot-tts#long_form_generation_needs_alignment_and_memory_controls. Q2 leaves the relevant
+    shared evidence materially unchanged, and the claims still differ in mechanism, task, metric, scope,
+    or outcome. Q3 review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_df042855803dcb9b
   left: emotion-synthesis#emotion_strength_trades_off_with_intelligibility_and_identity
   right: zero-shot-tts#robustness_requires_in_the_wild_prompt_coverage
@@ -114220,11 +114582,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.162931
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between autoregressive-codec-tts#tokenizer_quality_is_downstream_generation_bottleneck
+    and zero-shot-tts#reference_conditioning_preserves_speaker_identity. Q2 leaves the relevant shared
+    evidence materially unchanged, and the claims still differ in mechanism, task, metric, scope, or outcome.
+    Q3 review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_715eb349d1d6b454
   left: subjective-evaluation#naturalness_intelligibility_and_identity_are_distinct_axes
   right: voice-conversion#data_diversity_drives_unseen_speaker_generalization
@@ -114689,10 +115055,12 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.162819
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: supports
+  registry_target: rel_7598b92c4904a16b
+  rationale: Q3 review retains the approved link. Reward and preference alignment supports learning how
+    to balance responsiveness and interruption handling against semantic coherence and conversational
+    floor retention.
   reconsideration_trigger: null
 - id: cand_a57cfb8bb708eb1d
   left: multilingual-tts#cross_lingual_cloning_trades_identity_against_language_fidelity
@@ -114967,10 +115335,12 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.162766
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: supports
+  registry_target: rel_de852b306b54d964
+  rationale: Q3 review retains the approved link. Phoneme duration and rhythm provide one mechanism for
+    accent persistence or change. Holding phoneme substitutions fixed while varying forced American English
+    versus accent-native timing changed measured accentedness (2603.07550).
   reconsideration_trigger: null
 - id: cand_5167a66f9ff58811
   left: multilingual-tts#multilingual_evaluation_requires_per_language_reporting
@@ -116271,10 +116641,12 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.162441
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: supports
+  registry_target: rel_605e1e6aab561c70
+  rationale: Q3 review retains the approved link. Reward evaluators can fail under domain shift, fine-grained
+    comparisons, or long contexts, supporting separate benchmark dimensions that expose failures obscured
+    by aggregate or text-only scores.
   reconsideration_trigger: null
 - id: cand_ca86ecd11424c84b
   left: self-supervised-speech#ssl_features_improve_noise_and_domain_robustness
@@ -116469,11 +116841,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.162386
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between prosody-control#duration_and_alignment_are_central_to_rhythm_control
+    and voice-conversion#reference_conditioning_controls_zero_shot_fidelity. Q2 leaves the relevant shared
+    evidence materially unchanged, and the claims still differ in mechanism, task, metric, scope, or outcome.
+    Q3 review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_0a874572af719ac9
   left: voice-conversion#content_speaker_disentanglement_enables_conversion
   right: zero-shot-tts#semantic_codec_tokens_improve_intelligibility
@@ -117337,11 +117713,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.162162
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between instruction-conditioned-tts#instruction_diversity_improves_generalization
+    and spoken-language-model#speech_text_alignment_preserves_language_model_capabilities. Q2 leaves the
+    relevant shared evidence materially unchanged, and the claims still differ in mechanism, task, metric,
+    scope, or outcome. Q3 review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_c3a47a4ba6dc86cb
   left: self-supervised-speech#ssl_features_encode_linguistic_content
   right: voice-conversion#diffusion_supports_flexible_voice_conversion
@@ -121307,11 +121687,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.160843
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between self-supervised-speech#ssl_features_encode_linguistic_content
+    and zero-shot-tts#long_form_generation_needs_alignment_and_memory_controls. Q2 leaves the relevant
+    shared evidence materially unchanged, and the claims still differ in mechanism, task, metric, scope,
+    or outcome. Q3 review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_2032dede8bd0b670
   left: speech-to-speech#model_scale_doesnt_predict_quality
   right: spoken-language-model#discrete_tokens_enable_scalable_speech_language_modeling
@@ -123542,11 +123926,13 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.16014
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: The evidence leaves open how much codec or vocoder choice limits the rhythm differences listeners
+    can hear.
+  reconsideration_trigger: Revisit if a listening test compares identical timing edits across codecs or
+    vocoders.
 - id: cand_33d41a24d8562871
   left: speaker-adaptation#flow_and_diffusion_support_scalable_adaptation
   right: spoken-language-model#speech_text_alignment_preserves_language_model_capabilities
@@ -125219,11 +125605,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.159524
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between rlhf-speech#rlhf_reward_hacking_risk
+    and zero-shot-tts#hybrid_semantic_acoustic_generation_balances_quality. Q2 leaves the relevant shared
+    evidence materially unchanged, and the claims still differ in mechanism, task, metric, scope, or outcome.
+    Q3 review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_c454937c4d7ddb93
   left: subjective-evaluation#preference_alignment_has_cross_dimension_tradeoffs
   right: voice-conversion#reference_conditioning_controls_zero_shot_fidelity
@@ -125481,11 +125871,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.159396
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between instruction-conditioned-tts#automatic_instruction_data_construction_scales_supervision
+    and spoken-language-model#speech_text_alignment_preserves_language_model_capabilities. Q2 leaves the
+    relevant shared evidence materially unchanged, and the claims still differ in mechanism, task, metric,
+    scope, or outcome. Q3 review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_83d5fd9b8facaf40
   left: multilingual-tts#codec_language_models_enable_multilingual_generation
   right: subjective-evaluation#codec_and_vocoder_choices_set_perceptual_ceilings
@@ -128866,10 +129260,10 @@ candidates:
     - optimization
     - preference
     aggregate_score: 0.158292
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: broader_preference_posttraining_improves_targeted_speech_attributes
+  rationale: Q3 review confirms both claims remain members of broader_preference_posttraining_improves_targeted_speech_attributes.
   reconsideration_trigger: null
 - id: cand_561398012e5ea9ef
   left: evaluation-metrics#pairwise_relative_judgments_need_order_and_margin_controls
@@ -129049,11 +129443,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.158219
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between neural-codec#codec_tokens_enable_language_model_generation
+    and self-supervised-speech#task_adaptation_remains_necessary. Q2 leaves the relevant shared evidence
+    materially unchanged, and the claims still differ in mechanism, task, metric, scope, or outcome. Q3
+    review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_9afcd530ae2b8a16
   left: subjective-evaluation#perceptual_tests_validate_quality_speed_tradeoffs
   right: voice-conversion#reference_conditioning_controls_zero_shot_fidelity
@@ -129254,11 +129652,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.158108
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between multilingual-tts#duration_and_alignment_are_language_sensitive
+    and zero-shot-tts#reference_conditioning_preserves_speaker_identity. Q2 leaves the relevant shared
+    evidence materially unchanged, and the claims still differ in mechanism, task, metric, scope, or outcome.
+    Q3 review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_326517094d7678d5
   left: neural-codec#codec_tokens_enable_language_model_generation
   right: prosody-control#prosodic_diversity_trades_off_with_naturalness
@@ -132397,11 +132799,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.156742
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between self-supervised-speech#task_adaptation_remains_necessary
+    and spoken-language-model#discrete_tokens_enable_scalable_speech_language_modeling. Q2 leaves the
+    relevant shared evidence materially unchanged, and the claims still differ in mechanism, task, metric,
+    scope, or outcome. Q3 review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_2fc609ea5ec11edf
   left: voice-conversion#prosody_timbre_factorization_improves_control
   right: zero-shot-tts#continuous_targets_support_high_fidelity_cloning
@@ -132875,11 +133281,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.156383
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between rlhf-speech#differentiable_reward_backprop_cheaper_than_policy_gradient
+    and zero-shot-tts#reference_conditioning_preserves_speaker_identity. Q2 leaves the relevant shared
+    evidence materially unchanged, and the claims still differ in mechanism, task, metric, scope, or outcome.
+    Q3 review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_618cc1ee8f1c21a7
   left: spoken-language-model#discrete_tokens_enable_scalable_speech_language_modeling
   right: zero-shot-tts#disentangling_content_speaker_and_prosody_improves_control
@@ -133775,10 +134185,12 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.155882
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: rel_6169d0f91b100846
+  rationale: Q3 review retains the approved link. Emotional preference optimization and the intelligibility-speaker-similarity
+    trade-off expose complementary attribute-balancing risks across expressive and zero-shot synthesis
+    without asserting a shared mechanism.
   reconsideration_trigger: null
 - id: cand_849d8745f51cbb1e
   left: emotion-synthesis#current_systems_lack_robust_emotional_coherence
@@ -133897,11 +134309,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.155769
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between autoregressive-codec-tts#alignment_failures_remain_primary_ar_robustness_limit
+    and zero-shot-tts#reference_conditioning_preserves_speaker_identity. Q2 leaves the relevant shared
+    evidence materially unchanged, and the claims still differ in mechanism, task, metric, scope, or outcome.
+    Q3 review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_a8f96c479d3b7a37
   left: diffusion-tts#representation_choice_shapes_diffusion_quality
   right: zero-shot-tts#intelligibility_and_speaker_similarity_trade_off
@@ -136358,11 +136774,15 @@ candidates:
     - similarity
     - speaker
     aggregate_score: 0.152456
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between rlhf-speech#rlhf_posttraining_beats_sft_baseline
+    and zero-shot-tts#intelligibility_and_speaker_similarity_trade_off. Q2 leaves the relevant shared
+    evidence materially unchanged, and the claims still differ in mechanism, task, metric, scope, or outcome.
+    Q3 review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_19463efab0faa646
   left: disentanglement#codecs_ssl_entangle_content_speaker_by_default
   right: self-supervised-speech#speaker_and_prosody_leakage_persists_in_ssl_features
@@ -137440,10 +137860,12 @@ candidates:
     - intelligibility
     - naturalness
     aggregate_score: 0.142632
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: tradeoff
+  registry_target: rel_be3ea4fabfa629d9
+  rationale: Q3 review retains the approved link. Preference post-training can improve targeted quality
+    and stronger inference guidance can improve adherence. The guidance result identifies fidelity costs
+    that still need to be measured alongside targeted control gains, with the two interventions kept distinct.
   reconsideration_trigger: null
 - id: cand_6c110ddcda715f51
   left: emotion-synthesis#explicit_emotion_conditioning_improves_expressiveness
@@ -138233,11 +138655,15 @@ candidates:
     - intelligibility
     - speaker
     aggregate_score: 0.138786
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between autoregressive-codec-tts#scaling_data_and_models_improves_ar_codec_tts
+    and rlhf-speech#rlhf_posttraining_beats_sft_baseline. Q2 leaves the relevant shared evidence materially
+    unchanged, and the claims still differ in mechanism, task, metric, scope, or outcome. Q3 review found
+    the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_425c101a141608ae
   left: neural-codec#semantic_acoustic_hierarchy_balances_coherence_fidelity
   right: self-supervised-speech#discrete_ssl_units_enable_language_modeling
@@ -142084,11 +142510,13 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.121472
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Preference training results in a flow model leave open whether the gains over supervised
+    training transfer across languages.
+  reconsideration_trigger: Revisit if matched supervised and preference training comparisons measure gains
+    across languages.
 - id: cand_8a47129e691a55df
   left: flow-matching#fm_otcfm_data_requirements
   right: multilingual-tts#shared_multilingual_training_improves_low_resource_tts
@@ -142816,10 +143244,11 @@ candidates:
     - supervised
     - training
     aggregate_score: 0.118349
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: supports
+  registry_target: rel_5dd3531f0e7bc141
+  rationale: Q3 review retains the approved link. Training and shaping the reward evaluator supplies a
+    mechanism for producing the feedback used to improve spoken model behavior through preference alignment.
   reconsideration_trigger: null
 - id: cand_d0511e0ae17f46eb
   left: emotion-synthesis#explicit_emotion_conditioning_improves_expressiveness
@@ -142924,11 +143353,15 @@ candidates:
     - intelligibility
     - speaker
     aggregate_score: 0.117627
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between rlhf-speech#rlhf_posttraining_beats_sft_baseline
+    and zero-shot-tts#hybrid_semantic_acoustic_generation_balances_quality. Q2 leaves the relevant shared
+    evidence materially unchanged, and the claims still differ in mechanism, task, metric, scope, or outcome.
+    Q3 review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_aac4019908a49ce5
   left: gan-vocoder#discriminator_design_is_central_to_gan_vocoder_quality
   right: neural-codec#quantizer_structure_affects_downstream_modelability
@@ -143081,11 +143514,15 @@ candidates:
     shared_terms:
     - beyond
     aggregate_score: 0.116735
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between emotion-synthesis#paralinguistic_events_require_dedicated_modeling
+    and rlhf-speech#rlhf_posttraining_beats_sft_baseline. Q2 leaves the relevant shared evidence materially
+    unchanged, and the claims still differ in mechanism, task, metric, scope, or outcome. Q3 review found
+    the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_02828617ab1625d4
   left: emotion-synthesis#emotion_strength_trades_off_with_intelligibility_and_identity
   right: evaluation-metrics#emotion_evaluation_diverges_from_human_at_finegrained_level
@@ -144019,11 +144456,15 @@ candidates:
     shared_terms:
     - alone
     aggregate_score: 0.113921
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between rlhf-speech#rlhf_posttraining_beats_sft_baseline
+    and singing#explicit_signal_conditioning_improves_controllability. Q2 leaves the relevant shared evidence
+    materially unchanged, and the claims still differ in mechanism, task, metric, scope, or outcome. Q3
+    review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_7ccd30801020ab94
   left: autoregressive-codec-tts#sampling_controls_diversity_but_reduces_determinism
   right: neural-codec#token_rate_drives_sequence_cost
@@ -144175,11 +144616,15 @@ candidates:
     shared_terms:
     - speaker
     aggregate_score: 0.113028
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between rlhf-speech#rlhf_posttraining_beats_sft_baseline
+    and zero-shot-tts#data_scale_and_diversity_improve_generalization. Q2 leaves the relevant shared evidence
+    materially unchanged, and the claims still differ in mechanism, task, metric, scope, or outcome. Q3
+    review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_850eb1d7da2ef30f
   left: neural-codec#ssl_guidance_improves_codec_semantics
   right: spoken-language-model#unified_models_support_joint_understanding_and_generation
@@ -144649,11 +145094,13 @@ candidates:
     shared_terms:
     - achieves
     aggregate_score: 0.111536
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: The agent uses a separate gate to decide when to speak. The contribution of preference training
+    to yielding too early remains unclear.
+  reconsideration_trigger: Revisit if a study holds the turn gate fixed and compares false yields and
+    interruption latency before and after preference training.
 - id: cand_05f1275b7a2507fe
   left: self-supervised-speech#discrete_ssl_units_enable_language_modeling
   right: spoken-language-model#paralinguistic_reasoning_remains_weaker_than_semantics
@@ -144967,10 +145414,12 @@ candidates:
     shared_terms:
     - fine-tuning
     aggregate_score: 0.110269
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: rel_ec9df1d2a84c5cc2
+  rationale: Q3 review retains the approved link. Small instruction fine-tuning can adapt pretrained TTS,
+    while RLHF can improve beyond a supervised baseline; both are post-training routes with different
+    supervision and cost.
   reconsideration_trigger: null
 - id: cand_ac759e6a237bf953
   left: neural-codec#speaker_prosody_entanglement_is_persistent
@@ -145015,10 +145464,12 @@ candidates:
     shared_terms:
     - alone
     aggregate_score: 0.110106
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: rel_e552cb3bf161772c
+  rationale: Q3 review retains the approved link. Explicit pitch, energy, and duration controls provide
+    interpretable acoustic targets, while RLHF improves perceived behavior relative to supervised fine-tuning;
+    the approaches are complementary.
   reconsideration_trigger: null
 - id: cand_f3fdeea8391f39d9
   left: neural-codec#speaker_prosody_entanglement_is_persistent
@@ -145587,10 +146038,12 @@ candidates:
     shared_terms:
     - automatic
     aggregate_score: 0.108159
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: tradeoff
+  registry_target: rel_48c9590f804742e1
+  rationale: Q3 review retains the approved link. Reward shaping can improve aggregate evaluator performance
+    while leaving utterance-level emotional rankings unreliable. Those rankings constrain use of the shaped
+    score for emotional alignment.
   reconsideration_trigger: null
 - id: cand_b4b9ef3155813e4b
   left: self-supervised-speech#speaker_and_prosody_leakage_persists_in_ssl_features
@@ -145713,11 +146166,13 @@ candidates:
     shared_terms:
     - fine-tuning
     aggregate_score: 0.10779
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: The studies do not isolate whether freezing the language model preserves text skills during
+    preference training.
+  reconsideration_trigger: Revisit if a controlled comparison varies freezing during preference training
+    and measures retained text skills.
 - id: cand_9f7f22a6135bd23d
   left: evaluation-metrics#emotion_evaluation_diverges_from_human_at_finegrained_level
   right: subjective-evaluation#conversational_evaluation_requires_interaction_context
@@ -146755,11 +147210,15 @@ candidates:
     shared_terms:
     - speaker
     aggregate_score: 0.105371
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between neural-codec#codec_representations_enable_multilingual_transfer
+    and rlhf-speech#rlhf_posttraining_beats_sft_baseline. Q2 leaves the relevant shared evidence materially
+    unchanged, and the claims still differ in mechanism, task, metric, scope, or outcome. Q3 review found
+    the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_209fd2033b79fe48
   left: neural-codec#quantizer_structure_affects_downstream_modelability
   right: streaming-tts#continuous_generators_trade_steps_for_streaming_quality
@@ -147618,11 +148077,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.102851
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between multilingual-tts#codec_language_models_enable_multilingual_generation
+    and rlhf-speech#rlhf_posttraining_beats_sft_baseline. Q2 leaves the relevant shared evidence materially
+    unchanged, and the claims still differ in mechanism, task, metric, scope, or outcome. Q3 review found
+    the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_866362fcec397ca4
   left: neural-codec#quantizer_structure_affects_downstream_modelability
   right: zero-shot-tts#cross_lingual_cloning_faces_language_leakage
@@ -148326,11 +148789,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.100233
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between rlhf-speech#rlhf_posttraining_beats_sft_baseline
+    and streaming-tts#incremental_generation_reduces_first_packet_latency. Q2 leaves the relevant shared
+    evidence materially unchanged, and the claims still differ in mechanism, task, metric, scope, or outcome.
+    Q3 review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_e92f0e8a0bb7bccc
   left: evaluation-metrics#semantic_and_acoustic_codec_objectives_are_largely_orthogonal
   right: self-supervised-speech#discrete_ssl_units_enable_language_modeling
@@ -149641,11 +150108,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.097257
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between rlhf-speech#rlhf_posttraining_beats_sft_baseline
+    and spoken-language-model#unified_models_support_joint_understanding_and_generation. Q2 leaves the
+    relevant shared evidence materially unchanged, and the claims still differ in mechanism, task, metric,
+    scope, or outcome. Q3 review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_4d1061aa9e1e1cd4
   left: neural-codec#token_rate_drives_sequence_cost
   right: self-supervised-speech#ssl_features_encode_linguistic_content
@@ -150564,10 +151035,11 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.09472
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: rel_2f54a9bd9c2f2435
+  rationale: After supervised training, SALMONN-omni yielded too readily to brief acknowledgments. Preference
+    training improved its ability to distinguish these from genuine interruptions.
   reconsideration_trigger: null
 - id: cand_dd7b61a3b3425c87
   left: rlhf-speech#rlhf_posttraining_beats_sft_baseline
@@ -150587,10 +151059,11 @@ candidates:
     shared_terms:
     - speaker
     aggregate_score: 0.094718
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: refines
+  registry_target: rel_2695bdaa9c28f52c
+  rationale: Q3 review retains the approved link. Persistent weakness in paralinguistic reasoning qualifies
+    general claims that RLHF outperforms supervised fine-tuning across spoken behavior.
   reconsideration_trigger: null
 - id: cand_75b75e3ecc8fd124
   left: diffusion-tts#masked_diffusion_supports_parallel_discrete_generation_and_length_control
@@ -151370,10 +151843,11 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.093182
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: rel_9c84d805a6f77548
+  rationale: Q3 review retains the approved link. Dialogue context and RLHF address complementary requirements
+    of supplying relevant conversational state and optimizing the model behavior conditioned on it.
   reconsideration_trigger: null
 - id: cand_81f5740e14cb912c
   left: emotion-synthesis#explicit_emotion_conditioning_improves_expressiveness
@@ -151568,11 +152042,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.092735
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between rlhf-speech#rlhf_posttraining_beats_sft_baseline
+    and spoken-language-model#interleaved_training_bridges_modalities. Q2 leaves the relevant shared evidence
+    materially unchanged, and the claims still differ in mechanism, task, metric, scope, or outcome. Q3
+    review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_05eb13829a719f2b
   left: rlhf-speech#rlhf_posttraining_beats_sft_baseline
   right: streaming-tts#interleaved_text_speech_generation_supports_streaming
@@ -151589,11 +152067,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.092673
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between rlhf-speech#rlhf_posttraining_beats_sft_baseline
+    and streaming-tts#interleaved_text_speech_generation_supports_streaming. Q2 leaves the relevant shared
+    evidence materially unchanged, and the claims still differ in mechanism, task, metric, scope, or outcome.
+    Q3 review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_f6f4422949f9028d
   left: evaluation-metrics#no_single_metric_suffices_multidimensional_evaluation_needed
   right: neural-codec#quantizer_structure_affects_downstream_modelability
@@ -152001,10 +152483,12 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.092071
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: supports
+  registry_target: rel_f5b97844080bee4e
+  rationale: Q3 review retains the approved link. Utterance-level emotion misrankings supply a concrete
+    mechanism by which optimizing an emotion proxy can improve its score while damaging listener-perceived
+    appropriateness.
   reconsideration_trigger: null
 - id: cand_54baea0297f7ab55
   left: neural-codec#speaker_prosody_entanglement_is_persistent
@@ -152446,11 +152930,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.091138
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between rlhf-speech#rlhf_posttraining_beats_sft_baseline
+    and spoken-language-model#streaming_spoken_models_can_reach_interactive_latency. Q2 leaves the relevant
+    shared evidence materially unchanged, and the claims still differ in mechanism, task, metric, scope,
+    or outcome. Q3 review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_1f0c39380f8d12c0
   left: disentanglement#objective_metrics_dont_predict_subjective_disentanglement_quality
   right: self-supervised-speech#discrete_ssl_units_enable_language_modeling
@@ -156866,10 +157354,12 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.085
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: rel_44f530ce17c869ad
+  rationale: Preference training improved the interruption decisions of the internal detector in SALMONN-omni.
+    This result measures training effects within the model and leaves the comparison with external detectors
+    open.
   reconsideration_trigger: null
 - id: cand_333b15d9a92f8149
   left: self-supervised-speech#speaker_and_prosody_leakage_persists_in_ssl_features
@@ -157769,11 +158259,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.083696
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between rlhf-speech#rlhf_posttraining_beats_sft_baseline
+    and streaming-tts#modular_and_end_to_end_systems_have_distinct_tradeoffs. Q2 leaves the relevant shared
+    evidence materially unchanged, and the claims still differ in mechanism, task, metric, scope, or outcome.
+    Q3 review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_ff6e3e2a120a7dcd
   left: evaluation-metrics#automatic_mos_predictors_diverge_from_subjective_mos
   right: subjective-evaluation#codec_and_vocoder_choices_set_perceptual_ceilings
@@ -157946,11 +158440,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.083411
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between rlhf-speech#rlhf_posttraining_beats_sft_baseline
+    and spoken-language-model#speech_text_alignment_preserves_language_model_capabilities. Q2 leaves the
+    relevant shared evidence materially unchanged, and the claims still differ in mechanism, task, metric,
+    scope, or outcome. Q3 review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_2cfef4ddcdc7689b
   left: neural-codec#speaker_prosody_entanglement_is_persistent
   right: zero-shot-tts#explicit_style_and_prosody_control_extends_cloning
@@ -158636,11 +159134,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.081897
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: neural-codec#decoder_capacity_compensates_for_compression and rlhf-speech#rlhf_posttraining_beats_sft_baseline
+    share Q2 evidence or candidate signals, but the current propositions concern different mechanisms,
+    tasks, metrics, scopes, or outcomes and do not establish a decision-relevant post-training relationship.
+    Q3 review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_b8fd937d1bf7a034
   left: rlhf-speech#reward_model_domain_shift_and_brittleness_limit_alignment
   right: subjective-evaluation#learned_quality_metrics_outperform_classical_metrics
@@ -159011,10 +159513,11 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.08066
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: rel_8b03f729f0bc04b8
+  rationale: SALMONN-omni used preference training to improve when it yielded the turn while listening
+    and speaking simultaneously. Its interruption F1 rose from 0.86 to 0.90.
   reconsideration_trigger: null
 - id: cand_54b024a2d1ee2a47
   left: multilingual-tts#training_imbalance_biases_multilingual_quality
@@ -159139,11 +159642,15 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.08
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between rlhf-speech#rlhf_posttraining_beats_sft_baseline
+    and spoken-language-model#discrete_tokens_enable_scalable_speech_language_modeling. Q2 leaves the
+    relevant shared evidence materially unchanged, and the claims still differ in mechanism, task, metric,
+    scope, or outcome. Q3 review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_4d1a7170bf920039
   left: emotion-synthesis#explicit_emotion_conditioning_improves_expressiveness
   right: zero-shot-tts#intelligibility_and_speaker_similarity_trade_off
@@ -159186,10 +159693,12 @@ candidates:
     - fine-tuning
     - supervised
     aggregate_score: 0.079439
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: rel_4e4f3b6ec22d1c8e
+  rationale: Q3 review retains the approved link. Emotional preference alignment is a downstream use case
+    for shaped reward evaluators, with emotional coherence and expressive fit as distinct targets for
+    the feedback.
   reconsideration_trigger: null
 - id: cand_d70b55ad1989e147
   left: neural-codec#token_rate_drives_sequence_cost
@@ -159263,10 +159772,11 @@ candidates:
     - supervised
     - training
     aggregate_score: 0.076078
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: supports
+  registry_target: rel_922bad8ef2da184c
+  rationale: Q3 review retains the approved link. Improving the evaluator and shaping its reward provides
+    a mechanism for directing preference optimization toward the intended perceptual attribute.
   reconsideration_trigger: null
 - id: cand_831f1b5f929378c2
   left: autoregressive-codec-tts#preference_optimization_improves_multiple_quality_dimensions
@@ -159367,10 +159877,11 @@ candidates:
     - fine-grained
     - judges
     aggregate_score: 0.070983
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: rel_82809732a0fd5442
+  rationale: Q3 review retains the approved link. Reward-model domain shift and unreliable LLM or audio-language-model
+    judges are related evaluator-brittleness problems whose validity depends on matched domains and attributes.
   reconsideration_trigger: null
 - id: cand_a76a73f65af4caf8
   left: autoregressive-codec-tts#multilingual_codec_lms_transfer_voice_across_languages
@@ -160790,11 +161301,13 @@ candidates:
     shared_terms:
     - improve
     aggregate_score: 0.043923
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: The voice assistant changed several components between releases. The comparison cannot isolate
+    the contribution of reward training to tool use.
+  reconsideration_trigger: Revisit if a matched comparison tests tool use with and without reward training
+    while holding the tools and retrieval system fixed.
 - id: cand_eaf33bea22221dd3
   left: speaker-adaptation#noise_and_domain_mismatch_degrade_reference_adaptation
   right: voice-conversion#automatic_metrics_do_not_fully_capture_vc_quality
@@ -161921,10 +162434,11 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.034128
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: supports
+  registry_target: rel_0a4e6542fee5e150
+  rationale: Q3 review retains the approved link. Judge errors on fine-grained prosody and non-verbal
+    cues explain why an optimization run can score better while unmeasured speech attributes deteriorate.
   reconsideration_trigger: null
 - id: cand_c74ccdfd998453f1
   left: evaluation-metrics#llm_audio_judge_reliability_is_contested
@@ -162298,11 +162812,15 @@ candidates:
     shared_terms:
     - prosody
     aggregate_score: 0.030035
-  disposition: pending
+  disposition: rejected
   relationship: null
   registry_target: null
-  rationale: null
-  reconsideration_trigger: null
+  rationale: Q1 human review found no material proposition-level relationship between rlhf-speech#rlhf_reward_hacking_risk
+    and zero-shot-tts#cross_lingual_cloning_faces_language_leakage. Q2 leaves the relevant shared evidence
+    materially unchanged, and the claims still differ in mechanism, task, metric, scope, or outcome. Q3
+    review found the same shared supporting papers and retained this decision.
+  reconsideration_trigger: Reconsider only if either endpoint claim is materially rewritten or new evidence
+    directly connects the two propositions at overlapping post-training scope.
 - id: cand_7c2e3104fdf0df08
   left: disentanglement#disentanglement_oriented_codecs_fail_on_pitch
   right: voice-conversion#content_speaker_disentanglement_enables_conversion
@@ -162480,10 +162998,12 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.028929
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: tradeoff
+  registry_target: rel_ca59e5b74d88d5d8
+  rationale: Q3 review retains the approved link. Reward shaping can improve the usefulness of an available
+    score, while a transcript-based evaluator lacks the acoustic information needed to reward paralinguistic
+    behavior. Reward gains must be interpreted within that coverage.
   reconsideration_trigger: null
 - id: cand_80a8f04e358ef203
   left: emotion-synthesis#dialogue_context_supports_appropriate_emotional_responses
@@ -162630,10 +163150,12 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.027857
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: refines
+  registry_target: rel_cb7476e8fdbdf966
+  rationale: Q3 review retains the approved link. Mixed results for staged ASR or TTS pretraining refine
+    the capability-preservation claim by showing that the order and composition of speech-text alignment
+    can either reduce or worsen instruction-following degradation.
   reconsideration_trigger: null
 - id: cand_f74e4f06813b3fda
   left: evaluation-metrics#llm_audio_judge_reliability_is_contested
@@ -162836,10 +163358,12 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.025935
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: tradeoff
+  registry_target: rel_c26dfc6d09bb20bc
+  rationale: Q3 review retains the approved link. Preference alignment can improve spoken behavior measured
+    by a judge, while the same evaluator may miss changes in fine-grained or non-verbal behavior. The
+    measured gain depends on which behavior the judge can score reliably.
   reconsideration_trigger: null
 - id: cand_ed47b7d2aefb14c1
   left: subjective-evaluation#naturalness_intelligibility_and_identity_are_distinct_axes
@@ -163304,10 +163828,12 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.0225
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: supports
+  registry_target: rel_ec8fcafc262dc9f1
+  rationale: Q3 review retains the approved link. Domain and rating-scale sensitivity in learned perceptual
+    metrics supplies a reason why optimizing such a metric as reward can exploit mismatches with human
+    perception despite better average correlation than classical metrics.
   reconsideration_trigger: null
 - id: cand_1796ce9e169c5c49
   left: instruction-conditioned-tts#stronger_interpreters_improve_fixed_renderers
@@ -163533,10 +164059,11 @@ candidates:
     technical_vocabulary_score: 0.0
     shared_terms: []
     aggregate_score: 0.020753
-  disposition: pending
-  relationship: null
-  registry_target: null
-  rationale: null
+  disposition: accepted
+  relationship: related
+  registry_target: rel_8be04cccfbcfa8c8
+  rationale: Comparing speech samples gives reward models training examples of subtle differences in naturalness
+    and conversational style.
   reconsideration_trigger: null
 - id: cand_84a4da875187db82
   left: emotion-synthesis#fine_grained_temporal_conditioning_improves_emotional_dynamics
@@ -166867,16 +167394,16 @@ candidates:
     result for these claims or either local claim materially changes.
 review:
   started_on: '2026-12-21'
-  completed_on: null
-  candidates_reviewed: 5995
-  accepted: 1312
-  rejected: 4683
+  completed_on: '2026-12-25'
+  candidates_reviewed: 6223
+  accepted: 1434
+  rejected: 4789
   deferred: 0
-  pending: 228
+  pending: 0
   runtime: codex
   provider: openai
   agent: speech-generation-reconciliation-agent
   model: gpt-5
-  commit: null
+  commit: fb116bd
   human_reviewer: project_owner
   decision_source: chat

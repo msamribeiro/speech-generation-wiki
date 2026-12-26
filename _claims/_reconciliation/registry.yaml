@@ -9314,6 +9314,194 @@ relationships:
   reviewed_on: '2026-12-25'
   accepted_in: 2026-Q3
   review_status: human_approved
+- id: rel_44810482dd2ac2ad
+  source: fine-tuning#preference_and_reward_posttraining_improves_targeted_control
+  target: subjective-evaluation#preference_optimization_improves_targeted_perception
+  type: related
+  rationale: Preference training can improve a chosen speech attribute beyond supervised fine-tuning when the reward also
+    protects intelligibility and speaker identity.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_719a0bd67816ebaf
+  source: fine-tuning#preference_and_reward_posttraining_improves_targeted_control
+  target: zero-shot-tts#preference_optimization_improves_cloning_but_requires_reward_controls
+  type: related
+  rationale: In zero-shot cloning, tracking both clarity and speaker identity helps identify when further gains in the targeted
+    attribute come at a cost.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_1df966b1d62653fc
+  source: flow-matching#fm_velocity_space_alignment
+  target: rlhf-speech#preference_optimization_extends_to_continuous_generative_tts
+  type: related
+  rationale: Comparing predicted velocities for preferred and less preferred speech gives flow matching a way to learn preferences
+    over continuous outputs.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_f72c0da3b69275f8
+  source: fine-tuning#preference_and_reward_posttraining_improves_targeted_control
+  target: flow-matching#fm_velocity_space_alignment
+  type: related
+  rationale: Adjusting the predicted direction of each flow step lets speech models learn targeted control from preference
+    feedback.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_76b167fcf473a1ad
+  source: rlhf-speech#preference_optimization_extends_to_continuous_generative_tts
+  target: zero-shot-tts#preference_optimization_improves_cloning_but_requires_reward_controls
+  type: related
+  rationale: Preference training for continuous speech generators can improve cloned speech, but selecting a stopping point
+    requires checking several dimensions of quality.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_ac6bbeabdc997893
+  source: flow-matching#fm_velocity_space_alignment
+  target: rlhf-speech#localized_token_level_alignment_improves_data_efficiency
+  type: related
+  rationale: A flow model can focus preference updates on the time intervals where its speech contains errors, making sparse
+    feedback more useful.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_7959f82697a74dfb
+  source: flow-matching#fm_velocity_space_alignment
+  target: subjective-evaluation#preference_optimization_improves_targeted_perception
+  type: related
+  rationale: Preference updates to the flow field can steer a specific perceptual attribute beyond what supervised training
+    achieves.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_924122b1a6806989
+  source: rlhf-speech#localized_token_level_alignment_improves_data_efficiency
+  target: subjective-evaluation#preference_optimization_improves_targeted_perception
+  type: related
+  rationale: Feedback on individual words or segments can focus training on the perceptual attribute that listeners want corrected.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_426840118c3ac6f2
+  source: rlhf-speech#rlhf_reward_hacking_risk
+  target: subjective-evaluation#naturalness_intelligibility_and_identity_are_distinct_axes
+  type: related
+  rationale: Optimizing one automatic score can hide losses in intelligibility, naturalness or speaker identity because these
+    qualities can change independently.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_51331ce260e91d79
+  source: rlhf-speech#reward_model_domain_shift_and_brittleness_limit_alignment
+  target: subjective-evaluation#evaluation_must_cover_domain_and_language_shift
+  type: related
+  rationale: Speech judges can lose accuracy on unfamiliar speech. Evaluating across languages and recording conditions helps
+    reveal where their rankings stop transferring.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_ff02b112f23e37c8
+  source: autoregressive-codec-tts#preference_optimization_improves_multiple_quality_dimensions
+  target: rlhf-speech#localized_token_level_alignment_improves_data_efficiency
+  type: related
+  rationale: Feedback on individual words or frames lets the model focus on pronunciation and expression where listeners hear
+    errors.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_cfcd62d33283ef5b
+  source: emotion-synthesis#preference_optimization_can_improve_emotional_alignment
+  target: rlhf-speech#reward_model_domain_shift_and_brittleness_limit_alignment
+  type: related
+  rationale: A model can earn higher emotion scores by adding acoustic artifacts. Checking the sound for artifacts helps distinguish
+    genuine emotional expression from a weakness in the judge.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_1584d001f062b83d
+  source: rlhf-speech#reward_model_domain_shift_and_brittleness_limit_alignment
+  target: subjective-evaluation#preference_alignment_has_cross_dimension_tradeoffs
+  type: related
+  rationale: A style reward can become unreliable as generated speech changes during training. Checking clarity and voice
+    quality alongside style helps detect trade-offs.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_8be04cccfbcfa8c8
+  source: rlhf-speech#reward_model_training_benefits_from_rl_and_reward_shaping
+  target: subjective-evaluation#pairwise_and_ranking_designs_increase_discrimination
+  type: related
+  rationale: Comparing speech samples gives reward models training examples of subtle differences in naturalness and conversational
+    style.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_0972baf54717aec1
+  source: flow-matching#fm_velocity_space_alignment
+  target: rlhf-speech#rlhf_alignment_is_data_and_compute_efficient
+  type: related
+  rationale: F5R-TTS improved intelligibility and speaker similarity with 100 hours of speech for reinforcement learning after
+    7,226 hours of pretraining. This illustrates how flow matching can use a small amount of additional training data.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_16dbefd44155f324
+  source: diffusion-tts#diffusion_enables_high_fidelity_synthesis
+  target: zero-shot-tts#long_form_generation_needs_alignment_and_memory_controls
+  type: related
+  rationale: In DiTAR, sampling earlier audio from the same long utterance helped the local diffusion decoder preserve speaker
+    identity as generation progressed.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_a808b58d72f84ac6
+  source: rlhf-speech#rlhf_alignment_is_data_and_compute_efficient
+  target: zero-shot-tts#preference_optimization_improves_cloning_but_requires_reward_controls
+  type: related
+  rationale: A relatively small reinforcement learning stage can improve zero-shot voice cloning. Measuring both intelligibility
+    and speaker similarity shows whether the gains extend to both qualities.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_2f54a9bd9c2f2435
+  source: rlhf-speech#rlhf_posttraining_beats_sft_baseline
+  target: speech-to-speech#full_duplex_backchannel_interruption_unsolved
+  type: related
+  rationale: After supervised training, SALMONN-omni yielded too readily to brief acknowledgments. Preference training improved
+    its ability to distinguish these from genuine interruptions.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_44f530ce17c869ad
+  source: rlhf-speech#rlhf_posttraining_beats_sft_baseline
+  target: speech-to-speech#internal_interruption_detection_beats_external_vad
+  type: related
+  rationale: Preference training improved the interruption decisions of the internal detector in SALMONN-omni. This result
+    measures training effects within the model and leaves the comparison with external detectors open.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_8b03f729f0bc04b8
+  source: rlhf-speech#rlhf_posttraining_beats_sft_baseline
+  target: spoken-language-model#full_duplex_requires_joint_listening_speaking_and_turn_taking
+  type: related
+  rationale: SALMONN-omni used preference training to improve when it yielded the turn while listening and speaking simultaneously.
+    Its interruption F1 rose from 0.86 to 0.90.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
+- id: rel_728685c47002a161
+  source: speech-to-speech#joint_text_speech_generation_creates_cross_stream_interference
+  target: spoken-language-model#reward_and_preference_alignment_improve_spoken_behavior
+  type: related
+  rationale: Alternating short blocks of reasoning and speech can disrupt logical continuity. In Thinking-while-Talking, rewarding
+    consistency across blocks helped the model keep its reasoning coherent while speaking.
+  reviewed_on: '2026-12-25'
+  accepted_in: 2026-Q3
+  review_status: human_approved
 broader_claims:
 - id: broader_automatic_judges_require_scoped_human_validation
   proposition: Automatic speech evaluators—including LLM or audio-language-model judges and learned task- or quality-specific
