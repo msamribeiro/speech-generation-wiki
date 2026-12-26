@@ -45,6 +45,7 @@ metrics:
 code_available: null
 demo_available: true
 url: "https://www.isca-archive.org/interspeech_2026/bargum26_interspeech.html"
+url_preprint: "https://arxiv.org/abs/2612.28111"
 related_concepts: [voice-conversion, streaming-tts, disentanglement, self-supervised-speech, subjective-evaluation]
 related_papers: ["2106.07447", "2110.13900", "2412.04724", "2025.acl-demo.37", "2107.03312", "2306.06546", "2206.04658", "interspeech-2025-0305", "iclr-2026-Tf4Lfw85lS", "1904.02882"]
 field_significance:
@@ -61,7 +62,7 @@ generation:
 ---
 
 > [!abstract] Interspeech · 2026 · Conference
-> **Anders R. Bargum et al.** (Aalborg University / Khora & Heka VR / Technical University of Denmark) · [→ Paper](https://www.isca-archive.org/interspeech_2026/bargum26_interspeech.html) · Demo: ✓ · Code: ?
+> **Anders R. Bargum et al.** (Aalborg University / Khora & Heka VR / Technical University of Denmark) · [→ Paper](https://www.isca-archive.org/interspeech_2026/bargum26_interspeech.html) · [→ Preprint](https://arxiv.org/abs/2612.28111) · Demo: ✓ · Code: ?
 >
 > A causal, CPU-real-time voice conversion model that restores prosody through an explicit excitation signal, adds a time-varying complementary speaker encoder fused by causal attention, and uses encoder-specific input perturbations, raising objective speaker similarity over StreamVC and RT-VC at about 65 ms latency.
 
