@@ -6,6 +6,7 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 
 ## 2026-12-26
 
+- ingest | 2611.35127 | Spectral Boundary Failures in Voiceless Obstruents Across Modern Neural TTS Architectures | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2611.34241 | TigerTTS: Draft-Guided Multi-Frame Parallel Speech-Token Language Model for Fast and Robust Text-to-Speech | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2611.33937 | InstructTTS-OPD: On-Policy Distillation for Multi-Objective Instruction-Following TTS | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2611.13614 | Emilia2: A Large-Scale Dataset for Controllable Long-Form Speech Generation | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
