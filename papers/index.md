@@ -1654,3 +1654,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2611.36921]] | [WaveRVQ: Iterative Residual Vector Quantization in the ](papers/2611.36921.md) | LY Corporation / Carnegie Mellon University | arXiv | 2026 | codec, TTS | GAN, autoregressive-LM | 2026-12-26 |
 | [[2611.37197]] | [Quantifying and Bridging the Spoken--Written Vocabulary](papers/2611.37197.md) | The University of Tokyo / Sakana AI | arXiv | 2026 | TTS, evaluation | autoregressive-LM | 2026-12-26 |
 | [[2611.29455]] | [PAWP-TTS: Phoneme-Aware Weight Programming for Compact ](papers/2611.29455.md) | Independent Researcher | arXiv | 2026 | TTS | transformer-enc-dec, GAN | 2026-12-26 |
+| [[2611.38447]] | [CaDiS: Causal Diffusion Transformer for Streaming Speec](papers/2611.38447.md) | Adobe Research / University of Rochester | arXiv | 2026 | TTS, VC | diffusion, flow-matching | 2026-12-26 |
