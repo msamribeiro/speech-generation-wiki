@@ -6,6 +6,7 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 
 ## 2026-12-27
 
+- ingest | 2612.12071 | Beyond Mel-Spectrograms: Continuous Codec Latents as Acoustic Targets for Alignment-Free Flow-Matching TTS | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2612.10275 | One Voice, Unlimited Singing: Zero-Shot Speech-Based Singing Voice Cloning | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2611.18898 | Factorized Self-Supervised Speech Tokenization | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2611.12527 | WaveGen: Truly End-to-End Waveform Generation via Internal Spectral Trajectory Learning | NeurIPS 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
