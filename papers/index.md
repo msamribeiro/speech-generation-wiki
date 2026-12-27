@@ -1663,3 +1663,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2612.05410]] | [Learning to Speak Before Learning to Read: Conversation](papers/2612.05410.md) | Manifestro | arXiv | 2026 | TTS | autoregressive-LM | 2026-12-27 |
 | [[2612.05670]] | [Heard but Not Spoken: Locating and Mitigating the Paral](papers/2612.05670.md) | National Taiwan University / Meta Superintelligence Lab | arXiv | 2026 | SCA | autoregressive-LM | 2026-12-27 |
 | [[2612.05671]] | [EmoPilot: Label-Free Emotion Cue Prediction for Zero-Sh](papers/2612.05671.md) | University of Zurich / Idiap Research Institute / Stenograf / CNRS / Université de Toulon | arXiv | 2026 | TTS | autoregressive-LM | 2026-12-27 |
+| [[2612.06192]] | [Fast Training, Faster Inference: Mask-Driven Multi-Toke](papers/2612.06192.md) | The Chinese University of Hong Kong / Tencent Hunyuan / Huawei Technologies | arXiv | 2026 | SCA, TTS | autoregressive-LM | 2026-12-27 |
