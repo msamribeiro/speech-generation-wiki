@@ -1665,3 +1665,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2612.05671]] | [EmoPilot: Label-Free Emotion Cue Prediction for Zero-Sh](papers/2612.05671.md) | University of Zurich / Idiap Research Institute / Stenograf / CNRS / Université de Toulon | arXiv | 2026 | TTS | autoregressive-LM | 2026-12-27 |
 | [[2612.06192]] | [Fast Training, Faster Inference: Mask-Driven Multi-Toke](papers/2612.06192.md) | The Chinese University of Hong Kong / Tencent Hunyuan / Huawei Technologies | arXiv | 2026 | SCA, TTS | autoregressive-LM | 2026-12-27 |
 | [[2612.07608]] | [How Much Data Does Uzbek Speech Synthesis Need? Fine-Tu](papers/2612.07608.md) | Tashkent University of Information Technologies | arXiv | 2026 | TTS | flow-matching, VAE, GAN | 2026-12-27 |
+| [[2612.07804]] | [VoXtream3: Efficient Streaming Multilingual TTS](papers/2612.07804.md) | KTH Royal Institute of Technology | arXiv | 2026 | TTS | autoregressive-LM | 2026-12-27 |
