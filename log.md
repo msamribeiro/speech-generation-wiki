@@ -6,6 +6,7 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 
 ## 2026-12-27
 
+- ingest | 2612.07608 | How Much Data Does Uzbek Speech Synthesis Need? Fine-Tuning F5-TTS Versus Training VITS | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2612.06192 | Fast Training, Faster Inference: Mask-Driven Multi-Token Prediction for Speech LLMs | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2612.05671 | EmoPilot: Label-Free Emotion Cue Prediction for Zero-Shot Text-to-Speech | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2612.05670 | Heard but Not Spoken: Locating and Mitigating the Paralinguistic Bottleneck in Spoken Language Models with Warning-Elicited Preference Training | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
