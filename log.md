@@ -6,6 +6,7 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 
 ## 2026-12-27
 
+- ingest | 2612.10891 | Beyond Voice Activity: Robust Turn-Taking Prediction for Full-Duplex Speech Interaction with Real User Conversations | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2612.18324 | WaveRL: Reinforcement Learning for Expressive Speech Distillation in Large Audio Language Models | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2610.25292 | Does Expert Supervision Improve Text-to-Speech? An Empirical Study of Preference Optimization | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2612.41148 | I, ERICA: Intelligent Embodied Real-time Interactive Codec Agents | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
