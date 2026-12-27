@@ -6,6 +6,7 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 
 ## 2026-12-27
 
+- ingest | 2610.34653 | Heard Enough to Act: Early Tool Calling in Spoken Dialogue Systems | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2612.14602 | Content-Stratified Evaluation of Adapted Neural-Codec TTS for Health Communication in Low Resource Languages | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2612.14317 | Easy to Reconstruct, Hard to Generate: Measuring the Writability of Speech Generation Targets | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2612.13684 | AmphionLive: An Open-Source Full-Duplex Voice Interaction Agent | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
