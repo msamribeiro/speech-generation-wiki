@@ -1667,3 +1667,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2612.07608]] | [How Much Data Does Uzbek Speech Synthesis Need? Fine-Tu](papers/2612.07608.md) | Tashkent University of Information Technologies | arXiv | 2026 | TTS | flow-matching, VAE, GAN | 2026-12-27 |
 | [[2612.07804]] | [VoXtream3: Efficient Streaming Multilingual TTS](papers/2612.07804.md) | KTH Royal Institute of Technology | arXiv | 2026 | TTS | autoregressive-LM | 2026-12-27 |
 | [[2612.08475]] | [Spero-1: An open-weight English text-to-speech system w](papers/2612.08475.md) | PatientDesk AI | arXiv | 2026 | TTS | autoregressive-LM | 2026-12-27 |
+| [[2612.11830]] | [SkyAudio-V1: Full-Scene Audio Understanding, Generation](papers/2612.11830.md) | Skywork AI | arXiv | 2026 | TTS | flow-matching, hybrid | 2026-12-27 |
