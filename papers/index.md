@@ -1680,3 +1680,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2612.14317]] | [Easy to Reconstruct, Hard to Generate: Measuring the Wr](papers/2612.14317.md) | Adventists AI / Zhejiang University / University of Virginia / University of Sydney | arXiv | 2026 | TTS, SCA | autoregressive-LM, flow-matching | 2026-12-27 |
 | [[2612.14602]] | [Content-Stratified Evaluation of Adapted Neural-Codec T](papers/2612.14602.md) | HelpMum Africa | arXiv | 2026 | TTS, evaluation | autoregressive-LM | 2026-12-27 |
 | [[2610.34653]] | [Heard Enough to Act: Early Tool Calling in Spoken Dialo](papers/2610.34653.md) | Nanyang Technological University / AI Singapore | arXiv | 2026 | SCA | autoregressive-LM | 2026-12-27 |
+| [[2612.16022]] | [LongCat-AudioDiT2: Unified Post-Training for Autoregres](papers/2612.16022.md) | Meituan | arXiv | 2026 | TTS | flow-matching, VAE, autoregressive-LM | 2026-12-27 |
