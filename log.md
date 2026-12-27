@@ -6,6 +6,7 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 
 ## 2026-12-27
 
+- ingest | 2610.04651 | GS-Codec: A Gaussian-Splatting Bottleneck for Neural Audio Coding | NeurIPS 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2612.11830 | SkyAudio-V1: Full-Scene Audio Understanding, Generation, and Editing | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2612.08475 | Spero-1: An open-weight English text-to-speech system with zero-MOS post-training, defect-gated synthesis, and lossless Triton serving | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2612.07804 | VoXtream3: Efficient Streaming Multilingual TTS | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
