@@ -1659,3 +1659,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2612.00824]] | [UTMOST: A Multi-Task Model for Assessing Emotional Spee](papers/2612.00824.md) | The University of Tokyo / KAIST / AIST | arXiv | 2026 | TTS, evaluation |  | 2026-12-27 |
 | [[2612.01343]] | [BA: Right Words, Wrong Dialect. Standard Metrics Pick t](papers/2612.01343.md) | Queen's University | arXiv | 2026 | TTS, evaluation |  | 2026-12-27 |
 | [[2612.01849]] | [Dr.EMO: De-biased Reward Optimization for Emotionally E](papers/2612.01849.md) | Northeastern University / Kunming University of Science and Technology | arXiv | 2026 | TTS | autoregressive-LM | 2026-12-27 |
+| [[2612.05282]] | [Reveal Time Distribution Distillation: Accelerating Mas](papers/2612.05282.md) | Indian Institute of Technology Madras | arXiv | 2026 | TTS | diffusion | 2026-12-27 |
