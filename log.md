@@ -6,6 +6,7 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 
 ## 2026-12-27
 
+- ingest | 2611.18898 | Factorized Self-Supervised Speech Tokenization | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2611.12527 | WaveGen: Truly End-to-End Waveform Generation via Internal Spectral Trajectory Learning | NeurIPS 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2611.05638 | VIPBench: A Human-Aligned Benchmark for Voice Identity Perception in the Age of Voice Cloning | NeurIPS 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2610.04826 | EchoChat: Structured Cognitive Reasoning in Empathetic Spoken Dialogue | NeurIPS 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5

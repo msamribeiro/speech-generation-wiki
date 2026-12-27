@@ -1672,3 +1672,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2610.04826]] | [EchoChat: Structured Cognitive Reasoning in Empathetic ](papers/2610.04826.md) | The Chinese University of Hong Kong / Microsoft | NeurIPS | 2026 | SCA | autoregressive-LM | 2026-12-27 |
 | [[2611.05638]] | [VIPBench: A Human-Aligned Benchmark for Voice Identity ](papers/2611.05638.md) | Northwestern University | NeurIPS | 2026 | evaluation |  | 2026-12-27 |
 | [[2611.12527]] | [WaveGen: Truly End-to-End Waveform Generation via Inter](papers/2611.12527.md) | Ajou University / KT Corp. | NeurIPS | 2026 | TTS | flow-matching | 2026-12-27 |
+| [[2611.18898]] | [Factorized Self-Supervised Speech Tokenization](papers/2611.18898.md) | Ubisoft La Forge / Concordia University / Mila / Stellenbosch University | arXiv | 2026 | codec, VC, TTS | GAN, autoregressive-LM | 2026-12-27 |
