@@ -1662,3 +1662,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2612.05282]] | [Reveal Time Distribution Distillation: Accelerating Mas](papers/2612.05282.md) | Indian Institute of Technology Madras | arXiv | 2026 | TTS | diffusion | 2026-12-27 |
 | [[2612.05410]] | [Learning to Speak Before Learning to Read: Conversation](papers/2612.05410.md) | Manifestro | arXiv | 2026 | TTS | autoregressive-LM | 2026-12-27 |
 | [[2612.05670]] | [Heard but Not Spoken: Locating and Mitigating the Paral](papers/2612.05670.md) | National Taiwan University / Meta Superintelligence Lab | arXiv | 2026 | SCA | autoregressive-LM | 2026-12-27 |
+| [[2612.05671]] | [EmoPilot: Label-Free Emotion Cue Prediction for Zero-Sh](papers/2612.05671.md) | University of Zurich / Idiap Research Institute / Stenograf / CNRS / Université de Toulon | arXiv | 2026 | TTS | autoregressive-LM | 2026-12-27 |
