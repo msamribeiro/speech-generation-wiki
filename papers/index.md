@@ -1683,3 +1683,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2612.16022]] | [LongCat-AudioDiT2: Unified Post-Training for Autoregres](papers/2612.16022.md) | Meituan | arXiv | 2026 | TTS | flow-matching, VAE, autoregressive-LM | 2026-12-27 |
 | [[2612.41148]] | [I, ERICA: Intelligent Embodied Real-time Interactive Co](papers/2612.41148.md) | Meta | arXiv | 2026 | SCA, TTS | autoregressive-LM, diffusion, hybrid | 2026-12-27 |
 | [[2610.25292]] | [Does Expert Supervision Improve Text-to-Speech? An Empi](papers/2610.25292.md) | National University of Singapore | arXiv | 2026 | TTS | autoregressive-LM | 2026-12-27 |
+| [[2612.18324]] | [WaveRL: Reinforcement Learning for Expressive Speech Di](papers/2612.18324.md) | Zhejiang University / Alibaba Group | arXiv | 2026 | SCA | autoregressive-LM | 2026-12-27 |
