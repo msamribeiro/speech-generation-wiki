@@ -1658,3 +1658,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2610.36777]] | [S3-S2ST: Semantically Supervised Streaming Speech-to-Sp](papers/2610.36777.md) | Shanghai Jiao Tong University / Shanghai Innovation Institute / Alibaba | arXiv | 2026 | SCA | autoregressive-LM, flow-matching, hybrid | 2026-12-27 |
 | [[2612.00824]] | [UTMOST: A Multi-Task Model for Assessing Emotional Spee](papers/2612.00824.md) | The University of Tokyo / KAIST / AIST | arXiv | 2026 | TTS, evaluation |  | 2026-12-27 |
 | [[2612.01343]] | [BA: Right Words, Wrong Dialect. Standard Metrics Pick t](papers/2612.01343.md) | Queen's University | arXiv | 2026 | TTS, evaluation |  | 2026-12-27 |
+| [[2612.01849]] | [Dr.EMO: De-biased Reward Optimization for Emotionally E](papers/2612.01849.md) | Northeastern University / Kunming University of Science and Technology | arXiv | 2026 | TTS | autoregressive-LM | 2026-12-27 |
