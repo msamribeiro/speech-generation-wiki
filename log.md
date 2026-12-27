@@ -6,6 +6,7 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 
 ## 2026-12-27
 
+- ingest | 2612.41148 | I, ERICA: Intelligent Embodied Real-time Interactive Codec Agents | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2612.16022 | LongCat-AudioDiT2: Unified Post-Training for Autoregressive and Non-Autoregressive Diffusion TTS | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2610.34653 | Heard Enough to Act: Early Tool Calling in Spoken Dialogue Systems | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2612.14602 | Content-Stratified Evaluation of Adapted Neural-Codec TTS for Health Communication in Low Resource Languages | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
