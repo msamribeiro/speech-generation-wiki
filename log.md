@@ -6,6 +6,7 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 
 ## 2026-12-27
 
+- ingest | 2611.05638 | VIPBench: A Human-Aligned Benchmark for Voice Identity Perception in the Age of Voice Cloning | NeurIPS 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2610.04826 | EchoChat: Structured Cognitive Reasoning in Empathetic Spoken Dialogue | NeurIPS 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2610.04651 | GS-Codec: A Gaussian-Splatting Bottleneck for Neural Audio Coding | NeurIPS 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2612.11830 | SkyAudio-V1: Full-Scene Audio Understanding, Generation, and Editing | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5

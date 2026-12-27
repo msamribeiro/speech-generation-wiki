@@ -1670,3 +1670,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2612.11830]] | [SkyAudio-V1: Full-Scene Audio Understanding, Generation](papers/2612.11830.md) | Skywork AI | arXiv | 2026 | TTS | flow-matching, hybrid | 2026-12-27 |
 | [[2610.04651]] | [GS-Codec: A Gaussian-Splatting Bottleneck for Neural Au](papers/2610.04651.md) | Ben-Gurion University of the Negev | NeurIPS | 2026 | codec | GAN | 2026-12-27 |
 | [[2610.04826]] | [EchoChat: Structured Cognitive Reasoning in Empathetic ](papers/2610.04826.md) | The Chinese University of Hong Kong / Microsoft | NeurIPS | 2026 | SCA | autoregressive-LM | 2026-12-27 |
+| [[2611.05638]] | [VIPBench: A Human-Aligned Benchmark for Voice Identity ](papers/2611.05638.md) | Northwestern University | NeurIPS | 2026 | evaluation |  | 2026-12-27 |
