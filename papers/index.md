@@ -1657,3 +1657,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2611.38447]] | [CaDiS: Causal Diffusion Transformer for Streaming Speec](papers/2611.38447.md) | Adobe Research / University of Rochester | arXiv | 2026 | TTS, VC | diffusion, flow-matching | 2026-12-26 |
 | [[2610.36777]] | [S3-S2ST: Semantically Supervised Streaming Speech-to-Sp](papers/2610.36777.md) | Shanghai Jiao Tong University / Shanghai Innovation Institute / Alibaba | arXiv | 2026 | SCA | autoregressive-LM, flow-matching, hybrid | 2026-12-27 |
 | [[2612.00824]] | [UTMOST: A Multi-Task Model for Assessing Emotional Spee](papers/2612.00824.md) | The University of Tokyo / KAIST / AIST | arXiv | 2026 | TTS, evaluation |  | 2026-12-27 |
+| [[2612.01343]] | [BA: Right Words, Wrong Dialect. Standard Metrics Pick t](papers/2612.01343.md) | Queen's University | arXiv | 2026 | TTS, evaluation |  | 2026-12-27 |
