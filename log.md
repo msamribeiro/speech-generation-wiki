@@ -6,6 +6,7 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 
 ## 2026-12-28
 
+- ingest | 2612.20173 | Fine-Tuning Orpheus-3B for Tajik Speech Synthesis | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2612.20156 | Irodori-TTS v5 Technical Report | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 
 ## 2026-12-27
