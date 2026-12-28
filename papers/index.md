@@ -1703,3 +1703,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2612.29967]] | [PromptDub: Multimodal Director Prompts for Expressive D](papers/2612.29967.md) | Texas A&M University / Amazon | arXiv | 2026 | TTS | autoregressive-LM | 2026-12-28 |
 | [[2612.33294]] | [PATHOS-TTS: Path-Specific Causal Emotion Editing Throug](papers/2612.33294.md) | Tencent / Zhejiang University | arXiv | 2026 | TTS | autoregressive-LM, flow-matching, hybrid | 2026-12-28 |
 | [[2612.34401]] | [Low-Latency Uzbek Speech Synthesis in the 2026 Latin Al](papers/2612.34401.md) | Tashkent University of Information Technologies / Ministry of Digital Technologies of the Republic of Uzbekistan | arXiv | 2026 | TTS | VAE, GAN | 2026-12-28 |
+| [[2612.35814]] | [Baseline Systems for the Second Low-Resource Audio Code](papers/2612.35814.md) | Cisco Systems (Collaboration AI) | arXiv | 2026 | codec | GAN | 2026-12-28 |
