@@ -6,6 +6,7 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 
 ## 2026-12-28
 
+- ingest | 2612.34401 | Low-Latency Uzbek Speech Synthesis in the 2026 Latin Alphabet: VITS Trained on a Punctuation-Free, Pause-Segmented Corpus and Its Deployment for Telephony | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2612.33294 | PATHOS-TTS: Path-Specific Causal Emotion Editing Through Instruction Planning and Native Acoustic Conditioning | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2612.29967 | PromptDub: Multimodal Director Prompts for Expressive Dubbing Resynthesis | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2612.28729 | Duplex-Qwen3-4B: A Full-Duplex Language Model That Listens While It Speaks | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
