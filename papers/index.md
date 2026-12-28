@@ -1700,3 +1700,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2612.25816]] | [Internalizing the Unspoken: Test-Time Self-Distillation](papers/2612.25816.md) | The Chinese University of Hong Kong, Shenzhen / Tencent Hunyuan / Amphion Technology Co., Ltd. | arXiv | 2026 | SCA | autoregressive-LM | 2026-12-28 |
 | [[2612.26159]] | [LIVoice-Simul Technical Report](papers/2612.26159.md) | Tencent | arXiv | 2026 | SCA, evaluation | autoregressive-LM | 2026-12-28 |
 | [[2612.28729]] | [Duplex-Qwen3-4B: A Full-Duplex Language Model That List](papers/2612.28729.md) | Independent Researcher | arXiv | 2026 | SCA | autoregressive-LM | 2026-12-28 |
+| [[2612.29967]] | [PromptDub: Multimodal Director Prompts for Expressive D](papers/2612.29967.md) | Texas A&M University / Amazon | arXiv | 2026 | TTS | autoregressive-LM | 2026-12-28 |
