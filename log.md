@@ -4,6 +4,78 @@ title: "Changelog"
 
 Append-only chronological log of changes to the wiki. Entry types: `ingest` (new paper page), `review` (quality review of existing paper page), `integrate` (concept YAML updated from paper pages), `reconcile` (cross-concept relationships reviewed), `snapshot` (bounded assessment frozen), `render` (current synthesis regenerated), `report` (snapshot-backed report generated), `query` (research question answered and filed back), `misc` (structural fixes, metadata corrections, and other changes that don't fit the above). Most recent entries are at the top.
 
+## 2026-12-28
+
+- misc | Q3 2026 integration closeout | Combined the September review with later ingestion through December 27. Preserved all 1,678 paper pages and their catalog rows. The Q3 report covers the frozen 377 assigned papers and 1,160 memberships across 23 concepts. The historical correction queue retains four later Q3 discoveries. All 6,223 reconciliation decisions are final. | runtime: codex | provider: openai | model: gpt-5
+
+## 2026-12-27
+
+- ingest | 2612.10891 | Beyond Voice Activity: Robust Turn-Taking Prediction for Full-Duplex Speech Interaction with Real User Conversations | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2612.18324 | WaveRL: Reinforcement Learning for Expressive Speech Distillation in Large Audio Language Models | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.25292 | Does Expert Supervision Improve Text-to-Speech? An Empirical Study of Preference Optimization | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2612.41148 | I, ERICA: Intelligent Embodied Real-time Interactive Codec Agents | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2612.16022 | LongCat-AudioDiT2: Unified Post-Training for Autoregressive and Non-Autoregressive Diffusion TTS | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.34653 | Heard Enough to Act: Early Tool Calling in Spoken Dialogue Systems | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2612.14602 | Content-Stratified Evaluation of Adapted Neural-Codec TTS for Health Communication in Low Resource Languages | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2612.14317 | Easy to Reconstruct, Hard to Generate: Measuring the Writability of Speech Generation Targets | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2612.13684 | AmphionLive: An Open-Source Full-Duplex Voice Interaction Agent | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2612.12745 | Beyond Hard Transcripts: A Continuous Interface to Pre-trained TTS for Dysarthric Speech Reconstruction | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2612.12071 | Beyond Mel-Spectrograms: Continuous Codec Latents as Acoustic Targets for Alignment-Free Flow-Matching TTS | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2612.10275 | One Voice, Unlimited Singing: Zero-Shot Speech-Based Singing Voice Cloning | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2611.18898 | Factorized Self-Supervised Speech Tokenization | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2611.12527 | WaveGen: Truly End-to-End Waveform Generation via Internal Spectral Trajectory Learning | NeurIPS 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2611.05638 | VIPBench: A Human-Aligned Benchmark for Voice Identity Perception in the Age of Voice Cloning | NeurIPS 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.04826 | EchoChat: Structured Cognitive Reasoning in Empathetic Spoken Dialogue | NeurIPS 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.04651 | GS-Codec: A Gaussian-Splatting Bottleneck for Neural Audio Coding | NeurIPS 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2612.11830 | SkyAudio-V1: Full-Scene Audio Understanding, Generation, and Editing | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2612.08475 | Spero-1: An open-weight English text-to-speech system with zero-MOS post-training, defect-gated synthesis, and lossless Triton serving | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2612.07804 | VoXtream3: Efficient Streaming Multilingual TTS | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2612.07608 | How Much Data Does Uzbek Speech Synthesis Need? Fine-Tuning F5-TTS Versus Training VITS | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2612.06192 | Fast Training, Faster Inference: Mask-Driven Multi-Token Prediction for Speech LLMs | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2612.05671 | EmoPilot: Label-Free Emotion Cue Prediction for Zero-Shot Text-to-Speech | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2612.05670 | Heard but Not Spoken: Locating and Mitigating the Paralinguistic Bottleneck in Spoken Language Models with Warning-Elicited Preference Training | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2612.05410 | Learning to Speak Before Learning to Read: Conversational Speech Pretraining for Text-to-Speech | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2612.05282 | Reveal Time Distribution Distillation: Accelerating Masked Diffusion Text to Speech | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2612.01849 | Dr.EMO: De-biased Reward Optimization for Emotionally Expressive Text-to-Speech | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2612.01343 | BA: Right Words, Wrong Dialect. Standard Metrics Pick the Wrong Model for Egyptian Arabic Voice Cloning | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2612.00824 | UTMOST: A Multi-Task Model for Assessing Emotional Speech Synthesis | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.36777 | S3-S2ST: Semantically Supervised Streaming Speech-to-Speech Translation | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+
+## 2026-12-26
+
+- ingest | 2611.38447 | CaDiS: Causal Diffusion Transformer for Streaming Speech Generation | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2611.29455 | PAWP-TTS: Phoneme-Aware Weight Programming for Compact Bilingual English-Nepali Speech Synthesis | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2611.37197 | Quantifying and Bridging the Spoken--Written Vocabulary Gap in Japanese TTS with Large-Scale Ruby-Guided Speech Synthesis | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2611.36921 | WaveRVQ: Iterative Residual Vector Quantization in the Waveform Domain for Neural Audio Coding | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2611.30927 | SpeechSplice: Pronunciation Control in Encoder-Decoder LLM-based TTS by Replacing Encoder Hidden States | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2611.36516 | An evaluation study of consonants in synthetic speech: fricatives stand out | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2611.36104 | Prominence and Boundary Strength Modulation in Speech Synthesis | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2611.36094 | Codec training with implicit bandwidth extension for high fidelity speech synthesis | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2611.36091 | TAPD: TTS-Guided Acoustic Policy Distillation for Paralinguistic Generation in Speech Language Models | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2611.35127 | Spectral Boundary Failures in Voiceless Obstruents Across Modern Neural TTS Architectures | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2611.34241 | TigerTTS: Draft-Guided Multi-Frame Parallel Speech-Token Language Model for Fast and Robust Text-to-Speech | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2611.33937 | InstructTTS-OPD: On-Policy Distillation for Multi-Objective Instruction-Following TTS | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2611.13614 | Emilia2: A Large-Scale Dataset for Controllable Long-Form Speech Generation | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2611.30723 | BiSAT: Bidirectionally Aligned Semantic-Acoustic Tokenization for Speech Language Models | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2611.29557 | S$2$SCORE: A Textless Unified Evaluation Metric for Speech-to-Speech Translation Systems | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.01012 | Watch Your Speech: Text-aware Video-to-Speech Synthesis with Textual Conditioning | BMVC 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2611.29226 | Tenlai-TTS 2.0: Continuous-Representation LLM-Based TTS System with End-to-End Training | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2611.28290 | Preserving Prosody in Speaker Anonymization | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2611.27601 | PromptTTSD: Controllable Text to Spoken Dialogue Synthesis with Open-Ended Text Descriptions | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2611.27214 | EAF-TTS: Rethinking Codec-Latent Coordinates for Flow TTS | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2611.25569 | UMelCodec: An Ultra-Low-Bitrate and Lightweight Mel-Domain Neural Speech Codec | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2611.24993 | The landscape of AI speech generation and deepfake detection | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2611.24125 | Location Matters: Layer-wise Prompt Conditioning for Voice--Style Disentanglement in Text-to-Speech | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2611.24094 | 21Codec: Decoder-side Speaker Control for Text-to-Speech | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.36911 | Developing a Speech Language Model for Basque | IberSPEECH 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2611.22593 | High-Fidelity Binarized Neural Vocoder | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2611.20254 | VoxMel TTS Technical Report | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2611.19832 | ProTTS: End-to-End Prominence-aware Natural and Controllable Text-to-Speech via Automatic Word Stress Discovery | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2612.31279 | From Script to Speech: Contrast-Preserving Grapheme-to-Phoneme Frontends and Text-to-Speech for Six Languages of Nepal | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.12474 | TTS-Q: Speaker-Aware Post-Training Quantization of Text-to-Speech Diffusion Transformers | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2612.28076 | Text Judges Can't Hear: Prosodic Contrast Sets Expose Systematic Bias in Voice AI Evaluation | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2609.26255 | SceneTTS-Bench: A Benchmark for Scene-Level TTS in Drama Dubbing | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+
 ## 2026-12-25
 
 - report | 2026-Q3 | published retrospective quarterly report from snapshot 2026-Q3 | 377 activity papers, 941 baseline, 1,318 total. 1,160 Q3 concept memberships across 23 concepts. Reviewed 35 new local claims, six status changes and four broader revisions. Refreshed reader navigation. | digest: sha256:0a38bd9a89e51add23fa11a4bd9c9be5f922f5959f8346e179a50d0b7f40e293 | evidence cutoff: 2026-09-30 | assessed: 2026-12-25 | trigger: quarterly-integration | runtime: codex | provider: openai | agent: speech-generation-report-agent | model: gpt-5 | infra: 320cbc5
@@ -43,6 +115,32 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 - reconcile | 2026-Q3 | controllability rejection closure and theme checkpoint | human review | 851 rejected, 0 deferred. Of these, 666 retained the prior scope gap with unchanged evidence, 92 had changed shared papers, one had stronger support for the limits of objective scores, and 92 were new. Each pair has a rationale and reconsideration trigger. Controllability complete at 267 accepted and 851 rejected. Overall 808 accepted, 3,266 rejected and 2,149 pending. Validation found nine existing derived-evidence errors across four full-duplex and speech-token claims and two warnings. | evidence cutoff: 2026-09-30 | trigger: quarterly-integration | runtime: codex | provider: openai | model: gpt-6.2-sol
 - reconcile | 2026-Q3 | controllability quality trade-offs | human review | 9 Q2 rejections reversed under the existing multidimensional evaluation claim. Three cover emotion, rhythm and identity trade-offs, four cover control and reward balancing, and two cover the limits of automated scores. Verified both endpoints for every pair. Controllability: 267 accepted, 0 rejected, 851 pending. Overall: 808 accepted, 2,415 rejected, 3,000 pending. Health: nine existing evidence-list errors and two warnings. | evidence cutoff: 2026-09-30 | trigger: quarterly-integration | runtime: codex | provider: openai | model: gpt-6.2-sol
 - reconcile | 2026-Q3 | controllability prompt and style review | human review | 9 new accepted, 0 rejected, 0 deferred. Eight direct links (4 refines, 3 related, 1 supports) cover instruction ambiguity, contextual delivery, local emphasis, guidance, prompt leakage, sustained emotion and explicit emotion cues. The remaining pair connects correlated conversion attributes to separate listening tests through the existing multidimensional evaluation claim. Controllability: 258 accepted, 860 pending. Overall: 799 accepted, 2,415 rejected, 3,009 pending. Health: nine existing evidence-list errors and two warnings. | evidence cutoff: 2026-09-30 | trigger: quarterly-integration | runtime: codex | provider: openai | model: gpt-6.2-sol
+- ingest | 2611.19787 | Rethinking Post-Training for Expressive Zero-Shot Text-to-Speech | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2611.19145 | A Systematic Study of Cross-Token Transfer for Data-Efficient Non-Verbal Text-to-Speech | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2611.19030 | Beyond Controllability: Speaker Diversity in Instruction-Guided Text-to-Speech | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2611.16525 | ZONOS3-Mini Technical Report | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2611.15464 | RSE-TTS: Compact Text-to-Speech through Shared Text-Aware Reference Encoding and Generation | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2611.14774 | An LLM Is All You Need: Data-Efficient Adaptation to Full-Duplex, Word-Level Spoken Dialogue | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2611.14043 | ESDCodec: Ultra-Low Bitrate Speech Codec with Enhanced Semantic Disentanglement and Subband Decoding | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2611.13875 | DialInstruct-TTS: Interactive Expressive Speech Generation via Multi-Turn Dialogue with Fine-Grained Temporal Control | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2611.13811 | Antalia-2 Mini: A 7.6-million-parameter Turkish text-to-speech model trained entirely on synthetic speech | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2611.10035 | Ninada: Sub-Clause Split-Graph VITS Streaming and Capability-Routed 24 kHz Speech Synthesis Across Twelve Scripts | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2026.trustaudio-1.5 | Human Perception of Arabic Fake Audio | workshop 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2611.12501 | Text Grouping Changes Completion-Time Comparisons in Long-Form Simultaneous Speech Translation | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2611.12406 | REAL: Reward Modeling through Evidence-Linked Analysis of Lifelikeness in Generated Speech | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2607.26541 | Prosody-driven Jailbreaks in Audio LLMs: A Controlled Study and Mechanistic Analysis | ACM MM 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2607.24430 | Let Me Look at You: Advanced Facial Expression Modeling for Conversational Speech Synthesis | ACM MM 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2607.15755 | AuEmoChat: Authentic Emotion Understanding and Rendering for Conversational Speech Synthesis | ACM MM 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2026.multilll-1.6 | Cross-Lingual TTS for Indian Languages: A Benchmark and Inference-Time Duration Estimation Strategies | workshop 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2611.11179 | Guidance at Pure Noise Erodes Speaker Similarity in Few-Step Token-Conditioned Flow-Matching TTS | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2611.10162 | M5-TTS: A Mini-Scale Multilingual and Multi-Dialect Text-to-Speech Language Model with Multi-Token Prediction | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2611.09057 | Real-Time Short-Response Selection for Spoken Dialogue Systems | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2611.08251 | VoxCanvas-41M: A Large-Scale Bilingual Dataset for Instruction-Based Speech Editing and Its Learning Dynamics | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2026.findings-aacl.78 | Audio Editing in the Era of Foundation Models: A Survey | IJCNLP-AACL 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2026.findings-aacl.121 | BAEmpEval: A Framework for Probing Large Audio Language Models on Multidimensional Empathetic Response Assessment | IJCNLP-AACL 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2611.08011 | Route-DMD: Distribution Matching Distillation with Task-Routed Mechanism for Speech Foundation Models | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2612.02468 | Swarlekha: Resource-Constrained Adaptation of Chatterbox for Nepali Text-to-Speech and Zero-Shot Voice Cloning | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2611.06982 | Decode Before You Hear: Speculative Listening for Chunk-Interleaved Full-Duplex Speech Language Models | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 
 ## 2026-12-24
 
@@ -53,6 +151,50 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 - reconcile | 2026-Q3 | speaker theme summary | A short recording can help a model reproduce a voice it has never encountered in training. Results depend on the recording conditions, the languages involved, and the range of voices and acoustic settings in the training data. When a model copies a voice across languages, it can also carry over the original accent or rhythm. Separating speaker identity from words and speaking style gives users more control, but removing too much information can make speech sound less natural or harder to understand. Small, targeted updates can improve the match for a distinctive voice while helping the model retain its earlier skills. Automatic speaker scores can disagree with listeners, especially when recording conditions or languages differ. Listening tests should assess voice identity, intelligibility, and naturalness separately. | runtime: codex | provider: openai | model: gpt-6.2-sol
 - reconcile | 2026-Q3 | speaker rejection closure and theme checkpoint | human review | 1,245 rejected, 0 deferred. Of these, 1,007 had unchanged claims and shared evidence, 128 had updated shared papers, five had changed endpoints and 105 were new. Each decision records its scope and reconsideration trigger. Speaker complete at 203 accepted and 1,245 rejected. Overall 541 accepted, 2,415 rejected and 3,267 pending. Refreshed the three training-diversity members' deduplicated evidence through 2026-09-30, adding two supporting and four refining papers. | trigger: quarterly-integration | runtime: codex | provider: openai | model: gpt-6.2-sol
 - reconcile | 2026-Q3 | speaker adaptation and evaluation | human review | 11 accepted (9 new, 2 reopened), 0 rejected, 0 deferred | six direct relationships covering language-specific timing, adapter tuning, domain-specific conversion, reference conditions and language leakage. Five pairs resolve through four new memberships in scoped human validation and multidimensional evaluation. Study 2606.21343 links embedding scores to listener disagreement on identity for disordered speech. Refreshed both claims' deduplicated paper roles through 2026-09-30. Speaker: 203 accepted, 1,245 pending. Overall: 541 accepted, 1,170 rejected, 4,512 pending. Health: 11 outstanding derived-evidence errors across five other claims, 2 warnings. | trigger: quarterly-integration | runtime: codex | provider: openai | model: gpt-6.2-sol
+- ingest | 2611.06403 | Ruby-OPD: Enhancing Pronunciation Controllability and Accuracy for Flow-Matching Text-to-Speech via On-Policy Distillation | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2611.06010 | Holistic Parallel Supervision for Expressive Speech to Speech Translation | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2611.04511 | Detector-Guided Vocoder Training for Adversarial Text-to-Speech Synthesis | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2611.04282 | TTSonic: A Unified Framework for Composable and Controllable Speech Generation | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2611.02602 | How Much Prosody Does Your ASR Encoder Already Know | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2607.23811 | Memory Efficient Audio Synthesis with Decoupled Temporal Depth Diffusion Transformers | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2611.03718 | NepTTS-Bench: Native-Speaker Benchmarking and NepaliMOS for Nepali Text-to-Speech | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2611.00690 | Learning Timeline-Preserving Speech-to-Speech Translation | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.40505 | Discovering Interpretable Acoustic Features in Autoregressive Voice-Cloning TTS Models | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.40372 | What Makes a Good Audio Prompt for Zero-Shot TTS? Learning Prompt Selection from Synthesis Outcomes | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.39885 | AKDQ: Adaptive Key-Delta Quantization for Low-Bitrate RVQ-based Neural Speech Codecs | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.39427 | EmpDPO: Enabling Emphasis Control in TTS via Direct Preference Optimization | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2026.mint-1.6 | Exploring Multimodal Turn-Taking Cues in Face-to-Face Conversation using Voice Activity Projection | workshop 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.38384 | Pronunciation-Supervised Text-to-Speech for Irish (Gaeilge) | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.38316 | DRC-TTS: A Dual-Resolution Codec-Based Architecture for Lexicon-Free Malay Speech Synthesis | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.29123 | Character-Level Prosody Control for Mandarin Speech Synthesis:An Architecture-Preserving Approach | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2608.02673 | dots.tts.edit: Precisely Controlled Speech Editing with a Continuous Autoregressive Model | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2026.winlp-main.7 | AmhTTS: A Low-Resource Amharic Text-to-Speech System | workshop 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2026.salma-1.9 | Am I Audible Now? Dissecting Prosody in Neural Audio Codecs | workshop 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2026.salma-1.1 | TurnStyle: Suggesting Style Prompts for Instruction-Guided Text-to-Speech Using Bimodal Dialogue Contexts | workshop 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.37912 | Beyond Utterance-Level Speaker Similarity: Perception-Aligned Segmental Evaluation of Accent in Speech Generation | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.36126 | ConformalMOS: Uncertainty-Aware MOS Prediction with Conformal Intervals and Ordinal Modeling | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.35008 | When the Persona Contradicts the Line: Diagnosing Plan-to-Synthesis Failures in Chain-of-Thought TTS | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.34807 | ImageTTS: Repurposing Pretrained Image Diffusion Transformers for Speech Synthesis | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.34688 | From Speech Tokens to Stolen Voices: Attacker-Chosen-Text Speaker Impersonation via Representation Inversion | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.34408 | LeanTTS: Efficient Full-Stack Bilingual TTS for Zero-Shot Cloning and Voice Customization | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2609.33742 | DuraS2ST: Chain-of-Thought and Reinforcement Learning for Duration-Aligned Speech-to-Speech Translation | EMNLP 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2026.findings-emnlp.997 | LoSATok: Low-Dimensional Semantic-Acoustic Tokenizer for Cross-Domain Audio Understanding and Generation | EMNLP 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2026.findings-emnlp.296 | S2M-Inject: Prompt-Guided Zero-Shot Voice Cloning for Music Generation | EMNLP 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2026.findings-emnlp.254 | SEAM: Spectral Embedding Alignment and Merging for Low-Resource TTS | EMNLP 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2026.findings-emnlp.2270 | StreamAlign: Streaming Text-Aligned Speech Tokenization | EMNLP 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2026.findings-emnlp.2182 | EVA-Bench: A New End-to-end Framework for Evaluating Voice Agents | EMNLP 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2026.findings-emnlp.2130 | Listening to the Slides: Multimodal LLM Speech Inpainting with Acoustic-Aware-Loss | EMNLP 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2026.findings-emnlp.1437 | MP-Bench: Evaluating Voice Agents as a Multiparty Conversation Participant | EMNLP 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2026.findings-emnlp.1201 | RelayS2S: Dual-Path Speculative Generation for Real-Time Dialogue | EMNLP 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2026.findings-emnlp.1120 | Improving Speech Generation via Multi-Neighbor Token Prediction for Neural Codec Language Models | EMNLP 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2026.emnlp-main.995 | Decoupling Turn-Taking from Semantics: A Decoupled Data Approach for Finite-State-Machine-Based Full-Duplex Dialogue | EMNLP 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2026.emnlp-main.737 | FlexLTS: A Unified Paradigm for Content-Accurate Lip-to-Speech Synthesis with Optional Lip Reading | EMNLP 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2026.emnlp-main.406 | BiMTokenizer: Preserving Semantic-Acoustic Balance in Low-Bitrate Speech Tokenization via Bidirectional State-Space Modeling | EMNLP 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2026.emnlp-main.381 | Unlocking the Spoken Style: Mechanistic Localization and Lightweight Control of Orality in LLMs | EMNLP 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2026.emnlp-main.378 | Tracing a Sparse Emotion-Control Circuit in LLM-Based Text-to-Speech | EMNLP 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2026.emnlp-main.2700 | MENASpeechBank: A Reference Voice Bank with Persona-Conditioned Multi-Turn Conversations for SpeechLLMs | EMNLP 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2026.emnlp-main.267 | EmbodiChat: Towards Zero-Latency Text-driven Talking Face Generation for Embodied Dialogue | EMNLP 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2026.emnlp-main.2618 | DuplexGen: Adaptive Synthesis of Human-AI Turn-Taking Dialogues | EMNLP 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 
 ## 2026-12-23
 
@@ -68,10 +210,67 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 - reconcile | 2026-Q3 | evaluation rejection closure and theme checkpoint | human review | 0 accepted, 136 rejected, 0 deferred | all 136 newly emitted scope gaps: 79 model improvements versus distinct evaluation limitations, 49 separate architectures, mechanisms or objectives, 8 distinct evaluation and preference-training purposes | each has a claim-specific rationale and reconsideration trigger | evaluation complete: 249 accepted, 1,024 rejected, 0 pending of 1,273; overall 4,950 pending | registry: 931 direct relationships, 11 broader claims | health: 16 existing derived-evidence errors across seven broader claims for later themes, 2 warnings | evidence cutoff: 2026-09-30 | trigger: quarterly-integration | runtime: codex | provider: openai | model: gpt-6.2-sol
 - reconcile | 2026-Q3 | evaluation direct-relationship bundle | human review | 10 new candidates accepted, 0 rejected, 0 deferred | ten human-approved direct relationships cover controlled pairwise judgments, flow-matching streaming and acceleration, codec postfilters, SSL content representations across singing and conversion, deployment-matched adaptation, human preference recovery after proxy optimization, and perceptual validation of alignment and conversion metrics | 2 refines, 2 supports, 6 related; no directed cycles | evaluation: 249 accepted, 888 rejected, 136 pending, all 136 newly emitted scope-gap candidates proposed for rejection | full run: 5,086 pending | registry: 931 direct relationships, 11 broader claims | health: 16 outstanding derived-evidence errors across other broader claims, 2 warnings | evidence cutoff: 2026-09-30 | trigger: quarterly-integration | runtime: codex | provider: openai | model: gpt-6.2-sol
 - reconcile | 2026-Q3 | evaluation automatic-metric validation bundle | human review | 4 new candidates accepted, 0 rejected, 0 deferred | five memberships added across two existing human-approved broader claims, covering matched-domain SSL MOS prediction, prosody, codec and voice-conversion measurement, and domain-shifted listener evaluation for cloning | refreshed deduplicated paper roles for both broader claims through the 2026-09-30 cutoff | evaluation: 239 accepted, 888 rejected, 146 pending | full run: 5,096 pending | health: 16 outstanding derived-evidence errors across other broader claims, 2 warnings | trigger: quarterly-integration | runtime: codex | provider: openai | model: gpt-6.2-sol
+- ingest | 2026.emnlp-main.2541 | TTS^2: Test-Time Scaling for Flow-Based Text-to-Speech via Multi-stage Reward Modeling on Posterior Mean Projections | EMNLP 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2026.emnlp-main.2349 | Model Interruption Bench: Evaluating Real-Time Error Correction in Full-Duplex Voice Agents | EMNLP 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2026.emnlp-main.2331 | Multi-Faceted Interactivity Alignment in Full-Duplex Speech Models | EMNLP 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2026.emnlp-main.202 | TTS-Hub: Leveraging Modular LoRAs and Arithmetic Composition for Controllable Text-to-Speech | EMNLP 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2026.emnlp-main.1277 | EgoVoice: Proactive Spoken Assistance from Egocentric Multimodal Streams | EMNLP 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2026.emnlp-main.1151 | SpeechEditBench: A Bilingual Multi-Attribute Benchmark for Instruction-Guided Speech Editing | EMNLP 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2026.emnlp-industry.77 | Conversation Coach: A Voice-enabled AI System that Helps Practice Difficult Workplace Conversations | EMNLP 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2026.emnlp-industry.226 | Audio Front-End Decoupling: Why Synthetic-Voice Simulators Fail to Predict Real-World Voice Agent Behavior | EMNLP 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2608.09930 | Beyond Naturalness: Probing Automated Text-To-Speech Evaluators on Linguistically Grounded Dimensions | EMNLP 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.32214 | DIAL-S2ST: Learning Latency Control for Simultaneous Speech-to-Speech Translation | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.32042 | X-Dubbing: Speech-to-Speech Translation under Temporal and Visual Constraints | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.31796 | DRAMA-Eval: A Benchmark for Context-Aware, Multi-Turn, Multi-Speaker Speech Generation | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.29351 | Closed-Loop Dual-Reference Guidance for Accent Control in Cross-Lingual Voice Cloning | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.26929 | ShlokaDhara: A Multi-Speaker Sanskrit Speech Corpus for Learning Meter-Aware Prosody in Text-to-Recitation | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.30477 | EmoFI-TTS: Face-Conditioned Expressive Voice Synthesis with Intensity Modulation | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.30470 | HeyGen Voice: Scene-Aware Voice Cloning for Talking Videos | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.29434 | RubatoCodec: Budgeted Adaptive Speech Tokenization with Streaming Decoding | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.29345 | Decodability Is Not Controllability: Local and Anisotropic Speaker Control in Continuous-Latent TTS | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.29150 | Where Does Timbre Hide? Localizing Speaker Information in Speech Signals | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2609.29768 | Depth through recurrence: Looped transformers for flow-matching TTS | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.28035 | LoCA: Local Credit Assignment for Reinforcement Learning of Autoregressive Flow-Matching TTS | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2607.08409 | When Synthetic Speech Is All You Have: Better Call GRPO | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.27403 | Steering intonational tunes in text-to-speech synthesis | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.26168 | VISAGENT: An Agent-Based End-to-End Voice Interaction System | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.25942 | Speech LLMs That Breathe: Modeling Non-Verbal Vocalizations in Dialogue | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.25394 | MixiSpeech: Progressive State Distillation for One-Step Vietnamese TTS | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.25259 | VoxDub: A Bilingual Lip-Synchronized Audio-Visual Dataset for Automatic Video Dubbing | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2608.19515 | Hear2Act: Benchmarking When Prosody Should Change What an Assistant Does | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.23678 | Beyond the Benchmark: Conditioning, Domains and Failure Modes of Qwen3-TTS | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.22960 | DriftTTS: One-stage Single Step Text-to-Speech via Generative Drifting | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 
 ## 2026-12-21
 
 - reconcile | 2026-Q3 | evaluation multidimensional-evaluation bundle | human review | 9 new candidates accepted, 0 rejected, 0 deferred | nine member clusters added to the existing human-approved multidimensional-evaluation claim, covering WER/CER, cloning intelligibility and identity, autoregressive perceptual metrics, cascade benchmark dimensions, deployment conditions, instruction adherence, demographic fairness, cloning metrics, and composite rewards | refreshed deduplicated paper roles for multidimensional evaluation and preference post-training through the 2026-09-30 cutoff | evaluation: 235 accepted, 888 rejected, 150 pending | full run: 5,100 pending | health: 22 outstanding derived-evidence errors across other broader claims, 2 warnings | trigger: quarterly-integration | runtime: codex | provider: openai | model: gpt-6.2-sol
+- ingest | 2607.18317 | A Situational Speech Synthesizer for Yoruba: System Design, Phonological Rule Architecture, and Orthographic Extensions for Contour | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.21452 | Full-Duplex Interaction with Speech, Expressions and Gestures | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.21143 | CoSTA: Compressed Speech Token Adaptation for Efficient Spoken Dialogue Models | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.20955 | Probing Neural Audio Codecs with Speaker Traits and Speech Characteristics | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.20172 | MultiPartyTurnBench: Benchmarking Floor Control in Multi-Party Spoken Dialogue | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.19774 | Long-Prompt Zero-Shot TTS: Benchmarking Prosody Reproduction Beyond Voice Cloning | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.19553 | Speaking Longer Than Learned: Training-Free Long-Form Generation for Full-Stream Text-to-Speech | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.19499 | Revise-TTS: A Non-Masking Refinement Framework for Masked Diffusion Models in Text-to-Speech | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.18247 | PACT: A Pragmatic Prompting Framework for Expressive and Voice-Preserving Speech-to-Speech Translation | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.17838 | Beyond Fixed Targets: On-Policy One-Shot Speaker Personalization for Autoregressive Text-To-Speech Models | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.17716 | Multimodal Contrastive Representation Learning Based Voice Conversion for Electrolaryngeal Speech Enhancement | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2609.08703 | TontaubeV1: Streaming Text-to-Speech with Hierarchical Codec Modeling and Bounded Context | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2607.04140 | DELTA-TTS: Adapting Autoregressive Model into Diffusion Language Model for Text-to-Speech | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.17461 | Distilling Text LMs into Speech-to-Speech LMs by Matching Internal Text Predictions | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.16276 | What Matters in Preference Post-Training of Continuous Autoregressive Speech Language Models | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.16036 | Prime-EVC: One-Step Expressive Emotional Voice Conversion via Emotion-Primed Flow Matching | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2609.29889 | EditVoice: Variable-Length Non-Autoregressive Zero-Shot TTS and Speech Editing with Edit Flows | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2608.07462 | SemBridge: Semantic Token Anchoring for Continuous-Latent Autoregressive Speech Generation | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2607.23027 | Singlish, Can or Not? Fine-Tuning and Evaluating Zero-Shot TTS for Singapore English | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.15353 | KOMOS: Automatic Mean Opinion Score Estimation for Korean Speech | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.15082 | GAMW: Generation-Aware Mel-Domain Watermarking for TTS Traceability | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.14776 | Training a Compact, Strong, and Realistic Text-to-Speech Model | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.14694 | VoTSpeech: Decoupling Voice Design from Speech Generation in Instruction-Following TTS | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.14479 | AphaVoice: Text-to-Speech Model for Aphasia Patient Simulation | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2609.11523 | Post-Training Zero-Shot TTS for Fine-Grained Emotion and Duration Control via Natural Language | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.12993 | E3-System: Expressive EmoData, Explicitly Controllable, Easy-to-Use TTS | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2609.29217 | AdaptDuplex: From Static to Adaptive Full-Duplex Spoken Dialogue | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 
 ## 2026-12-20
 
@@ -101,6 +300,33 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 - integrate | instruction-conditioned-tts | Phase 2 synthesis complete | 36 Q3 entries and 142 relevant claims synthesized into 14 existing and 1 new strongly supported claim cluster; 123 reciprocal memberships added across all entries in 10 method families, including a new preference/reward-optimized family; 3 open questions and 3 trend notes added; 4 trigger-specific reassessments remain open and overdue; Phase 2 health passed with 0 errors and 3 historical method-family coverage warnings, 0 from Q3 | runtime: codex | provider: openai | model: gpt-5
 - integrate | instruction-conditioned-tts | 16 papers integrated (Phase 1 only) | Q3 2026 frozen-manifest oldest-first batch 2 closed the concept from 20 -> 36 of 36 memberships; 75 claims preserved; 65 high/medium-relevance claims; zero missing sources; exact queue closure through `2610.08834` | runtime: codex | provider: openai | model: gpt-5
 - integrate | instruction-conditioned-tts | 20 papers integrated (Phase 1 only) | Q3 2026 frozen-manifest oldest-first batch 1, 0 -> 20 of 36 memberships; 97 claims preserved; 77 high/medium-relevance claims; zero missing sources; 16 remain, next `2609.25707` | runtime: codex | provider: openai | model: gpt-5
+- ingest | 2607.29125 | M3-DuplexBench: A Multi-Turn, Multilingual, Multidomain Benchmark for Full-Duplex Spoken Dialogue Models | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.11461 | Beyond Speech Captions: Speech-Rewarded Style Planning for Conversational Text-to-Speech | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.11437 | Edit Who Speaks, Control How They Speak: Global Timbre Editing and Local Instruction Control for TTS | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2608.16235 | Speaker-Normalized Semantic Speech Tokens via Iterative S2U-T2U Refinement | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.10415 | Steerspeech: Activation Steering For Emotion Control In Generated Speech | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.09831 | Training-Free Instruction TTS Gender Bias Calibration Using Model-Adaptive Steering | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.09448 | Beyond Token Revision: Investigating Mask-and-Replace Diffusion for Zero-Shot Text-to-Speech | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.20181 | Noise-Aware Lombard Speech Synthesis via Flow-GRPO for Intelligibility Optimization | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.14056 | Hearing's Blind Spots: Toward Perceptual Compute Allocation in Neural Text-to-Speech | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.09211 | BanglaBox: A Phonetically-Balanced Corpus and Data-Efficient Foundation-Model Adaptation for Bangla Text-to-Speech with Zero-Shot Voice Cloning | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.08887 | Steering Follows Geometry, Not Labels: Emotion Directions in a Full-Duplex Speech Model | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.08276 | Voice Anonymization Made Simple: Training-Free Anonymization with Projected Classifier-Free Guidance | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.07727 | HiPLEX: Hierarchical Policy Factorization for Full Duplex Speech Language Models | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.07647 | Loud and Clear: Dynamic Activation Steering for Improving Speech Intelligibility in Noisy Environments | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2609.27599 | EmphTTS: an emphasis-control TTS with reinforcement learning | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2609.18677 | Voice of Reason: Reinforcement Learning for Spoken Math | COLM 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.07524 | Region-Aware Masking for Accent-Robust Cross-Lingual Text-to-Speech | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.06817 | Paradee: Distilling Kokoro-82M into an 8M-Parameter Single-Voice Text-to-Speech Model | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2607.03666 | TRACE-EVC: Text-Guided Relative Affective Control for Zero-Shot Emotional Voice Conversion | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.05575 | Can Prosodic Style Be Inferred from Text Alone? Evidence from Unsupervised Acoustic Clusters | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.05215 | NeuMark-Native: Robust Text-to-Speech-Native Watermarking Through Full Utilization of Neural Audio Codec Latent Space | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.04757 | Prompt-Consistency Inference for Zero-Shot Flow-Matching Text-to-Speech Models | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.04488 | Can LLM Agents Automate Reinforcement Learning for Text-to-Speech? | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.04235 | Learning to Watermark Speech Synthesis Against Model-Driven Reconstruction | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.03390 | DriftTTS: Few-Step Text-to-Speech Without Distillation via Distribution-Matching Drift | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.03058 | Unsupervised Instantaneous Phase and Frequency Tracking by Inverse Voice Synthesis | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.01961 | Multi-sample Synthetic Supervision for Accent Conversion | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 
 ## 2026-12-19
 
@@ -145,6 +371,11 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 - integrate | spoken-language-model | 20 papers integrated (Phase 1 only) | Q3 2026 frozen-manifest oldest-first batch 3, 40 -> 60 of 69 memberships; 96 structured claims preserved; zero missing sources; 9 remain, next `2606.23052` | runtime: codex | provider: openai | model: gpt-5
 - integrate | spoken-language-model | 20 papers integrated (Phase 1 only) | Q3 2026 frozen-manifest oldest-first batch 2, 20 -> 40 of 69 memberships; 97 structured claims preserved; zero missing sources; 29 remain, next `2609.13814` | runtime: codex | provider: openai | model: gpt-5
 - integrate | spoken-language-model | 20 papers integrated (Phase 1 only) | Q3 2026 frozen-manifest oldest-first batch 1, 0 -> 20 of 69 memberships; 98 structured claims preserved; zero missing sources; 49 remain, next `2607.16870` | runtime: codex | provider: openai | model: gpt-5
+- ingest | 2610.01952 | Shared-State Local Translations for Training-Free Voice Conversion | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.06057 | A Comprehensive Objective Evaluation of Modern Text-to-Speech for Turkish Using Speech Quality Assessment Models | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2610.00063 | Pushing CPU Speech Synthesis to the Wall: Extreme Inference Tuning under Serverless Architecture and Billing | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2611.32795 | Is Prosody Encoded in the Neural Audio Codec Mimi? | Speech Prosody 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2507.02115 | Pronunciation Editing for Finnish Speech using Phonetic Posteriorgrams | SSW 2025 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 
 ## 2026-12-18
 
@@ -174,6 +405,8 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 - integrate | subjective-evaluation | 20 papers integrated (Phase 1 only) | Q3 2026 frozen-manifest oldest-first batch 4, 60 -> 80 of 214 memberships; 97 structured claims preserved; zero missing sources; 134 remain, next `2609.20124` | runtime: codex | provider: openai | model: gpt-5
 - integrate | subjective-evaluation | 20 papers integrated (Phase 1 only) | Q3 2026 frozen-manifest oldest-first batch 3, 40 -> 60 of 214 memberships; 97 structured claims preserved; zero missing sources; 154 remain, next `2608.31035` | runtime: codex | provider: openai | model: gpt-5
 - integrate | subjective-evaluation | 20 papers integrated (Phase 1 only) | Q3 2026 frozen-manifest oldest-first batch 2, 20 -> 40 of 214 memberships; 97 structured claims preserved; zero missing sources; 174 remain, next `2608.03011` | runtime: codex | provider: openai | model: gpt-5
+- misc | EMNLP 2026 / IJCNLP-AACL 2026 proceedings versions | 14 frozen pages gained the peer-reviewed link and italic note, dates unchanged (2508.02013, 2510.10774, 2510.22588, 2512.04720, 2601.19952, 2603.16783, 2603.17231, 2604.16287, 2605.27984, 2605.29859, 2605.31530, 2606.03241, 2606.09295, 2606.19453) | existing pages continue to summarize their ingested versions
+- misc | 2609.12563 | venue name `AACL` corrected to `IJCNLP-AACL`
 
 ## 2026-12-16
 
