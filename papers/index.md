@@ -1695,3 +1695,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2612.21839]] | [AFTER: Intrinsic Alignment Feedback for Robust and Alig](papers/2612.21839.md) | Shanghai Jiao Tong University | arXiv | 2026 | TTS | autoregressive-LM | 2026-12-28 |
 | [[2612.21896]] | [BED: Boundary and Expansion Driven Framework for Accele](papers/2612.21896.md) | Tsinghua University / Ant Group | arXiv | 2026 | TTS | flow-matching, autoregressive-LM | 2026-12-28 |
 | [[2612.23558]] | [Bridge-Duplex: Bridging Semantic and Generative Streams](papers/2612.23558.md) | Korea University / Murf AI | arXiv | 2026 | SCA | autoregressive-LM | 2026-12-28 |
+| [[2612.24460]] | [Small Enough for One Core: Multilingual Streaming TTS w](papers/2612.24460.md) | University of Belgrade / Factory Group | arXiv | 2026 | TTS | transformer-enc-dec, GAN | 2026-12-28 |
