@@ -2,14 +2,14 @@
 title: "Start Here"
 generation:
   schema_version: 2
-  date: "2026-11-07"
+  date: "2026-12-25"
   stage: render
-  mode: full
+  mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
   model: "gpt-5"
-  commit: "0e1aff0"
+  commit: "320cbc5"
 ---
 
 → [[index|Home]]
@@ -18,9 +18,7 @@ Choose the route that matches your question. Each route links back to the papers
 evidence behind its conclusions.
 
 > [!warning]
-> **Current coverage.** The integrated evidence runs through Q4 2025. Later papers may already be
-> in the catalog, but they will not change the summaries until they have been integrated and
-> reviewed.
+> **Current coverage.** The concept pages cover research published through September 30, 2026. The catalog also includes papers awaiting review.
 
 ## I want a gentle introduction to the field
 
@@ -30,11 +28,7 @@ evaluation score is rarely enough.
 
 ## I want to understand what changed during a quarter
 
-Open the [[reports/index|reports catalog]]. The latest report,
-[[reports/quarterly/2025-Q4|Speech Generation — Q4 2025]], compares Q4 activity with the evidence
-available through Q3. The earlier [[reports/quarterly/2025-Q3|Q3 2025 report]] compares Q3 with the
-pre-Q3 baseline. Both separate the number of new papers from changes in the strength or scope of a
-finding.
+Start with [[reports/quarterly/2026-Q3|Speech Generation — Q3 2026]]. It compares evidence through June 30 with evidence through September 30. The [[reports/index|reports catalog]] lists earlier quarters, including [[reports/quarterly/2026-Q2|Q2 2026]].
 
 Quarterly reports are saved records. Later changes to the concept pages do not rewrite them.
 

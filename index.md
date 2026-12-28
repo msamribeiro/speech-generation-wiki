@@ -2,14 +2,14 @@
 title: "Speech Generation Wiki"
 generation:
   schema_version: 2
-  date: "2026-11-28"
+  date: "2026-12-25"
   stage: render
   mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
-  model: "gpt-6.2-sol"
-  commit: "af8eb5e"
+  model: "gpt-5"
+  commit: "320cbc5"
 ---
 
 ![Speech Generation Wiki](assets/speech-generation-wiki.png)
@@ -31,10 +31,7 @@ There are four main ways to use the wiki:
 → [[start|Choose the best place to start]]
 
 > [!warning]
-> **Coverage and dates.** The wiki includes earlier foundational papers, but its quarter-by-quarter
-> record begins with Q3 2025. The current field overview and concept pages cover research published
-> through Q1 2026. The paper catalog also includes newer publications. They are listed for
-> discovery but are not yet reflected in the current summaries.
+> **Coverage and dates.** The field overview and concept pages cover publications through September 30, 2026. Quarterly reports begin in Q3 2025. The paper catalog also lists newer work awaiting review.
 
 ## Start with the field
 
@@ -42,9 +39,7 @@ The [[overview|Field Overview]] connects all 23 concepts. It explains the main c
 speech representations, speed, control, voice transfer, evaluation, and spoken interaction. You
 do not need to start with a specific architecture.
 
-To see what changed during the latest completed period, read
-[[reports/quarterly/2026-Q1|Speech Generation — Q1 2026]]. The report separates publication
-activity from changes in the evidence through March 31, 2026.
+The [[reports/quarterly/2026-Q3|Q3 2026 report]] compares 377 new papers with the evidence available through June. It explains why six existing findings changed status.
 
 ## Explore a concept
 
@@ -65,8 +60,7 @@ or paper ID.
 ## How to read the dates
 
 The field overview is the current synthesis and will change as new research is added. Quarterly
-reports preserve the evidence at each quarter boundary. The Q1 materials cover evidence published
-through March 31, 2026. The retrospective assessment was completed on November 28, 2026.
+reports preserve the evidence at each quarter boundary. We assessed the Q3 evidence on December 25, 2026, using publications through September 30.
 
 Paper counts show coverage and research activity. They do not prove that a finding is strong,
 widely accepted, or widely used.

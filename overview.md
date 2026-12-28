@@ -29,7 +29,7 @@ generation:
 > another—and where they conflict.
 
 > [!warning]
-> **Current coverage.** This review includes papers published through September 30, 2026. We assessed them on December 25, 2026. The [[reports/quarterly/2026-Q2|Q2 report]] preserves the previous quarter’s assessment.
+> **Current coverage.** This review includes papers published through September 30, 2026. We assessed them on December 25, 2026. The [[reports/quarterly/2026-Q3|Q3 report]] compares the June and September evidence.
 
 ## What changed in Q3 2026
 
