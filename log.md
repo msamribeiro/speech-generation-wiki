@@ -6,6 +6,7 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 
 ## 2026-12-28
 
+- ingest | 2612.28729 | Duplex-Qwen3-4B: A Full-Duplex Language Model That Listens While It Speaks | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2612.26159 | LIVoice-Simul Technical Report | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2612.25816 | Internalizing the Unspoken: Test-Time Self-Distillation for Implicit Response Control in Speech Language Models | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2611.25503 | Joint Language Modeling for In-the-Wild Speech-Scene Generation with Distinct Token Representations | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
