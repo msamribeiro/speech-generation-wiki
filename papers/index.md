@@ -1693,3 +1693,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2612.21367]] | [EchoSeal: Robust Message-Conditioned Generative Speech ](papers/2612.21367.md) | Yunnan University / JD Explore Academy | arXiv | 2026 | TTS | GAN, diffusion | 2026-12-28 |
 | [[2612.21664]] | [Fish Audio Realtime1-Mini Technical Report](papers/2612.21664.md) | Fish Audio | arXiv | 2026 | SCA | autoregressive-LM | 2026-12-28 |
 | [[2612.21839]] | [AFTER: Intrinsic Alignment Feedback for Robust and Alig](papers/2612.21839.md) | Shanghai Jiao Tong University | arXiv | 2026 | TTS | autoregressive-LM | 2026-12-28 |
+| [[2612.21896]] | [BED: Boundary and Expansion Driven Framework for Accele](papers/2612.21896.md) | Tsinghua University / Ant Group | arXiv | 2026 | TTS | flow-matching, autoregressive-LM | 2026-12-28 |
