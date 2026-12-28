@@ -1689,3 +1689,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2612.20173]] | [Fine-Tuning Orpheus-3B for Tajik Speech Synthesis](papers/2612.20173.md) | Saidzoda AI Lab | arXiv | 2026 | TTS | autoregressive-LM | 2026-12-28 |
 | [[2612.20609]] | [LISTEN: A General Listwise Speech Reward Model with Tes](papers/2612.20609.md) | Peking University / Tencent / Institute of Automation, Chinese Academy of Sciences | arXiv | 2026 | TTS, evaluation | autoregressive-LM | 2026-12-28 |
 | [[2612.20795]] | [Hojo-TTS-Light V2 Technical Report](papers/2612.20795.md) | HojoAI | arXiv | 2026 | TTS | autoregressive-LM, diffusion, VAE | 2026-12-28 |
+| [[2612.14337]] | [Cross-Lingual Voice-Preservation Evaluation in Speech-t](papers/2612.14337.md) | Alibaba / Shanghai Jiao Tong University / Shanghai Innovation Institute | arXiv | 2026 | SCA, evaluation |  | 2026-12-28 |
