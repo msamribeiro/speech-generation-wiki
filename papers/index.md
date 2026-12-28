@@ -1698,4 +1698,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2612.24460]] | [Small Enough for One Core: Multilingual Streaming TTS w](papers/2612.24460.md) | University of Belgrade / Factory Group | arXiv | 2026 | TTS | transformer-enc-dec, GAN | 2026-12-28 |
 | [[2611.25503]] | [Joint Language Modeling for In-the-Wild Speech-Scene Ge](papers/2611.25503.md) | Seoul National University | arXiv | 2026 | TTS | autoregressive-LM | 2026-12-28 |
 | [[2612.25816]] | [Internalizing the Unspoken: Test-Time Self-Distillation](papers/2612.25816.md) | The Chinese University of Hong Kong, Shenzhen / Tencent Hunyuan / Amphion Technology Co., Ltd. | arXiv | 2026 | SCA | autoregressive-LM | 2026-12-28 |
-| [[2612.26159]] | [LIVoice-Simul Technical Report](papers/2612.26159.md) | Tencent | arXiv | 2026 | SCA, evaluation | autoregressive-LM, flow-matching | 2026-12-28 |
+| [[2612.26159]] | [LIVoice-Simul Technical Report](papers/2612.26159.md) | Tencent | arXiv | 2026 | SCA, evaluation | autoregressive-LM | 2026-12-28 |
