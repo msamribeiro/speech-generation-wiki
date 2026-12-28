@@ -6,6 +6,7 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 
 ## 2026-12-28
 
+- ingest | 2612.38581 | ExpCritic: A Human-Aligned Judge Model for Speech Expressiveness via Bidirectional Synthetic Preference Augmentation | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2612.38256 | Agreeing on Allocation: Shared-Prefix Selective Adaptation for Frozen Speech Codecs | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2612.37696 | LAST: Towards Unifying Voice Conversion and Speaker Anonymization Across Languages | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2612.36890 | RAPID: Relaxed Acceptance for KL-Bounded Speculative Decoding with Target-Trajectory Distillation in Text-to-Speech | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5

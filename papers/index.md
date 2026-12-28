@@ -1710,3 +1710,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2612.36890]] | [RAPID: Relaxed Acceptance for KL-Bounded Speculative De](papers/2612.36890.md) | Sungkyunkwan University | arXiv | 2026 | TTS | autoregressive-LM | 2026-12-28 |
 | [[2612.37696]] | [LAST: Towards Unifying Voice Conversion and Speaker Ano](papers/2612.37696.md) | The Chinese University of Hong Kong, Shenzhen / Shenzhen Transsion Holdings | arXiv | 2026 | VC | flow-matching, GAN | 2026-12-28 |
 | [[2612.38256]] | [Agreeing on Allocation: Shared-Prefix Selective Adaptat](papers/2612.38256.md) | Shanghai Longyuan Technology / Xiangjiang Laboratory | arXiv | 2026 | codec |  | 2026-12-28 |
+| [[2612.38581]] | [ExpCritic: A Human-Aligned Judge Model for Speech Expre](papers/2612.38581.md) | Tsinghua University / Alibaba Group | arXiv | 2026 | TTS, evaluation | autoregressive-LM, flow-matching | 2026-12-28 |
