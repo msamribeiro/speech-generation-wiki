@@ -6,6 +6,7 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 
 ## 2026-12-28
 
+- ingest | 2612.36760 | FineCtrl-TTS: Fine-Grained Evaluation and Control for Customer-Service Speech Synthesis | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2612.36528 | CueDuet: Distilling What to Say and How to Speak for Paralinguistic-Aware Spoken Dialogue | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2612.30247 | Towards End-to-End Conversational Multi-Talker Speech-to-Speech Translation | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2612.35814 | Baseline Systems for the Second Low-Resource Audio Codec Challenge (LRAC 2.0) | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
