@@ -1713,3 +1713,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2612.38581]] | [ExpCritic: A Human-Aligned Judge Model for Speech Expre](papers/2612.38581.md) | Tsinghua University / Alibaba Group | arXiv | 2026 | TTS, evaluation | autoregressive-LM, flow-matching | 2026-12-28 |
 | [[2612.38633]] | [VOX: Language Models Speak in Waveforms](papers/2612.38633.md) | Independent Researcher / Microsoft | arXiv | 2026 | TTS | autoregressive-LM, flow-matching | 2026-12-28 |
 | [[2612.38755]] | [LeanTTS: Compact Zero-Shot Text-to-Speech for Real-Time](papers/2612.38755.md) | Institute of Acoustics, Chinese Academy of Sciences | arXiv | 2026 | TTS | flow-matching | 2026-12-28 |
+| [[2612.38790]] | [Caesura 1.3: Adapting Conversational Text-to-Speech to ](papers/2612.38790.md) | Manifestro | arXiv | 2026 | TTS | autoregressive-LM | 2026-12-28 |
