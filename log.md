@@ -6,6 +6,7 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 
 ## 2026-12-28
 
+- ingest | 2612.21839 | AFTER: Intrinsic Alignment Feedback for Robust and Alignment-Aware Text-to-Speech | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2612.21664 | Fish Audio Realtime1-Mini Technical Report | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2612.21367 | EchoSeal: Robust Message-Conditioned Generative Speech Watermarking across Frozen Neural Vocoders | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - ingest | 2612.14337 | Cross-Lingual Voice-Preservation Evaluation in Speech-to-Speech Translation | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
