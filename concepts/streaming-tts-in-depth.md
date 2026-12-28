@@ -2,18 +2,18 @@
 concept: streaming-tts
 render_type: in-depth
 title: "Streaming Text-to-Speech: In Depth"
-source_digest_date: 2026-12-01
-paper_count: 101
+source_digest_date: 2026-12-20
+paper_count: 125
 generation:
   schema_version: 2
-  date: "2026-12-16"
+  date: "2026-12-25"
   stage: render
   mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
-  model: "gpt-6.2-sol"
-  commit: "275c3ba"
+  model: "gpt-5"
+  commit: "320cbc5"
 ---
 
 For the concise view, see [[concepts/streaming-tts|Streaming Text-to-Speech]]. Complete provenance remains in `wiki/_claims/streaming-tts.yaml`.
@@ -35,19 +35,21 @@ For the concise view, see [[concepts/streaming-tts|Streaming Text-to-Speech]]. C
 
 ## Scope
 
-The review covers 91 papers through Q1 2026. The claim graph contains 20 clusters (20 strongly supported). Direct experiments are separated from infrastructure, history, surveys, and downstream adoption. Numeric outcomes are not pooled across unmatched hardware, data, decoders, prompts, or perceptual protocols.
+The review covers 125 distinct papers published through September 30, 2026. All 20 claims have strong support within this review. Direct experiments are separated from infrastructure, history, surveys, and downstream adoption. Numeric outcomes are not pooled across unmatched hardware, data, decoders, prompts, or perceptual protocols.
 
 ## Research Landscape
 
-**Autoregressive streaming generation** groups 46 memberships around a shared mechanism. Overlap is expected when systems combine conditioning, alignment, representation, and generation choices. Family size indicates adoption in this graph rather than a quality ranking.
+**Autoregressive streaming generation** groups 77 memberships around a shared mechanism. Overlap is expected when systems combine conditioning, alignment, representation, and generation choices. Family size indicates adoption in this graph rather than a quality ranking.
 
-**Hybrid and modular streaming systems** groups 33 memberships around a shared mechanism. Overlap is expected when systems combine conditioning, alignment, representation, and generation choices. Family size indicates adoption in this graph rather than a quality ranking.
+**Hybrid and modular streaming systems** groups 61 memberships around a shared mechanism. Overlap is expected when systems combine conditioning, alignment, representation, and generation choices. Family size indicates adoption in this graph rather than a quality ranking.
 
-**Flow-matching streaming decoders** groups 13 memberships around a shared mechanism. Overlap is expected when systems combine conditioning, alignment, representation, and generation choices. Family size indicates adoption in this graph rather than a quality ranking.
+**Flow-matching streaming decoders** groups 23 memberships around a shared mechanism. Overlap is expected when systems combine conditioning, alignment, representation, and generation choices. Family size indicates adoption in this graph rather than a quality ranking.
 
-**GAN-based causal streaming vocoders** groups 13 memberships around a shared mechanism. Overlap is expected when systems combine conditioning, alignment, representation, and generation choices. Family size indicates adoption in this graph rather than a quality ranking.
+**GAN-based causal streaming vocoders** groups 23 memberships around a shared mechanism. Overlap is expected when systems combine conditioning, alignment, representation, and generation choices. Family size indicates adoption in this graph rather than a quality ranking.
 
-**VAE-based compressed streaming latents** groups 5 memberships around a shared mechanism. Overlap is expected when systems combine conditioning, alignment, representation, and generation choices. Family size indicates adoption in this graph rather than a quality ranking.
+**VAE-based compressed streaming latents** groups 8 memberships around a shared mechanism. Overlap is expected when systems combine conditioning, alignment, representation, and generation choices. Family size indicates adoption in this graph rather than a quality ranking.
+
+**Block diffusion** fills several positions together inside the current chunk. [[2605.30748|Chatterbox-Flash]] uses a causal boundary between blocks. A larger block gives the decoder more context but can keep a listener waiting for the first sound.
 
 ## What the Research Shows
 
@@ -97,13 +99,13 @@ The review covers 91 papers through Q1 2026. The claim graph contains 20 cluster
 
 ### Concurrent work shifts bottlenecks
 
-Q4 systems treat the listening interval as useful compute rather than dead time. [[2510.02066|Chain-of-Thought Reasoning in Streaming Full-Duplex Spoken Dialogue]] and related concurrent designs perform compact, interruptible reasoning while audio is still arriving. The evidence supports better multi-step responses without simply moving all reasoning after end of turn, but the gain depends on block size, synchronization, and whether the task actually benefits from explicit reasoning. This is a scheduling result as much as a model result: useful computation is overlapped with unavoidable listening time.
+Q4 2025 systems treat the listening interval as useful compute rather than dead time. [[2510.02066|Chain-of-Thought Reasoning in Streaming Full-Duplex Spoken Dialogue]] and related concurrent designs perform compact, interruptible reasoning while audio is still arriving. The evidence supports better multi-step responses without simply moving all reasoning after end of turn, but the gain depends on block size, synchronization, and whether the task actually benefits from explicit reasoning. This is a scheduling result as much as a model result: useful computation is overlapped with unavoidable listening time.
 
 That overlap changes where optimization pays off. [[2512.18706|X-Talk]] and [[2510.02044|Stream RAG]] illustrate systems in which language-model inference, retrieval, ASR, acoustic decoding, vocoding, or orchestration can dominate under different workloads. A fast speech decoder does not ensure a responsive agent if retrieval or the language model owns the critical path. End-to-end reporting therefore needs component traces as well as a single latency number, including first-packet delay, steady-state chunk throughput, interruption response, and tool or retrieval overhead.
 
 ## Where Findings Disagree
 
-The Q4 graph contains no formally contested cluster. Strong support does not imply a universal operating point: optimal chunk size and read–write policy remain architecture-, language-, hardware-, and metric-dependent.
+All reviewed claims currently have strong support. Strong support does not imply a universal operating point: optimal chunk size and read–write policy remain architecture-, language-, hardware-, and metric-dependent.
 
 Shared streaming/offline models are feasible, but joint training can still underperform separately optimized models at either extreme. The open issue is the size of that compromise, not whether unified models can work.
 
@@ -113,7 +115,11 @@ Multi-dimensional streaming evaluation is strongly supported, but latency defini
 
 ## How the Field Is Changing
 
-**Q2 2026 update.** Q2 2026 streaming evidence expands low-frame-rate non-autoregressive decoding, causal state-space conditioning, hardware-aware codec decoders, streaming text front ends, multi-token speech emission, and interference-robust full-duplex training. Latency gains remain coupled to lookahead, chunk recomputation, language coverage, task-specific intelligibility, and retained offline capabilities. Representative evidence includes [[2604.12438|An Ultra-Low Latency, End-to-End Streaming Speech Synthesis Architecture via Block-Wise Generation and Depth-Wise Codec Decoding]], [[2604.15804|Qwen3.5-Omni Technical Report]] and [[2606.06559|IRAF: Interference-Resilient Adaptive Fusion for Noise-Robust End-to-End Full-Duplex Spoken Dialogue Systems]].
+### Where does the listener spend time waiting?
+
+[[2608.18661|X2Streaming-TTS]] held the model weights fixed and changed how text arrived. Incremental input reduced transcription errors in three of eight conditions. Results varied on longer passages. This design helps separate the cost of limited future context from differences in training.
+
+[[2608.08638|CuteTTS]] shortened the time to first audio from 49.0 to 37.6 milliseconds by simplifying the diffusion head. Speaker similarity fell by about two points on the reported scales. Measure that delay from the same event across systems. A decoder timer can exclude the wait for the first usable words, network buffering and playback.
 
 First-packet latency measures only one part of responsiveness. Chunking, reasoning, interruption policy, and system orchestration can each determine perceived delay. The Q1 comparisons span modular and end-to-end streaming designs ([[2602.00269]], [[2603.05413]]). Small chunks can start earlier while producing less context for alignment and turn decisions ([[2603.09180]], [[2603.14877]]). Measure chunk throughput and user-perceived response timing across the whole stack.
 
@@ -127,7 +133,7 @@ Full-duplex work increasingly separates interruption detection, turn timing, and
 
 Evaluation is broadening from batch real-time factor toward first-packet latency, chunk behavior, and interactive timing.
 
-Q4 pushes this evolution toward concurrent system scheduling: reasoning can occur while listening, and the critical latency path can move between model inference, retrieval, speech recognition, acoustic generation, and orchestration. Streaming is therefore becoming an end-to-end systems problem rather than a decoder-only property.
+Q4 2025 pushes this evolution toward concurrent system scheduling: reasoning can occur while listening, and the critical latency path can move between model inference, retrieval, speech recognition, acoustic generation, and orchestration. Streaming is therefore becoming an end-to-end systems problem rather than a decoder-only property.
 
 ## Implications
 
@@ -146,7 +152,7 @@ Q4 pushes this evolution toward concurrent system scheduling: reasoning can occu
 4. **Investigate distillation recovers causal decoder quality.** Read [[2411.18803|TS3-Codec: Transformer-Based Simple Streaming Single Codec]], [[2509.13667|A Distilled Low-Latency Neural Vocoder with Explicit Amplitude and Phase Prediction]]; use the encoded caveat to frame replication and deployment decisions.
 5. **Investigate interleaved text speech generation supports streaming.** Read [[2408.16725|Mini-Omni: Language Models Can Hear, Talk While Thinking in Streaming]], [[2409.06666|LLaMA-Omni: Seamless Speech Interaction with Large Language Models]]; use the encoded caveat to frame replication and deployment decisions.
 6. **Investigate parallel and speculative decoding accelerate streaming.** Read [[2408.16725|Mini-Omni: Language Models Can Hear, Talk While Thinking in Streaming]], [[2502.11946|Step-Audio: Unified Understanding and Generation in Intelligent Speech Interaction]]; use the encoded caveat to frame replication and deployment decisions.
-7. **Investigate Q4 concurrent reasoning and pipeline latency.** Read [[2510.02066|Chain-of-Thought Reasoning in Streaming Full-Duplex Spoken Dialogue]], [[2512.18706|X-Talk]], and [[2510.02044|Stream RAG]]; trace when reasoning occurs and which component controls end-to-end response time.
+7. **Investigate Q4 2025 concurrent reasoning and pipeline latency.** Read [[2510.02066|Chain-of-Thought Reasoning in Streaming Full-Duplex Spoken Dialogue]], [[2512.18706|X-Talk]], and [[2510.02044|Stream RAG]]; trace when reasoning occurs and which component controls end-to-end response time.
 
 ## Structured Source
 
@@ -154,4 +160,4 @@ Complete structured claims and provenance are in [`wiki/_claims/streaming-tts.ya
 
 ---
 
-_This page is generated from `wiki/_claims/streaming-tts.yaml` (digest date: 2026-12-01)._
+_This page is generated from `wiki/_claims/streaming-tts.yaml` (digest date: 2026-12-20)._

@@ -2,18 +2,18 @@
 concept: rlhf-speech
 render_type: in-depth
 title: "RLHF for Speech: In Depth"
-source_digest_date: 2026-11-30
-paper_count: 77
+source_digest_date: 2026-12-19
+paper_count: 116
 generation:
   schema_version: 2
-  date: "2026-12-16"
+  date: "2026-12-25"
   stage: render
   mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
-  model: "gpt-6.2-sol"
-  commit: "275c3ba"
+  model: "gpt-5"
+  commit: "320cbc5"
 ---
 
 This page explains what the reviewed speech-alignment research supports. For the short version,
@@ -51,7 +51,7 @@ is in `wiki/_claims/rlhf-speech.yaml`.
 
 ## Scope
 
-The review covers 57 papers through Q1 2026. The claim graph contains 22 clusters (15 strongly supported, 6 emerging, 1 contested). The literature reflects rapid experimentation rather than a settled recipe. The
+The review covers 116 distinct papers published through September 30, 2026. Of the 22 claims, 15 have strong support and 6 remain preliminary. One remains contested. The literature reflects rapid experimentation rather than a settled recipe. The
 dominant families are DPO/KTO-style preference optimization on discrete speech tokens and
 policy-gradient RL with explicit rewards. Extensions to continuous flow or diffusion generators,
 differentiable critics, intrinsic rewards, and reward-model infrastructure are newer.
@@ -95,7 +95,7 @@ reward from the base model itself. These directions could reduce human-label req
 the least mature in the graph.
 
 **Localized and token-level alignment** concentrates feedback on the segments or tokens that
-produce the error. Three Q4 systems use different localization signals, so the repeated benefit is
+produce the error. Three Q4 2025 systems use different localization signals, so the repeated benefit is
 data efficiency rather than one shared algorithm.
 
 ## What the Research Shows
@@ -270,7 +270,7 @@ is tied to simultaneous translation policies.
 
 ### Alignment location and recovery
 
-Q4 work makes the location of an alignment signal more explicit. [[2510.05799|Data-efficient
+Q4 2025 work makes the location of an alignment signal more explicit. [[2510.05799|Data-efficient
 Targeted Token-level Preference Optimization]] and related timestamped or codec-token methods
 focus updates on the portion of an utterance associated with the error. Across three different
 localization schemes, the graph supports a common result: sparse preference data is used more
@@ -317,12 +317,16 @@ treated as an important frontier probe, not an established alternative to learne
 
 ## How the Field Is Changing
 
-**Q2 2026 update.** Q2 2026 speech alignment expands preference optimization, policy-gradient timing control, decoded-speech rewards, learned AI feedback, localized trajectory rewards, and continuous-generator adaptation, while reward hacking, critic brittleness, capability bounds, and multi-objective balancing remain persistent limitations. Representative evidence includes [[2606.18323|Reliable Neural-Codec Text-to-Speech by ASR Self-Verification and Distillation: Near-Zero Catastrophic Failures Across Models and Codecs]], [[iclr-2026-wbttgzp7MT|EmotionThinker: Prosody-Aware Reinforcement Learning for Explainable Speech Emotion Reasoning]] and [[2601.16618|PROST-LLM: Progressively Enhancing the Speech-to-Speech Translation Capability in LLMs]].
+### Which parts of a response deserve the reward?
+
+In [[2026.findings-acl.114|WavAlign]], applying one preference signal to the full sequence reduced both style and general benchmark scores on one backbone. The listener’s choice supplies limited information about which part of the recording earned that choice. Separating text and acoustic updates makes it possible to target a specific failure.
+
+[[2609.12855|AlignDPO]] tested a constraint on the correspondence between speech and text. Its combined treatment reduced the reported hallucination rate from 15.01% to 11.33%. Forcing a sharper alignment on the base model alone increased hallucinations. Check generated words even when the internal alignment looks cleaner.
 
 Speech reward models can improve the targeted attribute, with mixed evidence about training the evaluator itself through reinforcement learning. [[2602.13891|GSRM]] validates naturalness gains with a listener panel. An evaluator trained with a different reward in the same study collapsed to nearly constant predictions. Q1 therefore supports checking the evaluator and the resulting generator separately. A promising reward-model recipe cannot establish that every reward or training setup is stable.
 
 The literature is unusually recent. The first integrated papers appear in mid-2024; by Q4 2025,
-DPO and policy-gradient methods account for most of the 57-paper graph. The field has moved quickly
+DPO and policy-gradient methods account for most of the 116-paper graph. The field has moved quickly
 from demonstrating that preference alignment can improve codec TTS to adapting it across
 flow-matching, diffusion, CTC, spoken-language, and simultaneous-translation systems.
 
@@ -341,7 +345,7 @@ on languages not used for the preference stage, but they cover only a small set 
 languages from English-and-Chinese training bases. The evidence supports feasibility, not a general
 claim of language-independent alignment.
 
-Q4 adds a more diagnostic phase centered on credit assignment and evaluator failure. Instead of
+Q4 2025 adds a more diagnostic phase centered on credit assignment and evaluator failure. Instead of
 only asking whether post-training improves a headline metric, the new work asks where the feedback
 should enter, which tokens caused the failure, when an automatic judge has shifted out of domain,
 and whether a small human-preference stage can repair proxy-induced degradation.
@@ -377,7 +381,7 @@ and whether a small human-preference stage can repair proxy-induced degradation.
 6. [[2509.00685|MPO]] — multidimensional reward design and regularization.
 7. [[2509.18531]] — the clearest reward-hacking and iterative-preference caution.
 8. [[2508.15442]] — frontier intrinsic-reward alignment with GFlowNets.
-9. [[2510.05799]] and [[2510.00743]] — Q4 evidence on localized feedback and reward-model
+9. [[2510.05799]] and [[2510.00743]] — Q4 2025 evidence on localized feedback and reward-model
    brittleness.
 10. [[2511.21270]] and [[2512.04552|RRPO]] — multi-reward optimization and more robust preference
     objectives.
@@ -385,10 +389,10 @@ and whether a small human-preference stage can repair proxy-induced degradation.
 ## Structured Source
 
 This page selects and groups findings for human readability. The complete claim graph—including all
-57 paper entries, source sections, caveats, method-family memberships, and reassessment state—is
+116 paper entries, source sections, caveats, method-family memberships, and reassessment state—is
 available in `wiki/_claims/rlhf-speech.yaml`.
 
 ---
 
-_This page is generated from `wiki/_claims/rlhf-speech.yaml` (digest date: 2026-11-30).
+_This page is generated from `wiki/_claims/rlhf-speech.yaml` (digest date: 2026-12-19).
 Citations are selected for human readability; complete provenance remains in the source YAML._

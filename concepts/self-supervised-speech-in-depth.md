@@ -2,18 +2,18 @@
 concept: self-supervised-speech
 render_type: in-depth
 title: "Self-Supervised Speech Representations: In Depth"
-source_digest_date: 2026-11-30
-paper_count: 219
+source_digest_date: 2026-12-19
+paper_count: 277
 generation:
   schema_version: 2
-  date: "2026-12-16"
+  date: "2026-12-25"
   stage: render
   mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
-  model: "gpt-6.2-sol"
-  commit: "275c3ba"
+  model: "gpt-5"
+  commit: "320cbc5"
 ---
 
 For the short view, see [[concepts/self-supervised-speech|Self-Supervised Speech Representations]].
@@ -38,15 +38,13 @@ Complete provenance remains in `wiki/_claims/self-supervised-speech.yaml`.
 
 ## Scope
 
-The review covers 193 papers through Q1 2026. The claim graph contains 17 clusters (15 strongly supported, 1 emerging, 1 contested). Evidence spans
+The review covers 276 distinct papers published through September 30, 2026. Of the 17 claims, 15 have strong support, one remains preliminary and one remains contested. Evidence spans
 TTS, voice conversion, spoken conversational agents, codecs, evaluation, and singing. Most entries
 use SSL as a component in a larger architecture rather than studying pretraining objectives in a
 matched experiment. Their results demonstrate adoption and task utility, not independent proof that
 one SSL objective is superior.
 
-Thirteen clusters are strongly supported. Continuous-over-discrete discrimination and low-resource
-transfer are emerging. Simple pretraining-scale generalization and automatic judging of fine-grained
-prosody are contested. Seven overlapping method families connect SSL encoders with autoregressive,
+The benefit of pretraining scale remains contested. The evidence for an advantage from continuous features over discrete ones is still emerging. Seven overlapping method families connect SSL encoders with autoregressive,
 GAN, flow, diffusion, VAE, and hybrid acoustic pathways.
 
 The graph treats surveys as taxonomy, foundational encoders as infrastructure, and downstream
@@ -315,7 +313,7 @@ Automatic prosody judging is also contested. [[2507.16632|Step-Audio 2]] support
 evaluation, while [[2509.19928|Prosody Diversity Benchmark]] reports failures for fine-grained
 prosody. Reliability depends on rubric, modality, and attribute; human calibration remains required.
 
-Q4 sharpens the cross-lingual boundary. [[2512.01865|Cross-Lingual Interleaving for Speech Language
+Q4 2025 sharpens the cross-lingual boundary. [[2512.01865|Cross-Lingual Interleaving for Speech Language
 Models]] shows that interleaving can bridge languages and modalities, while coverage and allocation
 still determine which phonetic and prosodic distinctions survive. This reinforces the graph's
 broader result: multilingual SSL enables transfer, not language-independent equivalence.
@@ -329,7 +327,11 @@ while tokens optimize modelability and compression.
 
 ## How the Field Is Changing
 
-**Q2 2026 update.** Q2 2026 increasingly uses SSL models as semantic teachers for compact continuous latents, low-rate codecs, waveform generators, and multimodal conditioning, while matched studies expose persistent trade-offs among linguistic accessibility, acoustic fidelity, speaker identity, prosody, privacy, and robustness. Reassessment changed the strength of evidence for: Task-trained predictors built on self-supervised audio features can support perceptual speech evaluation within matched domains, but general-purpose judges and out-of-domain predictors remain unreliable for fine-grained prosody and naturalness. Representative evidence includes [[2602.05443|Wave-Trainer-Fit: Neural Vocoder with Trainable Prior and Fixed-Point Iteration towards High-Quality Speech Generation from SSL features]], [[2606.04418|CleanCodec: Efficient and Robust Speech Tokenization via Perceptually Guided Encoding]] and [[iclr-2026-Tf4Lfw85lS|TVTSyn: Content-Synchronous Time-Varying Timbre for Streaming Voice Conversion and Anonymization]].
+### When does a pretrained feature help conversion?
+
+In [[interspeech-2026-1882|the electrolarynx conversion study]], the researchers kept the conversion network fixed. For a device placed against the neck, features from layer six of WavLM-Large reduced character errors relative to a mel spectrogram. With a nasal device, listeners preferred the version using mel features. The device changes the input signal enough to alter the ranking.
+
+Feature choice also affects training targets. [[2026.findings-acl.1622|A diffusion codec study]] found that removing representation alignment raised word error from 5.87% to 29.49% in its LibriTTS experiment. A helpful training signal in this setting still needs a separate transfer test before use with unfamiliar speech.
 
 Pretrained speech features support generation and low-bitrate coding, while task-matched adaptation remains important for transfer. The newer codec studies use learned speech units for compact linguistic representations ([[2601.09239]], [[2602.06180]]). Frozen-backbone speech interfaces illustrate a distinct challenge: training the interface for one conditioning regime can leave it brittle under another ([[2603.09627]]). The useful layer, unit rate, and adaptation method depend on what the task needs to retain.
 
@@ -342,7 +344,7 @@ Multilingual and multimodal pretraining expanded rapidly in 2024–2025, without
 low-resource coverage. Evaluation is moving beyond probes toward generation, leakage, robustness,
 and adaptation behavior.
 
-Q4 systems increasingly use SSL features as explicit control and alignment interfaces inside flow,
+Q4 2025 systems increasingly use SSL features as explicit control and alignment interfaces inside flow,
 diffusion, autoregressive, and unified speech models. That broad adoption strengthens utility
 claims while making matched representation-only attribution harder. Fine-grained prosody judging
 remains contested precisely because the downstream models now manipulate information that broad
@@ -382,4 +384,4 @@ Complete structured claims and provenance are in
 
 ---
 
-_This page is generated from `wiki/_claims/self-supervised-speech.yaml` (digest date: 2026-11-30)._
+_This page is generated from `wiki/_claims/self-supervised-speech.yaml` (digest date: 2026-12-19)._

@@ -2,18 +2,18 @@
 concept: instruction-conditioned-tts
 render_type: in-depth
 title: "Instruction-Conditioned Text-to-Speech: In Depth"
-source_digest_date: 2026-12-01
-paper_count: 78
+source_digest_date: 2026-12-20
+paper_count: 114
 generation:
   schema_version: 2
-  date: "2026-12-16"
+  date: "2026-12-25"
   stage: render
   mode: full
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
-  model: "gpt-6.2-sol"
-  commit: "275c3ba"
+  model: "gpt-5"
+  commit: "320cbc5"
 ---
 
 For the concise view, see [[concepts/instruction-conditioned-tts|Instruction-Conditioned Text-to-Speech]]. Complete provenance remains in `wiki/_claims/instruction-conditioned-tts.yaml`.
@@ -35,27 +35,29 @@ For the concise view, see [[concepts/instruction-conditioned-tts|Instruction-Con
 
 ## Scope
 
-The review covers 68 papers through Q1 2026. The claim graph contains 17 clusters (10 strongly supported, 5 emerging, 2 contested). Direct experiments are separated from infrastructure, history, surveys, and downstream adoption. Numeric outcomes are not pooled across unmatched hardware, data, decoders, prompts, or perceptual protocols.
+The review covers 114 distinct papers published through September 30, 2026. Of the 20 claims, 11 have strong support and 7 remain preliminary. 2 remain contested. Direct experiments are separated from infrastructure, history, surveys, and downstream adoption. Numeric outcomes are not pooled across unmatched hardware, data, decoders, prompts, or perceptual protocols.
 
 ## Research Landscape
 
-**Direct prompt-conditioned speech language models** groups 15 memberships around a shared mechanism. Overlap is expected when systems combine conditioning, alignment, representation, and generation choices. Family size indicates adoption in this graph rather than a quality ranking.
+**Direct prompt-conditioned speech language models** groups 53 memberships around a shared mechanism. Overlap is expected when systems combine conditioning, alignment, representation, and generation choices. Family size indicates adoption in this graph rather than a quality ranking.
 
-**Description-embedding style control** groups 14 memberships around a shared mechanism. Overlap is expected when systems combine conditioning, alignment, representation, and generation choices. Family size indicates adoption in this graph rather than a quality ranking.
+**Description-embedding style control** groups 31 memberships around a shared mechanism. Overlap is expected when systems combine conditioning, alignment, representation, and generation choices. Family size indicates adoption in this graph rather than a quality ranking.
 
-**Instruction-data and annotation pipelines** groups 11 memberships around a shared mechanism. Overlap is expected when systems combine conditioning, alignment, representation, and generation choices. Family size indicates adoption in this graph rather than a quality ranking.
+**Instruction-data and annotation pipelines** groups 32 memberships around a shared mechanism. Overlap is expected when systems combine conditioning, alignment, representation, and generation choices. Family size indicates adoption in this graph rather than a quality ranking.
 
-**Instruction-following benchmarks and audits** groups 10 memberships around a shared mechanism. Overlap is expected when systems combine conditioning, alignment, representation, and generation choices. Family size indicates adoption in this graph rather than a quality ranking.
+**Instruction-following benchmarks and audits** groups 39 memberships around a shared mechanism. Overlap is expected when systems combine conditioning, alignment, representation, and generation choices. Family size indicates adoption in this graph rather than a quality ranking.
 
-**Multimodal spoken-instruction models** groups 11 memberships around a shared mechanism. Overlap is expected when systems combine conditioning, alignment, representation, and generation choices. Family size indicates adoption in this graph rather than a quality ranking.
+**Multimodal spoken-instruction models** groups 18 memberships around a shared mechanism. Overlap is expected when systems combine conditioning, alignment, representation, and generation choices. Family size indicates adoption in this graph rather than a quality ranking.
 
-**Structured intermediate control** groups 8 memberships around a shared mechanism. Overlap is expected when systems combine conditioning, alignment, representation, and generation choices. Family size indicates adoption in this graph rather than a quality ranking.
+**Structured intermediate control** groups 23 memberships around a shared mechanism. Overlap is expected when systems combine conditioning, alignment, representation, and generation choices. Family size indicates adoption in this graph rather than a quality ranking.
 
-**Context-conditioned situated TTS** groups 4 memberships around a shared mechanism. Overlap is expected when systems combine conditioning, alignment, representation, and generation choices. Family size indicates adoption in this graph rather than a quality ranking.
+**Context-conditioned situated TTS** groups 16 memberships around a shared mechanism. Overlap is expected when systems combine conditioning, alignment, representation, and generation choices. Family size indicates adoption in this graph rather than a quality ranking.
 
-**Prompt-conditioned identity and privacy control** groups 5 memberships around a shared mechanism. Overlap is expected when systems combine conditioning, alignment, representation, and generation choices. Family size indicates adoption in this graph rather than a quality ranking.
+**Prompt-conditioned identity and privacy control** groups 33 memberships around a shared mechanism. Overlap is expected when systems combine conditioning, alignment, representation, and generation choices. Family size indicates adoption in this graph rather than a quality ranking.
 
-**Guidance-based instruction control** groups 3 memberships that strengthen a requested attribute during inference or iterative editing. The family exposes a direct adherence–fidelity operating point.
+**Guidance-based instruction control** groups 12 memberships that strengthen a requested attribute during inference or iterative editing. The family exposes a direct adherence–fidelity operating point.
+
+**Preference training** compares alternative readings of an instruction. [[2608.30325|Multi-emotion control]] illustrates why a single label misses part of the task. Listeners can hear two emotions at once or hear the speaker move from one to the other.
 
 ## What the Research Shows
 
@@ -121,7 +123,11 @@ Text-only voice control changes the ambiguity rather than eliminating it. [[2511
 
 ## How the Field Is Changing
 
-**Q2 2026 update.** Q2 2026 evidence shifts instruction-conditioned TTS toward hierarchical plans, caption-defined reusable voices, inference-time local control, and preference-based post-training. Evaluation also becomes more explicit about separating content accuracy, instruction adherence, diversity, and identity consistency. The expanded graph now directly represents these claims: An auxiliary caption-reconstruction objective does not by itself guarantee stronger instruction following in caption-conditioned TTS; Voice-design diversity is distinct from instruction adherence and should be evaluated as a separate property. Representative evidence includes [[2604.08363|CapTalk: Unified Voice Design for Single-Utterance and Dialogue Speech Generation]], [[2604.17958|MINT-Bench: A Comprehensive Multilingual Benchmark for Instruction-Following Text-to-Speech]] and [[2603.19798|Borderless Long Speech Synthesis]].
+### Does a revision follow the original request?
+
+In [[2609.24163|Listen, Critique, and Refine]], a single round of reward training raised human-rated adherence from 39.0 to 45.6 on the reported scale. The authors also tested what happened when the critique was empty. That control matters because another generation attempt can change the output even without useful advice.
+
+The instruction itself can drift before training begins. [[interspeech-2026-1227|A study of rewritten instructions]] found that constraining the role and required attributes reduced changes in meaning. A fair comparison keeps an untouched set of requests and asks listeners to judge the result against the original wording.
 
 Natural-language instructions can steer several attributes, while text-only descriptions leave details of timbre and local timing underdetermined. Q1 evidence extends text-only prompting across voice design and expressive styles ([[2601.01459]], [[2601.10629]], [[2601.12289]]). A description can specify a plausible style without fixing an exact voice. Strong prompt adherence therefore needs separate checks for identity, naturalness, and fine-grained control.
 
@@ -131,7 +137,7 @@ By 2025, instruction conditioning increasingly uses LLM-generated descriptions o
 
 Evaluation work in 2025 moves beyond emotion accuracy toward compositional attributes, human alignment, demographic bias, and domain robustness.
 
-Q4 moves instruction conditioning toward per-attribute guidance, iterative full-sequence editing, accent retrieval, multimodal identity creation, and text-only voice control. It also makes the adherence–fidelity trade-off explicit and turns the interpreter-versus-renderer boundary into a contested systems question.
+Q4 2025 moves instruction conditioning toward per-attribute guidance, iterative full-sequence editing, accent retrieval, multimodal identity creation, and text-only voice control. It also makes the adherence–fidelity trade-off explicit and turns the interpreter-versus-renderer boundary into a contested systems question.
 
 A recurring 2025 pattern separates instruction interpretation from rendering, allowing stronger language models or explicit vocal plans to improve a fixed speech generator.
 
@@ -151,7 +157,7 @@ A recurring 2025 pattern separates instruction interpretation from rendering, al
 4. **Investigate automatic instruction data construction scales supervision.** Read [[2305.11000|SpeechGPT: Empowering Large Language Models with Intrinsic Cross-Modal Conversational Abilities]], [[2402.01912|Natural language guidance of high-fidelity text-to-speech with synthetic annotations]]; use the encoded caveat to frame replication and deployment decisions.
 5. **Investigate structured intermediates decouple interpretation and rendering.** Read [[2305.11000|SpeechGPT: Empowering Large Language Models with Intrinsic Cross-Modal Conversational Abilities]], [[2025.findings-acl.101|Chain-Talker: Chain Understanding and Rendering for Empathetic Conversational Speech Synthesis]]; use the encoded caveat to frame replication and deployment decisions.
 6. **Investigate global embeddings limit local and compositional control.** Read [[2507.00808|Multi-interaction TTS toward professional recording reproduction]], [[2509.26514|BatonVoice: An Operationalist Framework for Enhancing Controllable Speech Synthesis with Linguistic Intelligence from LLMs]]; use the encoded caveat to frame replication and deployment decisions.
-7. **Study Q4 guidance and reference-free control.** Compare [[2510.13293|Cross-modal Consistency Guidance]], [[2511.03601|Step-Audio-EditX]], and [[2025.findings-emnlp.1381|UniSpeaker]] to see how stronger adherence, iterative editing, and voice-description ambiguity interact.
+7. **Study Q4 2025 guidance and reference-free control.** Compare [[2510.13293|Cross-modal Consistency Guidance]], [[2511.03601|Step-Audio-EditX]], and [[2025.findings-emnlp.1381|UniSpeaker]] to see how stronger adherence, iterative editing, and voice-description ambiguity interact.
 
 ## Structured Source
 
@@ -159,4 +165,4 @@ Complete structured claims and provenance are in [`wiki/_claims/instruction-cond
 
 ---
 
-_This page is generated from `wiki/_claims/instruction-conditioned-tts.yaml` (digest date: 2026-12-01)._
+_This page is generated from `wiki/_claims/instruction-conditioned-tts.yaml` (digest date: 2026-12-20)._

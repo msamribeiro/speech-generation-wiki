@@ -2,18 +2,18 @@
 concept: flow-matching
 render_type: in-depth
 title: "Flow Matching: In Depth"
-source_digest_date: 2026-11-29
-paper_count: 196
+source_digest_date: 2026-12-18
+paper_count: 285
 generation:
   schema_version: 2
-  date: "2026-12-16"
+  date: "2026-12-25"
   stage: render
-  mode: light
+  mode: full
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
-  model: "gpt-6.2-sol"
-  commit: "275c3ba"
+  model: "gpt-5"
+  commit: "320cbc5"
 ---
 
 This page explains what the reviewed flow-matching research supports. For the short version, see
@@ -40,13 +40,13 @@ in `wiki/_claims/flow-matching.yaml`.
   continuous AR latents, and other targets beyond mel spectrograms.
 - Compact backbones and continuous AR interfaces show that efficiency depends on representation
   and architecture as much as the generative objective.
-- Q4 systems extend flow matching into streaming chunks, low-resource adaptation, intermediate-layer
+- Q4 2025 systems extend flow matching into streaming chunks, low-resource adaptation, intermediate-layer
   training supervision, and velocity-space preference alignment.
 - Many newest branches remain single-system demonstrations and should be read as frontier probes.
 
 ## Scope
 
-The review covers 148 papers through Q1 2026. The claim graph contains 39 clusters (22 emerging, 17 strongly supported). It combines foundational generative-modeling theory
+The review covers 285 distinct papers published through September 30, 2026. Of the 44 claims, 17 have strong support and 27 remain preliminary. It combines foundational generative-modeling theory
 with downstream TTS, voice conversion, vocoding, codec refinement, spoken-system components,
 multilingual adaptation, emotion control, and acceleration work.
 
@@ -273,7 +273,7 @@ This evidence cautions against attributing all speed or quality gains to flow ma
 Backbone, text representation, alignment, latent sequence length, and solver jointly determine the
 system frontier.
 
-### Q4 broadens integration and deployment
+### Q4 2025 broadens integration and deployment
 
 **Current assessment:** flow matching is increasingly a modular acoustic or latent component inside
 autoregressive, multilingual, aligned, and streaming systems rather than only a standalone
@@ -322,7 +322,19 @@ throughput advantage. The acoustic-model conclusion cannot yet be copied directl
 
 ## How the Field Is Changing
 
-**Q2 2026 update.** Q2 2026 flow-matching work broadens discrete-state paths, direct-waveform generation, continuous latents, conditional guidance, and one-step objectives, while representation choice and aggressive acceleration continue to expose intelligibility, speaker-fidelity, and prosody trade-offs. Reassessment changed the strength of evidence for: Discrete flow matching defined directly over factorized speech-attribute token subspaces, using multi-head velocity prediction with a separate head per subspace, can achieve competitive naturalness and superior prosody reconstruction compared to continuous-space flow-matching and diffusion TTS baselines trained on comparable data, while matching the inference latency of single-step continuous flow-matching systems at higher NFE; Conditioning a flow-matching trajectory on the original speech density path can support end-to-end speech editing while preserving unedited context. Representative evidence includes [[2605.06407|WavCube: Unifying Speech Representation for Understanding and Generation via Semantic-Acoustic Joint Modeling]], [[2606.03455|WavTTS: Towards High-Quality Zero-Shot TTS via Direct Raw Waveform Modeling]] and [[2606.09048|BareWave: Waveform-Native Flow-Matching Text-to-Speech]].
+### Where should the model spend another sampling step?
+
+[[interspeech-2026-1242|Trajectory confidence]] uses the path from noise to speech to flag unreliable outputs. In one test, 35% of utterances below the confidence threshold contained a word error, compared with 21.36% overall. Most flagged utterances still had a correct transcript. Regenerating every flagged line would waste work and could change an acceptable voice.
+
+A different intervention edits the conditioning signal directly. [[interspeech-2026-2764|FlowEdit]] used one reference clip to correct a target pronunciation in F5-TTS. On a noun benchmark, target-word phoneme error fell from 42.5% to 3.1%. This result concerns a known word with a reference. It leaves open how well an automatic system can find the right pronunciation on its own.
+
+### What does a reliable sampling path tell us?
+
+[[interspeech-2026-2165|AudioNoisePrints]] found a measurable relationship between the starting noise and the final sound in three generators. A test with a known seed can check a proposed origin. It cannot identify an arbitrary unknown generator from a recording alone. Keep the seed, model version and sampling recipe together if later verification matters.
+
+[[2609.03992|Text-Audiobox]] used text attention to generate dialogue and dubbing without a supplied alignment. Scaling from 300 million to three billion parameters reduced dubbing word error from 44.45% to 13.98%. The mix of data and the way the model reads the prompt also matter. Report who spoke each line and whether it fits the allotted time. A clean transcript can conceal a voice swap or a late entrance.
+
+[[2608.11804|An audio scene generator]] trained its language model to connect captions with sound before combining tasks. Skipping that stage raised the English speech error rate from 2.79% to 12.17%. A new conditioning path needs enough training to convey the intended content before a comparison of samplers can tell us much.
 
 Flow matching retains its speed advantage in several reviewed settings, with solver, target representation, and streaming constraints shaping the usable step budget. [[2602.09041]] and [[2602.11477]] extend evidence for efficient inference. Flow can also restore acoustic detail after quantization, where the quality improvement and the extra decoder cost belong in the same comparison ([[2601.09239]], [[2603.02022]]). A solver result measured offline cannot settle first-packet or chunk-boundary behavior in a causal system.
 
@@ -336,7 +348,7 @@ generation, codec reconstruction, continuous autoregressive heads, auxiliary lat
 control, multilingual transfer, and training-free steering. Some of these branches already have
 independent confirmation; others remain one-paper probes.
 
-Q4 adds bounded-memory streaming, cross-lingual adaptation, singing-specific routing, training
+Q4 2025 adds bounded-memory streaming, cross-lingual adaptation, singing-specific routing, training
 convergence objectives, and preference alignment. The focus is moving from the abstract objective
 to where flow sits in a larger pipeline and which costs remain in alignment, autoregression,
 conditioning, or rendering.
@@ -376,16 +388,16 @@ solver, conditioning scheme, and evaluation suite produce the desired behavior.
 6. [[2507.14988|DMOSpeech 2]] — why acceleration must evaluate prosodic diversity.
 7. [[2509.19668]] — the key negative result on naive CFG transfer.
 8. [[iclr-2025-tQ1PmLfPBL|PeriodWave]] — extension to high-fidelity waveform generation.
-9. [[2502.11128|FELLE]] and [[2510.08373|DialoSpeech]] — Q4 examples of autoregressive integration
+9. [[2502.11128|FELLE]] and [[2510.08373|DialoSpeech]] — Q4 2025 examples of autoregressive integration
    and chunked long-form generation.
 
 ## Structured Source
 
 This page selects and groups findings for human readability. The complete claim graph—including all
-148 paper entries, source sections, caveats, method-family memberships, and reassessment state—is
+285 paper entries, source sections, caveats, method-family memberships, and reassessment state—is
 available in `wiki/_claims/flow-matching.yaml`.
 
 ---
 
-_This page is generated from `wiki/_claims/flow-matching.yaml` (digest date: 2026-11-29).
+_This page is generated from `wiki/_claims/flow-matching.yaml` (digest date: 2026-12-18).
 Citations are selected for human readability; complete provenance remains in the source YAML._

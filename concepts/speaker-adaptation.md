@@ -2,22 +2,22 @@
 slug: speaker-adaptation
 aliases: [voice adaptation, speaker personalization, voice cloning adaptation]
 status: established
-last_reviewed: 2026-12-16
+last_reviewed: 2026-12-25
 concept: speaker-adaptation
 render_type: overview
 title: "Speaker Adaptation"
-source_digest_date: 2026-12-01
-paper_count: 116
+source_digest_date: 2026-12-20
+paper_count: 130
 generation:
   schema_version: 2
-  date: "2026-12-16"
+  date: "2026-12-25"
   stage: render
-  mode: light
+  mode: full
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
-  model: "gpt-6.2-sol"
-  commit: "275c3ba"
+  model: "gpt-5"
+  commit: "320cbc5"
 ---
 
 > [!abstract]
@@ -25,7 +25,7 @@ generation:
 
 ## Current State
 
-**Q2 2026 update.** Q2 2026 speaker-adaptation evidence adds sequence-level prompt representations, extreme low-resource architecture comparisons, continual speaker unlearning, and short fine-tuning of multilingual flow-matching backbones. Identity gains remain coupled to alignment stability, language-specific pronunciation, retained-speaker quality, and metric disagreement. Representative evidence includes [[2602.04160|PFluxTTS: Hybrid Flow-Matching TTS with Robust Cross-Lingual Voice Cloning and Inference-Time Model Fusion]], [[2608.26146|Vagdhenu: A Vrutta (Meter) Aware Shloka-to-Chant (TTS) System for Sanskrit]] and [[2605.25962|Continual Speaker Identity Unlearning with Minimal Interference]].
+**What does a personalized model remember?** A short sample can supply enough material to train a compact voice model through synthetic examples. A separate privacy test can reveal whether the model also remembers which recordings it heard ([[interspeech-2026-2050|the Indic adaptation study]], [[2609.01723|Hearing the Whispers]]).
 
 Reference conditioning preserves identity in many settings, with prompt quality and identity–style separation remaining central to adaptation ([[2601.12966]], [[2601.15596]]).
 
@@ -39,15 +39,14 @@ Reference conditioning preserves identity in many settings, with prompt quality 
 
 **Few-shot speaker-specific fine-tuning generally improves identity and naturalness for distinctive, low-resource, or out-of-domain voices.** Examples from the reviewed papers include [[2406.04904|XTTS: a Massively Multilingual Zero-Shot Text-to-Speech Model]], [[2409.03283|FireRedTTS: A Foundation Text-To-Speech Framework for Industry-Level Generative Speech Applications]], [[2025.findings-naacl.279|BnTTS: Few-Shot Speaker Adaptation in Low-Resource Setting]]. Benefits depend on data quality and can trade against the base model's generalization.
 
-**Q4 expands adaptation beyond conventional target recordings.** Generated, pseudo-speaker, face-derived, and text-derived representations enable reference-free voice creation ([[2025.findings-emnlp.1381|UniSpeaker]], [[2511.06246|IDMap]], [[2511.07135|Generating Novel and Realistic Speakers for Voice Conversion]]). This capability is strongly supported in the graph, but fidelity to an intended person is underconstrained when the input specifies a distribution of plausible voices rather than one recorded identity. A separate emerging result from [[2511.09995|Time-Layer Adaptive Alignment]] shows that speaker information is unevenly distributed across network depth and flow timesteps, motivating location-aware rather than uniform supervision.
+Generated, pseudo-speaker, face-derived, and text-derived representations enable reference-free voice creation ([[2025.findings-emnlp.1381|UniSpeaker]], [[2511.06246|IDMap]], [[2511.07135|Generating Novel and Realistic Speakers for Voice Conversion]]). This capability is strongly supported in the graph, but fidelity to an intended person is underconstrained when the input specifies a distribution of plausible voices rather than one recorded identity. A separate emerging result from [[2511.09995|Time-Layer Adaptive Alignment]] shows that speaker information is unevenly distributed across network depth and flow timesteps, motivating location-aware rather than uniform supervision.
 
 ## Method Landscape
 
-- **Autoregressive prompt-conditioned adaptation.** This practically distinct family contains 30 graph memberships; membership shows a shared pattern, not matched superiority.
-- **Flow-matching speaker adaptation.** This practically distinct family contains 26 graph memberships; membership shows a shared pattern, not matched superiority.
-- **GAN-based speaker transfer and adaptation.** This practically distinct family contains 21 graph memberships; membership shows a shared pattern, not matched superiority.
-- **Hybrid semantic–acoustic adaptation.** This family contains 15 memberships and makes the separation between linguistic transfer and acoustic identity explicit.
-- **Transformer, VAE, and diffusion adaptation.** These families contain 14, 14, and 12 memberships respectively and remain useful alternatives where explicit alignment, latent control, or parallel continuous generation matters.
+- **Prompted models** learn the new voice from a short recording at inference time. Try several clips of the same speaker to check how much the result depends on the words and recording conditions.
+- **Speaker encoders** compress a reference into a voice representation. A single vector is convenient to store but can miss how the voice changes across a sentence.
+- **Adapters and full updates** use recordings or synthetic examples to change the model. Compare a new utterance against the original voice and check whether other voices still work.
+- **Conversion systems** take timing and content from a source performance and use a separate reference to change identity. Listen for traces of the source voice after conversion.
 
 ## Key Trade-offs
 
@@ -72,8 +71,8 @@ Read [[concepts/speaker-adaptation-in-depth|Speaker Adaptation: In Depth]] for t
 
 ## Scope
 
-The review covers 111 papers through Q1 2026. The claim graph contains 19 clusters (17 strongly supported, 2 emerging). Evidence roles, datasets, architectures, and evaluation protocols vary, so system-level convergence is distinguished from shared lineage and infrastructure reuse. Strongly supported status applies within the encoded corpus; emerging metric and trajectory-localization findings retain their narrower scope.
+The review covers 130 distinct papers published through September 30, 2026. Of the 21 claims, 18 have strong support and 3 remain preliminary. Evidence roles, datasets, architectures, and evaluation protocols vary, so system-level convergence is distinguished from shared lineage and infrastructure reuse. Strongly supported status applies within the encoded corpus; emerging metric and trajectory-localization findings retain their narrower scope.
 
 ---
 
-_This page is generated from `wiki/_claims/speaker-adaptation.yaml` (digest date: 2026-12-01). For complete structured claims and paper-level provenance, use the source YAML._
+_This page is generated from `wiki/_claims/speaker-adaptation.yaml` (digest date: 2026-12-20). For complete structured claims and paper-level provenance, use the source YAML._

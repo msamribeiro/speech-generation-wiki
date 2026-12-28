@@ -2,18 +2,18 @@
 concept: prosody-control
 render_type: in-depth
 title: "Prosody Control: In Depth"
-source_digest_date: 2026-11-30
-paper_count: 146
+source_digest_date: 2026-12-19
+paper_count: 184
 generation:
   schema_version: 2
-  date: "2026-12-16"
+  date: "2026-12-25"
   stage: render
-  mode: light
+  mode: full
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
-  model: "gpt-6.2-sol"
-  commit: "275c3ba"
+  model: "gpt-5"
+  commit: "320cbc5"
 ---
 
 For the concise view, see [[concepts/prosody-control|Prosody Control]]. Complete provenance remains in `wiki/_claims/prosody-control.yaml`.
@@ -35,39 +35,41 @@ For the concise view, see [[concepts/prosody-control|Prosody Control]]. Complete
 
 ## Scope
 
-The review covers 128 papers through Q1 2026. The claim graph contains 20 clusters (18 strongly supported, 2 emerging). It combines direct experiments, architecture variants, controls, evaluation cautions, infrastructure, and historical context. Repeated use of one backbone, dataset, organization, codec, or survey is not treated as fully independent confirmation. Numerical results are not pooled across unmatched protocols.
+The review covers 184 distinct papers published through September 30, 2026. Of the 22 claims, 19 have strong support and 3 remain preliminary. It combines direct experiments, architecture variants, controls, evaluation cautions, infrastructure, and historical context. Repeated use of one backbone, dataset, organization, codec, or survey is not treated as fully independent confirmation. Numerical results are not pooled across unmatched protocols.
 
-The graph records 18 strongly supported, 1 emerging, and 0 contested clusters. These labels describe encoded evidence, not complete field coverage. The remaining emerging cluster concerns reward-guided post-training, where encouraging control gains have not yet been matched across reward definitions and tasks.
+These labels describe encoded evidence, not complete field coverage. The remaining emerging cluster concerns reward-guided post-training, where encouraging control gains have not yet been matched across reward definitions and tasks.
 
 ## Research Landscape
 
-**Explicit acoustic variance control** groups 42 paper memberships around a shared practical pattern. It overlaps with other families when a system combines representation, conditioning, and generation mechanisms.
+**Explicit acoustic variance control** groups 89 paper memberships around a shared practical pattern. It overlaps with other families when a system combines representation, conditioning, and generation mechanisms.
 
-**Emotion and expressive prosody control** groups 28 paper memberships around a shared practical pattern. It overlaps with other families when a system combines representation, conditioning, and generation mechanisms.
+**Emotion and expressive prosody control** groups 62 paper memberships around a shared practical pattern. It overlaps with other families when a system combines representation, conditioning, and generation mechanisms.
 
-**Latent and reference-based prosody transfer** groups 23 paper memberships around a shared practical pattern. It overlaps with other families when a system combines representation, conditioning, and generation mechanisms.
+**Latent and reference-based prosody transfer** groups 47 paper memberships around a shared practical pattern. It overlaps with other families when a system combines representation, conditioning, and generation mechanisms.
 
-**Disentangled prosody, content, and timbre** groups 17 paper memberships around a shared practical pattern. It overlaps with other families when a system combines representation, conditioning, and generation mechanisms.
+**Disentangled prosody, content, and timbre** groups 44 paper memberships around a shared practical pattern. It overlaps with other families when a system combines representation, conditioning, and generation mechanisms.
 
-**Linguistic and dialogue-context prosody prediction** groups 9 paper memberships around a shared practical pattern. It overlaps with other families when a system combines representation, conditioning, and generation mechanisms.
+**Linguistic and dialogue-context prosody prediction** groups 26 paper memberships around a shared practical pattern. It overlaps with other families when a system combines representation, conditioning, and generation mechanisms.
 
-**Structured and language-mediated prosody control** groups 9 paper memberships around a shared practical pattern. It overlaps with other families when a system combines representation, conditioning, and generation mechanisms.
+**Structured and language-mediated prosody control** groups 39 paper memberships around a shared practical pattern. It overlaps with other families when a system combines representation, conditioning, and generation mechanisms.
 
-**Language- and domain-specific prosody modeling** groups 9 paper memberships around a shared practical pattern. It overlaps with other families when a system combines representation, conditioning, and generation mechanisms.
+**Language- and domain-specific prosody modeling** groups 36 paper memberships around a shared practical pattern. It overlaps with other families when a system combines representation, conditioning, and generation mechanisms.
 
-**Stochastic generative prosody models** groups 8 paper memberships around a shared practical pattern. It overlaps with other families when a system combines representation, conditioning, and generation mechanisms.
+**Stochastic generative prosody models** groups 21 paper memberships around a shared practical pattern. It overlaps with other families when a system combines representation, conditioning, and generation mechanisms.
 
-**Multimodal and visual prosody conditioning** groups 7 paper memberships around a shared practical pattern. It overlaps with other families when a system combines representation, conditioning, and generation mechanisms.
+**Multimodal and visual prosody conditioning** groups 11 paper memberships around a shared practical pattern. It overlaps with other families when a system combines representation, conditioning, and generation mechanisms.
 
-**Signal-level pitch and contour modification** groups 6 paper memberships around a shared practical pattern. It overlaps with other families when a system combines representation, conditioning, and generation mechanisms.
+**Signal-level pitch and contour modification** groups 18 paper memberships around a shared practical pattern. It overlaps with other families when a system combines representation, conditioning, and generation mechanisms.
 
-**Shared speech–singing prosody representations** groups 6 paper memberships around a shared practical pattern. It overlaps with other families when a system combines representation, conditioning, and generation mechanisms.
+**Shared speech–singing prosody representations** groups 15 paper memberships around a shared practical pattern. It overlaps with other families when a system combines representation, conditioning, and generation mechanisms.
 
-**Implicit scale- and data-driven prosody modeling** groups 6 paper memberships around a shared practical pattern. It overlaps with other families when a system combines representation, conditioning, and generation mechanisms.
+**Implicit scale- and data-driven prosody modeling** groups 18 paper memberships around a shared practical pattern. It overlaps with other families when a system combines representation, conditioning, and generation mechanisms.
 
-**Prosody analysis and evaluation methods** groups 5 paper memberships around a shared practical pattern. It overlaps with other families when a system combines representation, conditioning, and generation mechanisms.
+**Prosody analysis and evaluation methods** groups 24 paper memberships around a shared practical pattern. It overlaps with other families when a system combines representation, conditioning, and generation mechanisms.
 
-**Voice-quality and paralinguistic feature control** groups 4 paper memberships around a shared practical pattern. It overlaps with other families when a system combines representation, conditioning, and generation mechanisms.
+**Voice-quality and paralinguistic feature control** groups 13 paper memberships around a shared practical pattern. It overlaps with other families when a system combines representation, conditioning, and generation mechanisms.
+
+**Reward-based control** can focus an update on a single word. [[interspeech-2026-2018|CraftTTS]] uses marked examples of stress and speed. Check adjacent words to see whether the edit has changed the rhythm of the entire phrase.
 
 ## What the Research Shows
 
@@ -151,7 +153,7 @@ The practical consequence is to evaluate this mechanism under the intended speak
 
 ### Joint control and reward guidance
 
-Q4 work shifts the control problem from changing one attribute at a time to coordinating several attributes without collateral effects. [[2512.09504|DMP-TTS]] and [[2510.25566|PitchFlower]] reinforce the graph-wide finding that manipulating pitch, emotion, emphasis, or another local factor can disturb intelligibility, identity, naturalness, or a second control target. The result is not evidence against fine-grained control; it makes factor separation, guidance calibration, and multi-dimensional evaluation part of the control method itself.
+Q4 2025 work shifts the control problem from changing one attribute at a time to coordinating several attributes without collateral effects. [[2512.09504|DMP-TTS]] and [[2510.25566|PitchFlower]] reinforce the graph-wide finding that manipulating pitch, emotion, emphasis, or another local factor can disturb intelligibility, identity, naturalness, or a second control target. The result is not evidence against fine-grained control; it makes factor separation, guidance calibration, and multi-dimensional evaluation part of the control method itself.
 
 Reward-guided post-training provides a complementary route. [[2510.05758|EMORL-TTS]] shows how a learned or automatic reward can sharpen emotion-oriented behavior after supervised training, while related melody and emphasis work extends the idea beyond a single attribute. The cluster remains emerging because reward definitions, training procedures, and evaluation tasks differ, and the broader alignment literature shows that optimizing a narrow proxy can displace an unmeasured quality. The practical standard is therefore a matched supervised baseline plus held-out checks for intelligibility, speaker similarity, naturalness, and untargeted prosodic dimensions.
 
@@ -167,7 +169,11 @@ Reward-guided post-training provides a complementary route. [[2510.05758|EMORL-T
 
 ## How the Field Is Changing
 
-**Q2 2026 update.** Q2 2026 prosody control expands numeric timing residuals, text-derived plans, contrastive prompt directions, internal feature steering, reward-optimized acoustic shifts, and explicit singing controls; local precision, identity preservation, multilingual transfer, and perceptual evaluation remain limiting factors. Representative evidence includes [[2603.19798|Borderless Long Speech Synthesis]], [[2604.19055|ATRIE: Adaptive Tuning for Robust Inference and Emotion in Persona-Driven Speech Synthesis]] and [[2605.27376|Unlocking Fine-Grained and Within-Utterance Speaking Style Control in Prompt-Based Text-to-Speech Models]].
+### Can a system change speed without changing identity?
+
+[[2609.33810|A speaking-rate study]] adjusted internal activations in three autoregressive systems. Settings calibrated on LibriTTS slowed speech to roughly 68–77% of its original rate or sped it up to 121–133% on another test set. These ranges describe the tested models. The same setting need not produce the same rate in a different voice.
+
+[[2604.26281|DiffAnon]] illustrates why a privacy test needs to accompany a prosody test. Reducing the influence of prosody made verification harder under one attacker setting and weakened pitch tracking. A privacy application may accept that cost. A dubbing system may need to preserve the original pitch contour.
 
 Duration, pauses, and alignment provide direct rhythm controls, with local precision and attribute leakage remaining difficult. [[2603.07550|Rule-based L2 accent synthesis]] varies timing independently of phoneme substitutions, making the rhythm contribution to perceived accent measurable. [[2603.11683|Causal prosody mediation]] shows that duration, pitch, and energy miss some voice-quality cues. Evaluate the chosen prosody controls at the span where they act and track changes in other attributes.
 
@@ -181,7 +187,7 @@ Language models appear both as prosody predictors and as interfaces that transla
 
 Evaluation broadens in 2025 from contour reconstruction toward perceptual diversity, contextual appropriateness, attribute leakage, and human–metric disagreement.
 
-Q4 adds a distinct systems-level concern: control methods are increasingly judged by interactions among attributes rather than success on one requested dimension. It also introduces reward-guided post-training as a promising but not yet mature control mechanism, linking prosody control to the wider speech-alignment literature.
+Q4 2025 adds a distinct systems-level concern: control methods are increasingly judged by interactions among attributes rather than success on one requested dimension. It also introduces reward-guided post-training as a promising but not yet mature control mechanism, linking prosody control to the wider speech-alignment literature.
 
 ## Implications
 
@@ -200,7 +206,7 @@ Q4 adds a distinct systems-level concern: control methods are increasingly judge
 4. **Investigate disentanglement enables independent prosody transfer.** Read [[2406.07855|VALL-E R: Robust and Efficient Zero-Shot Text-to-Speech Synthesis via Monotonic Alignment]], [[2025.acl-long.346|ControlSpeech: Towards Simultaneous and Independent Zero-shot Speaker Cloning and Zero-shot Language Style Control]], [[2508.08399|Exploring Disentangled Neural Speech Codecs from Self-Supervised Representations]] to understand the mechanism, then use the recorded caveat to frame comparisons.
 5. **Investigate reference prompts transfer prosody but leak attributes.** Read [[2025.naacl-long.242|StyleTTS-ZS: Efficient High-Quality Zero-Shot Text-to-Speech Synthesis with Distilled Time-Varying Style Diffusion]], [[2508.11273|EmoSSLSphere: Multilingual Emotional Speech Synthesis with Spherical Vectors and Discrete Speech Tokens]], [[interspeech-2025-0948|PromptEVC: Controllable Emotional Voice Conversion with Natural Language Prompts]] to understand the mechanism, then use the recorded caveat to frame comparisons.
 6. **Investigate linguistic context improves prosody prediction.** Read [[2507.03912|Prosody Labeling with Phoneme-BERT and Speech Foundation Models]], [[2025.acl-long.1471|The time scale of redundancy between prosody and linguistic context]], [[2025.unlp-1.11|Context-Aware Lexical Stress Prediction and Phonemization for Ukrainian TTS Systems]] to understand the mechanism, then use the recorded caveat to frame comparisons.
-7. **Investigate Q4 multi-attribute control and reward guidance.** Read [[2510.25566|PitchFlower]], [[2512.09504|DMP-TTS]], and [[2510.05758|EMORL-TTS]] together; compare the requested gain with interference in identity, intelligibility, naturalness, and untargeted prosodic attributes.
+7. **Investigate Q4 2025 multi-attribute control and reward guidance.** Read [[2510.25566|PitchFlower]], [[2512.09504|DMP-TTS]], and [[2510.05758|EMORL-TTS]] together; compare the requested gain with interference in identity, intelligibility, naturalness, and untargeted prosodic attributes.
 
 ## Structured Source
 
@@ -208,4 +214,4 @@ Complete structured claims and provenance are in [`wiki/_claims/prosody-control.
 
 ---
 
-_This page is generated from `wiki/_claims/prosody-control.yaml` (digest date: 2026-11-30)._
+_This page is generated from `wiki/_claims/prosody-control.yaml` (digest date: 2026-12-19)._

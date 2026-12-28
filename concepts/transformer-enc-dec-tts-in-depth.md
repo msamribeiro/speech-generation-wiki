@@ -2,18 +2,18 @@
 concept: transformer-enc-dec-tts
 render_type: in-depth
 title: "Transformer Encoder–Decoder TTS: In Depth"
-source_digest_date: 2026-11-30
-paper_count: 46
+source_digest_date: 2026-12-20
+paper_count: 60
 generation:
   schema_version: 2
-  date: "2026-12-16"
+  date: "2026-12-25"
   stage: render
-  mode: light
+  mode: full
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
-  model: "gpt-6.2-sol"
-  commit: "275c3ba"
+  model: "gpt-5"
+  commit: "320cbc5"
 ---
 
 For the concise view, see [[concepts/transformer-enc-dec-tts|Transformer Encoder–Decoder TTS]]. Complete provenance remains in `wiki/_claims/transformer-enc-dec-tts.yaml`.
@@ -35,23 +35,23 @@ For the concise view, see [[concepts/transformer-enc-dec-tts|Transformer Encoder
 
 ## Scope
 
-The review covers 35 papers through Q1 2026. The claim graph contains 20 clusters (14 emerging, 6 strongly supported). Direct experiments are separated from infrastructure, history, surveys, and downstream adoption. Numeric outcomes are not pooled across unmatched hardware, data, decoders, prompts, or perceptual protocols.
+The review covers 60 distinct papers published through September 30, 2026. Of the 25 claims, 6 have strong support and 19 remain preliminary. Direct experiments are separated from infrastructure, history, surveys, and downstream adoption. Numeric outcomes are not pooled across unmatched hardware, data, decoders, prompts, or perceptual protocols.
 
 ## Research Landscape
 
-**Transformer encoder–decoder TTS** groups 28 memberships around a shared mechanism. Overlap is expected when systems combine conditioning, alignment, representation, and generation choices. Family size indicates adoption in this graph rather than a quality ranking.
+**Transformer encoder–decoder TTS** groups 52 memberships around a shared mechanism. Overlap is expected when systems combine conditioning, alignment, representation, and generation choices. Family size indicates adoption in this graph rather than a quality ranking.
 
-**GAN-augmented encoder–decoder systems** groups 8 memberships around a shared mechanism. Overlap is expected when systems combine conditioning, alignment, representation, and generation choices. Family size indicates adoption in this graph rather than a quality ranking.
+**GAN-augmented encoder–decoder systems** groups 15 memberships around a shared mechanism. Overlap is expected when systems combine conditioning, alignment, representation, and generation choices. Family size indicates adoption in this graph rather than a quality ranking.
 
-**Diffusion-augmented acoustic decoders** groups 5 memberships around a shared mechanism. Overlap is expected when systems combine conditioning, alignment, representation, and generation choices. Family size indicates adoption in this graph rather than a quality ranking.
+**Diffusion-augmented acoustic decoders** groups 8 memberships around a shared mechanism. Overlap is expected when systems combine conditioning, alignment, representation, and generation choices. Family size indicates adoption in this graph rather than a quality ranking.
 
-**Flow-matching acoustic decoders** groups 4 memberships around a shared mechanism. Overlap is expected when systems combine conditioning, alignment, representation, and generation choices. Family size indicates adoption in this graph rather than a quality ranking.
+**Flow-matching acoustic decoders** groups 6 memberships around a shared mechanism. Overlap is expected when systems combine conditioning, alignment, representation, and generation choices. Family size indicates adoption in this graph rather than a quality ranking.
 
-**Autoregressive token decoders** groups 2 memberships around a shared mechanism. Overlap is expected when systems combine conditioning, alignment, representation, and generation choices. Family size indicates adoption in this graph rather than a quality ranking.
+**Autoregressive token decoders** groups 5 memberships around a shared mechanism. Overlap is expected when systems combine conditioning, alignment, representation, and generation choices. Family size indicates adoption in this graph rather than a quality ranking.
 
-**VAE latent encoder–decoder systems** groups 2 memberships around a shared mechanism. Overlap is expected when systems combine conditioning, alignment, representation, and generation choices. Family size indicates adoption in this graph rather than a quality ranking.
+**VAE latent encoder–decoder systems** groups 6 memberships around a shared mechanism. Overlap is expected when systems combine conditioning, alignment, representation, and generation choices. Family size indicates adoption in this graph rather than a quality ranking.
 
-**Hybrid acoustic-generation pipelines** groups 2 memberships around a shared mechanism. Overlap is expected when systems combine conditioning, alignment, representation, and generation choices. Family size indicates adoption in this graph rather than a quality ranking.
+**Hybrid acoustic-generation pipelines** groups 7 memberships around a shared mechanism. Overlap is expected when systems combine conditioning, alignment, representation, and generation choices. Family size indicates adoption in this graph rather than a quality ranking.
 
 ## What the Research Shows
 
@@ -101,7 +101,7 @@ The review covers 35 papers through Q1 2026. The claim graph contains 20 cluster
 
 ### Data curation and modular upgrades
 
-**Current assessment:** Q4 evidence strengthens the role of data curation around established transformer backbones. [[2511.14779|The Impact of Prosodic Segmentation on Speech Synthesis of Spontaneous Speech]] finds that prosodically meaningful boundaries improve intelligibility and intonation relative to ASR-driven segmentation, while also showing that automatic boundary recovery remains imperfect. [[2512.00937|Arabic TTS with FastPitch]] combines quality-aware data use, synthetic augmentation, and an adversarial spectrogram objective in a reproducible low-resource pipeline. [[2025.iwclul-1.3|South Sámi TTS]] shows why transparent text normalization and modular acoustic modeling remain operational advantages when data is archival, noisy, and severely limited.
+**Current assessment:** Q4 2025 evidence strengthens the role of data curation around established transformer backbones. [[2511.14779|The Impact of Prosodic Segmentation on Speech Synthesis of Spontaneous Speech]] finds that prosodically meaningful boundaries improve intelligibility and intonation relative to ASR-driven segmentation, while also showing that automatic boundary recovery remains imperfect. [[2512.00937|Arabic TTS with FastPitch]] combines quality-aware data use, synthetic augmentation, and an adversarial spectrogram objective in a reproducible low-resource pipeline. [[2025.iwclul-1.3|South Sámi TTS]] shows why transparent text normalization and modular acoustic modeling remain operational advantages when data is archival, noisy, and severely limited.
 
 These papers do not establish that encoder–decoder TTS is superior to newer generative paradigms. They show that the family remains adaptable when alignment, pitch, duration, segmentation, and normalization must be inspected and corrected separately. [[2510.05984|ECTSpeech]] adds a complementary path: consistency tuning can accelerate a pretrained diffusion-augmented acoustic model without replacing the transformer conditioning stack.
 
@@ -135,7 +135,19 @@ Frequency-aware and local adversarial objectives are now strongly supported with
 
 ## How the Field Is Changing
 
-**Q2 2026 update.** Q2 2026 transformer encoder-decoder evidence expands multilingual autoregressive backbones, block-wise codec decoding, pretrained text front ends, interpretable prosody prediction, and low-resource dialect intermediates. Explicit duration and cross-attention remain effective, while codec compression, data scarcity, and language-specific front ends continue to bound robustness. Reassessment changed the strength of evidence for: Discretized self-supervised speech features provide stable, transferable prosody-control signals; End-to-end sequence-to-sequence TTS can match conventional pipelines without hand-engineered linguistic features. Representative evidence includes [[2604.01760|T5Gemma-TTS Technical Report]], [[2607.01238|SPARCLE: SPeaker-aware Aligned Representations via Contrastive Language Embeddings]] and [[2604.12438|An Ultra-Low Latency, End-to-End Streaming Speech Synthesis Architecture via Block-Wise Generation and Depth-Wise Codec Decoding]].
+### What does a pretrained encoder transfer?
+
+[[2606.19792|A phoneme transfer study]] found that initializing unfamiliar phonemes at random could erase the expected data savings from pretraining. [[2204.07228|Shared phonological features]] offer an alternative when a related sound is available. Compare words that differ by one target sound before moving to whole-sentence judgments.
+
+In [[2026.findings-acl.570|VoiceStar]], tracking progress through text and speech reduced duration errors. In [[2609.18856|GrainSpeech]], a loss based on local changes in the spectrum improved predicted naturalness. [[interspeech-2026-2050|A compact FastSpeech 2 system]] learned a voice from filtered synthetic examples. These methods address different parts of the output. A teacher that consistently mispronounces a sound can pass the error to the smaller model even if timing and voice similarity improve.
+
+### Which errors will survive compression?
+
+When a compact model misses a sound, compare the teacher recording with the original prompt before collecting more synthetic examples. Ask a native listener to mark substitutions and a second listener to rate the voice. The same word can be consistently wrong across every example from one teacher. Filtering only by speaker similarity would retain it.
+
+A useful transfer experiment includes three sets of words. One uses sounds already present in pretraining. Another contains a new contrast. The third places familiar sounds in an unfamiliar sequence. The comparison in [[2606.19792|the phoneme addition study]] gives a reason to separate these sets. An improvement on familiar material can dominate the mean when new sounds occur rarely.
+
+Check speed on the intended device at the same time. A small decoder can meet a latency target while losing consonant detail. Compare a local spectral objective with the original loss at fixed model size before increasing the number of layers.
 
 Fine-grained controls remain limited by how the model represents prosody and by lexical coverage at test time. [[2603.11683|Causal prosody mediation]] adds evidence for separating prosody and identity with complementary training constraints. Its duration, pitch, and energy representation leaves some emotion cues unmodeled. A separate lexical generalization study identifies an emerging boundary for segmental prosody control on unseen items ([[2603.21078]]).
 
@@ -149,7 +161,7 @@ Cross-attention is expanding beyond text–speech alignment to visual context, l
 
 Compact and quantized systems increasingly expose the difference between theoretical efficiency and realizable hardware gains.
 
-Q4 emphasizes modular improvement and data curation around established FastSpeech and FastPitch backbones. Low-resource and archival-language deployments favor transparent duration, pitch, segmentation, and text-normalization components, while adversarial losses and consistency tuning extend rather than replace the transformer front end.
+Q4 2025 emphasizes modular improvement and data curation around established FastSpeech and FastPitch backbones. Low-resource and archival-language deployments favor transparent duration, pitch, segmentation, and text-normalization components, while adversarial losses and consistency tuning extend rather than replace the transformer front end.
 
 ## Implications
 
@@ -168,7 +180,7 @@ Q4 emphasizes modular improvement and data curation around established FastSpeec
 4. **Investigate mel intermediates simplify waveform generation.** Read [[1712.05884|Natural TTS Synthesis by Conditioning WaveNet on Mel Spectrogram Predictions]]; use the encoded caveat to frame replication and deployment decisions.
 5. **Investigate explicit duration prediction improves parallel tts.** Read [[2006.04558|FastSpeech 2: Fast and High-Quality End-to-End Text to Speech]], [[2106.15561|A Survey on Neural Speech Synthesis]]; use the encoded caveat to frame replication and deployment decisions.
 6. **Investigate forced alignment durations outperform teacher attention.** Read [[2006.04558|FastSpeech 2: Fast and High-Quality End-to-End Text to Speech]]; use the encoded caveat to frame replication and deployment decisions.
-7. **Examine Q4 data and modularity.** Read [[2511.14779|The Impact of Prosodic Segmentation on Speech Synthesis of Spontaneous Speech]], [[2512.00937|Arabic TTS with FastPitch]], and [[2025.iwclul-1.3|South Sámi TTS]] to see how segmentation, augmentation, adversarial detail, and text normalization shape practical low-resource systems.
+7. **Examine Q4 2025 data and modularity.** Read [[2511.14779|The Impact of Prosodic Segmentation on Speech Synthesis of Spontaneous Speech]], [[2512.00937|Arabic TTS with FastPitch]], and [[2025.iwclul-1.3|South Sámi TTS]] to see how segmentation, augmentation, adversarial detail, and text normalization shape practical low-resource systems.
 
 ## Structured Source
 
@@ -176,4 +188,4 @@ Complete structured claims and provenance are in [`wiki/_claims/transformer-enc-
 
 ---
 
-_This page is generated from `wiki/_claims/transformer-enc-dec-tts.yaml` (digest date: 2026-11-30)._
+_This page is generated from `wiki/_claims/transformer-enc-dec-tts.yaml` (digest date: 2026-12-20)._

@@ -2,18 +2,18 @@
 concept: multilingual-tts
 render_type: in-depth
 title: "Multilingual Text-to-Speech: In Depth"
-source_digest_date: 2026-11-30
-paper_count: 151
+source_digest_date: 2026-12-19
+paper_count: 199
 generation:
   schema_version: 2
-  date: "2026-12-16"
+  date: "2026-12-25"
   stage: render
   mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
-  model: "gpt-6.2-sol"
-  commit: "275c3ba"
+  model: "gpt-5"
+  commit: "320cbc5"
 ---
 
 For the concise view, see [[concepts/multilingual-tts|Multilingual Text-to-Speech]]. Complete provenance remains in `wiki/_claims/multilingual-tts.yaml`.
@@ -33,23 +33,23 @@ For the concise view, see [[concepts/multilingual-tts|Multilingual Text-to-Speec
 
 ## Scope
 
-The review covers 129 papers through Q1 2026. The claim graph contains 20 clusters (19 strongly supported, 1 emerging). Direct experiments are separated from infrastructure, historical framing, surveys, and downstream adoption. Numeric results are not pooled across unmatched protocols, and strong status does not erase language-pair or listener-population limits.
+The review covers 199 distinct papers published through September 30, 2026. The review groups the evidence into 20 claims. 19 have strong support. One remains preliminary. Direct experiments are separated from infrastructure, historical framing, surveys, and downstream adoption. Numeric results are not pooled across unmatched protocols, and strong status does not erase language-pair or listener-population limits.
 
 ## Research Landscape
 
-**Autoregressive multilingual codec models** groups 33 memberships around a shared mechanism. Overlap is expected when a system combines representation, conditioning, generation, or evaluation choices. Family size indicates adoption in this graph, not quality rank.
+**Autoregressive multilingual codec models** groups 96 memberships around a shared mechanism. Overlap is expected when a system combines representation, conditioning, generation, or evaluation choices. Family size indicates adoption in this graph, not quality rank.
 
-**Flow-matching multilingual TTS** groups 25 memberships around a shared mechanism. Overlap is expected when a system combines representation, conditioning, generation, or evaluation choices. Family size indicates adoption in this graph, not quality rank.
+**Flow-matching multilingual TTS** groups 92 memberships around a shared mechanism. Overlap is expected when a system combines representation, conditioning, generation, or evaluation choices. Family size indicates adoption in this graph, not quality rank.
 
-**Transformer encoder–decoder multilingual TTS** groups 16 memberships around a shared mechanism. Overlap is expected when a system combines representation, conditioning, generation, or evaluation choices. Family size indicates adoption in this graph, not quality rank.
+**Transformer encoder–decoder multilingual TTS** groups 24 memberships around a shared mechanism. Overlap is expected when a system combines representation, conditioning, generation, or evaluation choices. Family size indicates adoption in this graph, not quality rank.
 
-**GAN-based multilingual synthesis** groups 13 memberships around a shared mechanism. Overlap is expected when a system combines representation, conditioning, generation, or evaluation choices. Family size indicates adoption in this graph, not quality rank.
+**GAN-based multilingual synthesis** groups 41 memberships around a shared mechanism. Overlap is expected when a system combines representation, conditioning, generation, or evaluation choices. Family size indicates adoption in this graph, not quality rank.
 
-**Hybrid multilingual semantic–acoustic systems** groups 9 memberships around a shared mechanism. Overlap is expected when a system combines representation, conditioning, generation, or evaluation choices. Family size indicates adoption in this graph, not quality rank.
+**Hybrid multilingual semantic–acoustic systems** groups 39 memberships around a shared mechanism. Overlap is expected when a system combines representation, conditioning, generation, or evaluation choices. Family size indicates adoption in this graph, not quality rank.
 
-**VAE multilingual latent models** groups 5 memberships around a shared mechanism. Overlap is expected when a system combines representation, conditioning, generation, or evaluation choices. Family size indicates adoption in this graph, not quality rank.
+**VAE multilingual latent models** groups 24 memberships around a shared mechanism. Overlap is expected when a system combines representation, conditioning, generation, or evaluation choices. Family size indicates adoption in this graph, not quality rank.
 
-**Diffusion multilingual TTS** groups 3 memberships around a shared mechanism. Overlap is expected when a system combines representation, conditioning, generation, or evaluation choices. Family size indicates adoption in this graph, not quality rank.
+**Diffusion multilingual TTS** groups 17 memberships around a shared mechanism. Overlap is expected when a system combines representation, conditioning, generation, or evaluation choices. Family size indicates adoption in this graph, not quality rank.
 
 ## What the Research Shows
 
@@ -111,7 +111,11 @@ The graph contains no formally contested cluster, but several conclusions remain
 
 ## How the Field Is Changing
 
-**Q2 2026 update.** Q2 2026 multilingual TTS expands byte-level and subword front ends, language-conditioned flow models, continuous-latent and codec language models, pseudo-parallel dialect training, and parameter-efficient adaptation, while language imbalance, identity-pronunciation trade-offs, and per-language evaluation gaps remain persistent. Representative evidence includes [[2604.01760|T5Gemma-TTS Technical Report]], [[2605.05611|X-Voice: Enabling Everyone to Speak 30 Languages via Zero-Shot Cross-Lingual Voice Cloning]] and [[2604.13288|Giving Voice to the Constitution: Low-Resource Text-to-Speech for Quechua and Spanish Using a Bilingual Legal Corpus]].
+### Where do cross-language errors begin?
+
+In [[2607.06054|BlueMagpie-TTS]], changing the text front end reduced character error from 6.43% to 4.81% with the same acoustic model, target voice data and tuning settings. The front end carried information about Taiwanese usage that adapting the voice alone had missed.
+
+In [[2606.07240|the KIT cross-language cloning study]], adding a language tag increased the probability of identifying the intended language in all three target languages. A language identifier can recognize the language even when the accent sounds unfamiliar. Ask native listeners to check names, loanwords and switches within the sentence before treating that score as a pronunciation result.
 
 Shared training helps low-resource synthesis. Script, dialect, and timing still need local treatment and per-language evaluation. The low-resource studies distinguish gains from shared training from limitations of normalization and phonetic front ends ([[2026.abjadnlp-1.6]], [[2026.loreslm-1.54]]). [[2603.07550|Rule-based L2 accent synthesis]] shows that consonant substitutions and duration can make separate contributions to perceived accent. A pooled score can conceal which languages or dialects benefit.
 
@@ -125,7 +129,7 @@ Parameter-efficient language extension through adapters, LoRA, and vocabulary ex
 
 Evaluation is moving toward per-language reporting, cross-lingual speaker identity, accent fidelity, and low-resource fairness.
 
-Q4 adds synthetic parallel speech, dialect-aware routing, and cross-lingual emotion or style control. The center of gravity is shifting from merely adding languages toward preserving language-specific pronunciation, regional identity, and expressive intent inside shared foundation systems.
+Q4 2025 adds synthetic parallel speech, dialect-aware routing, and cross-lingual emotion or style control. The center of gravity is shifting from merely adding languages toward preserving language-specific pronunciation, regional identity, and expressive intent inside shared foundation systems.
 
 ## Implications
 
@@ -144,7 +148,7 @@ Q4 adds synthetic parallel speech, dialect-aware routing, and cross-lingual emot
 4. **Start from the explicit language conditioning reduces confusion question.** Read [[2303.03926|Speak Foreign Languages with Your Own Voice: Cross-Lingual Neural Codec Language Modeling]], [[2025.findings-acl.687|TCSinger 2: Customizable Multilingual Zero-shot Singing Voice Synthesis]]; then use the encoded caveat to evaluate transfer and disagreement.
 5. **Start from the shared phonetic representations enable transfer question.** Read [[2312.01479|OpenVoice: Versatile Instant Voice Cloning]], [[2411.01156|Fish-Speech: Leveraging Large Language Models for Advanced Multilingual Text-to-Speech Synthesis]]; then use the encoded caveat to evaluate transfer and disagreement.
 6. **Start from the code switching requires joint language and context modeling question.** Read [[2025.ccl-1.80|Lao-English Code-Switched Speech Synthesis Via Neural Codec Language Modeling]]; then use the encoded caveat to evaluate transfer and disagreement.
-7. **Study Q4 synthetic and expressive transfer.** Pair [[2510.09061|O_O-VC]] with [[2510.11124|Perturbation Self-Supervised Representations for Cross-Lingual Emotion TTS]] to separate data construction from cross-language control.
+7. **Study Q4 2025 synthetic and expressive transfer.** Pair [[2510.09061|O_O-VC]] with [[2510.11124|Perturbation Self-Supervised Representations for Cross-Lingual Emotion TTS]] to separate data construction from cross-language control.
 
 ## Structured Source
 
@@ -152,4 +156,4 @@ Complete structured claims and provenance are in [`wiki/_claims/multilingual-tts
 
 ---
 
-_This page is generated from `wiki/_claims/multilingual-tts.yaml` (digest date: 2026-11-30)._
+_This page is generated from `wiki/_claims/multilingual-tts.yaml` (digest date: 2026-12-19)._

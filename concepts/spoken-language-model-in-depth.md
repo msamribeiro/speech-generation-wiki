@@ -2,18 +2,18 @@
 concept: spoken-language-model
 render_type: in-depth
 title: "Spoken Language Models: In Depth"
-source_digest_date: 2026-11-29
-paper_count: 246
+source_digest_date: 2026-12-19
+paper_count: 315
 generation:
   schema_version: 2
-  date: "2026-12-16"
+  date: "2026-12-25"
   stage: render
   mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
-  model: "gpt-6.2-sol"
-  commit: "275c3ba"
+  model: "gpt-5"
+  commit: "320cbc5"
 ---
 
 For the concise view, see [[concepts/spoken-language-model|Spoken Language Models]]. Complete
@@ -43,15 +43,15 @@ paper-to-claim provenance remains in `wiki/_claims/spoken-language-model.yaml`.
 
 ## Scope
 
-The review covers 207 papers through Q1 2026. The claim graph contains 19 clusters (18 strongly supported, 1 emerging). Spoken-agent
+The review covers 314 distinct papers published through September 30, 2026. Eighteen of the 19 claims have strong support. One remains preliminary. Spoken-agent
 papers address spoken conversational agents, while TTS, codecs, evaluation, voice conversion, and
 singing provide adjacent evidence. Forty-one papers play infrastructure roles, and four provide
 historical framing. Adoption inside a system supports viability, not independent proof that a token
 or alignment mechanism is optimal.
 
-All eighteen clusters are strongly supported within the encoded graph. Safety, bias, privacy,
+Safety, bias, privacy,
 misuse, and provenance remain limited by populations and threat models despite the stronger recurring
-evidence. Seven method families overlap:
+evidence. Nine method families overlap:
 autoregressive speech LMs dominate, while hybrid multistage systems and flow decoders separate
 reasoning from acoustic rendering. Transformer encoder–decoder, adversarial codec, and variational
 front ends provide alternatives or infrastructure.
@@ -318,7 +318,7 @@ reasoning capacity and speech components constant and include failure attributio
 reduce response latency, but require explicit controls against premature commitment.
 
 [[2510.02044|Stream RAG]] begins retrieval from partial speech, while [[2510.06917|SHANKS]] performs
-hearing and reasoning concurrently. Related Q4 systems schedule tool work or acoustic generation in
+hearing and reasoning concurrently. Related Q4 2025 systems schedule tool work or acoustic generation in
 the same listening window. This changes latency from a post-endpoint generation problem into a
 speculation problem.
 
@@ -340,7 +340,7 @@ Judge reliability, prompt coverage, language, and live versus replayed interacti
 Limited populations and threat models prevent broad safety claims. Privacy, impersonation, and
 generated-speech provenance require explicit deployment testing.
 
-Q4 evidence broadens the threat model to harmful generated audio and multilingual spoken-system
+Q4 2025 evidence broadens the threat model to harmful generated audio and multilingual spoken-system
 evaluation. [[2511.10913|Synthetic Voices, Real Threats]] shows that transcript safety does not
 capture the effect of voice, delivery, or acoustic context. Strong status within the graph reflects
 recurrence, not comprehensive adversarial coverage.
@@ -357,7 +357,11 @@ not be interpreted as deployment readiness.
 
 ## How the Field Is Changing
 
-**Q2 2026 update.** Q2 2026 work shifts spoken-language modeling toward full-duplex control, streaming and interleaved reasoning, multilingual speech-to-speech translation, and explicit affect conditioning, while semantic state revision, paralinguistic grounding, and speech-native evaluation remain persistent weaknesses. Reassessment changed the strength of evidence for: Generating an explicit intermediate reasoning trace before or alongside speech can improve the factual accuracy of spoken responses. Representative evidence includes [[iclr-2026-CcmDDh070o|ParaS2S: Benchmarking and Aligning Spoken Language Models for Paralinguistic-aware Speech-to-Speech Interaction]], [[2604.06356|In-Context Learning in Speech Language Models: Analyzing the Role of Acoustic Features, Linguistic Structure, and Induction Heads]] and [[2604.15804|Qwen3.5-Omni Technical Report]].
+### When should the model keep talking?
+
+In [[2609.27372|the turn-taking benchmark]], Moshi ranked second with a binary rule and tenth when the score accounted for user intent. A short acknowledgment gives a model a reason to continue. A correction can require it to stop even before the listener finishes speaking. Report these two cases separately.
+
+[[2607.05365|SPEARBench]] found that every tested system beat the original human responses on predicted naturalness and word error, yet lagged on emotional naturalness. The model may decode cleanly and still miss how a person responds to another speaker. Include audio from the previous turn when asking listeners to compare the replies.
 
 Unified speech models are gaining more ways to share representations, while paralinguistic reasoning and long-context behavior still lag simpler semantic tasks. Q1 adds evidence for joint understanding and generation through a shared backbone ([[2601.17761]], [[2602.04683]]). A frozen backbone with trained speech interfaces offers another way to preserve text capabilities ([[2603.09627]]). Multidimensional tests still reveal gaps that successful transcription or text-mediated reasoning can conceal ([[2026.iwsds-1.9]], [[2602.00443]]).
 
@@ -369,7 +373,7 @@ Speech–text interleaving and connectors preserve pretrained text intelligence 
 Evaluation shifted toward multi-turn, live, role-playing, prosody, and reasoning benchmarks.
 Preference alignment is increasingly common, alongside new safety trade-offs.
 
-Q4 moves reasoning and tool calls into the listening window, often running them concurrently with
+Q4 2025 moves reasoning and tool calls into the listening window, often running them concurrently with
 response planning. Preference optimization now targets timing, empathy, robustness, and acoustic
 behavior. At the same time, multilingual safety, jailbreak resistance, and provenance remain uneven,
 so architectural progress and deployment readiness continue to move at different speeds.
@@ -407,4 +411,4 @@ Complete structured claims and provenance are in
 
 ---
 
-_This page is generated from `wiki/_claims/spoken-language-model.yaml` (digest date: 2026-11-29)._
+_This page is generated from `wiki/_claims/spoken-language-model.yaml` (digest date: 2026-12-19)._

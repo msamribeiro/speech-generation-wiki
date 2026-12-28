@@ -1,25 +1,25 @@
 ---
 title: "Field Overview"
-source_digest_date: "2026-12-01"
-source_registry_date: "2026-12-15"
-source_registry_digest: "sha256:2a2ac7e48ecd53d505c1dbbefa412ceebef290b8fb880801a300831d9561164d"
-evidence_cutoff: "2026-06-30"
-assessment_as_of: "2026-12-15"
-paper_count: 942
-concept_membership_count: 3918
-claim_cluster_count: 470
+source_digest_date: "2026-12-20"
+source_registry_date: "2026-12-25"
+source_registry_digest: "sha256:595270b860e4795f9a40832da7611ce87ac6e2d99f3254cc77416abe83ac74c6"
+evidence_cutoff: "2026-09-30"
+assessment_as_of: "2026-12-25"
+paper_count: 1318
+concept_membership_count: 5073
+claim_cluster_count: 505
 broader_claim_count: 11
 source_concepts: [autoregressive-codec-tts, diffusion-tts, disentanglement, emotion-synthesis, evaluation-metrics, fine-tuning, flow-matching, gan-vocoder, instruction-conditioned-tts, multilingual-tts, neural-codec, prosody-control, rlhf-speech, self-supervised-speech, singing, speaker-adaptation, speech-to-speech, spoken-language-model, streaming-tts, subjective-evaluation, transformer-enc-dec-tts, voice-conversion, zero-shot-tts]
 generation:
   schema_version: 2
-  date: "2026-12-16"
+  date: "2026-12-25"
   stage: render
   mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
   model: "gpt-5"
-  commit: "275c3ba"
+  commit: "320cbc5"
 ---
 
 > [!abstract]
@@ -29,20 +29,19 @@ generation:
 > another—and where they conflict.
 
 > [!warning]
-> **Current coverage.** This assessment includes evidence through June 30, 2026. The cross-concept review was finalized on December 15, 2026. The [[reports/quarterly/2026-Q2|Q2 2026 report]] provides the current quarterly view.
+> **Current coverage.** This review includes papers published through September 30, 2026. We assessed them on December 25, 2026. The [[reports/quarterly/2026-Q2|Q2 report]] preserves the previous quarter’s assessment.
 
-## Q2 2026 Update
+## What changed in Q3 2026
 
-The Q2 review added 159 papers and 573 concept memberships. Most additions reinforced the
-existing map rather than reorganizing it: six new local claims were introduced, while 16 existing
-claims changed status or confidence. The clearest shifts concern faster continuous and codec-based
-generation, causal context management for streaming conversion, explicit reasoning and dialogue
-state in spoken systems, and stricter separation of instruction following, voice diversity,
-identity, and perceptual quality during evaluation. Three cross-concept conclusions also moved
-from contested to strongly supported: disentangled control remains useful but incomplete, learned
-quality metrics remain domain-sensitive, and automatic judges require task-matched human
-validation. See [[reports/quarterly/2026-Q2|Speech Generation — Q2 2026]] for the fixed-period
-evidence and representative reading path.
+A voice that sounds convincing for one sentence can drift over a long reading. A dialogue system can speak clearly and still interrupt at the wrong moment. The 377 Q3 papers in this review give researchers more ways to isolate these failures.
+
+**Listen beyond the first sentence.** Eight codec variants in [[2607.29363|a controlled comparison]] reconstructed recordings almost equally well. When the same model generated speech from their tokens, speaker similarity varied widely by the fifth segment. [[2609.13909|DiTAR+]] reached back to earlier parts of the utterance to help the voice stay consistent. For [[concepts/neural-codec|codec selection]] and [[concepts/zero-shot-tts|voice cloning]], compare the beginning and end of the same passage. Measure word errors and voice similarity separately.
+
+**Give the listener the context.** In [[2609.27372|a turn-taking evaluation]], Moshi fell from second to tenth when the score distinguished encouragement from interruptions. In [[2607.17615|an assistive speech study]], listeners heard a natural voice but struggled to understand its words in the group with severe dysarthria. Both findings change how to design a [[concepts/subjective-evaluation|listening test]]. Play the preceding turn when judging a reply. Ask listeners to transcribe a converted message before showing them the intended words.
+
+**Check what training preserves.** [[2605.27383|A Thai voice cloning experiment]] reduced word errors as the share of synthetic data rose. Listeners preferred an intermediate mix for naturalness. [[2609.12855|AlignDPO]] reduced hallucinations by combining preference training with a check on the correspondence between speech and text. A team tuning a voice can keep a small panel of recordings fixed across checkpoints and test clarity, identity and expression on each one.
+
+**Decide what the user needs to control.** In [[2607.27768|VocalRender]], the model produced intelligible lyrics without exact note durations. A system with supplied timing followed the score more closely. In [[2604.26281|DiffAnon]], weakening prosody helped hide identity while reducing pitch fidelity. The same timing and pitch cues that make a singer recognizable can disclose a speaker’s identity in a privacy application.
 
 ## What Matters Across the Field
 
@@ -233,9 +232,7 @@ as the signal and validation used to guide it.
 
 ### Singing is a useful stress test
 
-The **singing** evidence remains one of the smaller areas—21 papers supporting 24 local claim
-clusters, 21 of them still emerging—but it tests assumptions that are easy to miss in ordinary
-speech. Speech references can guide singer identity only if the system handles the mismatch
+The 40 papers on **singing** test assumptions that are easy to miss in ordinary speech. Five of the 31 claims have strong support. The other 26 remain preliminary. Speech references can guide singer identity only if the system handles the mismatch
 between speaking and singing. Codecs need training examples that cover high pitches. Identity,
 style, naturalness, vibrato, and musical timing are difficult to improve together
 ([[interspeech-2025-0816|Bridging Speech and Singing]],
@@ -247,16 +244,6 @@ not general solutions ([[2509.07038|Phoneme-Level Energy Control]],
 [[2509.22718|PerformSinger]]). Singing reminds us that a tokenizer, identity metric, or adaptation
 recipe that works on speech may not transfer unchanged to long pitch movements and tightly fixed
 musical timing.
-
-## What Q1 Added
-
-Full-duplex evaluation increasingly measures what happens when a user speaks over the system. Fast replies can make it harder to distinguish a genuine interruption from a backchannel. Test turn transitions and recovery alongside first-response latency ([[2026.iwsds-1.10]], [[2603.14877]]).
-
-Codec research increasingly treats token rate and hierarchy as system design choices. A short token sequence reduces language-model work, while the decoder must still reconstruct speaker and prosodic detail. Evaluate the generator and codec together ([[2601.09239]], [[2602.04683]]).
-
-Cross-lingual control gains are easier to interpret when evaluations separate accent, identity, and intelligibility. Phoneme substitutions and timing can independently change perceived accent. Stronger emotion control can also interact with identity depending on where it enters the converter ([[2603.07550|Rule-based L2 accent synthesis]], [[2603.09120|Emotion-Aware Prefix]]).
-
-Speech reward models can guide generation toward listener-preferred output, and their own training needs validation. One naturalness study measured a generation gain with listeners and also found evaluator collapse under a different training reward. The two tests answer different questions about the same feedback loop ([[2602.13891|GSRM]]).
 
 ## The Recurring Trade-offs
 
@@ -319,6 +306,8 @@ Speech reward models can guide generation toward listener-preferred output, and 
 
 ## Scope and Traceability
 
-The 23 concept graphs contain 3,345 paper memberships from 783 unique papers and 464 local claim clusters (354 strongly supported, 96 emerging, 14 contested). A paper can inform multiple concepts. The overview draws on 11 human-approved broader claims and 643 human-approved direct relationships.
+The 23 concepts draw on 1,318 distinct papers. A study can inform several topics, giving 5,073 paper memberships after counting a merged survey once per concept. Of the 505 local claims, 373 have strong support, 118 are emerging and 14 remain contested. These labels describe the reviewed evidence. Several papers can share a training set, a model or a listening panel.
 
-The evidence window ends March 31, 2026. This living overview reflects the November 28, 2026 assessment. The citations are representative. Trace the full evidence through `wiki/_claims/*.yaml` and `wiki/_claims/_reconciliation/registry.yaml`.
+The cross-concept review connects related findings through 1,007 approved direct links and 11 broader claims. Each broader claim pools repeated references to the same paper once per evidence role. A finding about a particular language, listener group or system retains that limit when it appears in another topic.
+
+The evidence cutoff is September 30, 2026. The assessment date is December 25, 2026. Each detailed concept page links to the underlying claims in `wiki/_claims/*.yaml`. The reviewed connections are in `wiki/_claims/_reconciliation/registry.yaml`.

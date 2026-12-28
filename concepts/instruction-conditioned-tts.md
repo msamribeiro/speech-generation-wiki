@@ -2,22 +2,22 @@
 slug: instruction-conditioned-tts
 aliases: [prompt-conditioned TTS, instruction-following speech synthesis, descriptive style control]
 status: emerging
-last_reviewed: 2026-12-16
+last_reviewed: 2026-12-25
 concept: instruction-conditioned-tts
 render_type: overview
 title: "Instruction-Conditioned Text-to-Speech"
-source_digest_date: 2026-12-01
-paper_count: 78
+source_digest_date: 2026-12-20
+paper_count: 114
 generation:
   schema_version: 2
-  date: "2026-12-16"
+  date: "2026-12-25"
   stage: render
   mode: full
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
-  model: "gpt-6.2-sol"
-  commit: "275c3ba"
+  model: "gpt-5"
+  commit: "320cbc5"
 ---
 
 > [!abstract]
@@ -25,7 +25,7 @@ generation:
 
 ## Current State
 
-**Q2 2026 update.** Q2 2026 evidence shifts instruction-conditioned TTS toward hierarchical plans, caption-defined reusable voices, inference-time local control, and preference-based post-training. Evaluation also becomes more explicit about separating content accuracy, instruction adherence, diversity, and identity consistency. The expanded graph now directly represents these claims: An auxiliary caption-reconstruction objective does not by itself guarantee stronger instruction following in caption-conditioned TTS; Voice-design diversity is distinct from instruction adherence and should be evaluated as a separate property. Representative evidence includes [[2604.08363|CapTalk: Unified Voice Design for Single-Utterance and Dialogue Speech Generation]], [[2604.17958|MINT-Bench: A Comprehensive Multilingual Benchmark for Instruction-Following Text-to-Speech]] and [[2603.19798|Borderless Long Speech Synthesis]].
+**Does a revision follow the original request?** An automatic critic can help a synthesizer revise a performance. Test whether listeners hear the requested change and whether the system still says the right words in the intended voice ([[2609.24163|Listen, Critique, and Refine]], [[interspeech-2026-1227|A study of rewritten instructions]]).
 
 Natural-language instructions can steer several attributes, while text-only descriptions leave details of timbre and local timing underdetermined ([[2601.01459]], [[2601.10629]]).
 
@@ -41,15 +41,14 @@ Natural-language instructions can steer several attributes, while text-only desc
 
 **Global style embeddings are insufficient for instructions that specify local timing, linguistic position, or independently composable acoustic attributes.** This is emerging within the reviewed graph; representative evidence includes [[2507.00808|Multi-interaction TTS toward professional recording reproduction]], [[2509.26514|BatonVoice: An Operationalist Framework for Enhancing Controllable Speech Synthesis with Linguistic Intelligence from LLMs]]. Evidence comes from different tasks and representation families, so the boundary between embedding limitations and training-data limitations is not yet isolated.
 
-**Q4 makes guidance strength and text-only voice control explicit design boundaries.** Cross-modal, chained, and iterative guidance can improve adherence to emotion, style, or editing instructions, but stronger guidance can reduce naturalness, intelligibility, or preservation of untargeted content ([[2510.13293|Cross-modal Consistency Guidance]], [[2511.03601|Step-Audio-EditX]], [[2512.09504|DMP-TTS]]). Text descriptions and multimodal identity prompts remove the need for reference audio and support broad creative control ([[2511.18487|InstructAudio]], [[2025.findings-emnlp.1381|UniSpeaker]]), yet their one-to-many ambiguity and demographic priors make exact identity fidelity inherently underconstrained.
+Cross-modal, chained, and iterative guidance can improve adherence to emotion, style, or editing instructions, but stronger guidance can reduce naturalness, intelligibility, or preservation of untargeted content ([[2510.13293|Cross-modal Consistency Guidance]], [[2511.03601|Step-Audio-EditX]], [[2512.09504|DMP-TTS]]). Text descriptions and multimodal identity prompts remove the need for reference audio and support broad creative control ([[2511.18487|InstructAudio]], [[2025.findings-emnlp.1381|UniSpeaker]]), yet their one-to-many ambiguity and demographic priors make exact identity fidelity inherently underconstrained.
 
 ## Method Landscape
 
-- **Direct prompt-conditioned speech language models.** 15 memberships demonstrate a shared practical pattern, not matched superiority.
-- **Description-embedding style control.** 14 memberships demonstrate a shared practical pattern, not matched superiority.
-- **Multimodal spoken-instruction models.** 11 memberships combine text, speech, scene, or identity inputs.
-- **Instruction-data pipelines and audits.** These families contain 11 and 10 memberships and expose how supervision quality and evaluation determine apparent instruction following.
-- **Structured and guidance-based control.** Eight structured-intermediate and three guidance-based systems trade free-form flexibility for more explicit planning or stronger inference-time adherence.
+- **Spoken and written prompts** tell the system what to say and how to say it. Put a quoted instruction in the script to test whether the system reads or executes it.
+- **Style embeddings** summarize a description as a reusable control. Compare the same description across voices to see which attributes carry over.
+- **Intermediate plans** assign actions such as a pause or a change in pitch to particular words. Inspecting the plan can reveal whether the model misunderstood a request or failed to render it.
+- **Reward training** can target changing emotions within a sentence ([[2608.30325|a study of emotion trajectories]]). Check the direction of the change, how strongly listeners hear it and whether the voice stays recognizable.
 
 ## Key Trade-offs
 
@@ -74,8 +73,8 @@ Read [[concepts/instruction-conditioned-tts-in-depth|Instruction-Conditioned Tex
 
 ## Scope
 
-The review covers 68 papers through Q1 2026. The claim graph contains 17 clusters (10 strongly supported, 5 emerging, 2 contested). Evidence spans multiple architectures, datasets, tasks, and evaluation protocols. Contested automatic judging and interpreter–renderer conclusions are retained rather than averaged into broader convergence.
+The review covers 114 distinct papers published through September 30, 2026. Of the 20 claims, 11 have strong support and 7 remain preliminary. 2 remain contested. Evidence spans multiple architectures, datasets, tasks, and evaluation protocols. Contested automatic judging and interpreter–renderer conclusions are retained rather than averaged into broader convergence.
 
 ---
 
-_This page is generated from `wiki/_claims/instruction-conditioned-tts.yaml` (digest date: 2026-12-01). For complete structured claims and paper-level provenance, use the source YAML._
+_This page is generated from `wiki/_claims/instruction-conditioned-tts.yaml` (digest date: 2026-12-20). For complete structured claims and paper-level provenance, use the source YAML._

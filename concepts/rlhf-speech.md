@@ -5,30 +5,30 @@ render_type: overview
 title: RLHF for Speech
 aliases: [RLAIF speech, preference optimization for TTS, reinforcement learning from human feedback, DPO for speech, direct preference optimization TTS]
 status: emerging
-last_reviewed: 2026-12-16
-source_digest_date: 2026-11-30
-paper_count: 77
+last_reviewed: 2026-12-25
+source_digest_date: 2026-12-19
+paper_count: 116
 generation:
   schema_version: 2
-  date: "2026-12-16"
+  date: "2026-12-25"
   stage: render
   mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
-  model: "gpt-6.2-sol"
-  commit: "275c3ba"
+  model: "gpt-5"
+  commit: "320cbc5"
 ---
 
 > [!abstract]
 > RLHF for speech uses preferences or reward signals to improve a pretrained TTS, spoken-language,
-> or speech-to-speech model after supervised training. Across 57 reviewed papers, post-training
+> or speech-to-speech model after supervised training. Across 116 reviewed papers, post-training
 > often improves the quality named by the reward. It can also damage prosody, diversity, emotion,
 > or another quality that the reward does not measure.
 
 ## Current State
 
-**Q2 2026 update.** Q2 2026 speech alignment expands preference optimization, policy-gradient timing control, decoded-speech rewards, learned AI feedback, localized trajectory rewards, and continuous-generator adaptation, while reward hacking, critic brittleness, capability bounds, and multi-objective balancing remain persistent limitations. Representative evidence includes [[2606.18323|Reliable Neural-Codec Text-to-Speech by ASR Self-Verification and Distillation: Near-Zero Catastrophic Failures Across Models and Codecs]], [[iclr-2026-wbttgzp7MT|EmotionThinker: Prosody-Aware Reinforcement Learning for Explainable Speech Emotion Reasoning]] and [[2601.16618|PROST-LLM: Progressively Enhancing the Speech-to-Speech Translation Capability in LLMs]].
+**Which parts of a response deserve the reward?** A listener may prefer the voice in an answer even if the answer contains a mistake. Training every token toward that recording can reinforce the mistake. Separate the words, the delivery and the timing of the reply ([[2026.findings-acl.114|WavAlign]], [[2609.12855|AlignDPO]]).
 
 Speech reward models can improve the targeted attribute, with mixed evidence about training the evaluator itself through reinforcement learning ([[2602.13891|GSRM]]).
 
@@ -53,7 +53,7 @@ Speech reward models can improve the targeted attribute, with mixed evidence abo
   ([[2504.02407|F5R-TTS]], [[2509.18928]], [[2509.25416]]).
 - **Alignment cannot create capability absent from the base model.** Iterative optimization shows
   diminishing returns and rarely reaches oracle best-of-N or strong cascaded toplines.
-- **Q4 localizes where alignment can and cannot act.** Token-level preference signals such as
+- **Q4 2025 localizes where alignment can and cannot act.** Token-level preference signals such as
   [[2510.05799|Data-efficient Targeted Token-level Preference Optimization]] concentrate sparse
   feedback, while LM-only RLHF cannot repair quality determined by a frozen flow decoder or vocoder.
   [[2509.18531|No Verifiable Reward for Prosody]] shows that a small human-preference stage can
@@ -102,12 +102,12 @@ limits imposed by the base model and downstream pipeline.
 
 ## Scope
 
-The review covers 57 papers through Q1 2026. The claim graph contains 22 clusters (15 strongly supported, 6 emerging, 1 contested). The area is fast-moving but young.
+The review covers 116 distinct papers published through September 30, 2026. Of the 22 claims, 15 have strong support and 6 remain preliminary. One remains contested. The area is fast-moving but young.
 Several strong results come from one backbone or proprietary system. RLHF for spoken dialogue is
 also much less developed than acoustic TTS alignment. The full record is in
 `wiki/_claims/rlhf-speech.yaml`.
 
 ---
 
-_This page is generated from `wiki/_claims/rlhf-speech.yaml` (digest date: 2026-11-30).
+_This page is generated from `wiki/_claims/rlhf-speech.yaml` (digest date: 2026-12-19).
 Complete structured claims and paper-level provenance remain in the source YAML._

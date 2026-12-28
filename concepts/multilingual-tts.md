@@ -2,22 +2,22 @@
 slug: multilingual-tts
 aliases: [cross-lingual TTS, multilingual speech synthesis, low-resource TTS]
 status: established
-last_reviewed: 2026-12-16
+last_reviewed: 2026-12-25
 concept: multilingual-tts
 render_type: overview
 title: "Multilingual Text-to-Speech"
-source_digest_date: 2026-11-30
-paper_count: 151
+source_digest_date: 2026-12-19
+paper_count: 199
 generation:
   schema_version: 2
-  date: "2026-12-16"
+  date: "2026-12-25"
   stage: render
   mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
-  model: "gpt-6.2-sol"
-  commit: "275c3ba"
+  model: "gpt-5"
+  commit: "320cbc5"
 ---
 
 > [!abstract]
@@ -25,7 +25,7 @@ generation:
 
 ## Current State
 
-**Q2 2026 update.** Q2 2026 multilingual TTS expands byte-level and subword front ends, language-conditioned flow models, continuous-latent and codec language models, pseudo-parallel dialect training, and parameter-efficient adaptation, while language imbalance, identity-pronunciation trade-offs, and per-language evaluation gaps remain persistent. Representative evidence includes [[2604.01760|T5Gemma-TTS Technical Report]], [[2605.05611|X-Voice: Enabling Everyone to Speak 30 Languages via Zero-Shot Cross-Lingual Voice Cloning]] and [[2604.13288|Giving Voice to the Constitution: Low-Resource Text-to-Speech for Quechua and Spanish Using a Bilingual Legal Corpus]].
+**Where do cross-language errors begin?** A familiar voice can still pronounce a name in the wrong language. The text processor and the language tag can change pronunciation even when the acoustic model and voice recordings stay fixed ([[2607.06054|BlueMagpie-TTS]], [[2606.07240|the KIT cross-language cloning study]]).
 
 Shared training helps low-resource synthesis. Script, dialect, and timing still need local treatment and per-language evaluation ([[2026.abjadnlp-1.6]], [[2026.loreslm-1.54]]).
 
@@ -41,15 +41,14 @@ Shared training helps low-resource synthesis. Script, dialect, and timing still 
 
 **Natural code-switching requires joint modeling of language identity, linguistic context, pronunciation, and speaker continuity.** The evidence is strong. Examples include [[2025.ccl-1.80|Lao-English Code-Switched Speech Synthesis Via Neural Codec Language Modeling]]. Code-switching benchmarks remain small and often cover only a few language pairs.
 
-**Q4 strengthens synthetic transfer and exposes expressive limits.** Synthetic or pseudo-parallel speech can support low-resource cross-lingual generation without recorded parallel speech, as in [[2510.09061|O_O-VC]]. Explicit emotion and paralinguistic conditioning improve control, but [[2510.11124|Perturbation Self-Supervised Representations for Cross-Lingual Emotion TTS]] and related systems show that style, identity, intelligibility, and naturalness still transfer unevenly across languages.
+Synthetic or pseudo-parallel speech can support low-resource cross-lingual generation without recorded parallel speech, as in [[2510.09061|O_O-VC]]. Explicit emotion and paralinguistic conditioning improve control, but [[2510.11124|Perturbation Self-Supervised Representations for Cross-Lingual Emotion TTS]] and related systems show that style, identity, intelligibility, and naturalness still transfer unevenly across languages.
 
 ## Method Landscape
 
-- **Autoregressive multilingual codec models.** 45 graph memberships show adoption of this practical pattern, not matched superiority.
-- **Flow-matching multilingual TTS.** 39 graph memberships show adoption of this practical pattern, not matched superiority.
-- **Transformer encoder–decoder multilingual TTS.** 20 graph memberships show adoption of this practical pattern, not matched superiority.
-- **GAN-based multilingual synthesis.** 18 graph memberships show adoption of this practical pattern, not matched superiority.
-- **Hybrid multilingual semantic–acoustic systems.** 16 graph memberships show adoption of this practical pattern, not matched superiority.
+- **Codec language models** predict speech units from text and a reference. Switch the language of the text while keeping the reference fixed to check whether the prompt pulls the accent toward its source.
+- **Flow matching** generates continuous features from language and speaker cues. Its accuracy still depends on how the front end represents local words and sounds.
+- **Encoder–decoder systems** let developers share a phoneme inventory and add language-specific duration or pronunciation rules. They make it easier to trace a mistake back to the input.
+- **Two-stage systems** predict linguistic units first and render the voice separately. Compare the predicted units with the output audio when a word changes across languages.
 
 ## Key Trade-offs
 
@@ -75,8 +74,8 @@ Read [[concepts/multilingual-tts-in-depth|Multilingual Text-to-Speech: In Depth]
 
 ## Scope
 
-The review covers 129 papers through Q1 2026. The claim graph contains 20 clusters (19 strongly supported, 1 emerging). Shared organizational lineages, infrastructure reuse, synthetic-data dependence, and language-specific measurements retain narrower interpretations.
+The review covers 199 distinct papers published through September 30, 2026. The review groups the evidence into 20 claims. 19 have strong support. One remains preliminary. Shared organizational lineages, infrastructure reuse, synthetic-data dependence, and language-specific measurements retain narrower interpretations.
 
 ---
 
-_This page is generated from `wiki/_claims/multilingual-tts.yaml` (digest date: 2026-11-30). For complete structured claims and paper-level provenance, use the source YAML._
+_This page is generated from `wiki/_claims/multilingual-tts.yaml` (digest date: 2026-12-19). For complete structured claims and paper-level provenance, use the source YAML._

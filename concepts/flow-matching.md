@@ -5,29 +5,29 @@ render_type: overview
 title: Flow Matching
 aliases: [conditional flow matching, CFM, OT-CFM, rectified flow, flow-based speech generation]
 status: established
-last_reviewed: 2026-12-16
-source_digest_date: 2026-11-29
-paper_count: 196
+last_reviewed: 2026-12-25
+source_digest_date: 2026-12-18
+paper_count: 285
 generation:
   schema_version: 2
-  date: "2026-12-16"
+  date: "2026-12-25"
   stage: render
-  mode: light
+  mode: full
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
-  model: "gpt-6.2-sol"
-  commit: "275c3ba"
+  model: "gpt-5"
+  commit: "320cbc5"
 ---
 
 > [!abstract]
 > Flow matching trains a model to move noise into a speech representation along a continuous
-> path. It is now a main continuous-output method for TTS and voice conversion. Across 148 reviewed
+> path. It is now a main continuous-output method for TTS and voice conversion. Across 285 reviewed
 > papers, it often reaches high quality with fewer sampling steps than conventional diffusion.
 
 ## Current State
 
-**Q2 2026 update.** Q2 2026 flow-matching work broadens discrete-state paths, direct-waveform generation, continuous latents, conditional guidance, and one-step objectives, while representation choice and aggressive acceleration continue to expose intelligibility, speaker-fidelity, and prosody trade-offs. Reassessment changed the strength of evidence for: Discrete flow matching defined directly over factorized speech-attribute token subspaces, using multi-head velocity prediction with a separate head per subspace, can achieve competitive naturalness and superior prosody reconstruction compared to continuous-space flow-matching and diffusion TTS baselines trained on comparable data, while matching the inference latency of single-step continuous flow-matching systems at higher NFE; Conditioning a flow-matching trajectory on the original speech density path can support end-to-end speech editing while preserving unedited context. Representative evidence includes [[2605.06407|WavCube: Unifying Speech Representation for Understanding and Generation via Semantic-Acoustic Joint Modeling]], [[2606.03455|WavTTS: Towards High-Quality Zero-Shot TTS via Direct Raw Waveform Modeling]] and [[2606.09048|BareWave: Waveform-Native Flow-Matching Text-to-Speech]].
+**Where should the model spend another sampling step?** A synthesis system can use its own uncertainty to flag words that may need another attempt. The harder question is whether a second attempt improves pronunciation without changing the voice ([[interspeech-2026-1242|Trajectory confidence]], [[interspeech-2026-2764|FlowEdit]]).
 
 Flow matching retains its speed advantage in several reviewed settings, with solver, target representation, and streaming constraints shaping the usable step budget ([[2602.09041]], [[2602.11477]]).
 
@@ -54,7 +54,7 @@ Flow matching retains its speed advantage in several reviewed settings, with sol
 - **Many frontier claims remain architecture-specific.** Single-step generation, data-efficient
   learned priors, training-free emotion steering, discrete-space flow matching, and several
   low-resource adaptations need broader replication.
-- **Q4 connects flow to autoregressive planning, adaptation, streaming, and post-training.**
+- **Q4 2025 connects flow to autoregressive planning, adaptation, streaming, and post-training.**
   [[2502.11128|FELLE]] uses token-wise coarse-to-fine flow inside an autoregressive system;
   [[2510.08373|DialoSpeech]] applies flow to long dialogue; and preference alignment can operate in
   velocity space. These results broaden utility, but do not make pure flow, AR–flow hybrids, and
@@ -106,7 +106,7 @@ applications beyond acoustic modeling.
 
 ## Scope
 
-The review covers 148 papers through Q1 2026. The claim graph contains 39 clusters (22 emerging, 17 strongly supported). It combines foundational theory with
+The review covers 285 distinct papers published through September 30, 2026. Of the 44 claims, 17 have strong support and 27 remain preliminary. It combines foundational theory with
 evidence from TTS, voice conversion, vocoders, codecs, control, and adaptation. Several conclusions
 hold across systems, but many newer branches still rely on one paper or one model lineage. The full
 record is in
@@ -114,5 +114,5 @@ record is in
 
 ---
 
-_This page is generated from `wiki/_claims/flow-matching.yaml` (digest date: 2026-11-29).
+_This page is generated from `wiki/_claims/flow-matching.yaml` (digest date: 2026-12-18).
 Complete structured claims and paper-level provenance remain in the source YAML._

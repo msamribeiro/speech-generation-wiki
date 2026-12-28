@@ -2,18 +2,18 @@
 concept: diffusion-tts
 render_type: in-depth
 title: "Diffusion Text-to-Speech: In Depth"
-source_digest_date: 2026-11-30
-paper_count: 74
+source_digest_date: 2026-12-20
+paper_count: 104
 generation:
   schema_version: 2
-  date: "2026-12-16"
+  date: "2026-12-25"
   stage: render
   mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
-  model: "gpt-6.2-sol"
-  commit: "275c3ba"
+  model: "gpt-5"
+  commit: "320cbc5"
 ---
 
 For the concise view, see [[concepts/diffusion-tts|Diffusion Text-to-Speech]]. Complete provenance remains in `wiki/_claims/diffusion-tts.yaml`.
@@ -35,23 +35,23 @@ For the concise view, see [[concepts/diffusion-tts|Diffusion Text-to-Speech]]. C
 
 ## Scope
 
-The review covers 62 papers through Q1 2026. The claim graph contains 18 clusters (16 strongly supported, 2 emerging). Direct experiments are separated from infrastructure, history, surveys, and downstream adoption. Numeric outcomes are not pooled across unmatched hardware, data, decoders, prompts, or perceptual protocols.
+The review covers 104 distinct papers published through September 30, 2026. The review groups the evidence into 18 claims. 17 have strong support. One remains preliminary. Direct experiments are separated from infrastructure, history, surveys, and downstream adoption. Numeric outcomes are not pooled across unmatched hardware, data, decoders, prompts, or perceptual protocols.
 
 ## Research Landscape
 
-**Score-based diffusion synthesis** groups 17 memberships around a shared mechanism. Overlap is expected when systems combine conditioning, alignment, representation, and generation choices. Family size indicates adoption in this graph rather than a quality ranking.
+**Score-based diffusion synthesis** groups 53 memberships around a shared mechanism. Overlap is expected when systems combine conditioning, alignment, representation, and generation choices. Family size indicates adoption in this graph rather than a quality ranking.
 
-**Flow, consistency, and bridge alternatives** groups 8 memberships around a shared mechanism. Overlap is expected when systems combine conditioning, alignment, representation, and generation choices. Family size indicates adoption in this graph rather than a quality ranking.
+**Flow, consistency, and bridge alternatives** groups 18 memberships around a shared mechanism. Overlap is expected when systems combine conditioning, alignment, representation, and generation choices. Family size indicates adoption in this graph rather than a quality ranking.
 
-**Adversarial and distilled diffusion** groups 6 memberships around a shared mechanism. Overlap is expected when systems combine conditioning, alignment, representation, and generation choices. Family size indicates adoption in this graph rather than a quality ranking.
+**Adversarial and distilled diffusion** groups 10 memberships around a shared mechanism. Overlap is expected when systems combine conditioning, alignment, representation, and generation choices. Family size indicates adoption in this graph rather than a quality ranking.
 
-**Autoregressive-diffusion hybrids** groups 8 memberships around a shared mechanism. Overlap is expected when systems combine conditioning, alignment, representation, and generation choices. Family size indicates adoption in this graph rather than a quality ranking.
+**Autoregressive-diffusion hybrids** groups 23 memberships around a shared mechanism. Overlap is expected when systems combine conditioning, alignment, representation, and generation choices. Family size indicates adoption in this graph rather than a quality ranking.
 
-**Diffusion-transformer acoustic models** groups 6 memberships around a shared mechanism. Overlap is expected when systems combine conditioning, alignment, representation, and generation choices. Family size indicates adoption in this graph rather than a quality ranking.
+**Diffusion-transformer acoustic models** groups 18 memberships around a shared mechanism. Overlap is expected when systems combine conditioning, alignment, representation, and generation choices. Family size indicates adoption in this graph rather than a quality ranking.
 
-**Latent diffusion synthesis** groups 6 memberships around a shared mechanism. Overlap is expected when systems combine conditioning, alignment, representation, and generation choices. Family size indicates adoption in this graph rather than a quality ranking.
+**Latent diffusion synthesis** groups 15 memberships around a shared mechanism. Overlap is expected when systems combine conditioning, alignment, representation, and generation choices. Family size indicates adoption in this graph rather than a quality ranking.
 
-**Diffusion-flow bridge models** groups 2 memberships around a shared mechanism. Overlap is expected when systems combine conditioning, alignment, representation, and generation choices. Family size indicates adoption in this graph rather than a quality ranking.
+**Diffusion-flow bridge models** groups 4 memberships around a shared mechanism. Overlap is expected when systems combine conditioning, alignment, representation, and generation choices. Family size indicates adoption in this graph rather than a quality ranking.
 
 ## What the Research Shows
 
@@ -103,7 +103,11 @@ Finally, objective families are difficult to compare fairly. Flow matching and c
 
 ## How the Field Is Changing
 
-**Q2 2026 update.** Q2 2026 diffusion speech generation expands hardware-aware low-precision serving, score composition, multimodal latent diffusion, next-token diffusion heads, and hierarchical masked codec generation. Structured per-step denoisers now have enough independent few-step vocoder evidence for strong support, while representation choice and iterative latency remain central constraints. Reassessment changed the strength of evidence for: Starting diffusion vocoding from a structurally related signal or injecting a fixed spectral correction can shorten sampling and improve robustness relative to Gaussian-noise initialization. Representative evidence includes [[2605.25506|WaveNeXt 2: ConvNeXt-Based Fast Neural Vocoders With Residual Denoising and Sub-Modeling for GAN and Diffusion Models]], [[iclr-2026-eLsEjjFODE|SpeechOp: Inference-Time Task Composition for Generative Speech Processing]] and [[2602.02591|VividVoice: A Unified Framework for Scene-Aware Visually-Driven Speech Synthesis]].
+### Which parts of the past should the decoder use?
+
+In [[2609.13909|DiTAR+]], the decoder sampled audio from farther back in the utterance to limit changes in voice. A separate change blocked recent acoustic history in shallow layers. On the difficult Chinese set, that change cut word error from 12.48% to 9.89%. The two changes address different problems, so a short transcription test can miss the benefit of the longer memory.
+
+The starting model also matters. [[2605.30748|Chatterbox-Flash]] adapted a pretrained speech decoder to fill masked blocks. Its results support reusing that decoder under the tested conditions. A comparison with a system trained from scratch would also need to account for the original training budget.
 
 Masked discrete diffusion extends parallel generation to codec tokens. Its length and masking choices remain part of the quality and latency comparison. [[2601.22889]] and [[2603.26364]] extend the reviewed masked discrete generation evidence. They make length handling and the representation being denoised important comparison variables. [[2603.29339]] adds zero-shot evidence for diffusion-based voice transfer. Compare high-fidelity generation, speaker matching, and inference cost under the same representation and timing protocol.
 
@@ -117,7 +121,7 @@ Diffusion methods expanded beyond naturalness toward zero-shot cloning, emotiona
 
 Comparisons with flow matching are increasingly common, but matched objective-level evaluations remain scarce because systems often differ simultaneously in backbone, target, solver, and data.
 
-Q4 work sharpened two architectural directions. First, hybrid systems use autoregressive global planning with continuous or RVQ-space diffusion for parallel local realization and explicit duration. Second, vocoders replace pure Gaussian starts with related signals or fixed spectral correction, treating the initial condition as an engineering lever rather than a fixed assumption. Fine-grained non-verbal conditioning also extends factorization from broad style labels to type, count, and duration controls, although realized timing has not yet been measured rigorously.
+Q4 2025 work sharpened two architectural directions. First, hybrid systems use autoregressive global planning with continuous or RVQ-space diffusion for parallel local realization and explicit duration. Second, vocoders replace pure Gaussian starts with related signals or fixed spectral correction, treating the initial condition as an engineering lever rather than a fixed assumption. Fine-grained non-verbal conditioning also extends factorization from broad style labels to type, count, and duration controls, although realized timing has not yet been measured rigorously.
 
 ## Implications
 
@@ -144,4 +148,4 @@ Complete structured claims and provenance are in [`wiki/_claims/diffusion-tts.ya
 
 ---
 
-_This page is generated from `wiki/_claims/diffusion-tts.yaml` (digest date: 2026-11-30)._
+_This page is generated from `wiki/_claims/diffusion-tts.yaml` (digest date: 2026-12-20)._

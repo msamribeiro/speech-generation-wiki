@@ -2,18 +2,18 @@
 concept: evaluation-metrics
 render_type: in-depth
 title: "Evaluation Metrics: In Depth"
-source_digest_date: 2026-11-29
-paper_count: 449
+source_digest_date: 2026-12-19
+paper_count: 514
 generation:
   schema_version: 2
-  date: "2026-12-16"
+  date: "2026-12-25"
   stage: render
-  mode: light
+  mode: full
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
-  model: "gpt-6.2-sol"
-  commit: "275c3ba"
+  model: "gpt-5"
+  commit: "320cbc5"
 ---
 
 This page explains what the reviewed evaluation research supports. For the short version, see
@@ -43,7 +43,7 @@ paper-to-claim graph is in `wiki/_claims/evaluation-metrics.yaml`.
 
 ## Scope
 
-The review covers 396 papers through Q1 2026. The claim graph contains 32 clusters (25 strongly supported, 6 emerging, 1 contested). It is the largest integrated concept in the wiki.
+The review covers 513 distinct papers published through September 30, 2026. Of the 35 claims, 28 have strong support and 6 remain preliminary. One remains contested. It is the largest integrated concept in the wiki.
 It covers TTS, voice conversion, neural codecs, vocoders, spoken agents, full-duplex systems,
 clinical and accessibility applications, watermarking, and low-resource languages.
 
@@ -259,7 +259,7 @@ Evaluation is therefore part of the training objective. If the test suite exclud
 optimizer has no reason to preserve it. Use held-out human measures and untargeted diagnostics when
 training directly against automatic rewards.
 
-### Q4 broadens consequential evaluation
+### Q4 2025 broadens consequential evaluation
 
 **Current assessment:** fairness, accessibility, provenance, and spoken reasoning need dedicated
 tests because aggregate quality scores hide their most important failures.
@@ -305,7 +305,11 @@ for timing, emotion, fairness, clinical use, or downstream codec performance.
 
 ## How the Field Is Changing
 
-**Q2 2026 update.** Q2 2026 evaluation increasingly combines multidimensional metric batteries, distributional comparisons, task-specific diagnostics, and calibrated audio-language judges; the same evidence strengthens the need to report domain, language, recognizer, and listener-population confounds explicitly. Reassessment changed the strength of evidence for: Deception-rate (Turing-test-style) evaluation, asking listeners to judge whether speech is human or synthetic, surfaces gaps between synthetic and human speech that standard naturalness/preference scales do not. Representative evidence includes [[2602.05770|Zero-Shot TTS With Enhanced Audio Prompts: BSc Submission For The 2026 Wildspoof Challenge TTS Track]], [[2603.19798|Borderless Long Speech Synthesis]] and [[2604.22225|TTS-PRISM: A Perceptual Reasoning and Interpretable Speech Model for Fine-Grained Diagnosis]].
+### When can the scoring rule reverse a ranking?
+
+In [[2609.27372|the intent-aware dialogue evaluation]], Moshi moved from second to tenth when scoring distinguished the user’s intent. The revised score tracked held-out human judgments more closely than latency alone. A benchmark can therefore reward different behavior even when every audio sample stays fixed.
+
+The same problem affects voice comparisons. In [[2601.04029|SpeakerSleuth]], most of twelve audio language models scored below 60% balanced accuracy on speaker consistency. Some favored one answer almost every time. Reverse the order of paired samples and retain close calls as ties. When using a judge for training, reserve separate listener judgments to test whether the system learned to please the judge at the expense of another quality ([[2026.findings-acl.114|WavAlign]]).
 
 Multiturn, full-duplex, and multilingual systems need tests that expose failures hidden by aggregate speech scores. Multiturn studies score interaction and continuity separately from single-response quality ([[2026.iwsds-1.10]], [[2601.13742]]). The reviewed full-duplex evidence includes automatic timing measurements, with behavioral interpretation still dependent on the test protocol ([[2602.23266]]). Domain and language shifts require separate checks, particularly in underrepresented settings ([[2026.africanlp-main.23]]).
 
@@ -327,7 +331,7 @@ to the property it measures, show uncertainty or group-level variation, and expo
 trade-offs. The aim is not a longer results table. It is a clearer argument from evidence to
 claim.
 
-Q4 strengthens this modular direction. Full-duplex tests separate stop latency from false
+Q4 2025 strengthens this modular direction. Full-duplex tests separate stop latency from false
 yielding. Fairness and clinical tests name the population for which a score is valid. Provenance
 tests list transformations. Optimization studies monitor diversity lost while a target reward
 improves.
@@ -363,10 +367,10 @@ improves.
 
 ## Structured Source
 
-This page selects and groups findings for readability. The complete graph contains all 396 paper
+This page selects and groups findings for readability. The complete graph contains all 514 paper
 entries, evidence roles, source sections, caveats, method families, and reassessment state. It is
 available in `wiki/_claims/evaluation-metrics.yaml`.
 
 ---
 
-_This page is generated from `wiki/_claims/evaluation-metrics.yaml` (digest date: 2026-11-29). For complete structured claims and paper-level provenance, use the source YAML._
+_This page is generated from `wiki/_claims/evaluation-metrics.yaml` (digest date: 2026-12-19). For complete structured claims and paper-level provenance, use the source YAML._

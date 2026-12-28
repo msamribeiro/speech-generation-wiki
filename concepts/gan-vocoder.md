@@ -2,22 +2,22 @@
 slug: gan-vocoder
 aliases: [adversarial vocoder, neural waveform generator, GAN waveform decoder]
 status: mature-infrastructure
-last_reviewed: 2026-12-16
+last_reviewed: 2026-12-25
 concept: gan-vocoder
 render_type: overview
 title: "GAN Vocoders"
-source_digest_date: 2026-11-30
-paper_count: 117
+source_digest_date: 2026-12-20
+paper_count: 147
 generation:
   schema_version: 2
-  date: "2026-12-16"
+  date: "2026-12-25"
   stage: render
   mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
-  model: "gpt-6.2-sol"
-  commit: "275c3ba"
+  model: "gpt-5"
+  commit: "320cbc5"
 ---
 
 > [!abstract]
@@ -25,7 +25,7 @@ generation:
 
 ## Current State
 
-**Q2 2026 update.** Q2 2026 vocoder work expands complex-valued spectral generation, one-step and few-step iterative decoding, explicit pitch and timbre conditioning, low-bitrate refinement, and causal conversion, while metric disagreement and upstream-representation sensitivity remain persistent limitations. Representative evidence includes [[2601.14472|Prosody-Guided Harmonic Attention for Phase-Coherent Neural Vocoding in the Complex Spectrum]], [[2605.12310|Poly-SVC: Polyphony-Aware Singing Voice Conversion with Harmonic Modeling]] and [[2601.03892|Lightweight and perceptually-guided voice conversion for electro-laryngeal speech]].
+**What makes a reconstructed voice sound phasey?** A vocoder can reproduce the right amount of energy at each frequency while getting the timing of the waves wrong. Listen for a hollow sound on sustained vowels and compare pitch stability alongside spectral error ([[2607.24323|Revisiting Vocos]], [[2609.12918|PhaseGAN]]).
 
 Frequency structure and codec-aware decoding matter when the vocoder must recover detail from compressed or limited-bandwidth inputs ([[2601.14960]], [[2602.06180]]).
 
@@ -71,8 +71,8 @@ Read [[concepts/gan-vocoder-in-depth|GAN Vocoders: In Depth]] for the research l
 
 ## Scope
 
-The review covers 92 papers through Q1 2026. The claim graph contains 18 clusters (16 strongly supported, 2 emerging). The corpus spans TTS, voice conversion, neural codecs, streaming, restoration, and non-standard acoustic domains, but many comparisons reuse common datasets or alter architecture and data together. Strong support therefore describes convergence within the encoded evidence, not a universal ranking of vocoders.
+The review covers 147 distinct papers published through September 30, 2026. Of the 18 claims, 16 have strong support and 2 remain preliminary. The corpus spans TTS, voice conversion, neural codecs, streaming, restoration, and non-standard acoustic domains, but many comparisons reuse common datasets or alter architecture and data together. Strong support therefore describes convergence within the encoded evidence, not a universal ranking of vocoders.
 
 ---
 
-_This page is generated from `wiki/_claims/gan-vocoder.yaml` (digest date: 2026-11-30). For complete structured claims and paper-level provenance, use the source YAML._
+_This page is generated from `wiki/_claims/gan-vocoder.yaml` (digest date: 2026-12-20). For complete structured claims and paper-level provenance, use the source YAML._

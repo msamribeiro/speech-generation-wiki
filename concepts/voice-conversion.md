@@ -2,22 +2,22 @@
 slug: voice-conversion
 aliases: [VC, any-to-any voice conversion, zero-shot voice conversion]
 status: established
-last_reviewed: 2026-12-16
+last_reviewed: 2026-12-25
 concept: voice-conversion
 render_type: overview
 title: "Voice Conversion"
-source_digest_date: 2026-11-30
-paper_count: 144
+source_digest_date: 2026-12-20
+paper_count: 175
 generation:
   schema_version: 2
-  date: "2026-12-16"
+  date: "2026-12-25"
   stage: render
   mode: full
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
-  model: "gpt-6.2-sol"
-  commit: "275c3ba"
+  model: "gpt-5"
+  commit: "320cbc5"
 ---
 
 > [!abstract]
@@ -25,7 +25,7 @@ generation:
 
 ## Current State
 
-**Q2 2026 update.** Q2 2026 voice conversion expands one-step codec-latent conversion, low-latency anonymization, factorized speech tokens, mean-flow training, token-slot editing, and unified speech-singing conversion. Synthetic parallel supervision now has enough independent support for a strong claim, while identity, intelligibility, accent, privacy, and prosody remain tightly coupled evaluation axes. The expanded graph now directly represents these claims: Streaming voice conversion requires explicit causal-context management to balance latency, quality, and robustness. Representative evidence includes [[2601.18094|OneVoice: One Model, Triple Scenarios-Towards Unified Zero-shot Voice Conversion]], [[2601.03892|Lightweight and perceptually-guided voice conversion for electro-laryngeal speech]] and [[2602.18104|MeanVoiceFlow: One-step Nonparallel Voice Conversion with Mean Flows]].
+**Can listeners recover the intended message?** For electrolarynx users, a converted voice can sound like the target speaker while making the message harder to understand. Compare with the original signal before deciding whether conversion helps ([[interspeech-2026-1942|an electrolarynx study]], [[2610.00662|Silence-the-Mimic]]).
 
 Factorizing prosody and timbre improves targeted control in reviewed systems. Fidelity depends on what the converter preserves at each stage ([[2603.09120|Emotion-Aware Prefix]], [[2602.14686]]).
 
@@ -39,7 +39,7 @@ Factorizing prosody and timbre improves targeted control in reviewed systems. Fi
 
 **Robust conversion requires explicit treatment of domain mismatch.** Noise, channel, accent, atypical phonation, whispered speech, and singing expose different failures. Cross-lingual conversion must keep identity distinct from language and accent, while singing conversion must preserve melody and sustained phonation ([[2409.09098|AccentBox]], [[2411.19770|Noro]], [[2512.04793|YingMusic-SVC]]). Improvements on simulated corruptions do not automatically transfer to spontaneous or pathological speech.
 
-**Two Q4 directions broaden the conditioning problem.** Synthetic aligned or teacher-converted data can supervise efficient or streaming converters when natural parallel pairs are scarce ([[2510.09061|O_O-VC]], [[2510.09245|SynthVC]]). Learned speaker generators and multimodal adapters can create reference-free identities, but their diversity is bounded by the training embedding space and their controls remain coarser than real reference audio ([[2025.findings-emnlp.1381|UniSpeaker]], [[2511.07135|Novel Speaker Generation]]).
+**Two Q4 2025 directions broaden the conditioning problem.** Synthetic aligned or teacher-converted data can supervise efficient or streaming converters when natural parallel pairs are scarce ([[2510.09061|O_O-VC]], [[2510.09245|SynthVC]]). Learned speaker generators and multimodal adapters can create reference-free identities, but their diversity is bounded by the training embedding space and their controls remain coarser than real reference audio ([[2025.findings-emnlp.1381|UniSpeaker]], [[2511.07135|Novel Speaker Generation]]).
 
 > [!warning]
 > Automatic VC evaluation remains contested. WER, signal measures, and speaker-embedding similarity are useful for specific dimensions but do not consistently predict listener-perceived identity, naturalness, accent, or style. The late PACC study strengthens this protocol warning rather than any system ranking because its data, baseline, mechanism, and score scales are underspecified ([[interspeech-2025-2283|Pairwise Accent Evaluation]], [[2605.18001|Bridging the Gap]]).
@@ -74,8 +74,8 @@ Read [[concepts/voice-conversion-in-depth|Voice Conversion: In Depth]] for the r
 
 ## Scope
 
-The review covers 132 papers through Q1 2026. The claim graph contains 20 clusters (18 strongly supported, 1 contested, 1 emerging). It spans speech and singing conversion, accent and emotion transfer, anonymization, synthetic-data supervision, and reference-free conditioning. Many systems share SSL encoders, codecs, speaker verifiers, ASR models, or benchmarks, so strong support reflects convergent evidence within this graph rather than an equal number of independent replications.
+The review covers 175 distinct papers published through September 30, 2026. Of the 23 claims, 19 have strong support and 3 remain preliminary. One remains contested. It spans speech and singing conversion, accent and emotion transfer, anonymization, synthetic-data supervision, and reference-free conditioning. Many systems share SSL encoders, codecs, speaker verifiers, ASR models, or benchmarks, so strong support reflects convergent evidence within this graph rather than an equal number of independent replications.
 
 ---
 
-_This page is generated from `wiki/_claims/voice-conversion.yaml` (digest date: 2026-11-30). For complete structured claims and paper-level provenance, use the source YAML._
+_This page is generated from `wiki/_claims/voice-conversion.yaml` (digest date: 2026-12-20). For complete structured claims and paper-level provenance, use the source YAML._

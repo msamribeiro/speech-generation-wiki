@@ -2,18 +2,18 @@
 concept: singing
 render_type: in-depth
 title: "Singing Voice Synthesis and Conversion: In Depth"
-source_digest_date: 2026-12-01
-paper_count: 28
+source_digest_date: 2026-12-20
+paper_count: 40
 generation:
   schema_version: 2
-  date: "2026-12-16"
+  date: "2026-12-25"
   stage: render
   mode: full
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
-  model: "gpt-6.2-sol"
-  commit: "275c3ba"
+  model: "gpt-5"
+  commit: "320cbc5"
 ---
 
 For the concise view, see [[concepts/singing|Singing Voice Synthesis and Conversion]]. Complete provenance remains in `wiki/_claims/singing.yaml`.
@@ -30,21 +30,23 @@ For the concise view, see [[concepts/singing|Singing Voice Synthesis and Convers
 
 ## Scope
 
-The review covers 24 papers through Q1 2026. The claim graph contains 25 clusters (22 emerging, 3 strongly supported). The corpus spans singing synthesis, singing voice conversion, codec reconstruction, vocoding, multimodal generation, and surveys. Findings from these tasks are not interchangeable: reconstructing a known melody, converting a source performance, and generating a performance from lyrics or score expose different alignment and control problems.
+The review covers 40 distinct papers published through September 30, 2026. Of the 31 claims, 5 have strong support and 26 remain preliminary. The corpus spans singing synthesis, singing voice conversion, codec reconstruction, vocoding, multimodal generation, and surveys. Findings from these tasks are not interchangeable: reconstructing a known melody, converting a source performance, and generating a performance from lyrics or score expose different alignment and control problems.
 
 The evidence base is much smaller than for general TTS. Several papers use single-singer or single-language corpora, private training assets, proprietary test sets, small listener panels, or unmatched baselines. The graph therefore distinguishes recurring design signals from broad claims of superiority. Numeric results are not pooled across different repertoires, vocal ranges, reference conditions, or listener protocols.
 
 ## Research Landscape
 
-**Diffusion singing generation and conversion** contains seven memberships. These systems adapt denoising or consistency-style generation to sustained phonation, large pitch excursions, and fine expressive timing. Their central question is whether iterative refinement is worth its latency when pitch and duration already provide strong structure.
+**Diffusion singing generation and conversion** contains 9 memberships. These systems adapt denoising or consistency-style generation to sustained phonation, large pitch excursions, and fine expressive timing. Their central question is whether iterative refinement is worth its latency when pitch and duration already provide strong structure.
 
-**GAN singing conversion and vocoding** contains five memberships. Adversarial objectives can sharpen timbre and harmonic detail, but they introduce discriminator sensitivity and training instability. Singing-specific discriminators increasingly operate on harmonic rather than only fixed-resolution spectral structure.
+**GAN singing conversion and vocoding** contains 11 memberships. Adversarial objectives can sharpen timbre and harmonic detail, but they introduce discriminator sensitivity and training instability. Singing-specific discriminators increasingly operate on harmonic rather than only fixed-resolution spectral structure.
 
-**VAE singing latent systems** contains four memberships. Their main contribution is factorization: a latent can separate content, pitch, style, and identity before a generator reconstructs the performance. The same bottleneck that helps control can discard intelligibility or vocal detail.
+**VAE singing latent systems** contains 11 memberships. Their main contribution is factorization: a latent can separate content, pitch, style, and identity before a generator reconstructs the performance. The same bottleneck that helps control can discard intelligibility or vocal detail.
 
-**Flow-matching singing generation** contains four memberships. Q4 systems use continuous transport for annotation-light synthesis and robust zero-shot conversion, sometimes followed by multi-objective reinforcement learning. These results are promising but concentrated in related systems with internal data and proxy rewards.
+**Flow-matching singing generation** contains 18 memberships. Q4 2025 systems use continuous transport for annotation-light synthesis and robust zero-shot conversion, sometimes followed by multi-objective reinforcement learning. These results are promising but concentrated in related systems with internal data and proxy rewards.
 
-**Hybrid multimodal systems** contains three memberships. Lip motion, melody, transcription, and acoustic prompts can supply timing or identity signals that audio-only models lack. Their value depends on synchronization quality and on staged training that prevents one unreliable modality from destabilizing the acoustic model.
+**Hybrid multimodal systems** contains 7 memberships. Lip motion, melody, transcription, and acoustic prompts can supply timing or identity signals that audio-only models lack. Their value depends on synchronization quality and on staged training that prevents one unreliable modality from destabilizing the acoustic model.
+
+**Autoregressive singing models** decide when to advance from one acoustic segment to the next. [[2607.27768|VocalRender]] learns this from the score and voice, so the singer can stretch a vowel without a supplied phoneme duration.
 
 ## What the Research Shows
 
@@ -82,13 +84,13 @@ Data scale and annotation quality remain coupled bottlenecks. Synthetic expansio
 
 Diffusion and consistency methods offer high-quality conditional generation but face the same sampling-cost problem seen in TTS, intensified by long musical phrases. One-step and few-step systems trade speed against acoustic detail in the current evidence. [[interspeech-2025-1364|VS-Singer: Vision-Guided Stereo Singing Voice Synthesis with Consistency Schrödinger Bridge]] combines visual guidance with a bridge formulation, but solver, model size, and evaluation domain prevent a clean general rule about step count. Matched listening tests on ornamentation and long-form coherence are still missing.
 
-Flow matching has become a Q4 center of gravity because it supports continuous generation while accommodating explicit melody and pitch structure. Annotation-light synthesis and robust conversion systems then apply multi-objective reinforcement learning to optimize content, melody, or perceptual proxies. [[2512.04793|YingMusic-SVC: Real-World Robust Zero-Shot Singing Voice Conversion with Flow-GRPO and Singing-Specific Inductive Biases]] is representative: pitch perturbation, source-separation artifact simulation, source-timbre suppression, and reward-guided post-training target failures found in real song mixtures.
+Flow matching has become a Q4 2025 center of gravity because it supports continuous generation while accommodating explicit melody and pitch structure. Annotation-light synthesis and robust conversion systems then apply multi-objective reinforcement learning to optimize content, melody, or perceptual proxies. [[2512.04793|YingMusic-SVC: Real-World Robust Zero-Shot Singing Voice Conversion with Flow-GRPO and Singing-Specific Inductive Biases]] is representative: pitch perturbation, source-separation artifact simulation, source-timbre suppression, and reward-guided post-training target failures found in real song mixtures.
 
 The robustness result is still emerging. Internal training assets, a small proprietary test suite, a handful of target timbres, and partially ablated training stages limit independent comparison. Source-separation errors, harmony bleed, and reverberation remain difficult. Reward optimization adds a second risk: proxy scores may improve without the same change in listener preference, and balancing content, melody, identity, and quality rewards can move errors between dimensions.
 
 At the waveform level, harmonic structure motivates specialized vocoders. [[2512.03486|A Universal Harmonic Discriminator for High-quality GAN-based Vocoder]] aligns discriminator analysis with integer harmonic relationships and reports improvements over fixed-resolution discrimination. The finding is limited to two GAN generators and small listening panels, so transfer to diffusion or flow vocoders is unknown.
 
-The late Q4 correction adds uncertainty-aware adversarial training. [[2512.14653|Robust Training of Singing Voice Synthesis Using Prior and Posterior Uncertainty]] combines posterior uncertainty prediction with differentiable discriminator-feature augmentation. Results improve several fidelity and naturalness measures, but are restricted to two single-singer corpora and one VISinger2-based architecture. On the smaller Japanese corpus, pitch and duration measures improve while spectral distance slightly worsens. This is a useful robustness mechanism, not yet a general recipe.
+The late Q4 2025 correction adds uncertainty-aware adversarial training. [[2512.14653|Robust Training of Singing Voice Synthesis Using Prior and Posterior Uncertainty]] combines posterior uncertainty prediction with differentiable discriminator-feature augmentation. Results improve several fidelity and naturalness measures, but are restricted to two single-singer corpora and one VISinger2-based architecture. On the smaller Japanese corpus, pitch and duration measures improve while spectral distance slightly worsens. This is a useful robustness mechanism, not yet a general recipe.
 
 ### Evaluation boundaries
 
@@ -100,7 +102,7 @@ A credible protocol should therefore report multiple objective dimensions, discl
 
 ## Where Findings Disagree
 
-The graph contains no direct contradiction that overturns its three strong clusters. Instead, refiners show where apparent gains move costs elsewhere. Stronger style conversion can reduce naturalness; wider pitch coverage can reduce fidelity in lower ranges; more aggressive factorization can protect identity while harming intelligibility; and uncertainty-aware training can improve pitch or duration while slightly worsening spectral distance.
+The strongest results concern specific controls. Several studies also show what those gains cost. Stronger style conversion can reduce naturalness; wider pitch coverage can reduce fidelity in lower ranges; more aggressive factorization can protect identity while harming intelligibility; and uncertainty-aware training can improve pitch or duration while slightly worsening spectral distance.
 
 There is also no settled architecture ranking. Diffusion, consistency, flow, GAN, and VAE components are usually evaluated in different systems with different data and conditioning. A fast bridge model and a multi-step diffusion system cannot be compared from step count alone. Likewise, a robust flow converter using private mixtures is not direct evidence that the objective itself is more robust than diffusion or adversarial alternatives.
 
@@ -108,13 +110,23 @@ The correct synthesis is conditional. Use explicit musical controls when they ar
 
 ## How the Field Is Changing
 
-**Q2 2026 update.** Q2 2026 singing evidence expands polyphonic pitch conditioning, scenario-routed unified conversion, factorized speech–singing generation, and independently adjustable vibrato control. Real-world separation artifacts, residual source timbre, octave errors, and identity–style trade-offs remain central limitations. The expanded graph now directly represents these claims: Scenario-specific experts and routing can let one conversion backbone cover speech, expressive speech, and singing without fully separate architectures. Representative evidence includes [[2605.12310|Poly-SVC: Polyphony-Aware Singing Voice Conversion with Harmonic Modeling]], [[2606.05852|UniVoice: A Unified Model for Speech and Singing Voice Generation]] and [[2606.17126|Vibrato Expression Control for Singing Voice Conversion with Improving Independent Control]].
+### Can a singer follow the notes and sound right for the song?
+
+[[2607.06986|MMGenre]] compared eight systems. The models scored much better on pop and related genres than on rock, rap or classical singing. [[2608.03021|MeloCodec]] addresses a different problem. At about 1.5 kbps, a separate melody representation reduced pitch error on Opencpop. That measure cannot establish whether the singer uses the expected articulation or vocal texture.
+
+[[2607.27768|VocalRender]] generated short acoustic segments without supplied note durations. It produced clear lyrics, while a competitor with explicit timing achieved the strongest note alignment. [[2606.07015|Joint song generation]] also benefited from training the system to convert singing voices before generating a complete song. Check whether the vocal stays in time with the accompaniment after a lyric edit. A general voice model such as [[2606.22811|Bagpiper-TTS]] can follow a request to sing, but that test sets a lower bar than matching a specific score.
+
+### How can a listener test an edit?
+
+An edit can change the neighboring syllables as well as the requested word. Ask listeners to mark the first and last changed sounds. Then compare the note boundaries before and after the edit. The distinction matters most when the singer holds one vowel across several notes or enters just before a beat.
+
+Use an isolated vocal track to diagnose pitch and a complete mix to judge whether the voice fits the accompaniment. In [[2606.07015|the joint singing study]], removing an intermediate conversion stage reduced the reported speaker similarity from 68.85% to 53.24%. The result ties the gain to the training sequence in that system. It leaves the role of the backing track in listener judgments open.
 
 Explicit timing, pitch, and energy remain useful controls. Early weak-alignment results reduce annotation demands in a narrow setting. [[2602.07803]] supplies early evidence for learning timing from coarser supervision. Its language and supervision setting limit conclusions about replacing detailed phoneme-duration and note labels elsewhere. Q1 work on shared speech and singing interfaces also makes it important to test long notes and musical structure explicitly ([[2602.04683]]).
 
 Early work established that speech and singing could share latent spaces and that diffusion could synthesize long, non-autoregressive vocal sequences. The 2025 corpus shifts toward singing-specific pitch pathways, explicit energy or melody control, and cross-modal identity alignment rather than applying speech models unchanged.
 
-Q4 adds three connected directions. First, weak or implicit alignment reduces reliance on MIDI and phoneme-duration annotation. Second, factorized flow systems target zero-shot synthesis, editing, and difficult real-world conversion, including source-separation artifacts and harmony bleed. Third, multi-objective reinforcement learning enters singing generation, optimizing several non-differentiable proxies after supervised training.
+Q4 2025 adds three connected directions. First, weak or implicit alignment reduces reliance on MIDI and phoneme-duration annotation. Second, factorized flow systems target zero-shot synthesis, editing, and difficult real-world conversion, including source-separation artifacts and harmony bleed. Third, multi-objective reinforcement learning enters singing generation, optimizing several non-differentiable proxies after supervised training.
 
 The waveform layer is also becoming more singing-aware through harmonic discrimination and uncertainty-aware adversarial training. Meanwhile, multimodal systems use lip motion and other synchronized cues to supply timing. Across these directions, evaluation is broadening from naturalness alone toward identity, lyrics, melody, style, robustness, and controllability, but protocol scale has not caught up with model ambition.
 
@@ -136,7 +148,7 @@ The waveform layer is also becoming more singing-aware through harmonic discrimi
 4. Read [[2509.15629|The Singing Voice Conversion Challenge 2025: From Singer Identity Conversion To Singing Style Conversion]] for style, dynamic-technique, and evaluation trade-offs.
 5. Continue with [[2510.09016|DiTSinger: Scaling Singing Voice Synthesis with Diffusion Transformer and Implicit Alignment]] and [[2512.04779|YingMusic-Singer: Zero-shot Singing Voice Synthesis and Editing with Annotation-free Melody Guidance]] for annotation-light scaling.
 6. Read [[2511.08496|HQ-SVC: Towards High-Quality Zero-Shot Singing Voice Conversion in Low-Resource Scenarios]] for factorized low-resource conversion.
-7. Finish with [[2512.04793|YingMusic-SVC: Real-World Robust Zero-Shot Singing Voice Conversion with Flow-GRPO and Singing-Specific Inductive Biases]] and [[2512.14653|Robust Training of Singing Voice Synthesis Using Prior and Posterior Uncertainty]] for Q4 robustness and post-training.
+7. Finish with [[2512.04793|YingMusic-SVC: Real-World Robust Zero-Shot Singing Voice Conversion with Flow-GRPO and Singing-Specific Inductive Biases]] and [[2512.14653|Robust Training of Singing Voice Synthesis Using Prior and Posterior Uncertainty]] for Q4 2025 robustness and post-training.
 
 ## Open Research Questions
 
@@ -153,4 +165,4 @@ This page selects citations for human readability. The complete claim graph, pap
 
 ---
 
-_This page is generated from `wiki/_claims/singing.yaml` (digest date: 2026-12-01). For claim-level provenance, contradicting or refining evidence, and complete paper membership, use the source YAML._
+_This page is generated from `wiki/_claims/singing.yaml` (digest date: 2026-12-20). For claim-level provenance, contradicting or refining evidence, and complete paper membership, use the source YAML._

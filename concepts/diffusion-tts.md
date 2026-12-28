@@ -2,22 +2,22 @@
 slug: diffusion-tts
 aliases: [diffusion speech synthesis, score-based TTS, latent diffusion TTS]
 status: established
-last_reviewed: 2026-12-16
+last_reviewed: 2026-12-25
 concept: diffusion-tts
 render_type: overview
 title: "Diffusion Text-to-Speech"
-source_digest_date: 2026-11-30
-paper_count: 74
+source_digest_date: 2026-12-20
+paper_count: 104
 generation:
   schema_version: 2
-  date: "2026-12-16"
+  date: "2026-12-25"
   stage: render
   mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
-  model: "gpt-6.2-sol"
-  commit: "275c3ba"
+  model: "gpt-5"
+  commit: "320cbc5"
 ---
 
 > [!abstract]
@@ -25,7 +25,7 @@ generation:
 
 ## Current State
 
-**Q2 2026 update.** Q2 2026 diffusion speech generation expands hardware-aware low-precision serving, score composition, multimodal latent diffusion, next-token diffusion heads, and hierarchical masked codec generation. Structured per-step denoisers now have enough independent few-step vocoder evidence for strong support, while representation choice and iterative latency remain central constraints. Reassessment changed the strength of evidence for: Starting diffusion vocoding from a structurally related signal or injecting a fixed spectral correction can shorten sampling and improve robustness relative to Gaussian-noise initialization. Representative evidence includes [[2605.25506|WaveNeXt 2: ConvNeXt-Based Fast Neural Vocoders With Residual Denoising and Sub-Modeling for GAN and Diffusion Models]], [[iclr-2026-eLsEjjFODE|SpeechOp: Inference-Time Task Composition for Generative Speech Processing]] and [[2602.02591|VividVoice: A Unified Framework for Scene-Aware Visually-Driven Speech Synthesis]].
+**Which parts of the past should the decoder use?** An earlier phrase can remind the model who is speaking. Copying too much of the immediately preceding sound can also make a difficult new word harder to pronounce ([[2609.13909|DiTAR+]], [[2605.30748|Chatterbox-Flash]]).
 
 Masked discrete diffusion extends parallel generation to codec tokens. Its length and masking choices remain part of the quality and latency comparison ([[2601.22889]], [[2603.26364]]).
 
@@ -43,11 +43,10 @@ Masked discrete diffusion extends parallel generation to codec tokens. Its lengt
 
 ## Method Landscape
 
-- **Score-based diffusion synthesis.** 17 memberships establish the main iterative denoising lineage, from acoustic models to vocoders and editing systems.
-- **Flow, consistency, and bridge alternatives.** 8 memberships pursue straighter or directly calibrated generation paths with fewer evaluations.
-- **Autoregressive-diffusion hybrids.** 8 memberships use an autoregressive stage for global structure and diffusion for local acoustic detail.
-- **Diffusion-transformer acoustic models.** 6 memberships combine long-range conditioning with scalable denoisers.
-- **Latent diffusion and distilled diffusion.** Six memberships in each family reduce target dimensionality or inference steps, but move error into the representation or teacher–student transfer.
+- **Acoustic diffusion** reconstructs speech features in successive steps. It can handle several plausible readings of a sentence, but each step adds computation.
+- **Latent diffusion** moves the work into a compact representation. Details lost by the encoder can limit what the decoder recovers.
+- **Block and patch models** generate short stretches under the guidance of a sequence model. They can draw on earlier speech for identity while limiting local interference.
+- **Distillation and consistency training** teach a smaller number of steps to reproduce a longer sampling process. Test rare words and difficult voices at the intended step count.
 
 ## Key Trade-offs
 
@@ -73,8 +72,8 @@ Read [[concepts/diffusion-tts-in-depth|Diffusion Text-to-Speech: In Depth]] for 
 
 ## Scope
 
-The review covers 62 papers through Q1 2026. The claim graph contains 18 clusters (16 strongly supported, 2 emerging). Evidence spans multiple architectures, datasets, tasks, and evaluation protocols. Strong status applies within the encoded graph; shared lineages, infrastructure evidence, emerging findings, and unmatched speed or quality comparisons retain narrower interpretations.
+The review covers 104 distinct papers published through September 30, 2026. The review groups the evidence into 18 claims. 17 have strong support. One remains preliminary. Evidence spans multiple architectures, datasets, tasks, and evaluation protocols. Strong status applies within the encoded graph; shared lineages, infrastructure evidence, emerging findings, and unmatched speed or quality comparisons retain narrower interpretations.
 
 ---
 
-_This page is generated from `wiki/_claims/diffusion-tts.yaml` (digest date: 2026-11-30). For complete structured claims and paper-level provenance, use the source YAML._
+_This page is generated from `wiki/_claims/diffusion-tts.yaml` (digest date: 2026-12-20). For complete structured claims and paper-level provenance, use the source YAML._

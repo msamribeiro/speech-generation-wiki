@@ -2,22 +2,22 @@
 slug: emotion-synthesis
 aliases: [emotion TTS, expressive speech synthesis, affective speech generation]
 status: established
-last_reviewed: 2026-12-16
+last_reviewed: 2026-12-25
 concept: emotion-synthesis
 render_type: overview
 title: "Emotional and Expressive Speech Synthesis"
-source_digest_date: 2026-11-30
-paper_count: 139
+source_digest_date: 2026-12-19
+paper_count: 186
 generation:
   schema_version: 2
-  date: "2026-12-16"
+  date: "2026-12-25"
   stage: render
   mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
-  model: "gpt-6.2-sol"
-  commit: "275c3ba"
+  model: "gpt-5"
+  commit: "320cbc5"
 ---
 
 > [!abstract]
@@ -25,7 +25,7 @@ generation:
 
 ## Current State
 
-**Q2 2026 update.** Q2 2026 emotion synthesis expands natural-language planning, reference curation, activation and embedding steering, multimodal affect conditioning, preference optimization, and fine-grained temporal control, while identity trade-offs, multilingual gaps, and metric reliability remain persistent limitations. Representative evidence includes [[2603.19798|Borderless Long Speech Synthesis]], [[2604.08709|Enhancing Conversational TTS with Cascaded Prompting and ICL-Based Online Reinforcement Learning]] and [[2604.20842|SpeechParaling-Bench: A Comprehensive Benchmark for Paralinguistic-Aware Speech Generation]].
+**When does a listener need the preceding turn?** The same line can sound reassuring or dismissive depending on what came before it. Giving a synthesizer the character’s experience and dialogue context helped listeners judge the delivery more favorably in one study ([[2026.findings-acl.940|the dialogue context study]], [[2604.18159|FreezeEmpath]]).
 
 Conversational context and explicit emotion conditioning help with different parts of the problem. Context guides when an expression fits, and conditioning guides how it sounds ([[2026.iwsds-1.9]], [[2601.18281]]).
 
@@ -75,8 +75,8 @@ Read [[concepts/emotion-synthesis-in-depth|Emotional and Expressive Speech Synth
 
 ## Scope
 
-The review covers 119 papers through Q1 2026. The claim graph contains 19 clusters (16 strongly supported, 3 emerging). It spans TTS, emotional voice conversion, spoken dialogue, multimodal generation, preference alignment, and paralinguistic control. Much of the evidence uses acted or automatically annotated emotion and short utterances, so strong control results do not by themselves establish culturally robust, spontaneous, or long-horizon emotional coherence.
+The review covers 186 distinct papers published through September 30, 2026. Of the 19 claims, 16 have strong support and 3 remain preliminary. It spans TTS, emotional voice conversion, spoken dialogue, multimodal generation, preference alignment, and paralinguistic control. Much of the evidence uses acted or automatically annotated emotion and short utterances, so strong control results do not by themselves establish culturally robust, spontaneous, or long-horizon emotional coherence.
 
 ---
 
-_This page is generated from `wiki/_claims/emotion-synthesis.yaml` (digest date: 2026-11-30). For complete structured claims and paper-level provenance, use the source YAML._
+_This page is generated from `wiki/_claims/emotion-synthesis.yaml` (digest date: 2026-12-19). For complete structured claims and paper-level provenance, use the source YAML._

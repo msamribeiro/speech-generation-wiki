@@ -2,18 +2,18 @@
 concept: gan-vocoder
 render_type: in-depth
 title: "GAN Vocoders: In Depth"
-source_digest_date: 2026-11-30
-paper_count: 117
+source_digest_date: 2026-12-20
+paper_count: 147
 generation:
   schema_version: 2
-  date: "2026-12-16"
+  date: "2026-12-25"
   stage: render
   mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
-  model: "gpt-6.2-sol"
-  commit: "275c3ba"
+  model: "gpt-5"
+  commit: "320cbc5"
 ---
 
 For the short version, see [[concepts/gan-vocoder|GAN Vocoders]]. This page explains what the
@@ -34,7 +34,7 @@ reviewed research shows. The citations are representative; the complete record i
 
 ## Scope
 
-The review covers 92 papers through Q1 2026. The claim graph contains 18 clusters (16 strongly supported, 2 emerging). Evidence includes waveform vocoders, codec and VAE decoders, TTS front-end interactions, voice conversion, streaming, restoration, and several non-standard acoustic domains. The graph separates historical lineage from current support, and it does not pool scores across unmatched datasets, sampling rates, hardware, or listening tests. Surveys and downstream systems inform framing and adoption, while direct matched experiments carry more weight for quality claims. Several papers share benchmarks, upstream models, or organizational lineage, so paper count is not treated as independent replication.
+The review covers 147 distinct papers published through September 30, 2026. Of the 18 claims, 16 have strong support and 2 remain preliminary. Evidence includes waveform vocoders, codec and VAE decoders, TTS front-end interactions, voice conversion, streaming, restoration, and several non-standard acoustic domains. The graph separates historical lineage from current support, and it does not pool scores across unmatched datasets, sampling rates, hardware, or listening tests. Surveys and downstream systems inform framing and adoption, while direct matched experiments carry more weight for quality claims. Several papers share benchmarks, upstream models, or organizational lineage, so paper count is not treated as independent replication.
 
 ## Research Landscape
 
@@ -98,7 +98,7 @@ This finding also limits component-level attribution. If an acoustic model and v
 
 **Current assessment:** diverse speakers, languages, recording conditions, and acoustic domains improve vocoder transfer, but existing evidence rarely isolates diversity from model and training scale.
 
-BigVGAN, Vocos, and later broad-domain systems support the feasibility of a reusable vocoder rather than one decoder per voice or front end ([[2206.04658|BigVGAN]], [[2306.00814|Vocos]]). Q4 evidence strengthens the view that aliasing control, harmonic structure, and data breadth can work together across non-standard settings ([[2512.14653|Robust Singing Synthesis]], [[2512.20211|Aliasing-Free Neural Audio Synthesis]]). GAN vocoders also remain useful in low-resource and voice-conversion pipelines.
+BigVGAN, Vocos, and later broad-domain systems support the feasibility of a reusable vocoder rather than one decoder per voice or front end ([[2206.04658|BigVGAN]], [[2306.00814|Vocos]]). Q4 2025 evidence strengthens the view that aliasing control, harmonic structure, and data breadth can work together across non-standard settings ([[2512.14653|Robust Singing Synthesis]], [[2512.20211|Aliasing-Free Neural Audio Synthesis]]). GAN vocoders also remain useful in low-resource and voice-conversion pipelines.
 
 However, “universal” is often an aggregate label for simultaneous changes in data volume, domain variety, model capacity, filtering, and loss design. A late conversational-conversion application is compatible with cross-domain usefulness, but underspecified conditioning, baselines, and listening protocols make it weak evidence for ranking architectures ([[2605.18001|Bridging the Gap]]).
 
@@ -112,7 +112,7 @@ However, “universal” is often an aggregate label for simultaneous changes in
 
 High Fidelity Neural Audio Compression and HiFi-Codec establish that a learned decoder can synthesize plausible detail after aggressive compression ([[2210.13438|High Fidelity Neural Audio Compression]], [[2305.02765|HiFi-Codec]]). Yet lower bitrate does not merely make the same decoding problem harder. It changes which speaker, pitch, transient, and phase cues survive in the latent representation. A more capable decoder may mask some loss while hallucinating detail that helps perception but reduces signal fidelity.
 
-Q4 systems increasingly structure tokens and capacity around the non-uniform spectrum. Two-dimensional tokenization, soft frequency-band separation, band-split codecs, and harmonic discriminators all reflect the same allocation principle ([[2510.01903|MelTok]], [[2510.03735|Soft Frequency-Band Disentanglement]], [[2511.06150|BSCodec]]). Aggressive splitting can nevertheless fragment speech-dominant low-frequency information, and gains may be domain-specific.
+Q4 2025 systems increasingly structure tokens and capacity around the non-uniform spectrum. Two-dimensional tokenization, soft frequency-band separation, band-split codecs, and harmonic discriminators all reflect the same allocation principle ([[2510.01903|MelTok]], [[2510.03735|Soft Frequency-Band Disentanglement]], [[2511.06150|BSCodec]]). Aggressive splitting can nevertheless fragment speech-dominant low-frequency information, and gains may be domain-specific.
 
 **Most informative evidence:** [[2210.13438|High Fidelity Neural Audio Compression]], [[2305.02765|HiFi-Codec]], [[2511.06150|BSCodec]].
 
@@ -174,7 +174,11 @@ Metrics agree more reliably on gross degradation than on near-tied systems or re
 
 ## How the Field Is Changing
 
-**Q2 2026 update.** Q2 2026 vocoder work expands complex-valued spectral generation, one-step and few-step iterative decoding, explicit pitch and timbre conditioning, low-bitrate refinement, and causal conversion, while metric disagreement and upstream-representation sensitivity remain persistent limitations. Representative evidence includes [[2601.14472|Prosody-Guided Harmonic Attention for Phase-Coherent Neural Vocoding in the Complex Spectrum]], [[2605.12310|Poly-SVC: Polyphony-Aware Singing Voice Conversion with Harmonic Modeling]] and [[2601.03892|Lightweight and perceptually-guided voice conversion for electro-laryngeal speech]].
+### What makes a reconstructed voice sound phasey?
+
+[[2607.24323|Revisiting Vocos]] compared waveform and frequency-domain generators under a shared training recipe. Both tested BigVGANv2 sizes beat Vocos on periodicity error and several other measures. Listeners also preferred the official BigVGANv2 checkpoint. The results make a case for testing the released checkpoint and a matched retraining run separately.
+
+[[2609.12918|PhaseGAN]] learns amplitude and phase separately. Its small model improved several objective scores over a retrained HiFi-GAN on LJSpeech. The different data and training recipes limit what the two experiments can establish about which architecture listeners will prefer on a new voice.
 
 Frequency structure and codec-aware decoding matter when the vocoder must recover detail from compressed or limited-bandwidth inputs. The newer codec-decoder studies connect vocoder quality to the input representation and compression regime ([[2601.14960]], [[2602.06180]], [[2603.01476]]). Frequency-structured reconstruction adds a complementary route for restoring high-band detail ([[2603.08574]]). Evaluate artifact patterns and runtime on the intended inputs, since a strong clean-input result leaves compression robustness open.
 
@@ -198,7 +202,7 @@ At the same time, vocoding is becoming less separable from the systems around it
 3. **Connect vocoding to compression.** Read [[2210.13438|High Fidelity Neural Audio Compression]] and [[2305.02765|HiFi-Codec]] to understand why low-bitrate reconstruction is a joint quantizer–decoder problem.
 4. **Test the boundary of adversarial dependence.** Read [[2508.07711|Is GAN Necessary?]] alongside [[2507.01611|QHARMA-GAN]] to compare explicit phase prediction with harmonic adversarial structure.
 5. **Examine iterative alternatives.** Use [[iclr-2025-tQ1PmLfPBL|PeriodWave]] to see how flow matching incorporates periodic speech structure and why inference budget remains central.
-6. **Follow the Q4 frequency-structured direction.** Compare [[2510.01903|MelTok]], [[2511.06150|BSCodec]], and [[2512.03486|Universal Harmonic Discriminator]] as examples of capacity being allocated around non-uniform spectral structure.
+6. **Follow the Q4 2025 frequency-structured direction.** Compare [[2510.01903|MelTok]], [[2511.06150|BSCodec]], and [[2512.03486|Universal Harmonic Discriminator]] as examples of capacity being allocated around non-uniform spectral structure.
 7. **Close with evaluation limits.** Read [[2509.02244|Spectrogram Patch Codec]] and [[2605.18001|Bridging the Gap]] to see why automatic scores need representation- and protocol-aware interpretation.
 
 ## Structured Source
@@ -207,4 +211,4 @@ This page selects citations for human readability. The complete claim graph, pap
 
 ---
 
-_This page is generated from `wiki/_claims/gan-vocoder.yaml` (digest date: 2026-11-30)._
+_This page is generated from `wiki/_claims/gan-vocoder.yaml` (digest date: 2026-12-20)._

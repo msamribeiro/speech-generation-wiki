@@ -5,19 +5,19 @@ render_type: overview
 title: Disentanglement
 aliases: [attribute disentanglement, representation factorization, content-speaker separation, prosody disentanglement]
 status: established
-last_reviewed: 2026-12-16
-source_digest_date: 2026-11-30
-paper_count: 141
+last_reviewed: 2026-12-25
+source_digest_date: 2026-12-20
+paper_count: 166
 generation:
   schema_version: 2
-  date: "2026-12-16"
+  date: "2026-12-25"
   stage: render
   mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
-  model: "gpt-6.2-sol"
-  commit: "275c3ba"
+  model: "gpt-5"
+  commit: "320cbc5"
 ---
 
 > [!abstract]
@@ -29,7 +29,7 @@ generation:
 
 ## Current State
 
-**Q2 2026 update.** Q2 2026 disentanglement expands temporally smoothed bottlenecks, conflict-aware data recipes, language-invariant speaker embeddings, attribute-reserving quantization, supervised global/local codecs, and signal-level singing controls. Results continue to show that cleaner separation on one probe can reduce intelligibility, reconstruction, identity, or downstream generation quality. Representative evidence includes [[2601.19781|Phonological Tokenizer: Prosody-Aware Phonetic Token via Multi-Objective Fine-Tuning with Differentiable K-Means]], [[2605.23373|AffectCodec: Emotion-Preserving Neural Speech Codec with Block-Diagonal Residual FSQ]] and [[2602.00594|Kanade: A Simple Disentangled Tokenizer for Spoken Language Modeling]].
+**How much information leaks between controls?** A clean recording can still reveal the speaker or the room through the wrong part of the model. Test which attributes a separate classifier can recover after changing just one control ([[2606.31365|Beyond Cross-Reconstruction]], [[2607.12706|AutoSIFT]]).
 
 Targeted interventions improve separability, while reconstruction quality and intelligibility constrain how aggressively factors can be split ([[2603.11683|Counterfactual prosody mediation]], [[2601.00303]]).
 
@@ -69,7 +69,7 @@ without adding a new encoder or adversarial loss ([[2406.02430|Seed-TTS]],
 [[2411.19770|Noro]], [[2509.15626|LibriTTS-VI]]). These methods are simpler structurally, but their
 effect depends on the backbone and on constructing suitable paired or perturbed data.
 
-**Q4 strengthens stream separation and intervention-based evaluation.** Dedicated semantic,
+**Q4 2025 strengthens stream separation and intervention-based evaluation.** Dedicated semantic,
 acoustic, speaker, and environment streams can provide useful factorization without adversarial or
 mutual-information losses ([[2510.13221|Acoustic Teleportation]], [[2510.16841|SAC]],
 [[2512.13251|DisCo-Speech]]). Cross-source composition and per-attribute tests then reveal leakage
@@ -95,7 +95,7 @@ speaker similarity or interfere with an untargeted attribute.
   and decoupled training examples teach invariance without requiring an explicit separation loss.
 - **Signal-level decomposition:** dedicated F0 or prosody decomposition addresses attributes that
   generic latent-space methods repeatedly fail to isolate.
-- **Separated streams and cross-source tests:** Q4 systems assign semantic, acoustic, identity, or
+- **Separated streams and cross-source tests:** Q4 2025 systems assign semantic, acoustic, identity, or
   environment information to dedicated paths, then swap sources to test whether the separation is
   operational rather than merely decodable.
 
@@ -136,5 +136,5 @@ and the places where results disagree.
 
 ## Scope
 
-The review covers 130 papers through Q1 2026. The claim graph contains 20 clusters (17 strongly supported, 2 emerging, 1 contested). Conclusions describe this corpus rather than exhaustive field coverage. Full
+The review covers 166 distinct papers published through September 30, 2026. Of the 20 claims, 18 have strong support, one remains preliminary and one remains contested. Conclusions describe this corpus rather than exhaustive field coverage. Full
 paper-to-claim provenance is available in `wiki/_claims/disentanglement.yaml`.

@@ -2,18 +2,18 @@
 concept: emotion-synthesis
 render_type: in-depth
 title: "Emotional and Expressive Speech Synthesis: In Depth"
-source_digest_date: 2026-11-30
-paper_count: 139
+source_digest_date: 2026-12-19
+paper_count: 186
 generation:
   schema_version: 2
-  date: "2026-12-16"
+  date: "2026-12-25"
   stage: render
   mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
-  model: "gpt-6.2-sol"
-  commit: "275c3ba"
+  model: "gpt-5"
+  commit: "320cbc5"
 ---
 
 For the short version, see [[concepts/emotion-synthesis|Emotional and Expressive Speech
@@ -35,7 +35,7 @@ the complete record is in `wiki/_claims/emotion-synthesis.yaml`.
 
 ## Scope
 
-The review covers 119 papers through Q1 2026. The claim graph contains 19 clusters (16 strongly supported, 3 emerging). It covers emotional TTS, expressive voice conversion, spoken dialogue, multimodal affect, reference and instruction control, paralinguistic events, and preference optimization. The evidence includes listening tests, emotion-recognition measures, acoustic analysis, benchmarks, and automatic judges. Many datasets are acted, categorical, demographically narrow, or automatically labeled; many dialogue studies are single-turn or synthetically constructed. Strong support therefore applies to the encoded control mechanisms and observed trade-offs, not to universal cultural interpretation or long-horizon coherence.
+The review covers 186 distinct papers published through September 30, 2026. Of the 19 claims, 16 have strong support and 3 remain preliminary. It covers emotional TTS, expressive voice conversion, spoken dialogue, multimodal affect, reference and instruction control, paralinguistic events, and preference optimization. The evidence includes listening tests, emotion-recognition measures, acoustic analysis, benchmarks, and automatic judges. Many datasets are acted, categorical, demographically narrow, or automatically labeled; many dialogue studies are single-turn or synthetically constructed. Strong support therefore applies to the encoded control mechanisms and observed trade-offs, not to universal cultural interpretation or long-horizon coherence.
 
 The graph also combines studies with different targets: some synthesize an emotion category, some transfer a reference style, and others judge whether a conversational response is affectively appropriate. These outcomes are related but not interchangeable. Reported gains are interpreted within each task rather than pooled into a common emotional-quality scale.
 
@@ -111,7 +111,7 @@ One selected operating point cannot reveal this curve. Systems should report mul
 
 **Current assessment:** textual, dialogue, visual, semantic, and retrieved context improve affect selection, while long-horizon emotional coherence remains insufficiently demonstrated.
 
-Chain-Talker separates understanding from rendering for empathetic conversational speech, and audio-visual systems use scenes and faces as complementary affect evidence ([[2025.findings-acl.101|Chain-Talker]], [[2508.16188|Emotion-Aware Audio-Visual Modeling]]). Retrieval can supply semantic or prosodic exemplars when a label is too coarse. Q4 dialogue tuning and emotional-intelligence benchmarks further emphasize appropriateness across turns ([[2511.00850|MULTI-Bench]]).
+Chain-Talker separates understanding from rendering for empathetic conversational speech, and audio-visual systems use scenes and faces as complementary affect evidence ([[2025.findings-acl.101|Chain-Talker]], [[2508.16188|Emotion-Aware Audio-Visual Modeling]]). Retrieval can supply semantic or prosodic exemplars when a label is too coarse. Q4 2025 dialogue tuning and emotional-intelligence benchmarks further emphasize appropriateness across turns ([[2511.00850|MULTI-Bench]]).
 
 Context pipelines can compound errors. A wrong face attribution, irrelevant retrieved example, or mistaken dialogue interpretation can steer the voice incorrectly. Most studies use short or synthetic interactions, so they do not establish sustained engagement, gradual affect change, or recovery from misinterpretation over long conversations.
 
@@ -123,7 +123,7 @@ Context pipelines can compound errors. A wrong face attribution, irrelevant retr
 
 **Current assessment:** automatic annotation, captioning, synthetic dialogue, and augmentation expand emotional data, but reproduce classifier, prompt, and source-distribution biases.
 
-MIKU-PAL illustrates scalable multimodal paralinguistic labeling, and Q4 systems increasingly filter expressiveness or generate style-rich dialogue automatically ([[2505.15772|MIKU-PAL]]). This makes temporal and open-ended controls feasible where curated labels are scarce.
+MIKU-PAL illustrates scalable multimodal paralinguistic labeling, and Q4 2025 systems increasingly filter expressiveness or generate style-rich dialogue automatically ([[2505.15772|MIKU-PAL]]). This makes temporal and open-ended controls feasible where curated labels are scarce.
 
 Automatic labels are often scored by related models, creating self-referential evaluation. Synthetic source diversity can be narrower than its sample count suggests, and scaling one source may eventually reduce generalization. Acted-versus-naturalistic differences and overlapping acoustic correlates still limit clean taxonomy learning.
 
@@ -187,13 +187,17 @@ Evidence supports utterance-level and short-context appropriateness. Direct evid
 
 ## How the Field Is Changing
 
-**Q2 2026 update.** Q2 2026 emotion synthesis expands natural-language planning, reference curation, activation and embedding steering, multimodal affect conditioning, preference optimization, and fine-grained temporal control, while identity trade-offs, multilingual gaps, and metric reliability remain persistent limitations. Representative evidence includes [[2603.19798|Borderless Long Speech Synthesis]], [[2604.08709|Enhancing Conversational TTS with Cascaded Prompting and ICL-Based Online Reinforcement Learning]] and [[2604.20842|SpeechParaling-Bench: A Comprehensive Benchmark for Paralinguistic-Aware Speech Generation]].
+### When does a listener need the preceding turn?
+
+With the same CosyVoice2 backbone, [[2026.findings-acl.940|the dialogue context study]] raised the average listener score from 60.1 to 61.8 when the prompt included background and context. This modest difference matters when selecting evaluation material. An isolated sentence can support several plausible readings, so a listener who hears only the reply may reward a different performance.
+
+A spoken assistant also has to answer accurately. [[2604.18159|FreezeEmpath]] evaluated spoken question answering alongside empathetic behavior. Compare systems on the same questions and voices, with the preceding turns available. Score the accuracy of the answer separately from whether the voice fits the situation.
 
 Conversational context and explicit emotion conditioning help with different parts of the problem. Context guides when an expression fits, and conditioning guides how it sounds. Dialogue evidence strengthens the case for judging emotional fit across turns ([[2026.iwsds-1.9]], [[2601.18281]]). In voice conversion, [[2603.09120|Emotion-Aware Prefix]] improves targeted expression in a two-stage model, with weaker transfer to a more tightly coupled architecture. Judge expressiveness, intelligibility, and identity separately, especially when increasing control strength.
 
 Emotion synthesis is moving from utterance-level categorical labels toward natural-language descriptions, continuous affect axes, localized controls, and compositional attributes. Flow matching and speech language models increasingly separate semantic affect planning from acoustic realization, while retrieval and multimodal context provide alternatives to fixed labels.
 
-Q4 strengthens preference-based control across autoregressive, flow, CTC, and hybrid systems, but also establishes reward hacking and reward robustness as central design problems. Data work is moving from acted categorical corpora toward spontaneous speech, synthetic style-rich dialogue, automatic filtering, and teacher-generated transitions. The evaluation target is correspondingly broadening from emotion-classification accuracy to listener judgments of appropriateness, trajectory, naturalness, intelligibility, identity, and cross-turn coherence.
+Q4 2025 strengthens preference-based control across autoregressive, flow, CTC, and hybrid systems, but also establishes reward hacking and reward robustness as central design problems. Data work is moving from acted categorical corpora toward spontaneous speech, synthetic style-rich dialogue, automatic filtering, and teacher-generated transitions. The evaluation target is correspondingly broadening from emotion-classification accuracy to listener judgments of appropriateness, trajectory, naturalness, intelligibility, identity, and cross-turn coherence.
 
 ## Implications
 
@@ -221,4 +225,4 @@ This page selects citations for human readability. The complete claim graph, pap
 
 ---
 
-_This page is generated from `wiki/_claims/emotion-synthesis.yaml` (digest date: 2026-11-30)._
+_This page is generated from `wiki/_claims/emotion-synthesis.yaml` (digest date: 2026-12-19)._

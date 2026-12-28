@@ -2,18 +2,18 @@
 concept: neural-codec
 render_type: in-depth
 title: "Neural Audio Codecs: In Depth"
-source_digest_date: 2026-11-29
-paper_count: 310
+source_digest_date: 2026-12-19
+paper_count: 367
 generation:
   schema_version: 2
-  date: "2026-12-16"
+  date: "2026-12-25"
   stage: render
   mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
-  model: "gpt-6.2-sol"
-  commit: "275c3ba"
+  model: "gpt-5"
+  commit: "320cbc5"
 ---
 
 For the concise view, see [[concepts/neural-codec|Neural Audio Codecs]]. This page interprets the
@@ -45,13 +45,12 @@ decision-relevant evidence; the exhaustive graph remains in `wiki/_claims/neural
 
 ## Scope
 
-The review covers 276 papers through Q1 2026. The claim graph contains 18 clusters (18 strongly supported). Codec studies supply direct evidence, while TTS, spoken conversational agents,
+The review covers 366 distinct papers published through September 30, 2026. All 18 claims have strong support in this evidence base. Codec studies supply direct evidence, while TTS, spoken conversational agents,
 voice conversion, evaluation, and singing supply downstream evidence about how representations
 behave inside generators. This breadth is a strength for utility claims but complicates causal
 attribution: a downstream failure can originate in the tokenizer, generator, aligner, or decoder.
 
-All eighteen claim clusters are strongly supported with high confidence within the encoded
-evidence. That does not make numeric comparisons universal. Bitrate, frame rate, sample rate,
+The evidence spans different applications. Numeric comparisons need matched conditions. Bitrate, frame rate, sample rate,
 codebook count, decoder size, training corpus, and evaluation protocol often change together.
 Historical and survey papers establish lineage or taxonomy; successor systems that share a
 tokenizer and organization are treated as related rather than fully independent evidence.
@@ -64,7 +63,7 @@ on voice fidelity or expressiveness.
 
 ## Research Landscape
 
-The dominant family is **autoregressive codec-language modeling**, with 128 associated papers.
+The dominant family is **autoregressive codec-language modeling**, with 181 associated papers.
 These systems serialize speech tokens and use language-model objectives for TTS, continuation,
 dialogue, or translation. Their scale reflects downstream adoption, not proof that autoregression
 is the best codec design.
@@ -290,7 +289,7 @@ offline reconstruction ceiling can overstate what the deployed codec supplies.
 noise, sample-rate, and real-versus-synthetic domain shifts unless those conditions are represented
 in training and evaluation.
 
-Q4 evidence separates several mechanisms that clean-speech averages collapse. [[2510.21209|SpecTokenizer]]
+Q4 2025 evidence separates several mechanisms that clean-speech averages collapse. [[2510.21209|SpecTokenizer]]
 targets a lightweight streaming representation in the compressed spectrum domain;
 [[2511.22687|PURE Codec]] progressively unfolds residual entropy; and
 [[2512.20211|Aliasing-Free Neural Audio Synthesis]] targets decoder artifacts caused by sampling
@@ -317,7 +316,11 @@ universal codec require evidence across all of those conditions and are not esta
 
 ## How the Field Is Changing
 
-**Q2 2026 update.** Q2 2026 neural-codec work broadens continuous and codebook-free bottlenecks, adaptive token rates, attribute-aware quantization, denoising objectives, and generative refinement, while downstream utility and listener-perceived quality remain poorly predicted by reconstruction metrics alone. Representative evidence includes [[2605.16964|SemaVoice: Semantic-Aware Continuous Autoregressive Speech Synthesis]], [[2605.17085|Taming Audio VAEs via Target-KL Regularization]] and [[iclr-2026-llMfmDtWka|Scaling Speech Tokenizers with Diffusion Autoencoders]].
+### Can a generator predict what a codec preserves?
+
+[[2607.29363|The Locodec comparison]] held the generator fixed. Eight variants produced almost identical reconstruction scores, yet speaker similarity diverged late in long passages. Reconstruction gives the decoder the correct tokens. Generation exposes it to uncertain predictions and errors that accumulate across the passage.
+
+[[2604.17852|LLM-Codec]] changed the training objective to make sequences easier to predict. Language models trained on its tokens improved from 49.4% to 61.6% on SALMon against the original codec. This measures a downstream language task. Recheck acoustic detail after making tokens easier to predict, especially when the codec also serves a voice cloning system.
 
 Codecs increasingly serve as interfaces for several speech tasks. Token rate and hierarchy affect downstream sequence cost as well as reconstruction. New unified systems use the same token interface across understanding and generation settings ([[2601.17761]], [[2602.04683]]). The reviewed hierarchy studies divide semantic structure and acoustic detail across representations ([[2601.09239]], [[2602.06180]]). Compare a codec at matched frame rates in the downstream model as well as through reconstruction tests.
 
@@ -330,7 +333,7 @@ Flow and diffusion decoders increasingly reconstruct audio from compact represen
 fully autoregressive acoustic decoding. Evaluation is also moving from reconstruction-only scores
 toward downstream intelligibility, identity, dialogue capability, and listener studies.
 
-Q4 pushes token rates below 10 Hz through single-codebook, geometry-aware, focal, and dynamically
+Q4 2025 pushes token rates below 10 Hz through single-codebook, geometry-aware, focal, and dynamically
 allocated quantization. Semantic–acoustic separation is becoming explicit in factorized streams
 and conditioned decoders rather than only auxiliary distillation. This lowers sequence cost but
 makes decoder compute, streaming lookahead, and domain robustness first-class parts of the codec
@@ -362,7 +365,7 @@ definition.
 6. **Follow the unified-system frontier.** Read [[2025.findings-acl.115|SLAM-Omni]] and
    [[2508.19205|VibeVoice]] while tracking the trade-off between task breadth and specialized
    generation quality.
-7. **Test the Q4 robustness frontier.** Compare [[2510.21209|SpecTokenizer]] and
+7. **Test the Q4 2025 robustness frontier.** Compare [[2510.21209|SpecTokenizer]] and
    [[2512.20211|Aliasing-Free Neural Audio Synthesis]] to separate streaming representation choices
    from decoder-side artifact control.
 
@@ -373,4 +376,4 @@ Complete structured claims and provenance are in
 
 ---
 
-_This page is generated from `wiki/_claims/neural-codec.yaml` (digest date: 2026-11-29)._
+_This page is generated from `wiki/_claims/neural-codec.yaml` (digest date: 2026-12-19)._

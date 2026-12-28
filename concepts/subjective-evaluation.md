@@ -5,19 +5,19 @@ render_type: overview
 title: Subjective Evaluation of Generated Speech
 aliases: [listening tests, perceptual evaluation, MOS evaluation, human evaluation]
 status: established
-last_reviewed: 2026-12-16
-source_digest_date: 2026-11-29
-paper_count: 384
+last_reviewed: 2026-12-25
+source_digest_date: 2026-12-17
+paper_count: 598
 generation:
   schema_version: 2
-  date: "2026-12-16"
+  date: "2026-12-25"
   stage: render
   mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
-  model: "gpt-6.2-sol"
-  commit: "275c3ba"
+  model: "gpt-5"
+  commit: "320cbc5"
 ---
 
 > [!abstract]
@@ -25,11 +25,11 @@ generation:
 
 ## Current State
 
-**Q2 2026 update.** Q2 2026 work increasingly pairs human listening with reasoning-based audio judges, multidimensional rubrics, and explicit checks for metric-human disagreement, while reward-driven synthesis repeatedly exposes intelligibility, identity, and expressiveness trade-offs. Representative evidence includes [[2601.21886|Speech Quality-Based Localization of Low-Quality Speech and Text-to-Speech Synthesis Artefacts]], [[2604.12456|X-VC: Zero-shot Streaming Voice Conversion in Codec Space]] and [[2605.25506|WaveNeXt 2: ConvNeXt-Based Fast Neural Vocoders With Residual Denoising and Sub-Modeling for GAN and Diffusion Models]].
+**What should listeners hear before rating a response?** Ask listeners to check the message as well as the sound. A fluent voice can make a serious change in meaning hard to notice, especially when the original speech is difficult to understand ([[2607.17615|Re-Sonance]], [[2607.06986|MMGenre]]).
 
 Listener tests need to separate the attributes most likely to change, especially when comparing expressive or interactive systems ([[2026.iwsds-1.3]], [[2601.10629]]).
 
-**There is no single perceptual quality axis.** Naturalness, intelligibility, speaker identity, expressiveness, accent, melody, synchronization, and interaction behavior are distinct outcomes. Improvements on one do not guarantee improvements on the others, and aggregate scores can conceal severe dimension-level failures. Q4 evidence strengthens this conclusion across spoken-dialogue benchmarks, codecs, child voice conversion, controllable synthesis, and multimodal speech ([[2025.emnlp-main.1160|C3]], [[2025.emnlp-main.1447|MULTIVOX]], [[2512.12129|Child Voice Conversion Study]]).
+**There is no single perceptual quality axis.** Naturalness, intelligibility, speaker identity, expressiveness, accent, melody, synchronization, and interaction behavior are distinct outcomes. Improvements on one do not guarantee improvements on the others, and aggregate scores can conceal severe dimension-level failures. Q4 2025 evidence strengthens this conclusion across spoken-dialogue benchmarks, codecs, child voice conversion, controllable synthesis, and multimodal speech ([[2025.emnlp-main.1160|C3]], [[2025.emnlp-main.1447|MULTIVOX]], [[2512.12129|Child Voice Conversion Study]]).
 
 **Protocol design can change the conclusion.** MOS remains useful for broad naturalness comparisons when listener recruitment, instructions, anchors, sampling, and scale are reported rigorously. It becomes less stable across listener populations, cultural settings, reference conditions, and near-tied systems. Pairwise preference and ranking often discriminate small differences more reliably, but establish order only within the chosen comparison set.
 
@@ -76,8 +76,8 @@ Read [[concepts/subjective-evaluation-in-depth|Subjective Evaluation of Generate
 
 ## Scope
 
-The review covers 307 papers through Q1 2026 across TTS, voice conversion, spoken agents, codecs, singing, and multimodal generation. The claim graph contains 18 clusters (16 strongly supported, 2 contested). Many papers use listening tests to support a system rather than study evaluation itself, so protocol conclusions are weighted most strongly where methods are compared directly. Paper count is not treated as independent replication when studies reuse metrics, benchmarks, listener pools, or system lineages.
+The review covers 598 distinct papers published through September 30, 2026. Sixteen of the 18 claims have strong support. Two remain contested. Many papers use listening tests to support a system rather than study evaluation itself, so protocol conclusions are weighted most strongly where methods are compared directly. Paper count is not treated as independent replication when studies reuse metrics, benchmarks, listener pools, or system lineages.
 
 ---
 
-_This page is generated from `wiki/_claims/subjective-evaluation.yaml` (digest date: 2026-11-29). For complete structured claims and paper-level provenance, use the source YAML._
+_This page is generated from `wiki/_claims/subjective-evaluation.yaml` (digest date: 2026-12-17). For complete structured claims and paper-level provenance, use the source YAML._

@@ -2,18 +2,18 @@
 concept: subjective-evaluation
 render_type: in-depth
 title: "Subjective Evaluation of Generated Speech: In Depth"
-source_digest_date: 2026-11-29
-paper_count: 384
+source_digest_date: 2026-12-17
+paper_count: 598
 generation:
   schema_version: 2
-  date: "2026-12-16"
+  date: "2026-12-25"
   stage: render
   mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
-  model: "gpt-6.2-sol"
-  commit: "275c3ba"
+  model: "gpt-5"
+  commit: "320cbc5"
 ---
 
 For the short version, see [[concepts/subjective-evaluation|Subjective Evaluation of Generated
@@ -35,7 +35,7 @@ the complete record is in `wiki/_claims/subjective-evaluation.yaml`.
 
 ## Scope
 
-The review covers 307 papers through Q1 2026. The claim graph contains 18 clusters (16 strongly supported, 2 contested). It covers TTS, voice conversion, spoken conversational agents, codecs, vocoders, singing, preference alignment, low-resource languages, and multimodal speech. Evidence includes method-focused evaluation research, benchmarks, system listening tests, metric studies, participatory work, and preference-training experiments. Many papers use a perceptual study as validation rather than investigate the protocol itself; those studies support task-specific conclusions but carry less weight for general claims about evaluation design. Scores are not pooled across unmatched listener groups, datasets, scales, or instructions.
+The review covers 598 distinct papers published through September 30, 2026. Sixteen of the 18 claims have strong support. Two remain contested. It covers TTS, voice conversion, spoken conversational agents, codecs, vocoders, singing, preference alignment, low-resource languages, and multimodal speech. Evidence includes method-focused evaluation research, benchmarks, system listening tests, metric studies, participatory work, and preference-training experiments. Many papers use a perceptual study as validation rather than investigate the protocol itself; those studies support task-specific conclusions but carry less weight for general claims about evaluation design. Scores are not pooled across unmatched listener groups, datasets, scales, or instructions.
 
 ## Research Landscape
 
@@ -51,7 +51,7 @@ Automation cuts across these methods. Learned MOS predictors, speaker encoders, 
 
 **Current assessment:** naturalness, intelligibility, speaker identity, expressiveness, prosody, and interaction success should be reported separately because they can improve or degrade independently.
 
-This conclusion recurs across synthesis, conversion, codec, dialogue, and multimodal systems. A model can produce intelligible speech that sounds unlike the intended speaker, preserve identity while flattening prosody, or improve emotional recognition while reducing naturalness. Spoken agents can deliver fluent audio while failing semantic or turn-taking objectives. Q4 benchmarks increasingly make these dimensions explicit ([[2025.emnlp-main.1160|C3]], [[2025.emnlp-main.1447|MULTIVOX]], [[2511.00850|MULTI-Bench]]).
+This conclusion recurs across synthesis, conversion, codec, dialogue, and multimodal systems. A model can produce intelligible speech that sounds unlike the intended speaker, preserve identity while flattening prosody, or improve emotional recognition while reducing naturalness. Spoken agents can deliver fluent audio while failing semantic or turn-taking objectives. Q4 2025 benchmarks increasingly make these dimensions explicit ([[2025.emnlp-main.1160|C3]], [[2025.emnlp-main.1447|MULTIVOX]], [[2511.00850|MULTI-Bench]]).
 
 Composite scores can be useful for summary, but they conceal compensation: a small gain on several easy dimensions can hide a severe failure on one material axis. The most defensible evaluation reports each component and explains any aggregation rule. Task success, acoustic delivery, identity, and interaction should not be interchangeable weights by default.
 
@@ -87,7 +87,7 @@ The result remains conditional on the candidates. A system can win against a wea
 
 **Current assessment:** automatic quality, intelligibility, and speaker metrics provide useful diagnostics but frequently disagree with human perception and should not be treated as universal substitutes.
 
-Classical signal metrics require references and may penalize harmless transformations or miss perceptually salient artifacts. Learned MOS predictors can correlate better with aggregate listener scores, as UTMOS illustrates, but can saturate near transparent quality and fail under language, domain, or distortion shift ([[2204.02152|UTMOS]]). Q4 neural-codec evidence directly contests a general learned-metric advantage: several classical measures match or outperform learned predictors for particular codec conditions ([[2511.19734|Objective Metrics for Neural Audio Codecs]]).
+Classical signal metrics require references and may penalize harmless transformations or miss perceptually salient artifacts. Learned MOS predictors can correlate better with aggregate listener scores, as UTMOS illustrates, but can saturate near transparent quality and fail under language, domain, or distortion shift ([[2204.02152|UTMOS]]). Q4 2025 neural-codec evidence directly contests a general learned-metric advantage: several classical measures match or outperform learned predictors for particular codec conditions ([[2511.19734|Objective Metrics for Neural Audio Codecs]]).
 
 Speaker similarity adds its own confounds. Embedding scores depend on the verification model, reference duration, language, channel, pitch, and architecture; higher cosine similarity does not guarantee stronger perceived identity ([[2507.02176|Speaker Similarity Assessment]]). The appropriate use is dimension-specific screening and diagnosis, calibrated to the transformation and operating range.
 
@@ -101,7 +101,7 @@ Speaker similarity adds its own confounds. Embedding scores depend on the verifi
 
 Text-based judges can evaluate transcript-level correctness or instruction following, while audio-capable judges can additionally inspect delivery. Task-specific tuning, explicit rubrics, repeated sampling, and reference grounding improve agreement. Spoken-dialogue benchmarks use these tools to scale complex evaluations that would be expensive for listeners ([[2025.emnlp-main.1160|C3]], [[2511.00850|MULTI-Bench]]).
 
-The boundary is important. A high aggregate correlation does not establish reliable utterance-level emotion, prosody, turn-taking, or non-verbal judgment. Real unscripted audio and audio-only cues remain harder than verbal content. One Q4 prosody-diversity study provides evidence that a carefully targeted automatic measure can work, but that success narrows rather than removes the validation requirement ([[2509.19928|Prosody Diversity Benchmark]]).
+The boundary is important. A high aggregate correlation does not establish reliable utterance-level emotion, prosody, turn-taking, or non-verbal judgment. Real unscripted audio and audio-only cues remain harder than verbal content. One Q4 2025 prosody-diversity study provides evidence that a carefully targeted automatic measure can work, but that success narrows rather than removes the validation requirement ([[2509.19928|Prosody Diversity Benchmark]]).
 
 **Most informative evidence:** [[2025.emnlp-main.1160|C3]], [[2511.00850|MULTI-Bench]], [[2509.19928|Prosody Diversity Benchmark]].
 
@@ -159,7 +159,7 @@ The South Sámi study shows why participatory evaluation matters: community-scal
 
 **Current assessment:** codec and vocoder artifacts propagate into downstream evaluation, so system-level listening tests must distinguish representation limits from generator behavior.
 
-A speech model cannot recover identity, pitch, transient, or phase detail that its codec has discarded reliably. Likewise, an acoustic model may be blamed for artifacts introduced by the vocoder, or a faster decoder may appear worse because its conditioning differs. Q4 codec and vocoder studies broaden evaluation beyond clean speech to dynamic bitrate, streaming latency, aliasing, harmonic content, singing, and downstream token usefulness.
+A speech model cannot recover identity, pitch, transient, or phase detail that its codec has discarded reliably. Likewise, an acoustic model may be blamed for artifacts introduced by the vocoder, or a faster decoder may appear worse because its conditioning differs. Q4 2025 codec and vocoder studies broaden evaluation beyond clean speech to dynamic bitrate, streaming latency, aliasing, harmonic content, singing, and downstream token usefulness.
 
 Perceptual speed comparisons need the same discipline. One-step diffusion, speculative decoding, streaming codec decoders, and adaptive solvers may reduce latency through different mechanisms. Human tests are necessary to determine whether the exact acceleration preserves quality, while matched hardware and model size are needed for causal attribution.
 
@@ -187,13 +187,17 @@ They reduce scale-mapping difficulty and improve discrimination, but remain sens
 
 ## How the Field Is Changing
 
-**Q2 2026 update.** Q2 2026 work increasingly pairs human listening with reasoning-based audio judges, multidimensional rubrics, and explicit checks for metric-human disagreement, while reward-driven synthesis repeatedly exposes intelligibility, identity, and expressiveness trade-offs. Representative evidence includes [[2601.21886|Speech Quality-Based Localization of Low-Quality Speech and Text-to-Speech Synthesis Artefacts]], [[2604.12456|X-VC: Zero-shot Streaming Voice Conversion in Codec Space]] and [[2605.25506|WaveNeXt 2: ConvNeXt-Based Fast Neural Vocoders With Residual Denoising and Sub-Modeling for GAN and Diffusion Models]].
+### What should listeners hear before rating a response?
+
+In [[2607.17615|Re-Sonance]], listeners gave converted speech from the severe dysarthria group 4.36 for naturalness and 1.24 for intelligibility. The same voice could sound entirely plausible while conveying little of the intended message. Give listeners access to the intended content when judging accuracy, then run a separate test without a transcript to measure what they actually understood.
+
+[[2607.06986|MMGenre]] shows why the choice of material matters too. A panel that hears mostly pop songs has few opportunities to identify failures in other genres. Report ratings by genre and by listener familiarity before averaging them into a single system score.
 
 Listener tests need to separate the attributes most likely to change, especially when comparing expressive or interactive systems. Recent evaluations separate fine-grained prosody and style from general naturalness ([[2026.iwsds-1.3]], [[2601.10629]]). Identity judgments are sensitive to confounds such as the reference and target attribute ([[2601.01568]], [[2603.11683]]). Domain and language coverage matter when a result is used to guide deployment ([[2026.africanlp-main.23]]).
 
 Subjective evaluation has expanded from aggregate naturalness MOS toward multidimensional tests of identity, prosody, emotion, interaction, synchronization, voice quality, accent, and social perception. Pairwise preference and ranking became central both for measurement and for preference-based training during 2024–2025.
 
-Automation is growing in parallel. Learned MOS predictors, embeddings, LLM judges, and audio-language-model judges enable larger studies, while the evidence base increasingly documents domain shift, saturation, and fine-grained reliability failures. Q4 benchmarks directly evaluate generated audio from spoken-dialogue and multimodal systems rather than relying on transcripts alone. Low-resource and participatory studies are also adapting protocols to native-listener availability and cultural goals instead of importing standard MOS unchanged.
+Automation is growing in parallel. Learned MOS predictors, embeddings, LLM judges, and audio-language-model judges enable larger studies, while the evidence base increasingly documents domain shift, saturation, and fine-grained reliability failures. Q4 2025 benchmarks directly evaluate generated audio from spoken-dialogue and multimodal systems rather than relying on transcripts alone. Low-resource and participatory studies are also adapting protocols to native-listener availability and cultural goals instead of importing standard MOS unchanged.
 
 ## Implications
 
@@ -223,4 +227,4 @@ This page selects citations for human readability. The complete claim graph, pap
 
 ---
 
-_This page is generated from `wiki/_claims/subjective-evaluation.yaml` (digest date: 2026-11-29)._
+_This page is generated from `wiki/_claims/subjective-evaluation.yaml` (digest date: 2026-12-17)._

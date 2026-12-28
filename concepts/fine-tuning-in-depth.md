@@ -2,21 +2,21 @@
 concept: fine-tuning
 render_type: in-depth
 title: "Fine-Tuning Foundation Models for Speech Generation: In Depth"
-source_digest_date: 2026-12-01
-paper_count: 3
+source_digest_date: 2026-12-20
+paper_count: 21
 generation:
   schema_version: 2
-  date: "2026-12-16"
+  date: "2026-12-25"
   stage: render
   mode: full
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
   model: "gpt-5"
-  commit: "275c3ba"
+  commit: "320cbc5"
 ---
 
-For the concise view, see [[concepts/fine-tuning|Fine-Tuning Foundation Models for Speech Generation]]. This page interprets the complete but very small fine-tuning graph. Citations are necessarily concentrated in one study; complete provenance remains in `wiki/_claims/fine-tuning.yaml`.
+For the concise view, see [[concepts/fine-tuning|Fine-Tuning Foundation Models for Speech Generation]]. This page compares language, voice, task and domain adaptation. The underlying evidence is in `wiki/_claims/fine-tuning.yaml`.
 
 ## Findings at a Glance
 
@@ -27,29 +27,24 @@ For the concise view, see [[concepts/fine-tuning|Fine-Tuning Foundation Models f
 - Parameter count alone does not explain adaptation quality; where capacity is inserted and what the frozen backbone already represents are equally important.
 - The current evidence cannot separate target-language speaker diversity from total data volume, recording variability, or language coverage.
 - Automatic naturalness, similarity, and pronunciation proxies are useful diagnostics but do not replace listening tests for the proposed adapted voices.
-- No recurring method family can yet be inferred because the graph contains one paper and no independent replication.
+- Training examples need to match the final task in length, format and speaker conditions.
+- A model can learn a new role while losing some general conversational skills.
 
 ## Scope
 
-The fine-tuning graph contains one paper published in August 2025: [[2508.18006|Unseen Speaker and Language Adaptation for Lightweight Text-To-Speech with Adapters]]. The study examines a roughly 2M-parameter end-to-end GAN-TTS backbone with a LightSpeech-inspired acoustic model and a MultiBand MelGAN-style vocoder. Its adaptation setting is deliberately lightweight: approximately 200K adapter parameters are trained while most backbone parameters remain frozen.
-
-The evidence covers two related tasks. Language adaptation transfers a pretrained system toward a new target language while attempting to preserve the source voice. Speaker adaptation starts from a target-language model and transfers a new speaker identity. The evaluated languages are British English and Castilian Spanish, and each adaptation direction uses one source speaker. This makes the study relevant to cross-lingual personalization and on-device synthesis, but narrow with respect to language distance, accent variety, speaker characteristics, model family, and deployment hardware.
-
-The structured graph retains two high-relevance claims as emerging clusters. The first concerns adapter tuning versus full fine-tuning. The second concerns the effect of target-language speaker diversity during pretraining. Two additional paper-level claims—about vocoder-localized speaker information and an automatic pronunciation proxy—inform interpretation, but remain low relevance to the fine-tuning concept itself. No method family is encoded because a family requires at least two papers.
-
-Evidence is not independent: every result, ablation, metric, and conclusion comes from one organization, one proprietary backbone, and one experimental program. The study reports automatic predictions and embedding-based measures rather than human listening tests for its proposed systems. The page therefore treats numerical outcomes as within-system evidence and avoids generalizing them into a field-wide ranking.
+The review covers 21 distinct papers published through September 30, 2026. Seven of the twelve claims have strong support. The other five remain preliminary. They cover multilingual synthesis, synthetic supervision, listener preferences, spoken dialogue and assistive voice conversion. The early [[2508.18006|adapter study]] compares module placement within a single lightweight GAN model. Later studies vary architecture, language coverage and listener protocols, which limits direct numerical comparison.
 
 ## Research Landscape
 
-Fine-tuning decisions can be organized along three axes even though the graph does not yet support a multi-paper taxonomy.
+Three decisions shape the comparisons below. Which weights can change? Where does the model represent the desired skill? What did pretraining already teach it?
 
 The first axis is **update scope**. Full fine-tuning changes every model parameter and offers the greatest nominal capacity, but it can overwrite representations that support the original speakers or languages. Parameter-efficient fine-tuning freezes most of the model and inserts a smaller trainable path. In the represented system, bottleneck adapters are placed throughout the acoustic model and convolutional adapters throughout the vocoder. This limits the number of parameters changed and constrains how far adaptation can move the backbone.
 
 The second axis is **module placement**. Acoustic-model updates can affect phoneme processing, alignment, duration, pitch, and latent acoustic prediction. Vocoder updates operate closer to the waveform and may alter timbre and signal realization. The study's ablations imply that these modules do not divide speaker and language information cleanly. Instead, placement changes the operating point among identity, pronunciation, and naturalness.
 
-The third axis is **pretraining support**. Fine-tuning does not create a capability from nothing. A frozen or partially frozen system can only reuse structure available in its backbone, and the quality of that structure depends on the speakers and languages seen during pretraining. The graph's second cluster therefore belongs as much to data design as to optimization: an efficient update cannot compensate fully for inadequate target-language coverage.
+The third axis is **pretraining support**. Fine-tuning does not create a capability from nothing. A frozen or partially frozen system can only reuse structure available in its backbone, and the quality of that structure depends on the speakers and languages seen during pretraining. The choice of data matters here. In this experiment, an efficient update cannot compensate fully for inadequate target-language coverage.
 
-This narrow landscape should not be confused with the broader [[concepts/speaker-adaptation|Speaker Adaptation]] literature. That concept contains evidence for LoRA, speaker vectors, prompting, continuous generators, and other personalization routes. Those results motivate comparison targets, but they are not direct evidence in the fine-tuning graph and cannot promote its two clusters.
+This comparison of update strategies should not be confused with the broader [[concepts/speaker-adaptation|Speaker Adaptation]] literature. That concept contains evidence for LoRA, speaker vectors, prompting, continuous generators, and other personalization routes. Those results motivate comparison targets, but they are not direct evidence in this adapter comparison.
 
 ## What the Research Shows
 
@@ -105,7 +100,7 @@ This limitation does not invalidate the adapter comparison. It narrows it. The e
 
 **Current assessment:** Parameter-efficient tuning is a mechanism for redirecting existing capability, not a substitute for representative pretraining.
 
-The two graph clusters reinforce each other. Adapters reduce destructive updates, but freezing a backbone also limits what can be repaired. When target-language speaker coverage is inadequate, the system lacks a sufficiently reusable representation for an adapter to recombine. Increasing adapter capacity may then improve fit to the adaptation sample while worsening retention or pronunciation.
+The two adapter findings reinforce each other. Adapters reduce destructive updates, but freezing a backbone also limits what can be repaired. When target-language speaker coverage is inadequate, the system lacks a sufficiently reusable representation for an adapter to recombine. Increasing adapter capacity may then improve fit to the adaptation sample while worsening retention or pronunciation.
 
 This interaction explains why fine-tuning results should report both the update method and the source checkpoint. An apparently strong adapter can benefit from broad multilingual, multi-speaker pretraining; an apparently weak adapter may be constrained by a narrow backbone. Without matched pretraining, comparisons among fine-tuning methods confound the quality of the starting representation with the update rule.
 
@@ -113,7 +108,7 @@ The represented study provides one concrete example of this boundary rather than
 
 ## Where Findings Disagree
 
-There is no direct contradiction inside the one-paper graph. The uncertainty instead concerns scope and alternative explanations.
+The early adapter study and the later low-rank experiments used different voices and training data. Their results leave the following questions open.
 
 ### Is the adapter advantage general?
 
@@ -133,13 +128,37 @@ The metrics provide reproducible diagnostics and consistent within-study compari
 
 ## How the Field Is Changing
 
-**Q2 2026 update.** Q2 2026 fine-tuning evidence adds low-rank language adaptation and exposes limits of transferring weight-space task vectors into codec language models. Gains depend on pretraining coverage, adapter capacity, data source, and perceptual rather than loss-only model selection. The expanded graph now directly represents these claims: Generative validation loss does not reliably select the parameter-efficient adaptation capacity preferred by listeners; Weight-space task vectors do not transfer uniformly across TTS architectures whose control variables are represented differently. Representative evidence includes [[2606.26618|Closing the Quality Gap in Low-Resource Text-to-Speech: LoRA Fine-Tuning of VoxCPM2 for Khmer and Korean]] and [[2606.05367|Task-Vector Arithmetic for Emotional Expressivity Control in Language-Model-Based Text-to-Speech]].
+### What survives a change of task?
 
-Within this graph, the 2025 evidence introduces parameter-efficient adapters as an alternative to full multilingual TTS fine-tuning. The shift is practically important because speech generators increasingly need targeted updates for new voices, languages, domains, and devices without repeating expensive pretraining or erasing established behavior.
+A low-rank adapter changes a small set of weights while leaving the base model fixed. In [[2606.26618|the Khmer and Korean study]], the researchers mixed about four hours of Khmer with Korean speech. Updating 1.51% of the parameters raised the Khmer listener score from 3.85 to 4.23. The largest gain was in prosody. This result depends on the base model and the particular language mix.
 
-The represented work also moves adaptation analysis from a single model-level choice toward component-level decisions. Acoustic-model and vocoder adapters are evaluated separately, showing that “fine-tuning” is not one operation. Which component changes, how much capacity it receives, and which parameters remain frozen determine the transferred behavior.
+Data preparation changes the task the model learns. In [[interspeech-2026-1227|the instruction rewriting study]], reviewers saw meaning drift in 40.4% of unrestricted rewrites. Preserving roles, sentence patterns and required attributes cut that rate to 15.4%. A fluent paraphrase can still turn a request to speak into a description of the requested action.
 
-The next evidentiary step is not a larger claim from the same system. It is breadth: unrelated architectures, controlled pretraining coverage, matched tuning budgets, and human evaluation. Until then, fine-tuning should remain an emerging concept page with a clear replication agenda.
+### Choosing the scope of an update
+
+Start with the error the user hears. A misplaced sound may need a different text representation. A voice that drifts after a minute may need longer examples. Updating more parameters can hide the difference between those problems. The following comparisons separate the data, the training schedule and the test conditions.
+
+### Pronunciation and context length
+
+[[interspeech-2026-2055|The Korean adaptation experiment]] used 12.75 hours of KSS recordings. Switching from letters to phonemes reduced character error from 4.74% to 3.74%. Marking how a nasal sound changes at the end of a syllable brought it down to 3.30%. This comparison keeps the backbone fixed. A change to the input explains part of what could otherwise look like a model capacity problem.
+
+Length creates another mismatch. [[2610.00658|Balalaika-Longform]] compared training on short and long examples. At about 1,200 words, several systems made far fewer errors after training on long passages. Include failed attempts in the denominator. A checkpoint that finishes only the easiest examples can look unusually strong if the evaluator drops every incomplete recording.
+
+### Synthetic supervision and competing objectives
+
+A teacher can supply many performances of the same words. [[interspeech-2026-2018|CraftTTS]] generated alternatives with stress and tempo labels, then selected examples for training. Check a sample of the pairs before fitting the model. If the supposedly better option also changes the words, the learner receives an ambiguous instruction.
+
+[[interspeech-2026-3366|IN-F5]] adapted a pretrained English model to eleven Indian languages. Transfer depends on the coverage of the target sounds and the transcripts used for adaptation. With [[2609.34461|CharDuplex]], the team evaluated whether a character stayed recognizable across a conversation. Record performance on ordinary answers alongside the desired persona. A gain in role consistency may conceal a weaker answer to a factual question.
+
+### When the source voice needs a separate treatment
+
+Applying a general voice conversion system to electrolaryngeal speech can make recognition harder. In [[interspeech-2026-1942|the electrolarynx study]], all three systems increased recognition errors relative to the original input. Consider a separate restoration stage before adapting the voice. Test the stages independently so that a convincing new timbre does not mask a lost consonant. A preclinical result leaves the benefit for a particular patient uncertain.
+
+### What should an adaptation test retain?
+
+The early [[2508.18006|adapter comparison]] focused on the placement of trainable weights. Language transfer, long-form synthesis and role-playing add another decision. Which examples should the model still handle after tuning? A team adapting a narrator can keep a short passage in the source language, an unfamiliar speaker and a long recording in the validation set.
+
+[[2606.26618|The Khmer and Korean experiments]] included listener ratings as well as model losses. Listen to the same words at several adapter sizes. Ask whether the model preserves the speaker on another sentence and whether listeners still understand rare names. A loss curve alone can miss the setting that listeners prefer.
 
 ## Implications
 
@@ -153,16 +172,16 @@ The next evidentiary step is not a larger claim from the same system. It is brea
 
 ## Representative Reading Path
 
-1. **Start with the only direct fine-tuning evidence.** Read [[2508.18006|Unseen Speaker and Language Adaptation for Lightweight Text-To-Speech with Adapters]] for the adapter-versus-full-tuning comparison, placement ablations, pretraining-coverage result, and evaluation limitations.
+1. **Start with adapter placement.** Read [[2508.18006|Unseen Speaker and Language Adaptation for Lightweight Text-To-Speech with Adapters]] for the adapter-versus-full-tuning comparison, placement ablations, pretraining-coverage result, and evaluation limitations.
 2. **Place the result in the broader personalization landscape.** Continue to [[concepts/speaker-adaptation|Speaker Adaptation]] to compare adapters with prompting, LoRA, speaker vectors, full speaker-specific tuning, and continuous-generator adaptation. Those papers provide context, not replication of this graph's claims.
 3. **Examine the language-transfer boundary.** Read [[concepts/multilingual-tts|Multilingual Text-to-Speech]] for broader evidence on data coverage, pronunciation, speaker identity, and cross-lingual transfer.
 4. **Audit the evaluation assumptions.** Use [[concepts/evaluation-metrics|Evaluation Metrics]] and [[concepts/subjective-evaluation|Subjective Evaluation]] to understand why predicted MOS, embedding similarity, and pronunciation proxies cannot alone settle the perceptual ranking.
-5. **Return when independent evidence arrives.** The decisive future comparison is a matched adapter, LoRA, partial-unfreezing, and full-fine-tuning study across at least two unrelated speech-generator families.
+5. **Test a change in language.** Compare [[2606.26618|Khmer and Korean adaptation]] with [[interspeech-2026-3366|IN-F5]] to see how prior language exposure changes the tuning problem.
 
 ## Structured Source
 
-This page selects the decision-relevant conclusions and limitations for human readability. The complete one-paper claim graph, source sections, paper roles, caveats, open questions, and reassessment triggers are available in [`wiki/_claims/fine-tuning.yaml`](../_claims/fine-tuning.yaml).
+This page selects the decision-relevant conclusions and limitations for human readability. The complete claim graph, source sections, paper roles, caveats, open questions, and reassessment triggers are available in [`wiki/_claims/fine-tuning.yaml`](../_claims/fine-tuning.yaml).
 
 ---
 
-_This page is generated from `wiki/_claims/fine-tuning.yaml` (digest date: 2026-12-01)._
+_This page is generated from `wiki/_claims/fine-tuning.yaml` (digest date: 2026-12-20)._

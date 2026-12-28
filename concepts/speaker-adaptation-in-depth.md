@@ -2,18 +2,18 @@
 concept: speaker-adaptation
 render_type: in-depth
 title: "Speaker Adaptation: In Depth"
-source_digest_date: 2026-12-01
-paper_count: 116
+source_digest_date: 2026-12-20
+paper_count: 130
 generation:
   schema_version: 2
-  date: "2026-12-16"
+  date: "2026-12-25"
   stage: render
-  mode: light
+  mode: full
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
-  model: "gpt-6.2-sol"
-  commit: "275c3ba"
+  model: "gpt-5"
+  commit: "320cbc5"
 ---
 
 For the concise view, see [[concepts/speaker-adaptation|Speaker Adaptation]]. Complete provenance remains in `wiki/_claims/speaker-adaptation.yaml`.
@@ -35,25 +35,25 @@ For the concise view, see [[concepts/speaker-adaptation|Speaker Adaptation]]. Co
 
 ## Scope
 
-The review covers 111 papers through Q1 2026. The claim graph contains 19 clusters (17 strongly supported, 2 emerging). It combines direct experiments, architecture variants, controls, evaluation cautions, infrastructure, and historical context. Repeated use of one backbone, dataset, organization, codec, or survey is not treated as fully independent confirmation. Numerical results are not pooled across unmatched protocols.
+The review covers 130 distinct papers published through September 30, 2026. Of the 21 claims, 18 have strong support and 3 remain preliminary. It combines direct experiments, architecture variants, controls, evaluation cautions, infrastructure, and historical context. Repeated use of one backbone, dataset, organization, codec, or survey is not treated as fully independent confirmation. Numerical results are not pooled across unmatched protocols.
 
-The graph records 17 strongly supported, 2 emerging, and 0 contested clusters. The emerging findings concern automatic metric validity and the single-paper result on where speaker information resides within a generation trajectory.
+The newer evidence on memorization and synthetic training voices still needs replication across independent models.
 
 ## Research Landscape
 
-**Autoregressive prompt-conditioned adaptation** groups 30 paper memberships around a shared practical pattern. It overlaps with other families when a system combines representation, conditioning, and generation mechanisms.
+**Autoregressive prompt-conditioned adaptation** groups 40 paper memberships around a shared practical pattern. It overlaps with other families when a system combines representation, conditioning, and generation mechanisms.
 
-**Flow-matching speaker adaptation** groups 26 paper memberships around a shared practical pattern. It overlaps with other families when a system combines representation, conditioning, and generation mechanisms.
+**Flow-matching speaker adaptation** groups 40 paper memberships around a shared practical pattern. It overlaps with other families when a system combines representation, conditioning, and generation mechanisms.
 
-**GAN-based speaker transfer and adaptation** groups 21 paper memberships around a shared practical pattern. It overlaps with other families when a system combines representation, conditioning, and generation mechanisms.
+**GAN-based speaker transfer and adaptation** groups 26 paper memberships around a shared practical pattern. It overlaps with other families when a system combines representation, conditioning, and generation mechanisms.
 
-**Transformer encoder–decoder adaptation** groups 14 paper memberships around a shared practical pattern. It overlaps with other families when a system combines representation, conditioning, and generation mechanisms.
+**Transformer encoder–decoder adaptation** groups 17 paper memberships around a shared practical pattern. It overlaps with other families when a system combines representation, conditioning, and generation mechanisms.
 
-**VAE latent speaker adaptation** groups 14 paper memberships around a shared practical pattern. It overlaps with other families when a system combines representation, conditioning, and generation mechanisms.
+**VAE latent speaker adaptation** groups 16 paper memberships around a shared practical pattern. It overlaps with other families when a system combines representation, conditioning, and generation mechanisms.
 
-**Hybrid semantic–acoustic adaptation** groups 15 paper memberships around a shared practical pattern. It overlaps with other families when a system combines representation, conditioning, and generation mechanisms.
+**Hybrid semantic–acoustic adaptation** groups 21 paper memberships around a shared practical pattern. It overlaps with other families when a system combines representation, conditioning, and generation mechanisms.
 
-**Diffusion-based speaker adaptation** groups 12 paper memberships around a shared practical pattern. It overlaps with other families when a system combines representation, conditioning, and generation mechanisms.
+**Diffusion-based speaker adaptation** groups 16 paper memberships around a shared practical pattern. It overlaps with other families when a system combines representation, conditioning, and generation mechanisms.
 
 ## What the Research Shows
 
@@ -139,7 +139,7 @@ The practical consequence is to evaluate this mechanism under the intended speak
 
 **Current assessment:** Generated or cross-modally inferred speaker representations can create controllable voices without conventional target-speaker recordings. [[2025.findings-emnlp.1381|UniSpeaker]] aligns face, text, and other conditioning modalities to a shared speaker space, while [[2511.06246|IDMap]] and [[2511.07135|Generating Novel and Realistic Speakers for Voice Conversion]] generate pseudo-speaker embeddings directly. The evidence establishes feasibility across more than one mechanism, but not unique identity recovery: a description, face, or index defines a set of plausible voices rather than one acoustically verifiable target.
 
-Q4 also adds a narrower architectural result. [[2511.09995|Time-Layer Adaptive Alignment]] finds speaker information distributed unevenly across flow layers and timesteps, and improves similarity by targeting alignment supervision accordingly. This remains emerging because the cluster rests on one study. It nevertheless changes the adaptation question from only *which embedding* to *where and when the generator should be supervised*.
+Q4 2025 also adds a narrower architectural result. [[2511.09995|Time-Layer Adaptive Alignment]] finds speaker information distributed unevenly across flow layers and timesteps, and improves similarity by targeting alignment supervision accordingly. This remains emerging because the cluster rests on one study. It nevertheless changes the adaptation question from only *which embedding* to *where and when the generator should be supervised*.
 
 ## Where Findings Disagree
 
@@ -149,7 +149,11 @@ Codec-token in-context cloning is now strongly supported within the graph, while
 
 ## How the Field Is Changing
 
-**Q2 2026 update.** Q2 2026 speaker-adaptation evidence adds sequence-level prompt representations, extreme low-resource architecture comparisons, continual speaker unlearning, and short fine-tuning of multilingual flow-matching backbones. Identity gains remain coupled to alignment stability, language-specific pronunciation, retained-speaker quality, and metric disagreement. Representative evidence includes [[2602.04160|PFluxTTS: Hybrid Flow-Matching TTS with Robust Cross-Lingual Voice Cloning and Inference-Time Model Fusion]], [[2608.26146|Vagdhenu: A Vrutta (Meter) Aware Shloka-to-Chant (TTS) System for Sanskrit]] and [[2605.25962|Continual Speaker Identity Unlearning with Minimal Interference]].
+### What does a personalized model remember?
+
+In [[interspeech-2026-2050|the Indic adaptation study]], a cloning system expanded ten seconds of Hindi into 2.34 hours of filtered speech. Listeners rated the adapted FastSpeech 2 voice closer to the target in four languages. The teacher still scored higher on identity. Filtering can remove obvious errors, but it cannot supply details the teacher never captured.
+
+[[2609.01723|Hearing the Whispers]] tested whether an observer could infer that a particular speaker or recording appeared in fine-tuning. Combining evidence across several samples made speaker membership detectable even with early stopping. The risk depends on the attacker’s access and the models tested. Audit both individual clips and groups of clips from the same person.
 
 Reference conditioning preserves identity in many settings, with prompt quality and identity–style separation remaining central to adaptation. New reference-conditioned systems broaden the evidence for unseen voices ([[2601.12966]], [[2601.15596]], [[2601.13948]]). Their evidence also highlights dependence on reference conditions and the tension between identity and expressive variation. Compare speaker matching with listener judgments and test whether the requested style transfers without copying unrelated reference attributes.
 
@@ -163,7 +167,7 @@ Parameter-efficient personalization is expanding through adapters, LoRA, speaker
 
 Evaluation is moving beyond verification embeddings toward perceptual identity, robustness, expressive suitability, fairness, and privacy.
 
-Q4 extends the design space toward reference-free identity generation and location-aware supervision inside continuous generators. Robustness work also broadens beyond clean read speech to whispered, spontaneous, cross-lingual, and singing inputs.
+Q4 2025 extends the design space toward reference-free identity generation and location-aware supervision inside continuous generators. Robustness work also broadens beyond clean read speech to whispered, spontaneous, cross-lingual, and singing inputs.
 
 ## Implications
 
@@ -182,7 +186,7 @@ Q4 extends the design space toward reference-free identity generation and locati
 4. **Investigate prompt length and quality control cloning quality.** Read [[2301.02111|Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers]], [[2406.05370|VALL-E 2: Neural Codec Language Models are Human Parity Zero-Shot Text to Speech Synthesizers]], [[2409.03283|FireRedTTS: A Foundation Text-To-Speech Framework for Industry-Level Generative Speech Applications]] to understand the mechanism, then use the recorded caveat to frame comparisons.
 5. **Investigate few shot fine tuning improves distinctive voice matching.** Read [[2406.04904|XTTS: a Massively Multilingual Zero-Shot Text-to-Speech Model]], [[2409.03283|FireRedTTS: A Foundation Text-To-Speech Framework for Industry-Level Generative Speech Applications]], [[2025.findings-naacl.279|BnTTS: Few-Shot Speaker Adaptation in Low-Resource Setting]] to understand the mechanism, then use the recorded caveat to frame comparisons.
 6. **Investigate parameter efficient adaptation limits forgetting.** Read [[2505.07916|MiniMax-Speech: Intrinsic Zero-Shot Text-to-Speech with a Learnable Speaker Encoder]], [[2508.09767|UtterTune: LoRA-Based Target-Language Pronunciation Edit and Control in Multilingual Text-to-Speech]], [[interspeech-2025-1344|Parameter-Efficient Fine-Tuning for Low-Resource Text-to-Speech via Cross-Lingual Continual Learning]] to understand the mechanism, then use the recorded caveat to frame comparisons.
-7. **Examine Q4 reference-free identities and supervision location.** Compare [[2025.findings-emnlp.1381|UniSpeaker]], [[2511.07135|Generating Novel and Realistic Speakers for Voice Conversion]], and [[2511.09995|Time-Layer Adaptive Alignment]] to separate identity generation from identity preservation and understand where supervision enters.
+7. **Examine Q4 2025 reference-free identities and supervision location.** Compare [[2025.findings-emnlp.1381|UniSpeaker]], [[2511.07135|Generating Novel and Realistic Speakers for Voice Conversion]], and [[2511.09995|Time-Layer Adaptive Alignment]] to separate identity generation from identity preservation and understand where supervision enters.
 
 ## Structured Source
 
@@ -190,4 +194,4 @@ Complete structured claims and provenance are in [`wiki/_claims/speaker-adaptati
 
 ---
 
-_This page is generated from `wiki/_claims/speaker-adaptation.yaml` (digest date: 2026-12-01)._
+_This page is generated from `wiki/_claims/speaker-adaptation.yaml` (digest date: 2026-12-20)._

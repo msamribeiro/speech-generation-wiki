@@ -2,22 +2,22 @@
 slug: singing
 aliases: [singing voice synthesis, SVS, singing voice conversion, SVC, song synthesis]
 status: emerging
-last_reviewed: 2026-12-16
+last_reviewed: 2026-12-25
 concept: singing
 render_type: overview
 title: "Singing Voice Synthesis and Conversion"
-source_digest_date: 2026-12-01
-paper_count: 28
+source_digest_date: 2026-12-20
+paper_count: 40
 generation:
   schema_version: 2
-  date: "2026-12-16"
+  date: "2026-12-25"
   stage: render
   mode: full
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
-  model: "gpt-6.2-sol"
-  commit: "275c3ba"
+  model: "gpt-5"
+  commit: "320cbc5"
 ---
 
 > [!abstract]
@@ -25,7 +25,7 @@ generation:
 
 ## Current State
 
-**Q2 2026 update.** Q2 2026 singing evidence expands polyphonic pitch conditioning, scenario-routed unified conversion, factorized speech–singing generation, and independently adjustable vibrato control. Real-world separation artifacts, residual source timbre, octave errors, and identity–style trade-offs remain central limitations. The expanded graph now directly represents these claims: Scenario-specific experts and routing can let one conversion backbone cover speech, expressive speech, and singing without fully separate architectures. Representative evidence includes [[2605.12310|Poly-SVC: Polyphony-Aware Singing Voice Conversion with Harmonic Modeling]], [[2606.05852|UniVoice: A Unified Model for Speech and Singing Voice Generation]] and [[2606.17126|Vibrato Expression Control for Singing Voice Conversion with Improving Independent Control]].
+**Can a singer follow the notes and sound right for the song?** A singer can hit the notes and still make a rock song sound like pop. Check genre, lyric clarity and timing separately, especially when the training set favors one style ([[2607.06986|MMGenre]], [[2606.22811|Bagpiper-TTS]]).
 
 Explicit timing, pitch, and energy remain useful controls. Early weak-alignment results reduce annotation demands in a narrow setting ([[2602.07803]], [[2602.04683]]).
 
@@ -39,12 +39,10 @@ Explicit timing, pitch, and energy remain useful controls. Early weak-alignment 
 
 ## Method Landscape
 
-- **Diffusion singing generation and conversion.** Seven memberships adapt iterative or consistency-style generation to long, pitch-structured vocal sequences.
-- **GAN and VAE systems.** Five GAN-family and four VAE-family memberships emphasize waveform fidelity, latent factorization, or adversarial style transfer.
-- **Flow-matching systems.** Four memberships use continuous transport for synthesis or conversion, increasingly paired with robustness training or reward-guided post-training.
-- **Multimodal systems.** Three memberships add lip motion, melody, transcription, or other synchronized signals where audio-only alignment is insufficient.
-
-These families overlap. A system may combine a variational encoder, flow or diffusion generator, adversarial decoder, and explicit pitch pathway; family counts indicate recurring mechanisms rather than a ranking.
+- **Score-conditioned systems** use notes and lyrics to guide pitch and timing. [[2607.27768|VocalRender]] predicts when to stop each part without requiring a duration for every sound.
+- **Diffusion and flow models** refine acoustic features for singing or conversion. Listen to long vowels and jumps between notes, where errors can become conspicuous.
+- **Conversion models** change who sings while taking the melody from an existing recording. Source timbre and background instruments can leak into the result.
+- **Joint song models** learn the voice and accompaniment together. Compare the isolated vocal with the complete mix to check whether the arrangement hides errors.
 
 ## Key Trade-offs
 
@@ -63,12 +61,12 @@ These families overlap. A system may combine a variational encoder, flow or diff
 
 ## Go Deeper
 
-Read [[concepts/singing-in-depth|Singing Voice Synthesis and Conversion: In Depth]] for the evidence structure, method relationships, disagreements, Q4 changes, and a representative reading path.
+Read [[concepts/singing-in-depth|Singing Voice Synthesis and Conversion: In Depth]] for the evidence structure, method relationships, disagreements, Q4 2025 changes, and a representative reading path.
 
 ## Scope
 
-The review covers 24 papers through Q1 2026. The claim graph contains 25 clusters (22 emerging, 3 strongly supported). The strongest conclusions concern explicit conditioning, the style–naturalness trade-off, and evaluation limits. Most other clusters are emerging and should be treated as promising design patterns rather than established general results.
+The review covers 40 distinct papers published through September 30, 2026. Of the 31 claims, 5 have strong support and 26 remain preliminary. The strongest conclusions concern explicit conditioning, the style–naturalness trade-off, and evaluation limits. Most other clusters are emerging and should be treated as promising design patterns rather than established general results.
 
 ---
 
-_This page is generated from `wiki/_claims/singing.yaml` (digest date: 2026-12-01). For complete structured claims and paper-level provenance, use the source YAML._
+_This page is generated from `wiki/_claims/singing.yaml` (digest date: 2026-12-20). For complete structured claims and paper-level provenance, use the source YAML._

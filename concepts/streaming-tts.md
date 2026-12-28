@@ -2,22 +2,22 @@
 slug: streaming-tts
 aliases: [incremental TTS, real-time speech generation, full-duplex speech]
 status: established
-last_reviewed: 2026-12-16
+last_reviewed: 2026-12-25
 concept: streaming-tts
 render_type: overview
 title: "Streaming Text-to-Speech"
-source_digest_date: 2026-12-01
-paper_count: 101
+source_digest_date: 2026-12-20
+paper_count: 125
 generation:
   schema_version: 2
-  date: "2026-12-16"
+  date: "2026-12-25"
   stage: render
   mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
-  model: "gpt-6.2-sol"
-  commit: "275c3ba"
+  model: "gpt-5"
+  commit: "320cbc5"
 ---
 
 > [!abstract]
@@ -25,7 +25,7 @@ generation:
 
 ## Current State
 
-**Q2 2026 update.** Q2 2026 streaming evidence expands low-frame-rate non-autoregressive decoding, causal state-space conditioning, hardware-aware codec decoders, streaming text front ends, multi-token speech emission, and interference-robust full-duplex training. Latency gains remain coupled to lookahead, chunk recomputation, language coverage, task-specific intelligibility, and retained offline capabilities. Representative evidence includes [[2604.12438|An Ultra-Low Latency, End-to-End Streaming Speech Synthesis Architecture via Block-Wise Generation and Depth-Wise Codec Decoding]], [[2604.15804|Qwen3.5-Omni Technical Report]] and [[2606.06559|IRAF: Interference-Resilient Adaptive Fusion for Noise-Robust End-to-End Full-Duplex Spoken Dialogue Systems]].
+**Where does the listener spend time waiting?** A faster audio decoder helps only after the system has enough text to begin. Test short fragments, incomplete phrases and long passages, and listen for changes in voice as the audio arrives ([[2608.18661|X2Streaming-TTS]], [[2608.08638|CuteTTS]]).
 
 First-packet latency measures only one part of responsiveness. Chunking, reasoning, interruption policy, and system orchestration can each determine perceived delay ([[2602.00269]], [[2603.05413]]).
 
@@ -41,15 +41,14 @@ First-packet latency measures only one part of responsiveness. Chunking, reasoni
 
 **Parallel, multi-token, and speculative decoding reduce serial speech-token generation cost.** The evidence is strong. Examples include [[2408.16725|Mini-Omni: Language Models Can Hear, Talk While Thinking in Streaming]], [[2502.11946|Step-Audio: Unified Understanding and Generation in Intelligent Speech Interaction]]. Speedups can shrink when verification, codec decoding, or small-batch deployment is included.
 
-**Q4 shifts attention from component latency to concurrent work and moving bottlenecks.** Systems can reason during listening, as in [[2510.02066|Chain-of-Thought Reasoning in Streaming Full-Duplex End-to-End Spoken Dialogue Systems]], but premature reasoning can harm coherence. [[2512.18706|X-Talk]] and related modular studies show that once one component is accelerated, ASR, retrieval, acoustic decoding, vocoding, or orchestration can become dominant.
+Systems can reason during listening, as in [[2510.02066|Chain-of-Thought Reasoning in Streaming Full-Duplex End-to-End Spoken Dialogue Systems]], but premature reasoning can harm coherence. [[2512.18706|X-Talk]] and related modular studies show that once one component is accelerated, ASR, retrieval, acoustic decoding, vocoding, or orchestration can become dominant.
 
 ## Method Landscape
 
-- **Autoregressive streaming generation.** 32 memberships demonstrate a shared practical pattern, not matched superiority.
-- **Hybrid and modular streaming systems.** 22 memberships demonstrate a shared practical pattern, not matched superiority.
-- **Flow-matching streaming decoders.** 10 memberships demonstrate a shared practical pattern, not matched superiority.
-- **GAN-based causal streaming vocoders.** 8 memberships demonstrate a shared practical pattern, not matched superiority.
-- **VAE-based compressed streaming latents.** 2 memberships demonstrate a shared practical pattern, not matched superiority.
+- **Autoregressive systems** can start as soon as the first tokens arrive. Limited context makes the opening phrase vulnerable to a later change in meaning.
+- **Modular pipelines** separate text generation, acoustic prediction and waveform synthesis. Time each stage to locate the source of a pause.
+- **Flow and diffusion decoders** can generate a block of audio together. [[2605.30748|Chatterbox-Flash]] lets the decoder use context within a block while restricting what it sees across blocks.
+- **Causal vocoders** turn arriving features into sound. Test the joins between chunks and include the playback buffer when measuring the delay a listener hears.
 
 ## Key Trade-offs
 
@@ -73,8 +72,8 @@ Read [[concepts/streaming-tts-in-depth|Streaming Text-to-Speech: In Depth]] for 
 
 ## Scope
 
-The review covers 91 papers through Q1 2026. The claim graph contains 20 clusters (20 strongly supported). Evidence spans multiple architectures, datasets, tasks, and evaluation protocols; shared lineages and unmatched speed or quality comparisons retain narrower interpretations.
+The review covers 125 distinct papers published through September 30, 2026. All 20 claims have strong support within this review. Evidence spans multiple architectures, datasets, tasks, and evaluation protocols; shared lineages and unmatched speed or quality comparisons retain narrower interpretations.
 
 ---
 
-_This page is generated from `wiki/_claims/streaming-tts.yaml` (digest date: 2026-12-01). For complete structured claims and paper-level provenance, use the source YAML._
+_This page is generated from `wiki/_claims/streaming-tts.yaml` (digest date: 2026-12-20). For complete structured claims and paper-level provenance, use the source YAML._

@@ -5,19 +5,19 @@ render_type: overview
 title: Spoken Language Models
 aliases: [speech language model, spoken conversational model, speech-native language model, audio language model]
 status: established
-last_reviewed: 2026-12-16
-source_digest_date: 2026-11-29
-paper_count: 246
+last_reviewed: 2026-12-25
+source_digest_date: 2026-12-19
+paper_count: 315
 generation:
   schema_version: 2
-  date: "2026-12-16"
+  date: "2026-12-25"
   stage: render
   mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
-  model: "gpt-6.2-sol"
-  commit: "275c3ba"
+  model: "gpt-5"
+  commit: "320cbc5"
 ---
 
 > [!abstract]
@@ -29,7 +29,7 @@ generation:
 
 ## Current State
 
-**Q2 2026 update.** Q2 2026 work shifts spoken-language modeling toward full-duplex control, streaming and interleaved reasoning, multilingual speech-to-speech translation, and explicit affect conditioning, while semantic state revision, paralinguistic grounding, and speech-native evaluation remain persistent weaknesses. Reassessment changed the strength of evidence for: Generating an explicit intermediate reasoning trace before or alongside speech can improve the factual accuracy of spoken responses. Representative evidence includes [[iclr-2026-CcmDDh070o|ParaS2S: Benchmarking and Aligning Spoken Language Models for Paralinguistic-aware Speech-to-Speech Interaction]], [[2604.06356|In-Context Learning in Speech Language Models: Analyzing the Role of Acoustic Features, Linguistic Structure, and Induction Heads]] and [[2604.15804|Qwen3.5-Omni Technical Report]].
+**When should the model keep talking?** A brief sound from a listener can signal encouragement or an attempt to take over. Judging the model by how quickly it stops can reward the wrong behavior ([[2609.27372|the turn-taking benchmark]], [[2607.05365|SPEARBench]]).
 
 Unified speech models are gaining more ways to share representations, while paralinguistic reasoning and long-context behavior still lag simpler semantic tasks ([[2601.17761]], [[2602.04683]]).
 
@@ -49,7 +49,7 @@ speaking, interruption handling, backchannels, and turn transitions; many result
 simulated conversations ([[2408.02622|Language Model Can Listen While Speaking]],
 [[2410.00037|Moshi]]).
 
-**Reasoning can begin during listening, but acting early is a control problem.** Q4 systems such as
+**Reasoning can begin during listening, but acting early is a control problem.** Q4 2025 systems such as
 [[2510.02044|Stream RAG]] and [[2510.06917|SHANKS]] perform retrieval, reasoning, or tool work from
 partial speech to reduce response latency. Ambiguous prefixes can trigger the wrong action, so
 preemptible computation, learned trigger policies, and full-context fallbacks remain necessary.
@@ -119,7 +119,7 @@ evaluation, alignment, and deployment choices.
 
 ## Scope
 
-The review covers 207 papers through Q1 2026. The claim graph contains 19 clusters (18 strongly supported, 1 emerging). Spoken
+The review covers 314 distinct papers published through September 30, 2026. Eighteen of the 19 claims have strong support. One remains preliminary. Spoken
 agents provide most direct evidence, with TTS, codecs, and evaluation supplying infrastructure and
 controls. System comparisons frequently change the base LM, data, tokenizer, and decoder
 together. Live multilingual and full-duplex evidence remains much narrower than offline benchmark
@@ -131,5 +131,5 @@ That distinction governs the deployment guidance here.
 
 ---
 
-_This page is generated from `wiki/_claims/spoken-language-model.yaml` (digest date: 2026-11-29).
+_This page is generated from `wiki/_claims/spoken-language-model.yaml` (digest date: 2026-12-19).
 For complete structured claims and paper-level provenance, use the source YAML._

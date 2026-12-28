@@ -2,18 +2,18 @@
 concept: zero-shot-tts
 render_type: in-depth
 title: "Zero-Shot Text-to-Speech: In Depth"
-source_digest_date: 2026-11-29
-paper_count: 354
+source_digest_date: 2026-12-18
+paper_count: 441
 generation:
   schema_version: 2
-  date: "2026-12-16"
+  date: "2026-12-25"
   stage: render
   mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
-  model: "gpt-6.2-sol"
-  commit: "275c3ba"
+  model: "gpt-5"
+  commit: "320cbc5"
 ---
 
 For the short state-of-the-art view, see [[concepts/zero-shot-tts|Zero-Shot Text-to-Speech]]. This
@@ -49,14 +49,13 @@ page synthesizes decision-relevant conclusions; complete paper-to-claim provenan
 
 ## Scope
 
-The review covers 303 papers through Q1 2026. The claim graph contains 21 clusters (18 strongly supported, 2 contested, 1 emerging). It is strongly
+The review covers 441 distinct papers published through September 30, 2026. Of the 21 claims, 18 have strong support, one remains preliminary and two remain contested. It is strongly
 weighted toward recent work. Most entries
 study TTS, while voice conversion, spoken conversational agents, codecs, evaluation, and singing
 provide adjacent evidence. The graph therefore captures both direct zero-shot synthesis and systems
 whose representation, conditioning, or evaluation results materially affect cloning.
 
-The evidence includes nine method families and twenty concept-level clusters. Seventeen clusters
-are strongly supported, two are contested, and one is emerging. Strong status means repeated support within this graph,
+Strong status means repeated support within this graph,
 not that every comparison is matched. Papers often differ in prompt length, training data,
 language, speaker encoder, acoustic target, decoder, and listener protocol. Large proprietary
 corpora recur among frontier systems, and successor papers from one organization or backbone are
@@ -281,7 +280,7 @@ harm legitimate accessibility uses; lower average similarity alone is not a safe
 emotion, prosody, and cloning quality, but only if rewards and stopping rules protect attributes
 that are not being optimized directly.
 
-Q4 systems use several reward signals rather than one scalar quality proxy. [[2510.13293|Cross-modal
+Q4 2025 systems use several reward signals rather than one scalar quality proxy. [[2510.13293|Cross-modal
 Consistency Guidance for Robust Emotion Control]] targets emotion while preserving other speech
 properties, and [[2511.21270|Multi-Reward GRPO for Stable and Prosodic Single-Codebook TTS LLMs at
 Scale]] makes multi-objective balancing explicit. The recurring risk is saturation: a model can
@@ -318,7 +317,11 @@ property of the evidence, not an invitation to average incomparable numbers.
 
 ## How the Field Is Changing
 
-**Q2 2026 update.** Q2 2026 zero-shot TTS broadens continuous-latent, direct-waveform, and hybrid semantic-acoustic generation while prompt curation, cross-lingual leakage, in-the-wild robustness, and intelligibility–identity trade-offs remain persistent constraints. Representative evidence includes [[2605.27258|PilotTTS: A Disciplined Modular Recipe for Competitive Speech Synthesis]], [[2606.06928|VoxCPM2 Technical Report]] and [[2602.00594|Kanade: A Simple Disentangled Tokenizer for Spoken Language Modeling]].
+### When does a clearer clone sound less familiar?
+
+In [[2605.27383|a Thai synthesis study]], increasing the proportion of synthetic data reduced word error from 75.0% to 36.2%. Naturalness peaked halfway through that sweep, and listeners gave the final voice a lower similarity score. The best setting for a transcript can therefore differ from the one a speaker would choose.
+
+[[2608.03215|GROW]] improved average word error and speaker similarity together across three sets. Removing the term that kept training close to the original model erased the similarity gain. Test the balance on unfamiliar speakers and noisy prompts before transferring the same settings to a new language.
 
 Zero-shot voice cloning increasingly supports style and prosody control, with consistency across languages, references, and identities still uneven. Q1 work broadens reference-conditioned and hybrid semantic–acoustic generation ([[2601.01568]], [[2601.16023]], [[2601.17761]]). Explicit style controls add flexibility, and the newer evidence reinforces the need to measure whether they preserve identity and intelligibility ([[2601.10629]], [[2601.12480]]). Tests should exercise reference variation and language transfer separately.
 
@@ -331,7 +334,7 @@ expressive, streaming, and long-form synthesis. Robust prompt handling and align
 class requirements. Evaluation has not advanced as uniformly: WER or CER and one speaker embedding
 still dominate many reports, while identity perception and prompt robustness remain fragmented.
 
-Q4 expands the target to multi-speaker dialogue, word-level emotion, dialect and accent, singing,
+Q4 2025 expands the target to multi-speaker dialogue, word-level emotion, dialect and accent, singing,
 editing, and audiovisual generation. Continuous latents, sparse token rates, bridge modules, and
 speculative decoding attack latency from different directions. Preference optimization and
 multi-teacher synthetic data are now common post-training tools, making reward saturation and
@@ -365,7 +368,7 @@ pseudo-label diversity part of the cloning problem.
    to test what speaker embeddings and aggregate quality scores omit.
 6. **Extend to long-form and real time.** Read [[iclr-2025-868masI331|HALL-E]] and
    [[2025.acl-demo.37|RT-VC]] for duration and latency constraints beyond sentence-level cloning.
-7. **Inspect Q4 post-training and reference-free control.** Pair [[2511.21270|Multi-Reward GRPO]]
+7. **Inspect Q4 2025 post-training and reference-free control.** Pair [[2511.21270|Multi-Reward GRPO]]
    with [[2025.findings-emnlp.1381|UniSpeaker]] to distinguish reward-guided acoustic cloning from
    coarse identity generation without an audio prompt.
 
@@ -376,4 +379,4 @@ Complete structured claims and provenance are available in
 
 ---
 
-_This page is generated from `wiki/_claims/zero-shot-tts.yaml` (digest date: 2026-11-29)._
+_This page is generated from `wiki/_claims/zero-shot-tts.yaml` (digest date: 2026-12-18)._

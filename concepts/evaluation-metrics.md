@@ -5,30 +5,30 @@ render_type: overview
 title: Evaluation Metrics
 aliases: [speech quality metrics, TTS evaluation metrics, objective evaluation, automatic evaluation]
 status: mature-infrastructure
-last_reviewed: 2026-12-16
-source_digest_date: 2026-11-29
-paper_count: 449
+last_reviewed: 2026-12-25
+source_digest_date: 2026-12-19
+paper_count: 514
 generation:
   schema_version: 2
-  date: "2026-12-16"
+  date: "2026-12-25"
   stage: render
-  mode: light
+  mode: full
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
-  model: "gpt-6.2-sol"
-  commit: "275c3ba"
+  model: "gpt-5"
+  commit: "320cbc5"
 ---
 
 > [!abstract]
-> Evaluation determines which improvements we can see and which failures remain hidden. Across 396
+> Evaluation determines which improvements we can see and which failures remain hidden. Across 514
 > reviewed papers, the main finding is consistent: no single automatic score measures all aspects
 > of speech quality. A metric is useful only when it matches the target property, domain, level of
 > detail, and intended use.
 
 ## Current State
 
-**Q2 2026 update.** Q2 2026 evaluation increasingly combines multidimensional metric batteries, distributional comparisons, task-specific diagnostics, and calibrated audio-language judges; the same evidence strengthens the need to report domain, language, recognizer, and listener-population confounds explicitly. Reassessment changed the strength of evidence for: Deception-rate (Turing-test-style) evaluation, asking listeners to judge whether speech is human or synthetic, surfaces gaps between synthetic and human speech that standard naturalness/preference scales do not. Representative evidence includes [[2602.05770|Zero-Shot TTS With Enhanced Audio Prompts: BSc Submission For The 2026 Wildspoof Challenge TTS Track]], [[2603.19798|Borderless Long Speech Synthesis]] and [[2604.22225|TTS-PRISM: A Perceptual Reasoning and Interpretable Speech Model for Fine-Grained Diagnosis]].
+**When can the scoring rule reverse a ranking?** A model that pauses for an interruption may also stop at a friendly “mm-hmm.” The score depends on whether the test recognizes what the listener meant. Judge each behavior separately before averaging results ([[2609.27372|the intent-aware dialogue evaluation]], [[2026.findings-acl.114|WavAlign]]).
 
 Multiturn, full-duplex, and multilingual systems need tests that expose failures hidden by aggregate speech scores ([[2026.iwsds-1.10]], [[2601.13742]]).
 
@@ -55,7 +55,7 @@ Multiturn, full-duplex, and multilingual systems need tests that expose failures
 - **New tests cover behavior and social impact.** Recent work measures multi-turn reasoning,
   full-duplex timing, fairness, clinical suitability, and watermark robustness. Aggregate MOS or
   accuracy cannot expose these failures.
-- **Q4 makes evaluation more specific to each intervention.** Full-duplex tests separate fast
+- **Q4 2025 makes evaluation more specific to each intervention.** Full-duplex tests separate fast
   response from false interruption. Fairness audits expose group differences hidden by averages.
   Watermark tests use realistic transformations, not only basic noise
   ([[2507.23159|Full-Duplex-Bench v1.5]],
@@ -104,11 +104,11 @@ benchmarks, and fit-for-purpose test design.
 
 ## Scope
 
-The review covers 396 papers through Q1 2026. The claim graph contains 32 clusters (25 strongly supported, 6 emerging, 1 contested). Many entries are TTS, voice
+The review covers 513 distinct papers published through September 30, 2026. Of the 35 claims, 28 have strong support and 6 remain preliminary. One remains contested. Many entries are TTS, voice
 conversion, codec, or spoken-agent papers that expose one evaluation problem rather than introduce
 a metric. The graph is broad, but it is not a formal meta-analysis. Citations are representative;
 complete evidence remains in `wiki/_claims/evaluation-metrics.yaml`.
 
 ---
 
-_This page is generated from `wiki/_claims/evaluation-metrics.yaml` (digest date: 2026-11-29). For complete structured claims and paper-level provenance, use the source YAML._
+_This page is generated from `wiki/_claims/evaluation-metrics.yaml` (digest date: 2026-12-19). For complete structured claims and paper-level provenance, use the source YAML._

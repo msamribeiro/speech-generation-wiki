@@ -5,30 +5,30 @@ render_type: overview
 title: Speech-to-Speech Systems
 aliases: [speech-to-speech, S2S, spoken dialogue systems, speech language models, end-to-end spoken agents]
 status: established
-last_reviewed: 2026-12-16
-source_digest_date: 2026-11-29
-paper_count: 151
+last_reviewed: 2026-12-25
+source_digest_date: 2026-12-19
+paper_count: 202
 generation:
   schema_version: 2
-  date: "2026-12-16"
+  date: "2026-12-25"
   stage: render
-  mode: light
+  mode: full
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
-  model: "gpt-6.2-sol"
-  commit: "275c3ba"
+  model: "gpt-5"
+  commit: "320cbc5"
 ---
 
 > [!abstract]
 > Speech-to-speech systems accept speech and produce spoken responses, spanning conversational
 > agents, full-duplex interaction, and speech-to-speech translation. Real-time interaction is now
-> practical in several settings. Across 124 reviewed papers, systems still trade reasoning quality
+> practical in several settings. Across 202 reviewed papers, systems still trade reasoning quality
 > against latency, turn-taking, and sensitivity to how something is said.
 
 ## Current State
 
-**Q2 2026 update.** Q2 2026 speech-to-speech work expands explicit turn policies, unified dialogue-state tokens, expressive translation, affect conditioning, and streaming decoders, while interruptions, paralinguistic transfer, multilingual reliability, and speech-native evaluation remain persistent weaknesses. Representative evidence includes [[2606.30944|Preserving Speech-to-Text LLM Capabilities in Speech-to-Speech Generation]], [[2601.16618|PROST-LLM: Progressively Enhancing the Speech-to-Speech Translation Capability in LLMs]] and [[2605.16026|From Flat Language Labels to Typological Priors: Structured Language Conditioning for Multilingual Speech-to-Speech Translation]].
+**What changes when the agent starts talking sooner?** A voice agent can begin answering before it finishes reasoning. Test the final answer as well as the delay, especially when the user interrupts or the reasoning crosses a sentence boundary ([[2026.findings-acl.199|Dual-Reasoner]], [[2609.27378|PALS]]).
 
 Full-duplex systems need to decide when to keep speaking, pause, or yield as well as how quickly to respond ([[2026.iwsds-1.10]], [[2603.09180]]).
 
@@ -53,7 +53,7 @@ Full-duplex systems need to decide when to keep speaking, pause, or yield as wel
 - **Single-turn scores overstate conversational ability.** Context recall, emotional coherence,
   information density, and bias can worsen as an interaction continues
   ([[2025.findings-acl.470]], [[2508.18240|MTalk-Bench]]).
-- **Q4 moves useful work into the listening window.** [[2510.02044|Stream RAG]] and related agents
+- **Q4 2025 moves useful work into the listening window.** [[2510.02044|Stream RAG]] and related agents
   retrieve, reason, or plan tools from partial speech to lower response latency. Short chunks can
   trigger premature or incoherent actions, so cancellation and full-context fallback are part of
   the capability rather than implementation details.
@@ -116,13 +116,12 @@ and retrieval, and a representative reading path.
 
 ## Scope
 
-The review covers 124 papers through Q1 2026 and combines spoken dialogue,
-full-duplex interaction, and speech-to-speech translation. The claim graph contains 20 clusters (17 strongly supported, 2 contested, 1 emerging). These tasks share a speech-in/speech-out
+The review covers 202 distinct papers published through September 30, 2026. Of the 22 claims, 18 have strong support and 2 remain preliminary. 2 remain contested. These tasks share a speech-in/speech-out
 interface but not always objectives or metrics. Surveys support taxonomy rather than independent
 replication, known duplicate publication records are treated as one evidence point, and several
 frontier systems rely on proprietary data or unmatched commercial comparisons.
 
 ---
 
-_This page is generated from `wiki/_claims/speech-to-speech.yaml` (digest date: 2026-11-29).
+_This page is generated from `wiki/_claims/speech-to-speech.yaml` (digest date: 2026-12-19).
 Complete structured claims and paper-level provenance remain in the source YAML._

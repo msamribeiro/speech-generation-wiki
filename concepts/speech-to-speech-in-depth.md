@@ -2,21 +2,21 @@
 concept: speech-to-speech
 render_type: in-depth
 title: "Speech-to-Speech Systems: In Depth"
-source_digest_date: 2026-11-29
-paper_count: 151
+source_digest_date: 2026-12-19
+paper_count: 202
 generation:
   schema_version: 2
-  date: "2026-12-16"
+  date: "2026-12-25"
   stage: render
-  mode: light
+  mode: full
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
-  model: "gpt-6.2-sol"
-  commit: "275c3ba"
+  model: "gpt-5"
+  commit: "320cbc5"
 ---
 
-This review asks what the 124 papers currently encoded for speech-to-speech systems collectively
+This review asks what the 202 papers currently encoded for speech-to-speech systems collectively
 show, where independent studies converge, and where comparisons remain too confounded to support a
 firm conclusion. For a concise introduction and practical recommendations, see
 [[concepts/speech-to-speech|Speech-to-Speech Systems]]. For record-level provenance, use
@@ -52,7 +52,7 @@ firm conclusion. For a concise introduction and practical recommendations, see
 
 ## Scope
 
-The review covers 124 papers through Q1 2026. The claim graph contains 20 clusters (17 strongly supported, 2 contested, 1 emerging).
+The review covers 202 distinct papers published through September 30, 2026. Of the 22 claims, 18 have strong support and 2 remain preliminary. 2 remain contested.
 
 The reviewed corpus covers three related but non-identical tasks: open-domain spoken dialogue,
 full-duplex interaction, and speech-to-speech translation. They share a speech-in/speech-out
@@ -228,7 +228,7 @@ human evaluation of spoken interaction.
 
 **Assessment: strongly supported for latency benefit, conditional on action control.**
 
-Q4 systems begin retrieval, reasoning, or tool planning before the user finishes speaking.
+Q4 2025 systems begin retrieval, reasoning, or tool planning before the user finishes speaking.
 [[2510.02044|Stream RAG]] streams retrieval from partial speech, while [[2510.06917|SHANKS]] reasons
 concurrently with listening. This removes some post-endpoint delay and can improve response content
 when early speech already identifies the task.
@@ -288,7 +288,11 @@ memory. Systems should evaluate those functions separately rather than report a 
 
 ## How the Field Is Changing
 
-**Q2 2026 update.** Q2 2026 speech-to-speech work expands explicit turn policies, unified dialogue-state tokens, expressive translation, affect conditioning, and streaming decoders, while interruptions, paralinguistic transfer, multilingual reliability, and speech-native evaluation remain persistent weaknesses. Representative evidence includes [[2606.30944|Preserving Speech-to-Text LLM Capabilities in Speech-to-Speech Generation]], [[2601.16618|PROST-LLM: Progressively Enhancing the Speech-to-Speech Translation Capability in LLMs]] and [[2605.16026|From Flat Language Labels to Typological Priors: Structured Language Conditioning for Multilingual Speech-to-Speech Translation]].
+### What changes when the agent starts talking sooner?
+
+[[2026.findings-acl.199|Dual-Reasoner]] brought time to first audio on VoiceBench down from 20.35 seconds to 3.65 seconds by alternating reasoning and speaking. Its overall score stayed close to the serial model, yet it scored lower on five of seven subtasks. A similar average can hide a change in which questions the model handles well.
+
+The incoming audio also remains active while the agent talks. [[2609.27378|PALS]] reduced several attacks on a full-duplex system at a specified noise level. The defense slightly changed clean speech scores. Repeat the test with ordinary background sounds, deliberate interference and genuine interruptions to see which failures share the same cause.
 
 Full-duplex systems need to decide when to keep speaking, pause, or yield as well as how quickly to respond. The interaction evidence distinguishes genuine interruptions, listener feedback, and the need to maintain a turn ([[2026.iwsds-1.10]], [[2603.09180]], [[2603.14877]]). Incremental reasoning can move work into listening time, yet premature decisions can create coherence errors. Measure floor control and semantic recovery alongside latency.
 
@@ -311,7 +315,7 @@ architecture. Native joint models remain important for direct audio interaction;
 offer a pragmatic route to stronger reasoning; and diagnostic benchmarks are exposing weaknesses
 that neither family can currently claim to have solved.
 
-Q4 adds incremental and concurrent agents, synthetic direct translation, and multilingual
+Q4 2025 adds incremental and concurrent agents, synthetic direct translation, and multilingual
 code-switching as first-class design axes. It also sharpens the commercial/open-source observation:
 closed systems often show better-calibrated turn-taking, but undisclosed data and tuning prevent
 clean architectural attribution.
@@ -354,12 +358,12 @@ This is a curated route through the evidence, not a strength ranking or full inv
 7. **Finish with simultaneous speech translation.** Compare [[2303.03926|VALL-E X]],
    [[2025.acl-long.817]], and [[interspeech-2025-1595]] for voice prompting, boundary-aware
    decoding, and interleaved training.
-8. **Inspect Q4 incremental and direct-translation systems.** Pair [[2510.02044|Stream RAG]] with
+8. **Inspect Q4 2025 incremental and direct-translation systems.** Pair [[2510.02044|Stream RAG]] with
    [[2510.10003|MTP-S2UT]] to compare speculation during listening with structured parallel output.
 
 ## Limits of This Review
 
-- The 124-paper graph is a reviewed corpus, not proof of complete field coverage.
+- The 202-paper graph is a reviewed corpus, not proof of complete field coverage.
 - Spoken dialogue, full-duplex interaction, and speech translation use different evaluation regimes;
   results are not freely transferable between them.
 - Several comparisons confound architecture with model scale, data, component maturity, or
@@ -383,5 +387,5 @@ not exhaustive at the level of records.
 
 ---
 
-_This page is generated from `wiki/_claims/speech-to-speech.yaml` (digest date: 2026-11-29).
+_This page is generated from `wiki/_claims/speech-to-speech.yaml` (digest date: 2026-12-19).
 Citations are selected for human readability; complete provenance remains in the source YAML._

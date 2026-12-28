@@ -2,18 +2,18 @@
 concept: disentanglement
 render_type: in-depth
 title: "Disentanglement: In Depth"
-source_digest_date: 2026-11-30
-paper_count: 141
+source_digest_date: 2026-12-20
+paper_count: 166
 generation:
   schema_version: 2
-  date: "2026-12-16"
+  date: "2026-12-25"
   stage: render
   mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
-  model: "gpt-6.2-sol"
-  commit: "275c3ba"
+  model: "gpt-5"
+  commit: "320cbc5"
 ---
 
 ## Findings at a Glance
@@ -44,7 +44,7 @@ generation:
 
 ## Scope
 
-The review covers 130 papers through Q1 2026. The claim graph contains 20 clusters (17 strongly supported, 2 emerging, 1 contested). It spans neural
+The review covers 166 distinct papers published through September 30, 2026. Of the 20 claims, 18 have strong support, one remains preliminary and one remains contested. It spans neural
 speech codecs, TTS, voice conversion, emotional and singing-voice generation, spoken language
 modeling, and several narrower accent or articulation-control settings. The corpus is largest in
 2025, especially Interspeech, and therefore describes a period when disentanglement shifted from
@@ -81,10 +81,10 @@ definition of linguistic content. Quantization limits how much information a cod
 The third choice is **whether the intervention is in the model or the data**. Perturbation,
 decoupled prompt-target pairs, and self-distillation teach invariance through examples. These
 approaches can complement any architecture and sometimes avoid the instability of adversarial
-training. Fourteen papers in the graph combine two method families, which is a useful warning
+training. Some papers combine several method families, which is a useful warning
 against treating the taxonomy as a menu of isolated alternatives.
 
-The largest family—explicit multi-encoder factorization—contains 42 papers and is correspondingly
+The largest family—explicit multi-encoder factorization—contains 68 papers and is correspondingly
 heterogeneous. [[2403.03100|NaturalSpeech 3]] and its FACodec lineage make content, prosody,
 speaker, and acoustic detail explicit components. Other systems use dedicated emotion, accent,
 articulation, or style encoders. Membership shows a shared structural idea, not equal evidence
@@ -296,7 +296,7 @@ Until then, readers should interpret “disentangled” as a task- and metric-sp
 
 ### Stream separation and intervention tests
 
-Q4 work strengthens a route that sits between explicit multi-encoder factorization and formal independence losses. [[2510.13221|Acoustic Teleportation]], [[2510.15227|LongCat-Audio-Codec]], and [[2510.16841|SAC]] place semantic, acoustic, speaker, or environment information in dedicated streams. [[2512.13251|DisCo-Speech]] adds a staged codec protocol and soft orthogonality constraints for timbre and prosody. Together they show that architectural separation can produce useful controllability without requiring gradient reversal or mutual-information minimization in every case.
+Q4 2025 work strengthens a route that sits between explicit multi-encoder factorization and formal independence losses. [[2510.13221|Acoustic Teleportation]], [[2510.15227|LongCat-Audio-Codec]], and [[2510.16841|SAC]] place semantic, acoustic, speaker, or environment information in dedicated streams. [[2512.13251|DisCo-Speech]] adds a staged codec protocol and soft orthogonality constraints for timbre and prosody. Together they show that architectural separation can produce useful controllability without requiring gradient reversal or mutual-information minimization in every case.
 
 The decisive evidence comes from interventions rather than reconstruction. Cross-source composition swaps content, identity, prosody, or environment across inputs and asks whether only the intended factor changes. [[2511.12074|MF-Speech]] and [[2512.09504|DMP-TTS]] further show why per-attribute evaluation matters: a system can improve one control target while leaving residual emotion leakage or disturbing identity, intelligibility, or another guided attribute. These results make independent manipulation the practical test of disentanglement, while preserving the graph's established fidelity trade-off.
 
@@ -324,7 +324,11 @@ on different trade-off surfaces.
 
 ## How the Field Is Changing
 
-**Q2 2026 update.** Q2 2026 disentanglement expands temporally smoothed bottlenecks, conflict-aware data recipes, language-invariant speaker embeddings, attribute-reserving quantization, supervised global/local codecs, and signal-level singing controls. Results continue to show that cleaner separation on one probe can reduce intelligibility, reconstruction, identity, or downstream generation quality. Representative evidence includes [[2601.19781|Phonological Tokenizer: Prosody-Aware Phonetic Token via Multi-Objective Fine-Tuning with Differentiable K-Means]], [[2605.23373|AffectCodec: Emotion-Preserving Neural Speech Codec with Block-Diagonal Residual FSQ]] and [[2602.00594|Kanade: A Simple Disentangled Tokenizer for Spoken Language Modeling]].
+### How much information leaks between controls?
+
+In [[2606.31365|Beyond Cross-Reconstruction]], removing reverberation produced competitive quality scores while a separate probe still found room information in the speech representation. Reconstruction and separation answer different questions. A decoder can use information from either channel and still recreate the original recording.
+
+[[2607.12706|AutoSIFT]] illustrates the complementary test. Removing its alignment loss sharply reduced the accuracy of several style labels. A useful intervention therefore checks both directions. Does the intended attribute change, and can a probe or a listener still recover an attribute that should have stayed out of that channel?
 
 Targeted interventions improve separability, while reconstruction quality and intelligibility constrain how aggressively factors can be split. [[2603.11683|Counterfactual prosody mediation]] tests a training constraint that changes how emotion reaches the output and finds gains in preserving identity. Its limited set of prosody mediators leaves some emotion cues unexplained. The data-level evidence from [[2601.00303]] and [[2603.22252]] broadens the design space beyond adding a separate network for every attribute.
 
@@ -345,7 +349,7 @@ emotion, speaking style, and melody. The research question is shifting from “c
 factorized?” to “which boundary should be enforced, at what representation level, and with what
 loss in correlated detail?”
 
-Q4 sharpens that shift through dual- and multi-stream codecs, cross-source composition, and
+Q4 2025 sharpens that shift through dual- and multi-stream codecs, cross-source composition, and
 per-attribute guidance tests. The frontier increasingly asks whether a factor can be swapped or
 edited independently, not merely whether a classifier can decode less of it.
 
@@ -388,18 +392,18 @@ the same models would resolve several current tensions at once.
    diverge.
 6. Finish with [[2509.15626|LibriTTS-VI]] and [[2509.19883|CoMelSinger]] for the newer problem of
    prompt-derived attribute leakage.
-7. Add [[2510.16841|SAC]], [[2511.12074|MF-Speech]], and [[2512.13251|DisCo-Speech]] for the Q4 move
+7. Add [[2510.16841|SAC]], [[2511.12074|MF-Speech]], and [[2512.13251|DisCo-Speech]] for the Q4 2025 move
    toward separated streams, compositional control, and intervention-based evaluation.
 
 Return to the [[concepts/disentanglement|Disentanglement Overview]] for the compact synthesis.
 
 ## Structured Source
 
-The complete machine-readable claim graph—including all 130 paper records, support roles, claim
+The complete machine-readable claim graph—including all 166 paper records, support roles, claim
 clusters, method families, caveats, and reassessment triggers—is available at
 `wiki/_claims/disentanglement.yaml`. The citations above are representative selections, not the
 complete evidence inventory.
 
 ---
 
-_This page is generated from `wiki/_claims/disentanglement.yaml` (digest date: 2026-11-30)._
+_This page is generated from `wiki/_claims/disentanglement.yaml` (digest date: 2026-12-20)._

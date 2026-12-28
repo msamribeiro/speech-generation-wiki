@@ -5,19 +5,19 @@ render_type: overview
 title: Zero-Shot Text-to-Speech
 aliases: [voice cloning, zero-shot voice cloning, reference-conditioned TTS, one-shot TTS]
 status: established
-last_reviewed: 2026-12-16
-source_digest_date: 2026-11-29
-paper_count: 354
+last_reviewed: 2026-12-25
+source_digest_date: 2026-12-18
+paper_count: 441
 generation:
   schema_version: 2
-  date: "2026-12-16"
+  date: "2026-12-25"
   stage: render
   mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
-  model: "gpt-6.2-sol"
-  commit: "275c3ba"
+  model: "gpt-5"
+  commit: "320cbc5"
 ---
 
 > [!abstract]
@@ -28,7 +28,7 @@ generation:
 
 ## Current State
 
-**Q2 2026 update.** Q2 2026 zero-shot TTS broadens continuous-latent, direct-waveform, and hybrid semantic-acoustic generation while prompt curation, cross-lingual leakage, in-the-wild robustness, and intelligibility–identity trade-offs remain persistent constraints. Representative evidence includes [[2605.27258|PilotTTS: A Disciplined Modular Recipe for Competitive Speech Synthesis]], [[2606.06928|VoxCPM2 Technical Report]] and [[2602.00594|Kanade: A Simple Disentangled Tokenizer for Spoken Language Modeling]].
+**When does a clearer clone sound less familiar?** A voice clone can pronounce more words correctly while sounding less like the person in the prompt. Listen to the same sentence at several training checkpoints before choosing the final model ([[2605.27383|a Thai synthesis study]], [[2608.03215|GROW]]).
 
 Zero-shot voice cloning increasingly supports style and prosody control, with consistency across languages, references, and identities still uneven ([[2601.01568]], [[2601.16023]]).
 
@@ -122,13 +122,12 @@ generation, and deployment implications.
 
 ## Scope
 
-The review covers 303 papers through Q1 2026. The claim graph contains 21 clusters (18 strongly supported, 2 contested, 1 emerging).
+The review covers 441 distinct papers published through September 30, 2026. Of the 21 claims, 18 have strong support, one remains preliminary and two remain contested.
 The graph spans TTS, voice conversion, spoken systems, codecs, evaluation, and singing, but is
-weighted toward recent TTS systems and often proprietary large-scale training. Seventeen clusters
-are strongly supported, two are contested, and one is emerging; independence is strongest where findings recur across
+weighted toward recent TTS systems and often proprietary large-scale training. Independence is strongest where findings recur across
 organizations and architectures, not where successor systems share a lineage.
 
 ---
 
-_This page is generated from `wiki/_claims/zero-shot-tts.yaml` (digest date: 2026-11-29).
+_This page is generated from `wiki/_claims/zero-shot-tts.yaml` (digest date: 2026-12-18).
 For complete structured claims and paper-level provenance, use the source YAML._

@@ -5,19 +5,19 @@ render_type: overview
 title: Neural Audio Codecs
 aliases: [neural speech codec, speech tokenizer, audio tokenizer, codec tokens]
 status: mature-infrastructure
-last_reviewed: 2026-12-16
-source_digest_date: 2026-11-29
-paper_count: 310
+last_reviewed: 2026-12-25
+source_digest_date: 2026-12-19
+paper_count: 367
 generation:
   schema_version: 2
-  date: "2026-12-16"
+  date: "2026-12-25"
   stage: render
   mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
-  model: "gpt-6.2-sol"
-  commit: "275c3ba"
+  model: "gpt-5"
+  commit: "320cbc5"
 ---
 
 > [!abstract]
@@ -28,7 +28,7 @@ generation:
 
 ## Current State
 
-**Q2 2026 update.** Q2 2026 neural-codec work broadens continuous and codebook-free bottlenecks, adaptive token rates, attribute-aware quantization, denoising objectives, and generative refinement, while downstream utility and listener-perceived quality remain poorly predicted by reconstruction metrics alone. Representative evidence includes [[2605.16964|SemaVoice: Semantic-Aware Continuous Autoregressive Speech Synthesis]], [[2605.17085|Taming Audio VAEs via Target-KL Regularization]] and [[iclr-2026-llMfmDtWka|Scaling Speech Tokenizers with Diffusion Autoencoders]].
+**Can a generator predict what a codec preserves?** Two codecs can reproduce recordings equally well yet behave very differently when a language model predicts their tokens. Evaluate reconstruction and generated speech with the same decoder and prompts ([[2607.29363|The Locodec comparison]], [[2604.17852|LLM-Codec]]).
 
 Codecs increasingly serve as interfaces for several speech tasks. Token rate and hierarchy affect downstream sequence cost as well as reconstruction ([[2601.17761]], [[2602.04683]]).
 
@@ -68,7 +68,7 @@ representations can transfer across languages. Coverage is concentrated in high-
 conditions, while broader task support can reduce specialized quality; “unified” describes the
 interface, not equal competence on every task.
 
-**Robustness now has to be treated as a codec property, not only a decoder property.** Q4 studies
+**Robustness now has to be treated as a codec property, not only a decoder property.** Q4 2025 studies
 show degradation across language, bandwidth, noise, sampling rate, and real-versus-synthetic
 audio. Streaming spectrum-domain coding in [[2510.21209|SpecTokenizer]], residual-entropy designs
 in [[2511.22687|PURE Codec]], and anti-aliasing synthesis in [[2512.20211|Aliasing-Free Neural
@@ -123,13 +123,11 @@ and evaluation.
 
 ## Scope
 
-The review covers 276 papers through Q1 2026, including codec-focused systems and
-extensive downstream evidence from TTS, spoken systems, VC, and evaluation. The claim graph contains 18 clusters (18 strongly supported). All 18
-clusters are strongly supported, but comparisons frequently change codec, decoder, generator, data,
+The review covers 366 distinct papers published through September 30, 2026. All 18 claims have strong support in this evidence base. Comparisons frequently change codec, decoder, generator, data,
 and metric together. Method families overlap because many systems combine vector quantization,
 semantic supervision, adversarial decoding, and continuous generation.
 
 ---
 
-_This page is generated from `wiki/_claims/neural-codec.yaml` (digest date: 2026-11-29).
+_This page is generated from `wiki/_claims/neural-codec.yaml` (digest date: 2026-12-19).
 For complete structured claims and paper-level provenance, use the source YAML._

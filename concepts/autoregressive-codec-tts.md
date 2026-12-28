@@ -5,19 +5,19 @@ render_type: overview
 title: Autoregressive Codec Text-to-Speech
 aliases: [codec language model TTS, neural codec language model, speech-token autoregression, VALL-E-style TTS]
 status: established
-last_reviewed: 2026-12-16
-source_digest_date: 2026-11-29
-paper_count: 248
+last_reviewed: 2026-12-25
+source_digest_date: 2026-12-19
+paper_count: 312
 generation:
   schema_version: 2
-  date: "2026-12-16"
+  date: "2026-12-25"
   stage: render
   mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
-  model: "gpt-6.2-sol"
-  commit: "275c3ba"
+  model: "gpt-5"
+  commit: "320cbc5"
 ---
 
 > [!abstract]
@@ -28,7 +28,7 @@ generation:
 
 ## Current State
 
-**Q2 2026 update.** Q2 2026 autoregressive codec-TTS work increasingly compresses global token sequences, predicts token groups, and couples semantic planning to continuous or staged renderers, while alignment failures, reward trade-offs, and incomplete end-to-end latency accounting remain unresolved. Representative evidence includes [[2604.12438|An Ultra-Low Latency, End-to-End Streaming Speech Synthesis Architecture via Block-Wise Generation and Depth-Wise Codec Decoding]], [[2604.01760|T5Gemma-TTS Technical Report]] and [[2604.15804|Qwen3.5-Omni Technical Report]].
+**What fails late in a passage?** A short reconstruction test can hide a voice change halfway through a reading. Compare the opening and closing passages with the same prompt, and measure timing separately from voice identity ([[2607.29363|Locodec]], [[2026.findings-acl.570|VoiceStar]]).
 
 Codec hierarchies help preserve content and voice in zero-shot generation, but identity and expressive style can still move together ([[2026.abjadnlp-1.6|Arabic dialect TTS evaluation]], [[2601.12480]]).
 
@@ -65,7 +65,7 @@ exploit imperfect evaluators.
 naturalness, looping, identity drift, and sampling variability. Listener tests and repeated
 generations remain necessary, especially when tuning decoding or preference rewards.
 
-**Q4 acceleration reduces token steps without removing every bottleneck.** Multi-token, patchwise,
+**Q4 2025 acceleration reduces token steps without removing every bottleneck.** Multi-token, patchwise,
 and speculative decoding reduce language-model iterations, as in [[2510.12210|DiSTAR]] and
 [[2511.13732|Principled Coarse-Grained Acceptance for Speculative Decoding in Speech]]. Lower-rate
 codecs such as [[2510.00981|FlexiCodec]] shorten sequences, but residual decoding, reconstruction,
@@ -119,12 +119,12 @@ preference optimization, and alternatives to full autoregression.
 
 ## Scope
 
-The review covers 212 papers through Q1 2026. The claim graph contains 20 clusters (19 strongly supported, 1 contested). The graph spans TTS, spoken agents,
+The review covers 311 distinct papers published through September 30, 2026. The review groups the evidence into 20 claims. 19 have strong support. One remains contested. The graph spans TTS, spoken agents,
 codecs, VC, and evaluation. Results from shared VALL-E,
 codec, or organizational lineages are not treated as independent replication. System-level gains
 are interpreted separately from infrastructure, historical, and survey evidence.
 
 ---
 
-_This page is generated from `wiki/_claims/autoregressive-codec-tts.yaml` (digest date: 2026-11-29).
+_This page is generated from `wiki/_claims/autoregressive-codec-tts.yaml` (digest date: 2026-12-19).
 For complete structured claims and paper-level provenance, use the source YAML._

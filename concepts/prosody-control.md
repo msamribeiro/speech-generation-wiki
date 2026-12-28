@@ -2,22 +2,22 @@
 slug: prosody-control
 aliases: [expressive prosody control, pitch and duration control, style transfer]
 status: established
-last_reviewed: 2026-12-16
+last_reviewed: 2026-12-25
 concept: prosody-control
 render_type: overview
 title: "Prosody Control"
-source_digest_date: 2026-11-30
-paper_count: 146
+source_digest_date: 2026-12-19
+paper_count: 184
 generation:
   schema_version: 2
-  date: "2026-12-16"
+  date: "2026-12-25"
   stage: render
-  mode: light
+  mode: full
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
-  model: "gpt-6.2-sol"
-  commit: "275c3ba"
+  model: "gpt-5"
+  commit: "320cbc5"
 ---
 
 > [!abstract]
@@ -25,7 +25,7 @@ generation:
 
 ## Current State
 
-**Q2 2026 update.** Q2 2026 prosody control expands numeric timing residuals, text-derived plans, contrastive prompt directions, internal feature steering, reward-optimized acoustic shifts, and explicit singing controls; local precision, identity preservation, multilingual transfer, and perceptual evaluation remain limiting factors. Representative evidence includes [[2603.19798|Borderless Long Speech Synthesis]], [[2604.19055|ATRIE: Adaptive Tuning for Robust Inference and Emotion in Persona-Driven Speech Synthesis]] and [[2605.27376|Unlocking Fine-Grained and Within-Utterance Speaking Style Control in Prompt-Based Text-to-Speech Models]].
+**Can a system change speed without changing identity?** Changing speaking rate affects how a voice sounds and how easily someone can recognize it. Listen for misplaced stress and lost words when moving away from a speaker’s usual pace ([[2609.33810|A speaking-rate study]], [[2604.26281|DiffAnon]]).
 
 Duration, pauses, and alignment provide direct rhythm controls, with local precision and attribute leakage remaining difficult ([[2603.07550|Rule-based L2 accent synthesis]], [[2603.11683|Causal prosody mediation]]).
 
@@ -39,15 +39,14 @@ Duration, pauses, and alignment provide direct rhythm controls, with local preci
 
 **Reference prompts transfer prosodic style effectively, but can leak speaker identity, content, pitch, or recording conditions into the output.** Examples from the reviewed papers include [[2025.naacl-long.242|StyleTTS-ZS: Efficient High-Quality Zero-Shot Text-to-Speech Synthesis with Distilled Time-Varying Style Diffusion]], [[2508.11273|EmoSSLSphere: Multilingual Emotional Speech Synthesis with Spherical Vectors and Discrete Speech Tokens]], [[interspeech-2025-0948|PromptEVC: Controllable Emotional Voice Conversion with Natural Language Prompts]]. Prompt duration, pairing policy, and same-speaker training assumptions materially affect both transfer and leakage.
 
-**Q4 makes cross-attribute interference and reward control explicit.** Fine control of pitch, voice quality, emotion, or emphasis can perturb identity, intelligibility, naturalness, or another requested attribute, as illustrated by [[2512.09504|DMP-TTS]]. Reward-guided systems such as [[2510.05758|EMORL-TTS]] improve targeted emotion or emphasis, but this two-paper cluster remains emerging and depends on the reward's perceptual validity.
+Fine control of pitch, voice quality, emotion, or emphasis can perturb identity, intelligibility, naturalness, or another requested attribute, as illustrated by [[2512.09504|DMP-TTS]]. Reward-guided systems such as [[2510.05758|EMORL-TTS]] improve targeted emotion or emphasis, but this two-paper cluster remains emerging and depends on the reward's perceptual validity.
 
 ## Method Landscape
 
-- **Explicit acoustic variance control.** This practically distinct family contains 42 graph memberships; membership shows a shared pattern, not matched superiority.
-- **Emotion and expressive prosody control.** This practically distinct family contains 28 graph memberships; membership shows a shared pattern, not matched superiority.
-- **Latent and reference-based prosody transfer.** This practically distinct family contains 23 graph memberships; membership shows a shared pattern, not matched superiority.
-- **Disentangled prosody, content, and timbre.** This practically distinct family contains 17 graph memberships; membership shows a shared pattern, not matched superiority.
-- **Linguistic and dialogue-context prosody prediction.** This practically distinct family contains 9 graph memberships; membership shows a shared pattern, not matched superiority.
+- **Pitch, energy and duration predictors** expose controls an editor can change on a single word. Large edits may move neighboring syllables too.
+- **Reference encoders** transfer a performance from a recording. Try a second speaker reading the same line to check which parts of the style follow the reference.
+- **Context and language models** infer emphasis from the surrounding text or dialogue. A correction and a neutral answer can use exactly the same words.
+- **Preference training** uses examples of better and worse readings to teach emphasis. [[interspeech-2026-2018|CraftTTS]] used tagged alternatives to train changes in stress and pacing.
 
 ## Key Trade-offs
 
@@ -71,8 +70,8 @@ Read [[concepts/prosody-control-in-depth|Prosody Control: In Depth]] for the det
 
 ## Scope
 
-The review covers 128 papers through Q1 2026. The claim graph contains 20 clusters (18 strongly supported, 2 emerging). Evidence roles, datasets, architectures, and evaluation protocols vary, so system-level convergence is distinguished from shared lineage and infrastructure reuse.
+The review covers 184 distinct papers published through September 30, 2026. Of the 22 claims, 19 have strong support and 3 remain preliminary. Evidence roles, datasets, architectures, and evaluation protocols vary, so system-level convergence is distinguished from shared lineage and infrastructure reuse.
 
 ---
 
-_This page is generated from `wiki/_claims/prosody-control.yaml` (digest date: 2026-11-30). For complete structured claims and paper-level provenance, use the source YAML._
+_This page is generated from `wiki/_claims/prosody-control.yaml` (digest date: 2026-12-19). For complete structured claims and paper-level provenance, use the source YAML._

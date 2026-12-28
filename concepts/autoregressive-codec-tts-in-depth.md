@@ -2,18 +2,18 @@
 concept: autoregressive-codec-tts
 render_type: in-depth
 title: "Autoregressive Codec Text-to-Speech: In Depth"
-source_digest_date: 2026-11-29
-paper_count: 248
+source_digest_date: 2026-12-19
+paper_count: 312
 generation:
   schema_version: 2
-  date: "2026-12-16"
+  date: "2026-12-25"
   stage: render
   mode: light
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
-  model: "gpt-6.2-sol"
-  commit: "275c3ba"
+  model: "gpt-5"
+  commit: "320cbc5"
 ---
 
 For the concise view, see [[concepts/autoregressive-codec-tts|Autoregressive Codec TTS]]. Complete
@@ -43,12 +43,12 @@ paper-to-claim provenance remains in `wiki/_claims/autoregressive-codec-tts.yaml
 
 ## Scope
 
-The review covers 212 papers through Q1 2026. The claim graph contains 20 clusters (19 strongly supported, 1 contested). TTS provides the majority
+The review covers 311 distinct papers published through September 30, 2026. The review groups the evidence into 20 claims. 19 have strong support. One remains contested. TTS provides the majority
 of direct evidence, with spoken conversational agents, codecs, voice conversion, evaluation, and
 singing contributing downstream or infrastructure evidence. This remains a rapidly evolving
 snapshot rather than a settled ranking of systems.
 
-Eighteen clusters are strongly supported. One cluster—whether masked or parallel generators can
+One cluster—whether masked or parallel generators can
 match autoregressive quality while reducing latency—is contested. Fourteen method families overlap because
 modern systems commonly combine semantic autoregression, parallel acoustic generation, tokenizer
 infrastructure, alignment constraints, and preference post-training.
@@ -338,7 +338,11 @@ determinism.
 
 ## How the Field Is Changing
 
-**Q2 2026 update.** Q2 2026 autoregressive codec-TTS work increasingly compresses global token sequences, predicts token groups, and couples semantic planning to continuous or staged renderers, while alignment failures, reward trade-offs, and incomplete end-to-end latency accounting remain unresolved. Representative evidence includes [[2604.12438|An Ultra-Low Latency, End-to-End Streaming Speech Synthesis Architecture via Block-Wise Generation and Depth-Wise Codec Decoding]], [[2604.01760|T5Gemma-TTS Technical Report]] and [[2604.15804|Qwen3.5-Omni Technical Report]].
+### What fails late in a passage?
+
+Eight variants of [[2607.29363|Locodec]] reconstructed Chinese speech with nearly identical word error rates and speaker scores. The same generator behaved very differently once it had to predict the tokens itself. Under strong guidance, the fifth segment’s similarity score ranged from 0.273 to 0.601. The codec that reconstructs a recording accurately may still produce sequences that are hard to predict.
+
+Timing calls for a separate test. [[2026.findings-acl.570|VoiceStar]] tracked progress through the text and audio to keep generation close to a requested duration. A system can finish on time while drifting away from the prompt voice. Compare the last paragraph against the original prompt as well as against the first paragraph.
 
 Codec hierarchies help preserve content and voice in zero-shot generation, but identity and expressive style can still move together. The Q1 evidence extends codec language modeling to dialect and cross-lingual settings. [[2026.abjadnlp-1.6|Arabic dialect TTS evaluation]] shows why aggregate quality scores need language- and dialect-specific interpretation. Reference-conditioned models including [[2601.12480]] and [[2601.15596]] also inform the separation of semantic planning, timbre, and style. Assess intelligibility, identity, and expression separately when changing token hierarchies or conditioning.
 
@@ -351,7 +355,7 @@ Tokenizer quality, alignment, and streaming replaced basic waveform fidelity as 
 differentiators. Unified and duplex models broadened the task from TTS to conversation. Preference
 post-training emerged as a separate lever for improving mature base architectures.
 
-Q4 makes acceleration more granular: sparse token rates, blockwise prediction, speculative
+Q4 2025 makes acceleration more granular: sparse token rates, blockwise prediction, speculative
 verification, and masked local generation each remove a different part of the sequential path.
 The practical comparison is shifting from “autoregressive or not” to which dependencies remain
 causal and which costs move into tokenization or rendering.
@@ -380,7 +384,7 @@ causal and which costs move into tokenization or rendering.
    [[2408.02622|Language Model Can Listen While Speaking]], and [[2410.00037|Moshi]].
 6. **Examine post-training.** Use [[2406.00654|Enhancing Zero-Shot TTS with Human Feedback]] and
    [[2406.02430|Seed-TTS]] to connect rewards with perceptual trade-offs.
-7. **Measure Q4 acceleration honestly.** Read [[2510.12210|DiSTAR]], [[2510.00981|FlexiCodec]], and
+7. **Measure Q4 2025 acceleration honestly.** Read [[2510.12210|DiSTAR]], [[2510.00981|FlexiCodec]], and
    [[2511.13732|Principled Coarse-Grained Acceptance]] while separating LM steps from wall-clock
    rendering cost.
 
@@ -391,4 +395,4 @@ Complete structured claims and provenance are in
 
 ---
 
-_This page is generated from `wiki/_claims/autoregressive-codec-tts.yaml` (digest date: 2026-11-29)._
+_This page is generated from `wiki/_claims/autoregressive-codec-tts.yaml` (digest date: 2026-12-19)._

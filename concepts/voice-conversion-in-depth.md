@@ -2,18 +2,18 @@
 concept: voice-conversion
 render_type: in-depth
 title: "Voice Conversion: In Depth"
-source_digest_date: 2026-11-30
-paper_count: 144
+source_digest_date: 2026-12-20
+paper_count: 175
 generation:
   schema_version: 2
-  date: "2026-12-16"
+  date: "2026-12-25"
   stage: render
   mode: full
   runtime: codex
   provider: openai
   agent: speech-generation-render-agent
-  model: "gpt-6.2-sol"
-  commit: "275c3ba"
+  model: "gpt-5"
+  commit: "320cbc5"
 ---
 
 For the short version, see [[concepts/voice-conversion|Voice Conversion]]. This page explains what
@@ -35,7 +35,7 @@ the reviewed research shows. The citations are representative; the complete reco
 
 ## Scope
 
-The review covers 132 papers through Q1 2026. The claim graph contains 20 clusters (18 strongly supported, 1 contested, 1 emerging). It includes speech and singing conversion, zero-shot and any-to-any transfer, accent and emotion control, anonymization, streaming, synthetic supervision, and reference-free speaker generation. Direct experiments are distinguished from historical or infrastructure roles; numeric scores are not pooled across datasets or protocols. Shared SSL encoders, codecs, speaker-verification models, ASR systems, and benchmarks limit evidence independence. “Strongly supported” therefore describes repeated convergence within the reviewed graph, not proof of statistical independence or universal deployment performance.
+The review covers 175 distinct papers published through September 30, 2026. Of the 23 claims, 19 have strong support and 3 remain preliminary. One remains contested. It includes speech and singing conversion, zero-shot and any-to-any transfer, accent and emotion control, anonymization, streaming, synthetic supervision, and reference-free speaker generation. Direct experiments are distinguished from historical or infrastructure roles; numeric scores are not pooled across datasets or protocols. Shared SSL encoders, codecs, speaker-verification models, ASR systems, and benchmarks limit evidence independence. “Strongly supported” therefore describes repeated convergence within the reviewed graph, not proof of statistical independence or universal deployment performance.
 
 ## Research Landscape
 
@@ -135,7 +135,7 @@ These settings stress different components. Noise corrupts speaker extraction, c
 
 **Current assessment:** synthetic aligned or converted speech can supervise efficient VC when natural parallel pairs are unavailable, but it transfers teacher artifacts and coverage limits.
 
-O_O-VC constructs one-to-one alignment from synthetic data to support any-to-any conversion, while SynthVC uses synthetic supervision for low-latency streaming conversion ([[2510.09061|O_O-VC]], [[2510.09245|SynthVC]]). This is a meaningful Q4 direction because it converts a difficult unsupervised correspondence problem into a directly supervised one and can support smaller students.
+O_O-VC constructs one-to-one alignment from synthetic data to support any-to-any conversion, while SynthVC uses synthetic supervision for low-latency streaming conversion ([[2510.09061|O_O-VC]], [[2510.09245|SynthVC]]). This is a meaningful Q4 2025 direction because it converts a difficult unsupervised correspondence problem into a directly supervised one and can support smaller students.
 
 The synthetic target is not neutral. It may preserve the teacher’s identity leakage, prosodic flattening, vocoder artifacts, or limited speaker distribution. Real-data adaptation can still be necessary for unseen speakers. The cluster therefore remains emerging despite practical demonstrations.
 
@@ -187,13 +187,17 @@ Lower similarity to the source can improve unlinkability under one verifier whil
 
 ## How the Field Is Changing
 
-**Q2 2026 update.** Q2 2026 voice conversion expands one-step codec-latent conversion, low-latency anonymization, factorized speech tokens, mean-flow training, token-slot editing, and unified speech-singing conversion. Synthetic parallel supervision now has enough independent support for a strong claim, while identity, intelligibility, accent, privacy, and prosody remain tightly coupled evaluation axes. The expanded graph now directly represents these claims: Streaming voice conversion requires explicit causal-context management to balance latency, quality, and robustness. Representative evidence includes [[2601.18094|OneVoice: One Model, Triple Scenarios-Towards Unified Zero-shot Voice Conversion]], [[2601.03892|Lightweight and perceptually-guided voice conversion for electro-laryngeal speech]] and [[2602.18104|MeanVoiceFlow: One-step Nonparallel Voice Conversion with Mean Flows]].
+### Can listeners recover the intended message?
+
+In [[interspeech-2026-1942|an electrolarynx study]], all three general conversion systems produced more recognition errors than the original input. One still reached a speaker similarity score of 0.78. [[interspeech-2026-1882|A separate preclinical comparison]] found different results for devices placed at the neck and nose. Device placement belongs in the evaluation protocol.
+
+The same distinction matters for defenses against unwanted voice copying. [[2610.00662|Silence-the-Mimic]] tested several converters and speaker verifiers. A protection method can preserve intelligible words while making a verifier reject a clone. Its value for another conversion model depends on whether the protection survives that model’s processing.
 
 Factorizing prosody and timbre improves targeted control in reviewed systems. Fidelity depends on what the converter preserves at each stage. [[2603.09120|Emotion-Aware Prefix]] locates much of its emotion-control gain in sequence modulation and reports a weaker transfer to an acoustically coupled model. [[2602.14686]] and [[2602.07803]] extend the evidence on factorization across settings. Measure content, target identity, and the transferred attribute together so improvement in one does not hide losses elsewhere.
 
 Voice conversion has moved from paired, speaker-specific mappings toward reference-conditioned any-to-any systems. SSL and codec representations increasingly replace hand-designed acoustic bottlenecks, and the target is now described through timbre, prosody, emotion, rhythm, accent, or generated identity rather than one speaker code.
 
-Generation has diversified at the same time. Flow matching and diffusion became prominent during 2024–2025, particularly for zero-shot, expressive, and singing conversion. Q4 adds synthetic aligned supervision for efficient or streaming models, reference-free speaker generation, and real-world singing conversion with preference post-training. Evaluation is expanding from MOS and speaker similarity toward language-aware intelligibility, accent fidelity, robustness, privacy, and downstream behavior.
+Generation has diversified at the same time. Flow matching and diffusion became prominent during 2024–2025, particularly for zero-shot, expressive, and singing conversion. Q4 2025 adds synthetic aligned supervision for efficient or streaming models, reference-free speaker generation, and real-world singing conversion with preference post-training. Evaluation is expanding from MOS and speaker similarity toward language-aware intelligibility, accent fidelity, robustness, privacy, and downstream behavior.
 
 ## Implications
 
@@ -211,7 +215,7 @@ Generation has diversified at the same time. Flow matching and diffusion became 
 2. **See the shift to controllable zero-shot systems.** Compare [[2312.01479|OpenVoice]], [[2412.04724|StableVC]], and [[2502.07243|Vevo]] for different factorizations of identity, style, content, and generation.
 3. **Compare modern generation backends.** Read [[2411.09943|Zero-Shot VC with Diffusion Transformers]] with [[2025.acl-long.790|Shortcut Flow VC]] to frame refinement versus low-step generation.
 4. **Study cross-lingual and robust conversion.** Use [[2409.09098|AccentBox]] and [[2411.19770|Noro]] to see why language, accent, channel, and reference quality must be evaluated separately.
-5. **Follow Q4 supervision changes.** Compare [[2510.09061|O_O-VC]] and [[2510.09245|SynthVC]] to understand the promise and teacher-bias risks of synthetic aligned data.
+5. **Follow Q4 2025 supervision changes.** Compare [[2510.09061|O_O-VC]] and [[2510.09245|SynthVC]] to understand the promise and teacher-bias risks of synthetic aligned data.
 6. **Explore reference-free identities.** Read [[2025.findings-emnlp.1381|UniSpeaker]] and [[2511.07135|Novel Speaker Generation]] for multimodal and distributional alternatives to target-reference speech.
 7. **Extend the scope to real-world singing.** Read [[2512.04793|YingMusic-SVC]] for pitch-aware robustness and preference post-training outside clean speech conversion.
 8. **Close with evaluation limits.** Compare [[interspeech-2025-2283|Pairwise Accent Evaluation]] and [[2605.18001|Bridging the Gap]] to distinguish valid task-specific metrics from underspecified global rankings.
@@ -222,4 +226,4 @@ This page selects citations for human readability. The complete claim graph, pap
 
 ---
 
-_This page is generated from `wiki/_claims/voice-conversion.yaml` (digest date: 2026-11-30)._
+_This page is generated from `wiki/_claims/voice-conversion.yaml` (digest date: 2026-12-20)._
