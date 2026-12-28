@@ -6,6 +6,36 @@ Append-only chronological log of changes to the wiki. Entry types: `ingest` (new
 
 ## 2026-12-28
 
+- ingest | 2612.39974 | SpeechReader: Text LLMs Understand, Edit, and Generate Speech without Ever Hearing It | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2612.38790 | Caesura 1.3: Adapting Conversational Text-to-Speech to Kazakh, Russian, and Code-Switched Speech | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2612.38755 | LeanTTS: Compact Zero-Shot Text-to-Speech for Real-Time Streaming | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2612.38633 | VOX: Language Models Speak in Waveforms | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2612.38581 | ExpCritic: A Human-Aligned Judge Model for Speech Expressiveness via Bidirectional Synthetic Preference Augmentation | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2612.38256 | Agreeing on Allocation: Shared-Prefix Selective Adaptation for Frozen Speech Codecs | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2612.37696 | LAST: Towards Unifying Voice Conversion and Speaker Anonymization Across Languages | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2612.36890 | RAPID: Relaxed Acceptance for KL-Bounded Speculative Decoding with Target-Trajectory Distillation in Text-to-Speech | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2612.36760 | FineCtrl-TTS: Fine-Grained Evaluation and Control for Customer-Service Speech Synthesis | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2612.36528 | CueDuet: Distilling What to Say and How to Speak for Paralinguistic-Aware Spoken Dialogue | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2612.30247 | Towards End-to-End Conversational Multi-Talker Speech-to-Speech Translation | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2612.35814 | Baseline Systems for the Second Low-Resource Audio Codec Challenge (LRAC 2.0) | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2612.34401 | Low-Latency Uzbek Speech Synthesis in the 2026 Latin Alphabet: VITS Trained on a Punctuation-Free, Pause-Segmented Corpus and Its Deployment for Telephony | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2612.33294 | PATHOS-TTS: Path-Specific Causal Emotion Editing Through Instruction Planning and Native Acoustic Conditioning | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2612.29967 | PromptDub: Multimodal Director Prompts for Expressive Dubbing Resynthesis | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2612.28729 | Duplex-Qwen3-4B: A Full-Duplex Language Model That Listens While It Speaks | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2612.26159 | LIVoice-Simul Technical Report | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2612.25816 | Internalizing the Unspoken: Test-Time Self-Distillation for Implicit Response Control in Speech Language Models | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2611.25503 | Joint Language Modeling for In-the-Wild Speech-Scene Generation with Distinct Token Representations | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2612.24460 | Small Enough for One Core: Multilingual Streaming TTS with 4.6M Parameters | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2612.23558 | Bridge-Duplex: Bridging Semantic and Generative Streams for Full-Duplex Speech-to-Speech Dialogue | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2612.21896 | BED: Boundary and Expansion Driven Framework for Accelerating Speech Generation | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2612.21839 | AFTER: Intrinsic Alignment Feedback for Robust and Alignment-Aware Text-to-Speech | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2612.21664 | Fish Audio Realtime1-Mini Technical Report | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2612.21367 | EchoSeal: Robust Message-Conditioned Generative Speech Watermarking across Frozen Neural Vocoders | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2612.14337 | Cross-Lingual Voice-Preservation Evaluation in Speech-to-Speech Translation | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2612.20795 | Hojo-TTS-Light V2 Technical Report | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2612.20609 | LISTEN: A General Listwise Speech Reward Model with Test-Time Position Debiasing | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2612.20173 | Fine-Tuning Orpheus-3B for Tajik Speech Synthesis | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
+- ingest | 2612.20156 | Irodori-TTS v5 Technical Report | arXiv 2026 | runtime: claude-code | provider: anthropic | model: claude-opus-5-5
 - misc | Q3 2026 integration closeout | Combined the September review with later ingestion through December 27. Preserved all 1,678 paper pages and their catalog rows. The Q3 report covers the frozen 377 assigned papers and 1,160 memberships across 23 concepts. The historical correction queue retains four later Q3 discoveries. All 6,223 reconciliation decisions are final. | runtime: codex | provider: openai | model: gpt-5
 
 ## 2026-12-27

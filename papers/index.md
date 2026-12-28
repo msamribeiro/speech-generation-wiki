@@ -1685,3 +1685,33 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2610.25292]] | [Does Expert Supervision Improve Text-to-Speech? An Empi](papers/2610.25292.md) | National University of Singapore | arXiv | 2026 | TTS | autoregressive-LM | 2026-12-27 |
 | [[2612.18324]] | [WaveRL: Reinforcement Learning for Expressive Speech Di](papers/2612.18324.md) | Zhejiang University / Alibaba Group | arXiv | 2026 | SCA | autoregressive-LM | 2026-12-27 |
 | [[2612.10891]] | [Beyond Voice Activity: Robust Turn-Taking Prediction fo](papers/2612.10891.md) | Shanghai Jiao Tong University / Ant Group | arXiv | 2026 | SCA | autoregressive-LM | 2026-12-27 |
+| [[2612.20156]] | [Irodori-TTS v5 Technical Report](papers/2612.20156.md) | Independent Researcher | arXiv | 2026 | TTS | flow-matching | 2026-12-28 |
+| [[2612.20173]] | [Fine-Tuning Orpheus-3B for Tajik Speech Synthesis](papers/2612.20173.md) | Saidzoda AI Lab | arXiv | 2026 | TTS | autoregressive-LM | 2026-12-28 |
+| [[2612.20609]] | [LISTEN: A General Listwise Speech Reward Model with Tes](papers/2612.20609.md) | Peking University / Tencent / Institute of Automation, Chinese Academy of Sciences | arXiv | 2026 | TTS, evaluation | autoregressive-LM | 2026-12-28 |
+| [[2612.20795]] | [Hojo-TTS-Light V2 Technical Report](papers/2612.20795.md) | HojoAI | arXiv | 2026 | TTS | autoregressive-LM, diffusion, VAE | 2026-12-28 |
+| [[2612.14337]] | [Cross-Lingual Voice-Preservation Evaluation in Speech-t](papers/2612.14337.md) | Alibaba / Shanghai Jiao Tong University / Shanghai Innovation Institute | arXiv | 2026 | SCA, evaluation |  | 2026-12-28 |
+| [[2612.21367]] | [EchoSeal: Robust Message-Conditioned Generative Speech ](papers/2612.21367.md) | Yunnan University / JD Explore Academy | arXiv | 2026 | TTS | GAN, diffusion | 2026-12-28 |
+| [[2612.21664]] | [Fish Audio Realtime1-Mini Technical Report](papers/2612.21664.md) | Fish Audio | arXiv | 2026 | SCA | autoregressive-LM | 2026-12-28 |
+| [[2612.21839]] | [AFTER: Intrinsic Alignment Feedback for Robust and Alig](papers/2612.21839.md) | Shanghai Jiao Tong University | arXiv | 2026 | TTS | autoregressive-LM | 2026-12-28 |
+| [[2612.21896]] | [BED: Boundary and Expansion Driven Framework for Accele](papers/2612.21896.md) | Tsinghua University / Ant Group | arXiv | 2026 | TTS | flow-matching, autoregressive-LM | 2026-12-28 |
+| [[2612.23558]] | [Bridge-Duplex: Bridging Semantic and Generative Streams](papers/2612.23558.md) | Korea University / Murf AI | arXiv | 2026 | SCA | autoregressive-LM | 2026-12-28 |
+| [[2612.24460]] | [Small Enough for One Core: Multilingual Streaming TTS w](papers/2612.24460.md) | University of Belgrade / Factory Group | arXiv | 2026 | TTS | transformer-enc-dec, GAN | 2026-12-28 |
+| [[2611.25503]] | [Joint Language Modeling for In-the-Wild Speech-Scene Ge](papers/2611.25503.md) | Seoul National University | arXiv | 2026 | TTS | autoregressive-LM | 2026-12-28 |
+| [[2612.25816]] | [Internalizing the Unspoken: Test-Time Self-Distillation](papers/2612.25816.md) | The Chinese University of Hong Kong, Shenzhen / Tencent Hunyuan / Amphion Technology Co., Ltd. | arXiv | 2026 | SCA | autoregressive-LM | 2026-12-28 |
+| [[2612.26159]] | [LIVoice-Simul Technical Report](papers/2612.26159.md) | Tencent | arXiv | 2026 | SCA, evaluation | autoregressive-LM | 2026-12-28 |
+| [[2612.28729]] | [Duplex-Qwen3-4B: A Full-Duplex Language Model That List](papers/2612.28729.md) | Independent Researcher | arXiv | 2026 | SCA | autoregressive-LM | 2026-12-28 |
+| [[2612.29967]] | [PromptDub: Multimodal Director Prompts for Expressive D](papers/2612.29967.md) | Texas A&M University / Amazon | arXiv | 2026 | TTS | autoregressive-LM | 2026-12-28 |
+| [[2612.33294]] | [PATHOS-TTS: Path-Specific Causal Emotion Editing Throug](papers/2612.33294.md) | Tencent / Zhejiang University | arXiv | 2026 | TTS | autoregressive-LM, flow-matching, hybrid | 2026-12-28 |
+| [[2612.34401]] | [Low-Latency Uzbek Speech Synthesis in the 2026 Latin Al](papers/2612.34401.md) | Tashkent University of Information Technologies / Ministry of Digital Technologies of the Republic of Uzbekistan | arXiv | 2026 | TTS | VAE, GAN | 2026-12-28 |
+| [[2612.35814]] | [Baseline Systems for the Second Low-Resource Audio Code](papers/2612.35814.md) | Cisco Systems (Collaboration AI) | arXiv | 2026 | codec | GAN | 2026-12-28 |
+| [[2612.30247]] | [Towards End-to-End Conversational Multi-Talker Speech-t](papers/2612.30247.md) | The University of Texas at Dallas / Amazon | arXiv | 2026 | SCA | autoregressive-LM | 2026-12-28 |
+| [[2612.36528]] | [CueDuet: Distilling What to Say and How to Speak for Pa](papers/2612.36528.md) | Institute of Computing Technology, Chinese Academy of Sciences / University of Chinese Academy of Sciences | arXiv | 2026 | SCA | autoregressive-LM | 2026-12-28 |
+| [[2612.36760]] | [FineCtrl-TTS: Fine-Grained Evaluation and Control for C](papers/2612.36760.md) | Alibaba Group / Renmin University of China / Tsinghua University / Nanyang Technological University | arXiv | 2026 | TTS, evaluation | autoregressive-LM, flow-matching | 2026-12-28 |
+| [[2612.36890]] | [RAPID: Relaxed Acceptance for KL-Bounded Speculative De](papers/2612.36890.md) | Sungkyunkwan University | arXiv | 2026 | TTS | autoregressive-LM | 2026-12-28 |
+| [[2612.37696]] | [LAST: Towards Unifying Voice Conversion and Speaker Ano](papers/2612.37696.md) | The Chinese University of Hong Kong, Shenzhen / Shenzhen Transsion Holdings | arXiv | 2026 | VC | flow-matching, GAN | 2026-12-28 |
+| [[2612.38256]] | [Agreeing on Allocation: Shared-Prefix Selective Adaptat](papers/2612.38256.md) | Shanghai Longyuan Technology / Xiangjiang Laboratory | arXiv | 2026 | codec |  | 2026-12-28 |
+| [[2612.38581]] | [ExpCritic: A Human-Aligned Judge Model for Speech Expre](papers/2612.38581.md) | Tsinghua University / Alibaba Group | arXiv | 2026 | TTS, evaluation | autoregressive-LM, flow-matching | 2026-12-28 |
+| [[2612.38633]] | [VOX: Language Models Speak in Waveforms](papers/2612.38633.md) | Independent Researcher / Microsoft | arXiv | 2026 | TTS | autoregressive-LM, flow-matching | 2026-12-28 |
+| [[2612.38755]] | [LeanTTS: Compact Zero-Shot Text-to-Speech for Real-Time](papers/2612.38755.md) | Institute of Acoustics, Chinese Academy of Sciences | arXiv | 2026 | TTS | flow-matching | 2026-12-28 |
+| [[2612.38790]] | [Caesura 1.3: Adapting Conversational Text-to-Speech to ](papers/2612.38790.md) | Manifestro | arXiv | 2026 | TTS | autoregressive-LM | 2026-12-28 |
+| [[2612.39974]] | [SpeechReader: Text LLMs Understand, Edit, and Generate ](papers/2612.39974.md) | The University of Texas at Austin / Meta | arXiv | 2026 | TTS | transformer-enc-dec, GAN | 2026-12-28 |
