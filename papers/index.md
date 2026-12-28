@@ -1687,4 +1687,4 @@ or use search to find a title, author, system, benchmark, venue, or paper ID.
 | [[2612.10891]] | [Beyond Voice Activity: Robust Turn-Taking Prediction fo](papers/2612.10891.md) | Shanghai Jiao Tong University / Ant Group | arXiv | 2026 | SCA | autoregressive-LM | 2026-12-27 |
 | [[2612.20156]] | [Irodori-TTS v5 Technical Report](papers/2612.20156.md) | Independent Researcher | arXiv | 2026 | TTS | flow-matching | 2026-12-28 |
 | [[2612.20173]] | [Fine-Tuning Orpheus-3B for Tajik Speech Synthesis](papers/2612.20173.md) | Saidzoda AI Lab | arXiv | 2026 | TTS | autoregressive-LM | 2026-12-28 |
-| [[2612.20609]] | [LISTEN: A General Listwise Speech Reward Model with Tes](papers/2612.20609.md) | Peking University / Tencent / CASIA | arXiv | 2026 | TTS, evaluation | autoregressive-LM | 2026-12-28 |
+| [[2612.20609]] | [LISTEN: A General Listwise Speech Reward Model with Tes](papers/2612.20609.md) | Peking University / Tencent / Institute of Automation, Chinese Academy of Sciences | arXiv | 2026 | TTS, evaluation | autoregressive-LM | 2026-12-28 |
